@@ -2,7 +2,14 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 22/12/2026 · Đối chiếu mô hình trên nộm với ảnh gốc
+
+- Thêm [bốn góc nhìn M1 trên nộm](https://giakhanh22102004abcd-cmyk.github.io/tn03/?nom=3d#cau-tao). Có thể xoay nộm và theo đường cáp từ mạch đọc đến hộp hiển thị trên bàn. Bấm ảnh chụp để phóng to và đối chiếu.
+- Vị trí gá, đai vải, mạch đọc và hộp tham chiếu Hình 2 của Phụ lục IIIa. Hình học nộm và đường dây chỉ minh họa. Màn hình dùng ảnh tĩnh trích từ ảnh thử lắp.
+
 ## 22/12/2026 · M1 trên nộm, chi tiết ốc và đường dây
+
+[Phiên bản 28aa47f](https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/commit/28aa47f02ed6ed87af5a0fd307c99102c98ec124)
 
 - Thêm [ảnh gá cụm ép trên nộm](docs/bao-cao.pdf#page=4) và [hai ảnh thao tác ngày 26/11](docs/bc-tn03.pdf#page=11) dưới mô hình. Có thể mở ảnh gốc và đi thẳng đến mốc 01:27 trong phim.
 - [Phim 01:59](media/m1-3d.mp4?v=wires5) có 16 mốc và 34 đoạn phụ đề. Từ 01:27 là ảnh gá máy, từ 01:33 là hai ảnh thử trên nộm. Phần so sánh hai nhịp R03 và R10 tháng 12 bắt đầu ở 01:39.

@@ -17,7 +17,7 @@ function watchM1(id,start=0){
 function manikinPanel(){
  const photo=(file,caption)=>'<button data-photo="'+ph(file)+'" class="nomPhoto"><img alt="'+caption+'" src="assets/photos/'+file+'.webp"><span>'+caption+icon('ZoomIn')+'</span></button>';
  return '<section id="nomM1" class="panel nomPanel" aria-labelledby="nomTitle">'+
- '<div class="nomHead"><div><div class="eyebrow">ẢNH THỰC NGHIỆM</div><h2 id="nomTitle">M1 trên nộm</h2></div><button class="btn blue" data-film="0" data-start="87">'+icon('Play')+'Xem từ 01:27</button></div>'+
+ '<div class="nomHead"><div><div class="eyebrow">ẢNH THỰC NGHIỆM</div><h2 id="nomTitle">M1 trên nộm</h2></div><button class="btn" data-mount>'+icon('Box')+'Xoay nộm 3D</button><button class="btn blue" data-film="0" data-start="87">'+icon('Play')+'Xem từ 01:27</button></div>'+
  '<div class="nomGrid"><div>'+photo('setup','Gá cụm ép bằng dây đai và nối hộp hiển thị')+
  '<a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Phụ lục IIIa · Hình 2 ↗</a></div>'+
  '<div><div class="nomPair">'+photo('hinh-8a','8a · Dải xanh')+photo('hinh-8b','8b · Dải đỏ')+'</div>'+

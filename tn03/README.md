@@ -1,6 +1,6 @@
 # TN03 · Đo lực ép bụng trên nộm với M1
 
-[**Mở dự án**](https://giakhanh22102004abcd-cmyk.github.io/tn03/) · [**Hỏi về M1**](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap) · [**Xoay mô hình 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/#cau-tao) · [**Trình chiếu**](https://giakhanh22102004abcd-cmyk.github.io/tn03/#thuyet-trinh) · [**Bản đọc Times New Roman**](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/huong-dan.html)
+[**Mở dự án**](https://giakhanh22102004abcd-cmyk.github.io/tn03/) · [**Hỏi về M1**](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap) · [**M1 trên nộm**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?nom=3d#cau-tao) · [**Xoay mô hình 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/#cau-tao) · [**Trình chiếu**](https://giakhanh22102004abcd-cmyk.github.io/tn03/#thuyet-trinh) · [**Bản đọc Times New Roman**](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/huong-dan.html)
 
 **Hai lần ép mạnh gần bằng nhau, liệu lực có dồn về hai phía khác nhau?** Trong lần thử trên nộm ngày 21/12/2026, câu trả lời là có. Hai nhịp R03 và R10 chênh **4,94 N** về tổng lực. Vị trí hợp lực quy đổi cách nhau **11,45 mm** và nằm ở hai phía của tâm tấm ép.
 
@@ -24,6 +24,8 @@ M1 là mô-đun gắn ngoài nộm để hỗ trợ luyện tập sơ cứu hóc
 ## 1. Bắt đầu với M1
 
 ### Nếu đây là lần đầu bạn xem dự án
+
+Mở [góc nhìn M1 trên nộm](https://giakhanh22102004abcd-cmyk.github.io/tn03/?nom=3d#cau-tao) để xem cụm ép, đường dây và hộp hiển thị. Kéo để xoay. Bấm ảnh chụp bên cạnh để xem rõ chi tiết. Bản dựng bám theo [Hình 2 của Phụ lục IIIa](docs/bao-cao.pdf#page=4). Hình dáng nộm, kích thước đai và đường đi dây là ước lượng từ ảnh. Ảnh trên màn hình hộp trong góc nhìn này là ảnh tĩnh.
 
 1. Xem [phim thuyết minh dài 1 phút 59 giây](https://giakhanh22102004abcd-cmyk.github.io/tn03/media/m1-3d.mp4?v=wires5). Từ giây 19, xem các lớp tách ra. Từ giây 37, xem chốt M5 của bản tháng 11. Từ 01:16, theo dõi tám bước ráp cụm ép. Từ 01:27, xem [ảnh gá máy và thao tác trên nộm](https://giakhanh22102004abcd-cmyk.github.io/tn03/?nom=1#cau-tao). Từ 01:39, so sánh R03 và R10.
 2. Trên [trang dự án](https://giakhanh22102004abcd-cmyk.github.io/tn03/), chọn **Đối chiếu với máy thật → Gối đo**. Kéo để xoay, chọn ảnh rồi bấm **Phim thật**. Xem câu hỏi bên dưới trước khi đọc lời giải.
