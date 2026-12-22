@@ -143,3 +143,12 @@
 @media(min-width:920px) and (min-height:570px){
  .inspecting #stage.sliced .layersIndex,#stage.large.sliced .layersIndex{display:none}
 }
+
+/* Linking the step to its photograph keeps small hardware legible on a projector. */
+#stage .partRail button i{color:var(--tone);font-weight:750}
+#stage .partRail button.currentPart{border-color:var(--tone);background:#1e374d;box-shadow:inset 3px 0 var(--tone)}
+#stage .partRail button.currentPart .miniImg{outline:1px solid var(--tone)}
+#phaseText{display:inline-flex;align-items:center;gap:7px;min-width:126px;line-height:1.25}
+#phaseText::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--step-color,#95e6ec)}
+#stage .beacon::before{box-shadow:0 0 0 1px #fff3}
+@media(max-width:540px){#phaseText{min-width:111px;gap:5px}#stage .scrub{padding-left:9px;gap:5px}}

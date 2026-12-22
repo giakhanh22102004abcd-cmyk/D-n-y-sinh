@@ -25,9 +25,17 @@ M1 là mô-đun gắn ngoài nộm để hỗ trợ luyện tập sơ cứu hóc
 
 ### Nếu đây là lần đầu bạn xem dự án
 
-1. Xem [phim thuyết minh dài 1 phút 47 giây](https://giakhanh22102004abcd-cmyk.github.io/tn03/media/m1-3d.mp4?v=film107). Từ giây 19, xem các lớp tách ra. Từ giây 37, xem chốt M5 của bản tháng 11. Từ phút 1 giây 25, so sánh hai nhịp ép.
+1. Xem [phim thuyết minh dài 1 phút 47 giây](https://giakhanh22102004abcd-cmyk.github.io/tn03/media/m1-3d.mp4?v=m1color4). Từ giây 19, xem các lớp tách ra. Từ giây 37, xem chốt M5 của bản tháng 11. Từ 01:16, theo dõi tám bước ráp cụm ép. Từ 01:27, so sánh hai nhịp ép.
 2. Trên [trang dự án](https://giakhanh22102004abcd-cmyk.github.io/tn03/), chọn **Đối chiếu với máy thật → Gối đo**. Kéo để xoay, chọn ảnh rồi bấm **Phim thật**. Xem câu hỏi bên dưới trước khi đọc lời giải.
 3. Mở [Hỏi về M1](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap), nhập “M1 đo gì?”, “R03 so với R10” rồi hỏi “Số này từ đâu ra?”. Dùng **Đối chiếu** để mở đúng trang báo cáo.
+
+### Cách xem thứ tự lắp M1
+
+Trong [Cấu tạo](https://giakhanh22102004abcd-cmyk.github.io/tn03/#cau-tao), bấm **Ráp lại**. Dùng nút tạm dừng hoặc kéo thanh trượt để xem vị trí của bu lông, vòng đệm và tấm ép. Bấm **Xoay 360°** hoặc kéo trực tiếp mô hình để xem mặt dưới. Chọn tên cụm để đối chiếu với ảnh.
+
+- Ngàm màu xanh lam, hai dầm màu bạc có ô vàng, màng FSR viền đỏ và mạch đọc xanh lá. Màu trên mô hình giúp phân biệt chi tiết khi trình chiếu. Ảnh nguyên mẫu giữ nguyên màu thực tế.
+- Trong mô phỏng, bu lông đi từ dưới đế lên. Ngàm và hai gối vào vị trí trước khi hạ tấm ép. Vòng đệm trên và đai ốc được lắp sau đó. Màn hình được để mở để nhìn thấy bo mạch trong hộp.
+- Thứ tự và đường đi của từng cụm là cách minh họa theo ảnh và hồ sơ. Không dùng khoảng cách giữa các lớp làm kích thước chế tạo.
 
 ### Hỏi tiếp về một chi tiết
 

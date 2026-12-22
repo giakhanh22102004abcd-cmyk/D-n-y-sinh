@@ -15,11 +15,11 @@ window.makeController = function makeController(T,nov=false) {
   const world = (x,y,z) => [x,y,z];
   const pbr = (color,metalness=.08,roughness=.49,lit=0) =>
     new T.MeshStandardMaterial({color,metalness,roughness,emissive:lit ? color : 0,emissiveIntensity:lit});
-  const shell=pbr(0x121b27), rim=pbr(0x293746,.18), black=pbr(0x080e15,.06,.59);
-  const dark=pbr(0x10212b), green=pbr(0x066753,.19), red=pbr(0xb02727,.12);
-  const silver=pbr(0xd6e0e7,.78,.31), steel=pbr(0x8396a7,.75,.36), brass=pbr(0xe6b05c,.65,.28);
-  const cable=pbr(0xbac0c2,.1,.59), stripe=pbr(0xd6456b,.1,.53);
-  const signal=[0xe74c42,0xf49929,0xf0ca46,0x20bf91,0x3f93e7,0x8665da,0xc4cdd6].map(a=>pbr(a));
+  const shell=pbr(0x21334c), rim=pbr(0x466e95,.18), black=pbr(0x0b121d,.06,.59);
+  const dark=pbr(0x152934), green=pbr(0x087c39,.19), red=pbr(0xc62b2c,.12);
+  const silver=pbr(0xe1e7ee,.78,.31), steel=pbr(0xb4c2d2,.75,.36), brass=pbr(0xf5bb43,.65,.28);
+  const cable=pbr(0xc0c9d3,.1,.59), stripe=pbr(0xf23854,.1,.53);
+  const signal=[0xea2720,0xf68c13,0xffd018,0x15be68,0x169aeb,0x9061ec,0xe1e7ea].map(a=>pbr(a));
   const glass=pbr(0x041527,.12,.21,.11);
   glass.envMapIntensity=.13;
   const ice=pbr(0xc9eeff,.02,.39,.66), mint=pbr(0x25ded1,.02,.45,.66);
@@ -370,8 +370,8 @@ window.enrichM1=function enrichM1(T,model,nov=false){
   const dy=main.position.y-14,imuY=module.position.y;
   const top=(x,y,z)=>[x,y+dy,z],imu=(x,y,z)=>[x,y+imuY,z],both=[-1,1];
   const mat=(color,m=.09,r=.46)=>new T.MeshStandardMaterial({color,metalness:m,roughness:r});
-  const polymer=mat(0x090d13),rim=mat(0x27303a),tin=mat(0xcbd3db,.76,.25),solder=mat(0x92979a,.69,.34);
-  const ceramic=mat(0xb98755,.21),tape=mat(0xda880b,.59,.27),core=mat(0x35373c);
+  const polymer=mat(0x101620),rim=mat(0x3b516a),tin=mat(0xdce1e6,.76,.25),solder=mat(0xb4bec6,.69,.34);
+  const ceramic=mat(0xc69057,.21),tape=mat(0xf4a015,.59,.27),core=mat(0x343b46);
   const cache=new Map();
   function part(at,x,y,z,material,label,key,build){
     if(!cache.has(key))cache.set(key,build());
@@ -389,6 +389,7 @@ window.enrichM1=function enrichM1(T,model,nov=false){
     const m=new T.Mesh(new T.TubeGeometry(curve,21,r,6,false),material);
     m.name=name;m.receiveShadow=m.castShadow=true;g.add(m);
   }
+  const firstDetail=g.children.length;
   const art=m1Artwork(T,g,top,'Đảo hàn mạ thiếc, đường dẫn và ký hiệu HX711');
   for(let i=-4;i<=4;i++)for(let j=-11;j<=11;j++){
     const x=53+i*2.54,z=2+j*2.54;
@@ -430,7 +431,7 @@ window.enrichM1=function enrichM1(T,model,nov=false){
   pin(42.21,17.69,-7.21,3.67,5.42,polymer,'Còi báo',3.67,26);
   pin(42.21,20.38,-7.21,3.58,.36,rim,'Mặt còi',3.45,26);
   pin(42.21,20.62,-7.21,.89,.15,polymer,'Lỗ thoát âm');
-  const wires=[0xf1c83a,0xd8494d,0x622f21].map(c=>mat(c,.025,.56));
+  const wires=[0xffd018,0xea2720,0x1b7cd6].map(c=>mat(c,.025,.56));
   for(let i=0;i<3;i++){
     const x=62.38,z=-3.08+i*2.54;
     wire([[x,17.43,z],[x+1,20.11,z-3],[65.3+i,22+i,1],[65.1+i,22+i,14],[59+i,21.5+i,17.45],[57.26+i*1.7,18.21,14.7]].map(p=>top(...p)),.56,wires[i],'Dây nối bo HX711');
@@ -439,6 +440,7 @@ window.enrichM1=function enrichM1(T,model,nov=false){
   // Amber insulation over exposed joins. A narrow overlap catches the light.
   box(44.1,17.51,9,5.35,2.22,7.3,tape,'Băng cách điện tại chân FSR',.64).rotation.y=.16;
   box(44.17,18.75,9.78,5.45,.27,1.43,tape,'Nếp băng',.08).rotation.y=.16;
+  for(const p of g.children.slice(firstDetail))p.userData.rig='reader';
   const gyro=m1Artwork(T,g,imu,'Mối hàn bo quán tính');
   for(let i=0;i<8;i++)gyro.via(-7.35+i*2.1,58.7,.89,.73,0xc1c2b9);
   for(const a of both)for(let i=0;i<4;i++){
@@ -453,6 +455,6 @@ window.enrichM1=function enrichM1(T,model,nov=false){
     const a=imu(1.05+i*2.1,1.01,58.7);
     wire([a,[a[0]+2.4,a[1]+1,61.61],[19+i*.92,nov?20+i*.64:29+i*.64,64.6+i*.65],
       [30+i*.91,17+i*.68,56+i*.86],top(39+i,16.7+i,41),top(47.6,17.71,14.7-i*2.54)],.41,
-      mat([0xfeeed5,0xc53751,0x166657,0x192027][i]),'Dây tín hiệu bo quán tính');
+      mat([0xf6f2e5,0xea2720,0x16a963,0x14203b][i]),'Dây tín hiệu bo quán tính');
   }
 };

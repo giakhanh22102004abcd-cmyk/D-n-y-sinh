@@ -25,13 +25,13 @@ window.makeM1 = function makeM1(T,nov=false) {
     board.name='06 · Mạch HX711, MPU6050 và cáp tín hiệu';
   }
   const pbr=(color,metalness=.06,roughness=.5,opt={})=>new T.MeshStandardMaterial({color,metalness,roughness,...opt});
-  const housing=pbr(0x10151c,.09,.51),edge=pbr(0x212731,.15,.41),rubber=pbr(0x090d13,.01,.84);
-  const woven=pbr(0xffffff,0,.91,{vertexColors:true}),foam=pbr(0x272b34,0,.88);
-  const steel=pbr(0xadb8c4,.87,.28),silver=pbr(0xf0efeb,.74,.33),alloy=pbr(0xd9dad7,.56,.46),gold=pbr(0xe6b54c,.65,.24);
-  const foil=pbr(0xf3a521,.55,.28),honey=pbr(0x985015,.48,.38),pcb=pbr(0x0f5942,.18,.42),blue=pbr(0x16509a,.15,.39);
-  const film=pbr(0x34595e,.09,.44),ink=pbr(0xd5d5c9,.29,.39),carbon=pbr(0x323237,.06,.58);
+  const housing=pbr(0x133b76,.09,.51),edge=pbr(0x2b68ad,.15,.41),rubber=pbr(0x101620,.01,.84);
+  const woven=pbr(0xffffff,0,.91,{vertexColors:true}),foam=pbr(0x385675,0,.88);
+  const steel=pbr(0xcbd3dc,.87,.28),silver=pbr(0xf3f4f6,.74,.33),alloy=pbr(0xdde2e7,.56,.46),gold=pbr(0xffc338,.65,.24);
+  const foil=pbr(0xffb522,.55,.28),honey=pbr(0xc37c10,.48,.38),pcb=pbr(0x087c39,.18,.42),blue=pbr(0x165bc7,.15,.39);
+  const film=pbr(0xe32b32,.09,.44),ink=pbr(0xf1efe2,.29,.39),carbon=pbr(0x6a161f,.06,.58);
   const glass=(c,a)=>pbr(c,.05,.18,{transparent:true,opacity:a,depthWrite:false,side:T.DoubleSide});
-  const clear=glass(0xcad3df,.153),smoke=glass(0x8591a4,.36),rim=glass(0xacb7c3,.49),polish=glass(0xe5ebf1,.74);
+  const clear=glass(0xd6f2f3,.153),smoke=glass(0x80bcf1,.36),rim=glass(0x95cce7,.49),polish=glass(0xe9f9ff,.74);
   function geo(key,build){if(!cache.has(key))cache.set(key,build());return cache.get(key)}
   function add(g,shape,m,x,y,z,name){
     const o=new T.Mesh(shape,m);o.position.set(x,y,z);o.name=name||g.name.split(' · ')[1];
@@ -56,7 +56,7 @@ window.makeM1 = function makeM1(T,nov=false) {
   }
   // Turned hardware. The optional third coordinate describes a hexagon by
   // its apothem. Separate faces keep the small metal highlights on the bevels.
-  const machined=pbr(0xc5c9cb,.8,.255),blackOxide=pbr(0x303138,.66,.32);
+  const machined=pbr(0xdce1e6,.8,.255),blackOxide=pbr(0x374451,.66,.32);
   function surface(verts,idx){
     const shape=new T.BoxGeometry(),Attr=shape.attributes.position.constructor;
     shape.clearGroups();shape.deleteAttribute('uv');shape.deleteAttribute('normal');
@@ -116,8 +116,10 @@ window.makeM1 = function makeM1(T,nov=false) {
       }
       section(len,0);return surface(v,idx);
     });
+    const startBolt=fast.children.length;
     add(fast,bolt,steel,x,0,z,nov?'Bu lông Inox 304 M5 × 35':'Bu lông chặn hành trình');
     turned(fast,machined,x,0,z,'Đầu bu lông',[[3.8,-3.45],[4,-3.12,1],[4,-.38,1],[3.83,0],[0,0],[0,-3.45]]).rotation.y=x/71;
+    for(const m of fast.children.slice(startBolt))m.userData.rig='stud';
     turned(fast,housing,x,5,z,nov?'Ống chặn PETG 14,5 mm':'Ống chặn',[
       [5.18,0],[5.54,.35],[5.54,1.4],[5.14,1.67],[5.14,h-1.9],[5.52,h-1.57],[5.52,h-.32],
       [5.16,h],[r+.34,h],[r+.19,h-.19],[r+.19,.19],[r+.34,0]
@@ -129,9 +131,11 @@ window.makeM1 = function makeM1(T,nov=false) {
     for(const y of [5+h,top])turned(fast,machined,x,y,z,'Vòng đệm thép',[
       [5.01,0],[5.23,.17],[5.23,.66],[5.03,washer],[r+.32,washer],[r+.18,.61],[r+.18,0]
     ]);
+    fast.children.at(-1).userData.rig='washer';
     turned(fast,silver,x,top+washer,z,'Đai ốc lục giác',[
       [3.83,0],[4,.46,1],[4,3.54,1],[3.83,4],[r+.36,4],[r+.04,3.62],[r+.04,.36],[r+.36,0]
     ],24).rotation.y=.45*Math.sin(x+z*.82);
+    fast.children.at(-1).userData.rig='nut';
   }
   function rounded(p,w,d,r,x=0,z=0) {
     const l=x-w/2,b=z-d/2,u=x+w/2,v=z+d/2;
@@ -195,10 +199,11 @@ window.makeM1 = function makeM1(T,nov=false) {
   for(const a of both)for(const b of both){
     pad.holes.push(rounded(new T.Path(),23,4.8,1.7,a*42,b*61));
     bore(pad,a*(nov?47:49),b*(nov?42:49),5.34);
-    bore(pad,a*13,-(b<0?21.4:31.25),3.1);
+    bore(pad,a*13,(b<0?21.4:31.25),3.1);
   }
-  add(base,extrude(pad,3.6,6).rotateX(-half),foam,0,-3.6,0,'Đệm đế');
-  const latch=pbr(0xec8927,.08,.46);
+  // A sub-pixel separation keeps foam and the underside of the acrylic from fighting for depth.
+  add(base,extrude(pad,3.6,6).rotateX(-half),foam,0,-3.68,0,'Đệm đế');
+  const latch=pbr(0xf68c13,.08,.46);
   for(const a of both)for(const b of both){
     const x=42*a,tail=[[31,-4.65],[54,-4.65],[60.5,-3.1],[61,3.8],[62.5,6.3],[68,6.28],[74.6,5.1],[78,1],[82,-4.1],[87,-6.35]];
     if(b>0)tail.push([91,-6.6],[93,-7.8],[93,-9.45],[90,-10.6],[84,-9.1]);
@@ -257,7 +262,7 @@ window.makeM1 = function makeM1(T,nov=false) {
     path.holes.push(cut);
     return extrude(path,14,10,.28).rotateY(half);
   }
-  const amber=pbr(0xb46719,.41,.43),foilTrace=pbr(0xedc572,.54,.29);
+  const amber=pbr(0xf7b800,.41,.43),foilTrace=pbr(0xffe892,.54,.29);
   // Illustrative foil grid on the two outer flats of each strain beam.
   function grid(){
     const v=[],idx=[];
@@ -283,8 +288,10 @@ window.makeM1 = function makeM1(T,nov=false) {
         // Through studs seat on the outer faces of the two acrylic plates.
         const topY=nov?underside+5:33,bottomY=0;
         const y=b>0?topY:bottomY,inner=b>0?(nov?6.75:9.5):(nov?19.75:22.5);
+        const startScrew=cells.children.length;
         cyl(cells,steel,x,(y+inner)/2,b*z,1.56,Math.abs(y-inner),12,'Vít giữ dầm');
         socket(cells,x,y,b*z,2.34,b);
+        for(const m of cells.children.slice(startScrew))m.userData.rig=b>0?'upperScrew':'lowerScrew';
       }
     }
     const beamStart=cells.children.length;
@@ -401,7 +408,7 @@ window.makeM1 = function makeM1(T,nov=false) {
   }
   // Perforated carrier, HX711-type daughterboard, signal leads and tape.
   box(board,pcb,53,14,2,26,1.95,61,.88,'Mạch đọc');
-  box(board,pbr(0x13634e,.16,.4),54.8,16,2,17.4,1.95,29.8,.5,'Bo chuyển đổi');
+  box(board,pbr(0x13a453,.16,.4),54.8,16,2,17.4,1.95,29.8,.5,'Bo chuyển đổi');
   box(board,rubber,55,17.8,2,8.2,1.65,12.5,.38,'IC đọc tín hiệu');
   for(const s of both){
     for(let i=-5;i<=5;i++)cyl(board,gold,55+s*7.4,17.1,i*2.54+2,.64,1.48,9);
@@ -420,7 +427,7 @@ window.makeM1 = function makeM1(T,nov=false) {
     for(const side of both)cyl(board,steel,side*6.26,22,51,1.5,6.7,16,'Vít M3');
   }
   const imuEnd=board.children.length;
-  const cable=[0xf0f0dd,0xf45579,0x16212b,0xda423e,0x27a58f,0xf1c441].map(col=>pbr(col,.04,.58));
+  const cable=[0xf6f2e5,0xf43b54,0x14203b,0xea2720,0x169aeb,0xffd018].map(col=>pbr(col,.04,.58));
   for(let i=0;i<6;i++){
     const x=(i<3?-13:13)+(i%3-1)*1.5,z=43+i*1.45;
     wire(board,cable[i],[[x,16,36.6],[x,14+i*.55,z],[23,12+i*.7,z+3],[36,14+i*.73,39],[42+i*1.25,18+i*.7,35],[50+i*1.45,19,24]],.63,'Dây tín hiệu');
@@ -445,7 +452,7 @@ window.makeM1 = function makeM1(T,nov=false) {
   }
   wrap([25.5,14,48],[34,15.3,41],3.15);wrap([41,18,36],[46,19,30],3.22);
   for(const sign of both)wrap([3,36.6,sign*59.9],[12.5,34.7,sign*59.7],2.17);
-  const pvc=pbr(0xb4bec6,.14,.58),stripe=pbr(0xef5574,.1,.53);
+  const pvc=pbr(0xc0c9d3,.14,.58),stripe=pbr(0xf23854,.1,.53);
   for(let i=0;i<10;i++){
     const x=46+i*1.5;
     wire(board,i===0?stripe:pvc,[[x,18,-19],[x,21,-33],[x-9,21,-40],[x-17,18,-49],[x-16,8,-72],[x-16,6,-76]],.75,'Cáp dẹt',27);

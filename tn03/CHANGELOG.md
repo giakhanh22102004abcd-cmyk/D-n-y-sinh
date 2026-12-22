@@ -2,7 +2,16 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 22/12/2026 · Xoay, ráp máy và lời đọc theo hình
+
+- Giữ tâm quay và độ phóng đại ổn định theo góc ngang. Tách hai bề mặt hiển thị bị trùng giữa đế mica và đệm.
+- Cho bu lông đi từ dưới lên, hạ tấm ép trước khi lắp vòng đệm trên và đai ốc. Mỗi bước có tên và ảnh tương ứng trong danh sách trên màn hình lớn. Các chi tiết được tô màu quy ước để dễ theo dõi.
+- Dựng lại [phim 01:47](media/m1-3d.mp4?v=m1color4). Tám bước ráp cụm ép bắt đầu ở 01:16, phần so sánh hai nhịp bắt đầu ở 01:27. Chỉnh lời nữ tổng hợp và 31 đoạn [phụ đề](media/m1-3d.vtt) theo hình. Bổ sung nhạc nền sáng tác riêng.
+- [Xem ảnh và mô hình](https://giakhanh22102004abcd-cmyk.github.io/tn03/#cau-tao). Màu và chuyển động minh họa không quy định thao tác gia công hoặc lắp đặt thực tế.
+
 ## 22/12/2026 · Phân tích từng nhịp USB và kết nối GPT
+
+[Thay đổi 91575f0](https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/commit/91575f05539b9713a6c95fc1109727c20314b745)
 
 [Hướng dẫn thực hành](docs/gpt-usb.html) · [Mở Hỏi về M1](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap)
 

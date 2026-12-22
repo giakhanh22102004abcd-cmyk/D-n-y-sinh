@@ -6,18 +6,18 @@ window.initViewer=function(){
  const slider=find('#separate'),bar=find('.scrub'),rail=find('.partRail'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let loadMode=false,xray=false,isNov=false;
  let isWhole=true,spinning=false,isolated=-1,ren,mode=0,move=0,yaw=.61,pitch=.54,zoom=1,w,h,frame=0,labels=true;
- let target=0,moving=false,clock=0,angle=0,tween=null,drag,renderTime=0;
+ let target=0,moving=false,clock=0,angle=0,tween=null,drag;
  function setStatus(){
    stage.classList.toggle('inPart',isolated>=0);
    key('whole').setAttribute('aria-pressed',String(isWhole&&!mode&&!loadMode));
    key('closed').setAttribute('aria-pressed',String(!isWhole&&!mode&&!loadMode));
    key('open').setAttribute('aria-pressed',String(!!mode));
-   key('open').querySelector('span').textContent=mode?'Ráp lại':'Tách lớp';
+   key('open').querySelector('span').textContent=mode&&(move>0||moving)?'Ráp lại':'Tách lớp';
  }
  function fallback(){
    stage.classList.add('flatMode');key('loads').hidden=key('ghost').hidden=true;
    
-   canvas.hidden=true;flat.hidden=false;flat.src='assets/'+(mode?'open':isWhole?'whole':'closed')+(isNov?'-nov':'-dec')+'.webp';
+   canvas.hidden=true;flat.hidden=false;flat.src='assets/'+(mode?'open':isWhole?'whole':'closed')+(isNov?'-nov':'-dec')+'.webp?v=assembly4';
    find('.sceneBar').hidden=true;
    for(const v of ['plus','minus','reset'])key(v).hidden=true;
    setStatus();
@@ -50,19 +50,16 @@ window.initViewer=function(){
     return {b,i,pos:new T.Vector3(x,y,z)}
  });
  // Fit from actual geometry, including the offsets of the lifted TFT and PCB.
- let part=0;
- let pieces=[];function measureParts(){part=0;pieces=[];
- groups.forEach((g,i)=>g.children.forEach(m=>{
-   if(i===6&&(m.name==='Bo mạch điều khiển'||m.name.startsWith('Bo mạch đục lỗ')))part=1;
-   if(i===6&&m.name==='Nắp màn hình')part=2;
-   if(i===6&&m.name==='Bó dây bọc đen')part=0;
-   const slab=part;
+ let pieces=[];
+ function measureParts(){
+   pieces=window.rigM1(model,isNov).map(({m,i,rig})=>{
+   const g=groups[i];
    if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
    const a=m.geometry.boundingBox;m.updateMatrix();const corners=[];
    for(const x of [a.min.x,a.max.x])for(const y of [a.min.y,a.max.y])for(const z of [a.min.z,a.max.z])
     corners.push(new T.Vector3(x,y,z).applyMatrix4(m.matrix));
-   pieces.push({g,m,slab,baseY:m.position.y,corners});
- }));
+   return {g,i,m,rig,baseX:m.position.x,baseY:m.position.y,baseZ:m.position.z,angle:m.rotation.y,corners};
+   });
  }
  measureParts();
  let bolt=null,boltMode=false,boltParts=[],boltLabels=[],boltStep=0,boltTarget=0;
@@ -107,7 +104,7 @@ window.initViewer=function(){
    if(!models[+nov]){
      const rig=window.makeM1(T,true);rig.add(window.makeController(T,true));window.enrichM1?.(T,rig,true);models[1]=rig
    }
-   clearLayers();pieces.forEach(p=>p.m.position.y=p.baseY);isNov=nov;scene.remove(model);model=models[+nov];groups=model.children;scene.add(model);
+   clearLayers();pieces.forEach(p=>{p.m.position.set(p.baseX,p.baseY,p.baseZ);p.m.rotation.y=p.angle;p.m.visible=true});isNov=nov;scene.remove(model);model=models[+nov];groups=model.children;scene.add(model);
    pins[2].pos.y=nov?13.25:19;pins[3].pos.y=nov?26.55:33;
    pins[1].pos.set(nov?-47:-49,nov?26:34,nov?42:49);
    pins[4].pos.y=nov?32:41;
@@ -221,54 +218,110 @@ window.initViewer=function(){
    const b=e.target.closest('[data-yaw]');if(!b)return;
    spin(false);tween=null;yaw+=Number(b.dataset.yaw)*Math.PI/6;update()
  });
- const phases=['Toàn bộ','Cảm biến chạm','Tấm ép','Mạch và cáp','Hai gối đo','Ngàm và đế','Hộp điều khiển','Đã tách lớp'];
+ const phases=[
+   [.115,'Luồn bu lông','Rút bu lông'],[.24,'Lắp ngàm, ống','Nhấc ngàm, ống'],
+   [.38,'Đặt hai dầm','Nhấc hai dầm'],[.50,'Gắn mạch đọc','Rút mạch đọc'],
+   [.65,'Hạ tấm ép','Nâng tấm ép'],[.712,'Lắp vòng đệm','Nhấc vòng đệm'],
+   [.78,'Vặn đai ốc','Tháo đai ốc'],[.89,'Gắn màng FSR','Nhấc màng FSR'],
+   [.928,'Đặt bo vào hộp','Nhấc bo khỏi hộp'],[.96,'Gắn màn hình','Tách màn hình'],[1,'Nối cáp dẹt','Rút cáp dẹt']
+ ];
+ const phaseText=find('#phaseText');
+
+ let lastLayout='',frameBox;
  function layout(){
-   const a=isolated<0?move:0, spread=(i)=>ease((a-i)/.235);
-   const gap=[49*spread(.58),65*spread(.435),57*spread(.15),55*spread(0)];
-   let y=-126*gap.reduce((s,k)=>s+k,0)/271;
-   for(let i=0;i<5;i++){groups[i].position.y=y;y+=gap[i]||0}
-   const u=spread(.28);groups[5].position.set(113*u,53*u,10*u);
-   groups[6].position.set(137*u,-110*spread(.50),-8*u);
+   const a=isolated<0?move:0,progress=1-a;
+   // Reserve enough time to seat the PCB, display and ribbon individually.
+   const t=progress===1?1:progress<=.76?progress*.89/.76:.89+(progress-.76)*.11/.24;
+   ground.visible=isolated<0&&pitch>0&&!boltMode;ground.position.set(isWhole?70:0,-18,0);
+   ground.scale.x=isWhole?1.09:.7;ground.material.opacity=(.77-.5*a)*ease(pitch/.1);
+   const key=[isNov,isWhole,isolated,a,boltMode,boltStep,loadMode,target].join('/');
+   if(key===lastLayout)return;
+   lastLayout=key;frameBox=null;
+   const pose=window.m1Pose(t,isWhole);
    groups[6].visible=isolated<0?isWhole:isolated===6;
-   const shift=[0,59*spread(.765),117*spread(.71)];
-   for(const p of pieces)if(p.slab){
-      p.m.position.y=p.baseY+shift[p.slab];
+   for(const p of pieces){
+     const {m,rig,baseX,baseY,baseZ}=p;
+     const [x,y,z]=pose[rig];
+     m.position.set(baseX+x,baseY+y,baseZ+z);
+     if(rig==='nut')m.rotation.y=p.angle+Math.PI*4*ease((.78-t)/.032);
+     // Show flexible looms at their sockets instead of moving them through solid plates.
+     m.visible=rig==='leads'?t>=.89:rig==='loom'?t>=.96:rig==='ribbon'?t>=.999:true;
    }
-   ground.visible=isolated<0&&pitch>.03;ground.position.set(isWhole?70:0,groups[0].position.y-18,0);
-   ground.scale.x=isWhole?1.09:.7;ground.material.opacity=.77-.5*a;
+   if(boltMode){
+     // In the M5 cutaway the sleeve is stationary. Seat the lower sheet and
+     // bolt before the stop washer, upper sheet, washer and nut.
+     const order=['base','bolt','stopWasher','plate','nutWasher','nut'];
+     for(const {m,baseY} of boltParts){
+       const idx=order.indexOf(m.userData.kind);
+       const amount=idx<0?0:ease(boltStep*order.length-(5-idx));
+       m.position.y=baseY+m.userData.dy*amount;
+     }
+   }
    slider.value=Math.round(move*1000);
-   find('#phaseText').textContent=phases[a<=.001?0:a>=.999?7:1+Math.min(5,Math.floor(a*6))];
-   return shift[2]
+   const step=phases.findIndex(([end])=>t<=end);
+   const label=a<=.00001?'Đã ráp':a>=.99999?'Đã tách lớp':phases[step][target?2:1];
+   if(phaseText.dataset.step!==String(step)||a>0&&a<1&&!rail.querySelector('.currentPart')){
+     phaseText.dataset.step=step;
+     const focus=[1,1,2,5,3,1,1,4,6,6,6][step];
+     phaseText.style.setProperty('--step-color',shades[focus]);
+     for(const b of rail.querySelectorAll('[data-isolate]'))b.classList.toggle('currentPart',Number(b.dataset.isolate)===focus&&a>.00001&&a<.99999);
+   }
+   if(!a||a===1)rail.querySelector('.currentPart')?.classList.remove('currentPart');
+   phaseText.textContent=label;slider.setAttribute('aria-valuetext',label);
+ }
+ // The orthographic camera orbits a fixed centre. Fit the swept radius and
+ // vertical envelope once, independently of yaw and the frame capture rate.
+ function envelope(parts){
+   if(frameBox&&frameBox.pitch===pitch)return frameBox;
+   let x0=Infinity,x1=-Infinity,z0=Infinity,z1=-Infinity;
+   function visit(fn){
+     for(const p of parts){
+       const {g,m}=p;
+       if(!g.visible||!m.visible)continue;
+       const dx=g.position.x+(boltMode?0:m.position.x-p.baseX),dy=g.position.y+m.position.y-p.baseY,dz=g.position.z+(boltMode?0:m.position.z-p.baseZ);
+       for(const v of p.corners)fn(v.x+dx,v.y+dy,v.z+dz);
+     }
+     if(loadMode)for(const x of [-13,13])fn(x,110,26.5)
+   }
+   visit((x,y,z)=>{x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)});
+   const align=boltMode||isolated===0||(!isWhole&&isolated<0);
+   const x=align?0:(x0+x1)/2,z=align?0:(z0+z1)/2;
+   let radius=1,lo=Infinity,hi=-Infinity;
+   const cos=Math.cos(pitch),sin=Math.abs(Math.sin(pitch));
+   visit((u,y,v)=>{
+     const r=Math.hypot(u-x,v-z);
+     radius=Math.max(radius,r);lo=Math.min(lo,y*cos-r*sin);hi=Math.max(hi,y*cos+r*sin);
+   });
+   return frameBox={x,z,radius,lo,hi,pitch};
  }
  function draw(){
    if(!w||!h)return;
-   const lift=layout();
+   layout();
    const bearing=Math.round(yaw*180/Math.PI);const bearingText=((bearing%360+360)%360)+'°';
    if(turnHud.children[1].textContent!==bearingText)turnHud.children[1].textContent=bearingText;
-   if(boltMode){
-     ground.visible=false;
-     for(const {m,baseY} of boltParts)m.position.y=baseY+m.userData.dy*ease(boltStep);
-   }
    camera.position.set(Math.cos(pitch)*Math.sin(yaw)*620,Math.sin(pitch)*620,Math.cos(pitch)*Math.cos(yaw)*620);
    camera.lookAt(0,0,0);camera.updateMatrixWorld();
-   let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
    const v=new T.Vector3();
+   const {x,z,radius,lo,hi}=envelope(boltMode?boltParts:pieces);
+   const guard=w<540?44:66;
+   v.set(x,0,z).applyMatrix4(camera.matrixWorldInverse);
+   const scale=zoom*Math.min(Math.max(1,w-guard)/(2*radius),h*.955/(hi-lo)),mid=v.x+guard*.28/scale,top=v.y+(lo+hi)/2;
    const screenBoxes=groups.map(()=>[Infinity,-Infinity,Infinity,-Infinity]);
-   for(const {g,m,baseY,corners} of (boltMode?boltParts:pieces)){
-    if(!g.visible)continue;
-    const bounds=screenBoxes[groups.indexOf(g)];
-    for(const p of corners){
-      v.copy(p).add(g.position);v.y+=m.position.y-baseY;v.applyMatrix4(camera.matrixWorldInverse);
-      x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y);
-      if(bounds){bounds[0]=Math.min(bounds[0],v.x);bounds[1]=Math.max(bounds[1],v.x);bounds[2]=Math.min(bounds[2],v.y);bounds[3]=Math.max(bounds[3],v.y)}
-    }
+   if(!boltMode&&labels&&!spinning&&!moving&&!drag?.moved&&!loadMode&&isolated<0&&zoom<=1.5){
+     for(const {i,g,m,rig,baseX,baseY,baseZ,corners} of pieces){
+       if(!g.visible||!m.visible)continue;
+       // Label the body of each group. Detached fasteners have their own
+       // occupied rectangles so text cannot cover them or span the stack.
+       const loose=move>0&&['stud','washer','nut','lowerScrew','upperScrew','imu'].includes(rig);
+       const bounds=loose?[Infinity,-Infinity,Infinity,-Infinity]:screenBoxes[i];
+       if(loose)screenBoxes.push(bounds);
+       for(const p of corners){
+         v.set(p.x+m.position.x-baseX,p.y+m.position.y-baseY,p.z+m.position.z-baseZ).applyMatrix4(camera.matrixWorldInverse);
+         bounds[0]=Math.min(bounds[0],v.x);bounds[1]=Math.max(bounds[1],v.x);
+         bounds[2]=Math.min(bounds[2],v.y);bounds[3]=Math.max(bounds[3],v.y)
+       }
+     }
    }
-   if(loadMode)for(const x of [-13,13]){
-     const proj=v.set(x,110,stationMode&&lastFrame?.mono?0:26.5).applyMatrix4(camera.matrixWorldInverse);
-     y1=Math.max(y1,proj.y);y0=Math.min(y0,proj.y)
-   }
-   const guard=w<540?46:72;
-   const scale=zoom*Math.min((w-guard)/(x1-x0),h*.89/(y1-y0)),mid=(x0+x1)/2+(guard*.28)/scale,top=(y0+y1)/2;
    camera.left=mid-w/2/scale;camera.right=mid+w/2/scale;camera.top=top+h/2/scale;camera.bottom=top-h/2/scale;camera.updateProjectionMatrix();
    ren.render(scene,camera);
    if(boltMode){
@@ -290,7 +343,7 @@ window.initViewer=function(){
    for(const {b,pos,i} of pins){
      const chosen=move>.965||((isWhole?[4,5,6]:[3,2,5]).includes(i));
      b.hidden=true;
-     if(loadMode||!labels||isolated>=0||!chosen||!groups[i].visible||moving||drag?.moved||spinning||zoom>1.5)continue;
+     if(boltMode||loadMode||!labels||isolated>=0||!chosen||!groups[i].visible||moving||drag?.moved||spinning||zoom>1.5)continue;
      const [l,r,t,d]=rects[i];
      if(!Number.isFinite(l))continue;
      b.hidden=false;
@@ -351,7 +404,7 @@ window.initViewer=function(){
    frame=0;
    if(!el.clientWidth||document.hidden||document.querySelector('dialog[open]')){clock=0;if(spinning||moving||tween||boltTarget!==boltStep)update();return}
    const dt=clock?Math.min(.12,(time-clock)/1000):0;clock=time;
-   if(boltStep!==boltTarget)boltStep+=Math.sign(boltTarget-boltStep)*Math.min(Math.abs(boltTarget-boltStep),dt/2.45);
+   if(boltStep!==boltTarget)boltStep+=Math.sign(boltTarget-boltStep)*Math.min(Math.abs(boltTarget-boltStep),dt/4.2);
    if(tween){
      tween.s+=dt;
      const u=ease(tween.s/tween.d);
@@ -359,11 +412,11 @@ window.initViewer=function(){
      if(u>=1)tween=null
    }else if(spinning)yaw-=dt*Math.PI/13;
    if(moving){
-     const advance=dt/5.9;
+     const advance=dt/14.4;
      move+=Math.sign(target-move)*Math.min(Math.abs(target-move),advance);
      if(Math.abs(move-target)<.0001){move=target;moving=false;sync()}
    }
-   if(!spinning||time-renderTime>=24||moving||tween){draw();renderTime=time}
+   draw();
    if(spinning||moving||tween||boltTarget!==boltStep)update();else clock=0
  }
  function spin(on){if(on)tween=null;spinning=on;sync();update()}
@@ -381,8 +434,8 @@ window.initViewer=function(){
  }
  function explode(on,quick=false){
    mode=on?1:0;target=mode;zoom=1;angle=0;spinning=false;
-   if(quick||reduced.matches){move=target;moving=false;yaw=on?.26:.57;pitch=on?.3:.57;tween=null}
-   else{moving=move!==target;toAngle(on?.26:.57,on?.3:.57,on?1.9:3.9)}
+   if(quick||reduced.matches){move=target;moving=false;yaw=on?.26:.57;pitch=on?.22:.57;tween=null}
+   else{moving=move!==target;toAngle(on?.26:.57,on?.22:.48,on?1.9:7.5)}
    key('angles').querySelector('span').textContent='Góc nhìn';sync();update()
  }
  function change(v){
@@ -398,7 +451,7 @@ window.initViewer=function(){
      return
    }
    if(v==='whole'||v==='closed'){isWhole=v==='whole';return explode(false)}
-   if(v==='open'){if(!mode)isWhole=true;return explode(!mode)}
+   if(v==='open'){if(!move&&!moving){isWhole=true;return explode(true)}return explode(!mode)}
    if(v==='motion'){
      if(moving){moving=false;tween=null;sync();update()}
      else explode(move>=1?false:move<=0?true:!!target);
@@ -413,8 +466,11 @@ window.initViewer=function(){
    update()
  }
  slider.addEventListener('input',()=>{
-   moving=spinning=false;tween=null;move=+slider.value/1000;mode=target=1;
-   if(move===1)target=0;
+   moving=spinning=false;tween=null;
+   const next=+slider.value/1000;
+   const direction=next>move;
+   target=next===1?0:next===0?1:Number(direction);
+   move=next;mode=1;
    sync();update()
  });
  const touches=new Map();
@@ -459,7 +515,7 @@ window.initViewer=function(){
    const r=canvas.getBoundingClientRect();
    if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)return;
    const ray=new T.Raycaster();ray.setFromCamera({x:2*(e.clientX-r.left)/w-1,y:1-2*(e.clientY-r.top)/h},camera);
-   const hit=ray.intersectObjects(groups.filter((g,i)=>g.visible&&!(xray&&(i===3||i===4))),true)[0];
+   const hit=ray.intersectObjects(groups.filter((g,i)=>g.visible&&!(xray&&(i===3||i===4))),true).find(h=>h.object.visible);
    if(hit){const i=groups.indexOf(hit.object.parent);if(i<0)return;if(isolated>=0)window.showPart(i);else isolate(i)}
  }
  stage.addEventListener('pointerdown',startDrag);

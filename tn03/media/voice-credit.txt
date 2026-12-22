@@ -6,3 +6,5 @@ https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/M
 Ngữ liệu huấn luyện VAIS 1000 Vietnamese Speech Synthesis Corpus, giấy phép CC BY 4.0
 https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus
 https://creativecommons.org/licenses/by/4.0/
+
+Bản dựng 22/12/2026 dùng nhạc nền không lời được tổng hợp riêng cho M1. Nhịp gõ theo cảnh ráp máy ở 01:16–01:27. Không sử dụng âm thanh gốc của clip tham khảo.
