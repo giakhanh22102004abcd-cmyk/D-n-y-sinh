@@ -2,7 +2,15 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 22/12/2026 · Phân tích từng chi tiết trong 7 cụm
+
+- [Chọn chi tiết](https://giakhanh22102004abcd-cmyk.github.io/tn03/?ct=all#cau-tao) theo tên hoặc bấm vào vật khi xem riêng cụm. Mô hình làm mờ các vật xung quanh và có thể ẩn chúng để xem riêng.
+- Mỗi mục có chức năng, điểm cần chú ý, ảnh thật để đối chiếu và nguồn theo phiên bản. Bản tháng 12 có 40 mục. Bản tháng 11 có 41 mục vì có thêm kênh áp suất tham chiếu. Đây là số mục giải thích trong giao diện.
+- Bổ sung kiểm thử ánh xạ từng chi tiết 3D vào đúng một mục và kiểm tra tệp ảnh minh chứng trên cả hai phiên bản.
+
 ## 22/12/2026 · Đối chiếu mô hình trên nộm với ảnh gốc
+
+[Phiên bản 1512931](https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/commit/15129313e21b076d840b741f19e3db13e3855c95)
 
 - Thêm [bốn góc nhìn M1 trên nộm](https://giakhanh22102004abcd-cmyk.github.io/tn03/?nom=3d#cau-tao). Có thể xoay nộm và theo đường cáp từ mạch đọc đến hộp hiển thị trên bàn. Bấm ảnh chụp để phóng to và đối chiếu.
 - Vị trí gá, đai vải, mạch đọc và hộp tham chiếu Hình 2 của Phụ lục IIIa. Hình học nộm và đường dây chỉ minh họa. Màn hình dùng ảnh tĩnh trích từ ảnh thử lắp.

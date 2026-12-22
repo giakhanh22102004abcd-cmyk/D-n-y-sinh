@@ -137,7 +137,38 @@ window.initViewer=function(){
  let saved=[];
  const ghost=new T.MeshStandardMaterial({color:0x63c8fc,transparent:true,opacity:.075,roughness:.32,depthWrite:false});
  const shade=new T.MeshStandardMaterial({color:0x6c8db8,transparent:true,opacity:.24,roughness:.74,depthWrite:false});
+ // Highlight a small part in place, or fit only its matching meshes. Never
+ // edit the shared materials. Restore both visibility and shadow state on exit.
+ const dimmed=new T.MeshBasicMaterial({color:0x75afcd,opacity:.078,transparent:true,depthWrite:false,side:T.DoubleSide});
+ let masking=[],soloDetail=false;
+ function restoreDetail(){
+   if(!masking.length)return;
+   for(const {m,material,castShadow,visible,renderOrder} of masking){
+     Object.assign(m,{material,castShadow,visible,renderOrder})
+   }
+   masking=[];soloDetail=false;frameBox=null
+ }
+ function detail(j,alone=false){
+   restoreDetail();
+   if(isolated<0||boltMode)return false;
+   const list=groups[isolated].children;
+   const item=window.M1_DETAILS?.[isolated]?.[j];
+   if(item){
+     const re=new RegExp(item.match,'i');
+     const keep=list.filter(m=>re.test(m.name)&&m.visible);
+     if(!keep.length){update();return false}
+     soloDetail=alone;
+     for(const m of list){
+       if(keep.includes(m))continue;
+       masking.push({m,material:m.material,castShadow:m.castShadow,visible:m.visible,renderOrder:m.renderOrder});
+       if(alone)m.visible=false;
+       else {m.material=dimmed;m.castShadow=false;m.renderOrder=-3}
+     }
+   }
+   frameBox=null;zoom=1;spin(false);return true
+ }
  function clearLayers(){
+   restoreDetail();
    stationMode=false;previousPaint='';meter.hidden=true;meter.dataset.state='idle';meter.dataset.count='0';
    stage.classList.remove('monitor3D');
    for(const a of arrows)a.set(0);
@@ -284,7 +315,7 @@ window.initViewer=function(){
      if(loadMode)for(const x of [-13,13])fn(x,110,26.5)
    }
    visit((x,y,z)=>{x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)});
-   const align=boltMode||isolated===0||(!isWhole&&isolated<0);
+   const align=boltMode||(isolated===0&&!soloDetail)||(!isWhole&&isolated<0);
    const x=align?0:(x0+x1)/2,z=align?0:(z0+z1)/2;
    let radius=1,lo=Infinity,hi=-Infinity;
    const cos=Math.cos(pitch),sin=Math.abs(Math.sin(pitch));
@@ -516,7 +547,7 @@ window.initViewer=function(){
    if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)return;
    const ray=new T.Raycaster();ray.setFromCamera({x:2*(e.clientX-r.left)/w-1,y:1-2*(e.clientY-r.top)/h},camera);
    const hit=ray.intersectObjects(groups.filter((g,i)=>g.visible&&!(xray&&(i===3||i===4))),true).find(h=>h.object.visible);
-   if(hit){const i=groups.indexOf(hit.object.parent);if(i<0)return;if(isolated>=0)window.showPart(i);else isolate(i)}
+   if(hit){const i=groups.indexOf(hit.object.parent);if(i<0)return;if(isolated>=0){if(!window.M1Detail.pick(i,hit.object.name))window.showPart(i)}else isolate(i)}
  }
  stage.addEventListener('pointerdown',startDrag);
  stage.addEventListener('pointermove',turn);
@@ -531,10 +562,10 @@ window.initViewer=function(){
     if(['+','=','-','0'].includes(e.key))change(e.key==='-'?'minus':e.key==='0'?'reset':'plus')
  });
  function focus(i){
-    leaveBolt();clearLayers();isolated=i;moving=false;
+    leaveBolt();clearLayers();frameBox=null;isolated=i;moving=false;
     groups.forEach((g,id)=>g.visible=i<0?(id!==6||isWhole):id===i);
     reset();resize()
  }
  new ResizeObserver(resize).observe(el);sync();resize();
- return {toggle:change,resize,isolate:focus,spin,revise,viewBolt,splitBolt,telemetry}
+ return {toggle:change,resize,isolate:focus,detail,spin,revise,viewBolt,splitBolt,telemetry}
 };

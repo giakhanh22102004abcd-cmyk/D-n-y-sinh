@@ -16,7 +16,7 @@ window.M1Inspect=(()=>{
    const feature=i===1?'<button data-bolt="open" class="small">'+icon('Focus')+'Xem chốt M5 × 35 · 11/2026</button>':'';
    const priceNote=nov?'':'<div class="compNote">Tham khảo bản tháng 11</div><div>'+text(m.nov[i].price)+'</div>';
    const sourceLink=nov?'docs/bc-tn03.pdf#page=5':'docs/bao-cao.pdf#page=2';
-   return '<section class="partSheet" style="--tone:'+shades[i]+'">'+h+'<div class="partData">'+(!nov&&(solo||!viewer?.isolate)?lessonPanel(i):renderPhotos(i))+
+   return '<section class="partSheet" style="--tone:'+shades[i]+'">'+h+'<div class="partData">'+(solo?M1Detail.panel(i):'<button class="small" data-parts-index>'+icon('Layers')+'Phân tích từng chi tiết</button>')+(!nov&&(solo||!viewer?.isolate)?lessonPanel(i):renderPhotos(i))+
     '<p class="taskOfPart">'+text(f.fn)+'</p>'+feature+
     '<div class="inspectCost"><b>'+price+'</b><div>'+text(f.price)+'</div>'+priceNote+'</div>'+
     [['Cấu tạo',f.build],['Vật liệu',f.material],['Thông số',f.spec]].map(([k,v])=>'<section><h4>'+k+'</h4><div>'+text(v)+'</div></section>').join('')+
@@ -39,7 +39,7 @@ window.M1Inspect=(()=>{
  }
  function rail(){
    const bar=$('.partRail');
-   bar.innerHTML='<div class="railTitle">CHI TIẾT &nbsp; / &nbsp; '+(nov?'11':'12')+'.2026</div>'+componentNames.map((n,i)=>'<button type="button" data-isolate="'+i+'" style="--tone:'+shades[i]+'"><span class="miniImg"><img src="assets/photos/'+parts[i][3]+'.webp" alt=""></span><span><i>0'+(i+1)+'</i> '+n+'</span></button>').join('')+'<button class="railMoney" data-costs>'+icon('Table2')+' Dự toán</button>';
+   bar.innerHTML='<button class="railTitle" data-parts-index>'+icon('Layers')+' Phân tích 7 cụm</button>'+componentNames.map((n,i)=>'<button type="button" data-isolate="'+i+'" style="--tone:'+shades[i]+'"><span class="miniImg"><img src="assets/photos/'+parts[i][3]+'.webp" alt=""></span><span><i>0'+(i+1)+'</i> '+n+'</span></button>').join('')+'<button class="railMoney" data-costs>'+icon('Table2')+' Dự toán</button>';
  }
  document.addEventListener('click',e=>{
    if(e.target.closest('.layersIndex'))return modal('Chọn một trong 7 cụm','<div class="partDrawer">'+componentNames.map((name,i)=>'<button data-isolate="'+i+'"><img src="assets/photos/'+parts[i][3]+'.webp" alt=""><span>0'+(i+1)+' &nbsp; '+text(parts[i][0])+'</span>'+icon('ChevronRight')+'</button>').join('')+'</div>');

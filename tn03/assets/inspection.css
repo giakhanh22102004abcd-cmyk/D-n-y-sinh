@@ -228,3 +228,59 @@ dialog.mountedView{width:min(1170px,96vw);padding:18px 22px;max-height:96dvh}
  .nomHead [data-mount]{padding:8px 10px;font-size:12px}
  .nomHead>div:first-child{flex-basis:100%}
 }
+
+/* Controls stay in the side panel so the selected hardware remains visible. */
+#stage .partRail button.railTitle{padding:6px;color:#9bf6ec;font-size:13px;font-weight:650;letter-spacing:0;justify-content:center;background:#164555}
+#stage .partRail .railTitle svg{width:15px}
+.detailTitle,.detailLine,.detailCompare,.pieceHeading{display:flex;align-items:center;gap:10px}
+.detailTitle,.detailLine{justify-content:space-between}
+.detailTitle>b{font-size:15px;color:#fff}
+.detailTitle button,.detailLine button{display:inline-flex;gap:5px;color:#a6f6ef;font-size:12px;white-space:nowrap;align-items:center}
+.detailTitle svg,.detailLine svg,.detailCompare svg{width:14px;height:14px}
+.detailPicks{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.detailPicks button{padding:6px 10px;border:1px solid #41617e;border-radius:8px;font-size:12px;font-weight:550;line-height:1.4;color:#e1effb;background:#183552}
+.detailPicks button:hover{border-color:#6cd1d7}
+.detailPicks button[aria-pressed=true]{color:#092a32;background:#8cefe4;border-color:#8cefe4}
+.detailBox{border-bottom:1px solid #ffffff2e;padding:0 0 16px;margin-bottom:15px}
+.detailText{background:#122c47;border-radius:12px;padding:12px;font-size:13px;line-height:1.58}
+.detailTip{font-size:12px;color:#bcd2e4;margin-top:5px}
+.detailText .detailLine{flex-wrap:wrap;margin-bottom:8px}
+.detailLine strong{color:#a4f7ec;font-size:16px}
+.detailLine button{padding:6px 8px;border-radius:6px;color:white;background:#23567b}
+.detailSpec{margin:10px 0;border-left:2px solid #86efe1;padding:0 0 0 10px}
+.detailSpec b{font-size:12px;color:#93e6ed;display:block}
+.detailCompare{margin:12px 0 9px;align-items:start}
+.detailCompare button{display:block;width:34%;flex-shrink:0;border-radius:8px;overflow:hidden;background:#0a2038}
+.detailCompare button img{display:block;object-fit:contain;height:90px;width:100%}
+.detailCompare button span{display:flex;align-items:center;gap:6px;justify-content:center;font-size:11px;color:white;padding:5px 2px}
+.detailCompare b{color:#f6d080;display:block;font-size:12px}
+.detailCitation a{display:block;color:#b5d7ed;font-size:11.5px;line-height:1.45;margin-top:4px}
+.detailCitation a:hover{text-decoration:underline}
+.detailText .small{margin-top:9px}
+.indexIntro{font-size:14px;color:#496780;margin:6px 0 13px}
+.detailIndex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.detailIndex section{border:1px solid #d7e3ef;border-radius:12px;padding:12px;background:#f7faff}
+.pieceHeading{width:100%;text-align:left;font-size:13px;line-height:1.5;color:#314967}
+.pieceHeading img{width:60px;height:63px;object-fit:cover;border-radius:8px}
+.pieceHeading strong{display:block;font-size:15px;color:#15385f}
+.pieceHeading svg{flex-shrink:0;width:16px}
+.detailIndex .detailPicks{margin:10px 0 0;gap:5px}
+.detailIndex .detailPicks button{background:white;color:#17539a;border-color:#c6d9ef;font-size:12px;padding:5px 9px}
+.detailIndex .detailPicks button:hover{background:#17539a;color:white}
+.detailIndex section:last-child{grid-column:1/-1}
+@media(max-width:745px){
+ .detailIndex{grid-template-columns:minmax(0,1fr)}
+ .detailPicks button{padding:6px 8px}
+ .detailText{padding:10px}
+ .detailBox{position:relative}
+}
+
+.detailTitle>b{margin-right:auto}
+#stage .detailTitle button.miniBack{display:none}
+.detailCitation details{margin:6px 0 0;font-size:12px}
+.detailCitation summary{cursor:pointer;color:#9bf6ec;font-weight:600}
+.flatFact img{width:100%;height:clamp(170px,31dvh,360px);object-fit:contain}
+@media(max-width:745px){
+ #stage .detailTitle button.miniBack{display:flex;background:#23567b;border-radius:6px;justify-content:center;min-height:30px;min-width:30px}
+ .detailTitle>b{font-size:13px}
+}

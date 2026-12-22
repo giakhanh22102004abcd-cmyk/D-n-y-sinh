@@ -222,9 +222,9 @@ function render(reset=true){
    if(index===1){
      intro.querySelector('h1').innerHTML=nov?'Cụm ép và <em>SideDock 05</em>':'Cấu tạo mô-đun <em>M1</em>';
      intro.querySelector('.eyebrow').innerHTML=nov?'<span></span>BC-TN03 <b>/</b> MỤC 3.1':'<span></span>PHỤ LỤC IIIa <b>/</b> MỤC 2.2';
-     const f=nov?'Bản gốc dùng hai dầm chung một kênh, đế 145 mm. Màu, khoảng cách dầm và vị trí dây dùng để minh họa.':'Bản tháng 12 có hai kênh lực, đế 140 mm. Dây được kéo dài khi tách lớp để thấy hai đầu nối.';
+     const f=nov?'Bản gốc dùng hai dầm chung một kênh, đế 145 mm. Màu, khoảng cách dầm và vị trí dây dùng để minh họa.':'Bản tháng 12 có hai kênh lực, đế 140 mm. Chọn tên cụm để xem từng chi tiết. Dây được kéo dài khi tách lớp.';
      intro.querySelector('.actions').insertAdjacentHTML('beforebegin','<div class="editionPicker"><button data-rev="nov" aria-pressed="'+nov+'">Gốc · 11/2026</button><button data-rev="dec" aria-pressed="'+(!nov)+'">M1 · 12/2026</button></div><p class="revCaption">'+f+'</p>');
-     intro.insertAdjacentHTML('beforeend','<div class="extras"><button data-mount>'+icon('Box')+'Trên nộm 3D</button><button data-film="0">'+icon('Play')+'Xem phim</button><button data-bolt="open">'+icon('Focus')+'Bu lông M5 × 35</button><button data-talk="start">'+icon('Monitor')+'14 slide</button></div>');
+     intro.insertAdjacentHTML('beforeend','<div class="extras"><button data-parts-index>'+icon('Layers')+'Phân tích</button><button data-mount>'+icon('Box')+'Trên nộm 3D</button><button data-film="0">'+icon('Play')+'Xem phim</button><button data-bolt="open">'+icon('Focus')+'Bu lông M5 × 35</button><button data-talk="start">'+icon('Monitor')+'14 slide</button></div>');
      intro.querySelector('.actions').insertAdjacentHTML('afterbegin','<button data-costs class="btn">'+icon('Table2')+'Dự toán</button>');
      if(nov)intro.querySelector('.actions a').outerHTML='<a href="docs/bc-tn03.pdf" class="btn" target="_blank" rel="noopener">'+icon('FileText')+'Bản gốc</a>'
    }
@@ -340,3 +340,5 @@ try{viewer=initViewer()}catch(error){
   }}};
 }
 render();
+
+M1Detail.linked();
