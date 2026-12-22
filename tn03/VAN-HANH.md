@@ -1,5 +1,7 @@
 # TN03 · Thiết bị hỗ trợ luyện ép bụng trên nộm
 
+[Xem hướng dẫn tách nhịp USB và bật GPT](docs/gpt-usb.html). Dùng mã U cho phiên USB và mã R cho 17 nhịp lưu trong báo cáo.
+
 [Mở trang dự án](https://giakhanh22102004abcd-cmyk.github.io/tn03/) · [Trạm đo](https://giakhanh22102004abcd-cmyk.github.io/tn03/#theo-doi) · [Xem cấu tạo](https://giakhanh22102004abcd-cmyk.github.io/tn03/#cau-tao) · [Xem 17 nhịp](https://giakhanh22102004abcd-cmyk.github.io/tn03/#du-lieu)
 
 TN03 nghiên cứu cách quan sát phân bố lực khi thực hành sơ cứu hóc dị vật trên nộm. Hai lần ép có thể có tổng lực gần nhau nhưng tải dồn về hai phía khác nhau. Trên 17 nhịp ngày 21/12/2026, R03 và R10 chênh tổng lực 4,94 N và cách nhau 11,45 mm về vị trí hợp lực quy đổi. Đây là phép đo tương đối trên nộm. Hai kênh lực cần được hiệu chuẩn riêng.

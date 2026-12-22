@@ -62,7 +62,15 @@
 </tbody>
 </table></div>
 <p><strong>Đọc minh chứng.</strong> Bấm ảnh để xem toàn khung và đọc chú thích. Ảnh cho biết hình dạng và cách lắp. Để kiểm tra con số, bấm nguồn trong ô <strong>Đối chiếu</strong>. Với báo cáo PDF, bạn có thể phóng to đúng trang, chuyển trang hoặc mở bản gốc. Số trang trong trình xem tính cả trang bìa.</p>
-<p><strong>Phạm vi.</strong> Chatbot tra cứu lời giải được biên soạn theo hồ sơ TN03, nhận diện cách diễn đạt và nhớ chủ đề trong phiên. Chọn <strong>Hỏi lại từ đầu</strong> để xóa đoạn hội thoại. Câu hỏi được xử lý trên thiết bị. Các phép so sánh luôn dùng 17 đỉnh lực trong <a href="../data/bang-6.csv">Bảng 6</a>, kể cả khi đã nhập Excel khác hoặc đang nhận tín hiệu USB. Dự toán tháng 11 chưa phải giá mua thực tế. Nếu câu trả lời lệch ý, nêu rõ tên bộ phận hoặc mã nhịp và kiểm tra nguồn kèm theo.</p>
+<h3>Dùng M1 qua USB và hỏi GPT</h3>
+<p><a href="../docs/gpt-usb.html">Hướng dẫn kết nối, cấu hình GPT và kiểm tra trước buổi thi</a> · <a href="../#theo-doi">Mở trạm đo</a></p>
+<ul>
+<li><strong>Không cần khóa để đọc USB.</strong> Dùng Chrome hoặc Edge trên máy tính, chọn <strong>Kết nối USB</strong>, chọn đúng cổng, định dạng và baud theo bo mạch. Để tấm ép không tải, kiểm tra trừ bì rồi thử ép và nhả trên nộm. Hỏi “Phân tích nhịp vừa rồi” hoặc “So sánh U01 và U02”.</li>
+<li><strong>Phân biệt nguồn.</strong> U01, U02… là các nhịp trong phiên USB trên máy này. R01–R17 thuộc <a href="../data/bang-6.csv">Bảng 6</a>. Phát lại, tệp Excel, CSV và màn hình nhận qua điện thoại không tạo nhịp USB. Số đo và cảnh báo là kết quả kỹ thuật trên nộm. Chưa xác minh bằng phần cứng thực tế trong lần cập nhật này.</li>
+<li><strong>GPT tùy chọn.</strong> Chạy Node.js 22 trở lên từ thư mục chứa trang web với lệnh <code>node bridge/server.mjs</code> và nhập khóa OpenAI vào cửa sổ lệnh riêng. Chọn <strong>Bật GPT</strong> trên website, nhập mã kết nối tạm do máy chủ vừa tạo. Tuyệt đối không điền khóa OpenAI vào trang web. Máy chủ có thể phát sinh phí OpenAI API.</li>
+<li><strong>Quyền riêng tư.</strong> Chế độ mặc định tra cứu nội dung đã biên soạn trên thiết bị. Khi bật GPT, câu hỏi về hồ sơ và tối đa bốn lượt GPT trước đi qua máy chủ tới OpenAI. Chỉ bấm <strong>Gửi U… cho GPT</strong> khi đồng ý chia sẻ câu hỏi và tóm tắt nhịp hiện trên nút. Không đưa thông tin cá nhân vào câu hỏi. Chọn <strong>Hỏi lại từ đầu</strong> để xóa hội thoại trên trang. Lưu CSV trước khi đổi nguồn.</li>
+</ul>
+<p>Máy chủ dùng OpenAI Responses API với <strong>18 trích đoạn</strong> và <strong>17 dòng số liệu gốc</strong>. Mô hình mặc định là <code>gpt-4.1-mini</code>. Cần có khóa, hạn mức và quyền dùng mô hình trên tài khoản API. Kiểm tra lại câu trả lời với dẫn chứng, đặc biệt khi so sánh hai phiên bản M1 hoặc đọc dự toán.</p>
 <h3>Nếu bạn cần kiểm tra căn cứ</h3>
 <div class="wide"><table>
 <thead>
@@ -201,6 +209,14 @@
 <tr>
 <td><code>data/</code></td>
 <td>Hai bảng CSV, Excel, dữ liệu và nội dung hỏi đáp</td>
+</tr>
+<tr>
+<td><code>bridge/</code></td>
+<td>Máy chủ GPT, tài liệu đầu vào và cấu hình chạy riêng</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>Kiểm thử bằng dữ liệu giả lập, chạy bằng Node.js</td>
 </tr>
 <tr>
 <td><code>docs/</code></td>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hỏi về M1 · USB và GPT | TN03</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f8;color:#152c43;font:18px/1.55 "Times New Roman",serif}main{background:white;max-width:885px;margin:30px auto;padding:clamp(21px,5vw,65px)}nav,.label{font:600 14px/1.6 system-ui;color:#06746c}nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:32px}h1,h2{color:#123f6c;line-height:1.15;text-wrap:balance}h1{font-size:clamp(34px,6vw,46px);margin:6px 0 16px}h2{margin:32px 0 13px;font-size:26px}a{color:#1557ad;text-underline-offset:3px}li{margin-bottom:9px}ol,ul{padding-left:23px}code{font:14px/1.6 monospace;background:#eff4fa;color:#133f66;overflow-wrap:anywhere;padding:2px 4px}p,li{overflow-wrap:anywhere}.tip{border-left:4px solid #078777;background:#edf9f7;padding:14px 18px}details{margin:15px 0;background:#f4f7fc;padding:12px 17px}summary{font-weight:bold;color:#205a92;cursor:pointer}img{width:100%;height:auto}figcaption{font-size:16px;color:#496581}figure{margin:22px 0}table{width:100%;border-collapse:collapse}th,td{font-size:17px;text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid #ccd9e7}th{color:#124575;background:#edf4fc}@media(max-width:700px){main{margin:0}}@media print{main{margin:0;padding:0}nav{display:none}h2{break-after:avoid}tr,figure{break-inside:avoid}}
+</style></head><body><main>
+<nav><a href="../#hoi-dap">Hỏi về M1</a><a href="../#theo-doi">Trạm đo</a><a href="ket-noi-m1.pdf">Sơ đồ kết nối</a><a href="#gpt">Bật GPT</a><a href="#tach-nhip">Cách tính</a></nav>
+<div class="label">TN03 · HƯỚNG DẪN TRÊN MÁY TRÌNH CHIẾU</div>
+<h1>Từ một lần ép đến lời giải thích</h1>
+<p class="tip"><b>Đọc USB và xem kết quả từng nhịp ngay trên trình duyệt.</b> Để hỏi thêm bằng GPT, cần kết nối Internet, máy chủ M1 và tài khoản OpenAI API có quyền sử dụng. Thực hành trên nộm dưới sự hướng dẫn của giáo viên.</p>
+<figure><img src="../assets/photos/setup.webp" alt="Cụm ép M1 trên bụng nộm, hộp điều khiển và máy tính nhận tín hiệu"><figcaption>Ảnh nguyên mẫu trong hồ sơ TN03. Luồng USB mới cần được thử với đúng bo mạch và phiên bản chương trình của nhóm.</figcaption></figure>
+<h2>1. Nhận nhịp ép qua USB</h2>
+<ol>
+<li>Mở <a href="../#hoi-dap">Hỏi về M1</a> bằng Chrome hoặc Edge trên máy tính. Cắm cáp truyền dữ liệu. Đóng Serial Monitor và các chương trình khác đang giữ cổng. Dùng chung một thẻ trình duyệt cho trạm đo và trò chuyện.</li>
+<li>Chọn <b>Kết nối USB</b>. Kiểm tra tốc độ trong chương trình của bo mạch. Bản tháng 11 ghi 921600 baud. Cấu hình hai kênh tháng 12 cần đối chiếu với bo thực tế. Chọn cổng M1 rồi cho phép trình duyệt mở cổng.</li>
+<li>Với hai kênh, chọn CSV ba cột <code>t_ms,luc1_N,luc2_N</code> hoặc D5 đủ 18 cột. Với tổng lực, chọn <b>Tổng lực</b> cho hai cột <code>t_ms,luc_N</code>. Thời gian phải tăng theo mili giây, lực phải quy đổi sang N. Không dùng mã ADC làm lực.</li>
+<li>Gá lên nộm, bỏ tay và trừ bì trên thiết bị. Đợi trạng thái nền ổn định, thực hiện một lần ép và nhả. Kiểm tra xem màn hình hiện <b>U01</b>. Mỗi lần nhả hoàn chỉnh sẽ cập nhật kết quả trên trạm đo.</li>
+<li>Chọn <b>Hỏi về nhịp ép</b> hoặc mở <b>Hỏi về M1</b> trên cùng trang. Bấm mã nhịp để xem danh sách. Thử “Phân tích nhịp vừa rồi”, “So sánh U01 và U02” hoặc “Vì sao nhịp này lệch trái?”. Khi cần, mở <b>Thời điểm và cách tính</b>.</li>
+<li>Chọn <b>Dừng phiên</b> rồi <b>Lưu CSV</b> ở trạm đo trước khi đổi nguồn. Khung chat giữ 100 nhịp gần nhất trong bộ nhớ. Đổi phiên, mở tệp, phát lại hoặc tải lại trang sẽ làm mất danh sách hiện tại. Mở lại CSV chỉ phát lại dữ liệu.</li>
+</ol>
+<table><tr><th>Ký hiệu</th><th>Nguồn</th></tr><tr><td>U01, U02…</td><td>Nhịp hoàn chỉnh từ luồng USB trên máy tính đang dùng. Mã bắt đầu lại ở mỗi phiên.</td></tr><tr><td>R01–R17</td><td>Đỉnh lực đã lưu ở <a href="bao-cao.pdf#page=11">Bảng 6</a>. Dùng mã R khi muốn hỏi về đề tài gốc.</td></tr></table>
+<h2 id="gpt">2. Bật GPT khi cần hỏi sâu</h2>
+<p>GitHub Pages cung cấp giao diện. Máy chủ riêng giữ khóa và gọi <a href="https://platform.openai.com/docs/api-reference/responses/create">OpenAI Responses API</a>. Nếu giáo viên đã có địa chỉ HTTPS và mã kết nối, chuyển đến bước 4.</p>
+<ol>
+<li>Cài <a href="https://nodejs.org/">Node.js 22 trở lên</a> trên máy trình chiếu. Tải và giải nén gói website hoặc tải <a href="https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/tree/main/tn03">mã nguồn TN03</a>. Giữ nguyên các thư mục con.</li>
+<li>Trước khi chia sẻ màn hình, vào thư mục <code>tn03</code>. Trên Windows mở <code>Bat-GPT.cmd</code>. Trên macOS hoặc Linux, mở Terminal tại thư mục đó rồi chạy <code>node bridge/server.mjs</code>. Không cần cài thêm thư viện.</li>
+<li>Chỉ nhập <a href="https://platform.openai.com/api-keys">khóa OpenAI API</a> trong cửa sổ lệnh riêng, ký tự sẽ được ẩn. Máy chủ cũng đọc biến môi trường <code>OPENAI_API_KEY</code> nếu đã cấu hình. Giữ cửa sổ mở và sao chép mã kết nối M1 tạm thời được tạo. Không chia sẻ khóa hay chiếu mã lớp lên màn hình chung. Phí API được tính riêng với gói ChatGPT.</li>
+<li>Mở <a href="../#hoi-dap">Hỏi về M1</a>, chọn <b>Bật GPT</b>. Nếu chạy trên cùng máy, giữ <code>http://127.0.0.1:8787</code>, nhập mã kết nối M1, bấm <b>Kết nối và bật GPT</b>. Cho phép truy cập mạng cục bộ nếu trình duyệt yêu cầu. Khi bị chặn, mở <a href="http://127.0.0.1:8787/#hoi-dap">bản trên máy tính</a> trước khi nối USB.</li>
+<li>Gõ “Giải thích nguyên lý hai gối đo cho người mới”. Kiểm tra nhãn GPT và dẫn chứng. Bước kết nối chỉ kiểm tra máy chủ. Câu trả lời đầu tiên mới xác nhận truy cập mô hình. Các nút câu hỏi biên soạn sẵn tiếp tục tra cứu trên máy.</li>
+<li>Hỏi về một mã U để xem kết quả ngay. Muốn GPT diễn giải thêm, kiểm tra đúng mã và chọn <b>Gửi U01 cho GPT</b> hoặc nút có hai mã đã chọn. Sau buổi thi, tắt GPT, chọn <b>Hỏi lại từ đầu</b>, lưu CSV và bấm <code>Ctrl+C</code> trong cửa sổ lệnh.</li>
+</ol>
+<p class="tip"><b>Dữ liệu gửi đi.</b> Khi GPT được bật, nội dung bạn gõ về hồ sơ và tối đa bốn lượt GPT trước đi qua máy chủ đến OpenAI. Với nút gửi nhịp, chỉ chuyển câu hỏi hiện tại và tóm tắt tối đa hai nhịp, gồm mã, mốc đỉnh, lực, độ lệch nếu tính được và cảnh báo. Không tự truyền cả luồng USB. Máy chủ gửi kèm tư liệu TN03 công khai và đặt <code>store: false</code>. Không nhập tên học sinh, thông tin sức khỏe hay mật khẩu. Xem <a href="https://platform.openai.com/docs/guides/your-data">chính sách dữ liệu API</a>.</p>
+<h2 id="tach-nhip">3. Cách tách nhịp và tính độ lệch</h2>
+<p>Đây là thông số lọc kỹ thuật ban đầu của website. Nhóm cần đối chiếu với bản ghi và nhịp đếm tay trên máy thật trước khi trình diễn. Chúng không xác định thao tác đạt, lực an toàn hay hiệu quả sơ cứu.</p>
+<ul>
+<li>Ít nhất 4 mẫu không tải trong khoảng từ 150 ms trở lên. Tổng và từng kênh phải nằm trong khoảng ±2 N, độ lệch chuẩn nền tối đa 0,8 N.</li>
+<li>Nhận ứng viên khi lực tăng trên nền khoảng 4 N, yêu cầu ít nhất 3 mẫu có tải và khoảng ép ít nhất 30 ms. Ghi nhận sau khi trở về gần nền trong biên 1,5 N và ổn định ít nhất 60 ms. Dòng D5 có cờ mẫu mới bằng 0 được bỏ qua.</li>
+<li>Lấy lực trái và phải tại cùng thời điểm đỉnh tổng. Khi có đủ hai lực hợp lệ, độ lệch quy đổi <code>eₓ = 13 × (F₂ − F₁) / (F₁ + F₂)</code> theo mm. Dấu âm chỉ trái, dương chỉ phải. Đây là vị trí hợp lực quy đổi, chưa xác định vị trí bàn tay.</li>
+<li>Không hoàn tất nhịp khi luồng bị đứt giữa lần ép. Dữ liệu thưa có thể bỏ lỡ đỉnh. Mẫu bất thường cần xem lại cùng CSV. Khi chỉ có tổng lực, không tính độ lệch.</li>
+</ul>
+<h2>4. Kiểm tra trước khi trình chiếu</h2>
+<p>Thử vài lần ép rõ ràng trên nộm. So số nhịp đếm tay với số nhịp U, mốc thời gian, đỉnh tổng và hai kênh trong CSV. Thử ngắt USB giữa một nhịp và xác nhận hệ thống không tự thêm nhịp. Nếu có chênh lệch, giữ bản ghi và kiểm tra cáp, cấu hình, trừ bì, hiệu chuẩn từng kênh và tần số gửi.</p>
+<details><summary>Không có số hoặc không thấy U01</summary><p>Kiểm tra đúng cổng, baud và định dạng. Mở nhóm thông tin tín hiệu ở trạm đo để xem năm dòng gần nhất. Nếu máy chỉ xuất số đỉnh, thiếu thời gian hoặc không có đoạn nhả về nền, website không thể xác định ranh giới nhịp.</p></details>
+<details><summary>Kết nối máy chủ GPT hoặc gọi mô hình không thành công</summary><p>Kiểm tra cửa sổ lệnh còn chạy, địa chỉ, mã kết nối và quyền truy cập mạng cục bộ. Nếu GPT báo hạn mức hoặc quyền API, kiểm tra khóa, ngân sách và quyền dùng mô hình. Vẫn có thể đọc USB và hỏi theo hồ sơ khi tắt GPT.</p></details>
+<details><summary>Muốn cho nhiều máy cùng dùng GPT</summary><p>Quản trị viên triển khai máy chủ Node trên dịch vụ HTTPS tin cậy, dùng lệnh <code>node bridge/server.mjs</code> trong thư mục tn03, đặt <code>M1_HOSTED=1</code>, <code>OPENAI_API_KEY</code> và <code>M1_ACCESS_CODE</code> trong kho bí mật của dịch vụ. Mã riêng ít nhất 16 ký tự, nên tạo ngẫu nhiên và thay sau buổi học. Không lưu bí mật vào GitHub. Có thể thay <code>OPENAI_MODEL</code> nếu mô hình hỗ trợ Responses và đầu ra có cấu trúc. Máy chủ giới hạn 12 yêu cầu mỗi phút, tối đa ba yêu cầu cùng lúc trên mỗi tiến trình. Nên đặt thêm hạn mức ở dịch vụ lưu trữ và tài khoản API.</p></details>
+<p><a href="../#hoi-dap">Quay lại Hỏi về M1</a> · <a href="van-hanh.html">Hướng dẫn vận hành</a></p>
+</main></body></html>

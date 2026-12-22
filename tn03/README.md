@@ -43,7 +43,16 @@ Có 94 câu gợi ý trong sáu chủ đề. Bạn cũng có thể gõ câu hỏ
 
 **Đọc minh chứng.** Bấm ảnh để xem toàn khung và đọc chú thích. Ảnh cho biết hình dạng và cách lắp. Để kiểm tra con số, bấm nguồn trong ô **Đối chiếu**. Với báo cáo PDF, bạn có thể phóng to đúng trang, chuyển trang hoặc mở bản gốc. Số trang trong trình xem tính cả trang bìa.
 
-**Phạm vi.** Chatbot tra cứu lời giải được biên soạn theo hồ sơ TN03, nhận diện cách diễn đạt và nhớ chủ đề trong phiên. Chọn **Hỏi lại từ đầu** để xóa đoạn hội thoại. Câu hỏi được xử lý trên thiết bị. Các phép so sánh luôn dùng 17 đỉnh lực trong [Bảng 6](data/bang-6.csv), kể cả khi đã nhập Excel khác hoặc đang nhận tín hiệu USB. Dự toán tháng 11 chưa phải giá mua thực tế. Nếu câu trả lời lệch ý, nêu rõ tên bộ phận hoặc mã nhịp và kiểm tra nguồn kèm theo.
+### Dùng M1 qua USB và hỏi GPT
+
+[Hướng dẫn kết nối, cấu hình GPT và kiểm tra trước buổi thi](docs/gpt-usb.html) · [Mở trạm đo](https://giakhanh22102004abcd-cmyk.github.io/tn03/#theo-doi)
+
+- **Không cần khóa để đọc USB.** Dùng Chrome hoặc Edge trên máy tính, chọn **Kết nối USB**, chọn đúng cổng, định dạng và baud theo bo mạch. Để tấm ép không tải, kiểm tra trừ bì rồi thử ép và nhả trên nộm. Hỏi “Phân tích nhịp vừa rồi” hoặc “So sánh U01 và U02”.
+- **Phân biệt nguồn.** U01, U02… là các nhịp trong phiên USB trên máy này. R01–R17 thuộc [Bảng 6](data/bang-6.csv). Phát lại, tệp Excel, CSV và màn hình nhận qua điện thoại không tạo nhịp USB. Số đo và cảnh báo là kết quả kỹ thuật trên nộm. Chưa xác minh bằng phần cứng thực tế trong lần cập nhật này.
+- **GPT tùy chọn.** Chạy Node.js 22 trở lên từ thư mục chứa trang web với lệnh `node bridge/server.mjs` và nhập khóa OpenAI vào cửa sổ lệnh riêng. Chọn **Bật GPT** trên website, nhập mã kết nối tạm do máy chủ vừa tạo. Tuyệt đối không điền khóa OpenAI vào trang web. Máy chủ có thể phát sinh phí OpenAI API.
+- **Quyền riêng tư.** Chế độ mặc định tra cứu nội dung đã biên soạn trên thiết bị. Khi bật GPT, câu hỏi về hồ sơ và tối đa bốn lượt GPT trước đi qua máy chủ tới OpenAI. Chỉ bấm **Gửi U… cho GPT** khi đồng ý chia sẻ câu hỏi và tóm tắt nhịp hiện trên nút. Không đưa thông tin cá nhân vào câu hỏi. Chọn **Hỏi lại từ đầu** để xóa hội thoại trên trang. Lưu CSV trước khi đổi nguồn.
+
+Máy chủ dùng OpenAI Responses API với **18 trích đoạn** và **17 dòng số liệu gốc**. Mô hình mặc định là `gpt-4.1-mini`. Cần có khóa, hạn mức và quyền dùng mô hình trên tài khoản API. Kiểm tra lại câu trả lời với dẫn chứng, đặc biệt khi so sánh hai phiên bản M1 hoặc đọc dự toán.
 
 ### Nếu bạn cần kiểm tra căn cứ
 
@@ -128,6 +137,8 @@ Trên macOS hoặc Linux, thay `py` bằng `python3`. Mở [trang trên máy](ht
 | --- | --- |
 | `assets/` | Giao diện, mã 3D, nhận USB và tra cứu câu hỏi |
 | `data/` | Hai bảng CSV, Excel, dữ liệu và nội dung hỏi đáp |
+| `bridge/` | Máy chủ GPT, tài liệu đầu vào và cấu hình chạy riêng |
+| `tests/` | Kiểm thử bằng dữ liệu giả lập, chạy bằng Node.js |
 | `docs/` | Báo cáo, poster, hướng dẫn và tài liệu phương pháp |
 | `media/` | Phim, phụ đề và lời thuyết minh |
 | `slides/` | 14 trang chiếu và nội dung thuyết trình |

@@ -3,6 +3,7 @@
 ICONS.usb='<path d="M8 3v6m8-6v6M6 9h12v5a6 6 0 0 1-12 0zM12 20v2"/>';
 ICONS.phone='<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/>';
 window.Live=(()=>{
+ const beats=window.M1Beats?.attach?.();
  const get=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const limit=240000;
  let showNext=false,recent=[];
@@ -79,6 +80,7 @@ window.Live=(()=>{
    '<div class="row limits"><span>−13 mm</span><span>Tâm</span><span>+13 mm</span></div>'+
    '<div class="row resultline" id="splitResult"><b id="sideNow">Độ lệch</b><b id="offsetNow">—</b></div>'+
    '<div class="row resultline"><span>Lực đỉnh của phiên</span><b id="maxNow">—</b></div></article>'+
+   '<div id="m1Review" hidden></div>'+
    '<div class="subsignal"><span id="feednote"></span><span id="linkstate"></span></div>'+
    '<div class="sessionOpts"><div class="actions">'+action('pause','Tạm dừng','Pause')+action('end','Dừng phiên','X')+action('phone','Ghép điện thoại','phone')+action('help','Cách kết nối','CircleHelp')+'</div><a href="#du-lieu" class="link">Phân tích 17 nhịp gốc '+icon('ArrowRight')+'</a></div>'+
    '<details class="panel telemetry"><summary>Tín hiệu bổ sung và chất lượng dữ liệu</summary><div id="optional"></div><p id="quality"></p><p id="splitInfo">Chỉ tính vị trí hợp lực khi hai kênh không âm và tổng lực từ 1 N trở lên để hạn chế nhiễu gần điểm 0. Mốc này chỉ dùng cho hiển thị.</p><p>Tần số bản tin có thể khác tốc độ chuyển đổi của cảm biến.</p><details id="recentUSB" hidden><summary>Xem 5 dòng USB gần nhất</summary><p>Chỉ để kiểm tra định dạng tại máy. Mỗi dòng xem trước tối đa 265 ký tự. Hãy ẩn thông tin riêng trước khi chia sẻ.</p><pre id="recentText"></pre></details></details></div>'+
@@ -89,15 +91,18 @@ window.Live=(()=>{
     clearTimeout(tick);kind=source;active=true;frames=[];playback=[];dirty=false;peak=-Infinity;last=0;
     errors=0;reason='';notice='';gaps=0;seq=0;resetIndex=0;paused=false;position=0;cursor=0;needPlot=true;
     started=new Date().toISOString().replace(/[:.]/g,'-');
+    beats?.begin(kind,single);
  }
  function canReplace(){return !dirty||!frames.length||confirm('Phiên trước có dữ liệu chưa tải xuống. Bạn muốn thay bằng phiên mới?')}
  function push(r){
-    if(!active||!r||!Number.isFinite(single?r.luc_N:r.f1+r.f2))return;
+    if(!active)return;
+    if(!r||!Number.isFinite(single?r.luc_N:r.f1+r.f2)){if(kind==='usb')beats?.invalid();return}
     const prev=frames.at(-1);
     if(prev&&r.t<prev.t){resetIndex=frames.length;notice='Đồng hồ máy đã khởi động lại. Đồ thị bắt đầu từ mốc mới.'}
     if(prev&&r.t-prev.t>7.5)gaps++;
     frames.push(r);last=performance.now();needPlot=true;
     peak=Math.max(peak,r.luc_N??(r.f1+r.f2));if(raw())dirty=true;
+    if(kind==='usb')beats?.frame(r);
     if(frames.length>=limit&&raw()){notice='Đủ 240.000 bản tin. Hãy lưu CSV và bắt đầu phiên mới.';end()}
  }
  function exportData(){
@@ -162,24 +167,25 @@ window.Live=(()=>{
          const r=parser.parse(s);
          if(parser.single&&!single){
            single=true;needPlot=true;
+           beats?.single();
            if(peer.role==='host'){window.M1Peer?.stop();notify(totalOnly)}
          }
          if(r){push(r);if(!single&&window.M1Peer&&peer.connected&&peer.role==='host')M1Peer.send(r)}
        }
-       catch(err){errors++;reason=err.message}
+       catch(err){errors++;reason=err.message;beats?.invalid()}
      }
      while(active){
        const {done,value}=await stream.read();if(done||!active)break;
        const lines=(rest+dec.decode(value,{stream:true})).split(/\r?\n/);rest=lines.pop();
        for(const entry of lines){if(!active)break;take(entry)}
-       if(rest.length>8192){skip=true;rest='';errors++;reason='Bản tin quá dài. Kiểm tra baud và dấu xuống dòng.'}
+       if(rest.length>8192){skip=true;rest='';errors++;reason='Bản tin quá dài. Kiểm tra baud và dấu xuống dòng.';beats?.invalid()}
      }
      if(active)notice='Thiết bị đã dừng truyền. Hãy kiểm tra cáp và kết nối lại.';
    }catch(e){
      const msg=e.name==='NotFoundError'?'Đã hủy chọn cổng.':'Không đọc được cổng USB. Đóng ứng dụng khác đang dùng cổng, kiểm tra cáp và tốc độ baud.';
      if(session)notice=msg;else notify(msg)
    }finally{
-      if(session){finishing=true;active=false;connected=false;reader=null;port=null;
+      if(session){finishing=true;active=false;connected=false;reader=null;port=null;beats?.stop();
        if(peer.role==='host')window.M1Peer?.stop()}
       try{stream?.releaseLock()}catch{}
       if(opened)try{await device.close()}catch{}
@@ -188,6 +194,7 @@ window.Live=(()=>{
  }
  function end(){
    if(!active)return;active=false;clearTimeout(tick);paused=false;
+   beats?.stop();
    if(connected&&reader){finishing=true;reader.cancel().catch(()=>{})}
    if(kind==='viewer'&&peer.role==='viewer')window.M1Peer?.stop();
    needPlot=true;refresh()
@@ -339,7 +346,7 @@ window.Live=(()=>{
  }
  const watch=new ResizeObserver(()=>{needPlot=true});
  function mounted(i){watch.disconnect();if(i){exit();if(route!=='tong-quan')viewer?.spin?.(false);return}
-   watch.observe(get('scope'));needPlot=true;showNext=active;refresh()
+   watch.observe(get('scope'));needPlot=true;showNext=active;refresh();window.dispatchEvent(new Event('m1mounted'))
  }
  document.addEventListener('fullscreenchange',()=>{if(beam&&!document.fullscreenElement)exit()});
  document.addEventListener('click',ev=>{
@@ -363,10 +370,18 @@ window.Live=(()=>{
    onState:s=>{
       peer=s;
       if(s.role==='viewer'&&s.connected&&!remote&&!running()&&!dirty){remote=true;newSession('viewer')}
-      if(!s.role&&remote){if(kind==='viewer'){active=false;notice='Đã ngắt ghép nối. Bạn có thể lưu CSV.'}remote=false}
+      if(!s.role&&remote){if(kind==='viewer'){active=false;beats?.stop();notice='Đã ngắt ghép nối. Bạn có thể lưu CSV.'}remote=false}
    },
    onFrame:r=>{if(active&&kind==='viewer')push(r)}
  });
  setInterval(()=>{if(!document.hidden)refresh()},120);
- return {panel,mounted,present,exit};
+ // Unlike the toolbar toggle, this action never disconnects an ongoing session.
+ function openUSB(){
+   if(running()||peer.role==='viewer'){
+     notify(connected?'M1 đã kết nối USB.':'Hãy dừng phiên hiện tại trước khi kết nối USB.');
+     return;
+   }
+   settings();refresh();
+ }
+ return {panel,mounted,present,exit,openUSB};
 })();

@@ -2,7 +2,17 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 22/12/2026 · Phân tích từng nhịp USB và kết nối GPT
+
+[Hướng dẫn thực hành](docs/gpt-usb.html) · [Mở Hỏi về M1](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap)
+
+- Tách nhịp sau khi nhận nền ổn định, ép và nhả. Xem đỉnh tổng lực, các kênh tại cùng thời điểm, độ lệch nếu đủ dữ liệu và các cảnh báo. Giữ tối đa 100 nhịp trong bộ nhớ phiên.
+- Bổ sung máy chủ kết nối OpenAI Responses API. Chỉ gửi tóm tắt nhịp khi người dùng chọn gửi. Trên GitHub Pages, tính năng này cần máy chủ đã cấu hình và mã truy cập.
+- Kiểm thử bằng dữ liệu cổng nối tiếp và phản hồi API giả lập. Cần kiểm tra thêm với bo mạch, khóa và hạn mức thật. Các số minh họa trong kiểm thử không thuộc báo cáo.
+
 ## 22/12/2026 · Hỏi về M1 theo ngữ cảnh
+
+[Thay đổi a8d8499](https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/commit/a8d8499495f05599c1effe282b36a2d979e61bee)
 
 [Trò chuyện với M1](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap) · [Dữ liệu 17 đỉnh lực](data/bang-6.csv) · [Bảng minh chứng](MINH-CHUNG.md)
 

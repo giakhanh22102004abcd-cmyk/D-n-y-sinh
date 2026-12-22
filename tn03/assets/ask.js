@@ -213,7 +213,7 @@
  root.innerHTML='<div class="askHead"><img src="assets/logo.svg" alt=""><div><h2 id="askTitle">Hỏi về M1</h2><p>Hồ sơ nghiên cứu TN03</p></div><button id="resetQA" type="button">Hỏi lại từ đầu</button><button type="button" id="exitQA" aria-label="Đóng hỏi đáp">'+icon('X')+'</button></div>'+
  '<div class="askBody"><aside class="askSide"><h3>Câu hỏi theo chủ đề</h3><div class="askTabs">'+topics.map(([t],i)=>'<button type="button" data-topic="'+i+'">'+t+'</button>').join('')+'</div><div id="askChoices"></div></aside>'+
  '<section class="askChat"><div id="askLog" role="log" aria-label="Hội thoại" aria-live="polite"></div>'+
- '<div class="askFoot"><div id="askMatches" hidden></div><form id="askForm"><input name="question" autocomplete="off" maxlength="320" aria-label="Nhập câu hỏi về M1" placeholder="Hỏi về M1, ví dụ “Máy đo thế nào?”" required><button type="submit" aria-label="Gửi câu hỏi">'+icon('ArrowRight')+'</button></form><small>Tra cứu từ hồ sơ và 17 nhịp gốc. Câu hỏi ở lại thiết bị của bạn.</small></div></section></div>';
+ '<div class="askFoot"><div id="askMatches" hidden></div><form id="askForm"><input name="question" autocomplete="off" maxlength="900" aria-label="Nhập câu hỏi về M1" placeholder="Hỏi về M1, ví dụ “Máy đo thế nào?”" required><button type="submit" aria-label="Gửi câu hỏi">'+icon('ArrowRight')+'</button></form><small>Tra cứu từ hồ sơ và 17 nhịp gốc. Câu hỏi ở lại thiết bị của bạn.</small></div></section></div>';
  const log=get('#askLog'),input=get('input'),matches=get('#askMatches');
  function choose(i,expand=true){
    root.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',String(i===+b.dataset.topic)));
@@ -238,7 +238,7 @@
    }).join('')+'</div>';
  }
  function welcome(){
-   guide.reset();input.value='';matches.hidden=true;choose(0,false);
+   bridge?.clear();guide.reset();input.value='';matches.hidden=true;choose(0,false);
    log.innerHTML='<div class="askWelcome"><span class="askTag">BẮT ĐẦU TÌM HIỂU</span><h3>Khi bạn ép lên nộm, M1 đo được gì?</h3><p>M1 giúp người học quan sát lực khi tập sơ cứu hóc dị vật trên nộm. Bạn có thể hỏi bằng lời của mình, xem ảnh máy thật và kiểm tra từng con số trong báo cáo.</p>'+
      photoStrip(['setup'],true)+'<div class="askStarters">'+button('start','M1 giúp gì cho người học?')+button('method','Máy đo thế nào?')+button('origin','Số liệu lấy từ đâu?')+button('pair','So sánh R03 với R10')+button('c14','Máy hết bao nhiêu tiền?')+button('proof','Ai đã kiểm chứng?')+'</div></div>';
    log.scrollTop=0;
@@ -265,6 +265,8 @@
      (it.rows?figures(it.rows):'')+more+evidence(it)+'</article>';
  }
  function reply(query,known){
+   if(known)bridge?.archive();
+   else if(bridge?.handle(query,()=>complete(guide.resolve(query))))return;
    const msg=document.createElement('div');
    msg.className='askExchange';msg.innerHTML='<div class="askUser">'+text(query)+'</div>';
    matches.hidden=true;input.value='';get('.askSide').classList.remove('expanded');
@@ -374,7 +376,7 @@
  get('#askForm').addEventListener('submit',e=>{e.preventDefault();const v=input.value.trim();if(!v)return;reply(v);if(innerWidth<740)input.blur()});
  input.addEventListener('input',()=>{
    const q=input.value.trim();
-   const items=q.length>=3?guide.ranked(q).filter(r=>r.score>=.48).slice(0,3):[];
+   const items=!bridge?.online&&q.length>=3?guide.ranked(q).filter(r=>r.score>=.48).slice(0,3):[];
    matches.hidden=!items.length;
    matches.innerHTML=items.map(r=>button(r.item.id)).join('')
  });
@@ -384,5 +386,6 @@
  window.addEventListener('hashchange',routeQA);
  root.addEventListener('close',()=>{if(location.hash==='#hoi-dap')history.replaceState(null,'',location.pathname+location.search+'#tong-quan')});
  document.querySelector('.openAsk').innerHTML=mark+'Hỏi về M1';
+ const bridge=window.mountM1Chat?.({root,log,input,refLink,photoStrip,emphasize,reply,resetGuide:guide.reset});
  welcome();routeQA();
 })();
