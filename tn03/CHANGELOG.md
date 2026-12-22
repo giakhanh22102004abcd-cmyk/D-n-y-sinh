@@ -2,7 +2,18 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 22/12/2026 · Hỏi về M1 theo ngữ cảnh
+
+[Trò chuyện với M1](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap) · [Dữ liệu 17 đỉnh lực](data/bang-6.csv) · [Bảng minh chứng](MINH-CHUNG.md)
+
+- Bổ sung 14 câu giải thích cho người mới, nâng danh sách lên 94 câu gợi ý. Mỗi mục có hai hình đối chiếu, lời giải ngắn, nguồn cụ thể và câu hỏi tiếp theo.
+- Giữ ngữ cảnh khi hỏi về một linh kiện, một nhịp hoặc một cặp nhịp. Cho xem phép tính và số đã làm tròn. Từ 136 cặp, có thể chọn trực tiếp từng cặp trong 8 cặp lệch trái dấu và chênh tổng lực tối đa 5 N.
+- Thêm trình xem ảnh và 31 trang từ Phụ lục IIIa, BC-TN03 và hướng dẫn kết nối. Bấm vào nguồn PDF để kiểm tra đúng trang rồi quay lại cuộc trò chuyện.
+- Tách dữ liệu thực nghiệm lưu trong hồ sơ khỏi số liệu khi trình diễn. Hiển thị giới hạn khi thiếu căn cứ hoặc mã nhịp ngoài Bảng 6.
+
 ## 22/12/2026 · Bảng kiểm dự thi
+
+[Thay đổi b95c1b3](https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/commit/b95c1b3e0c626bf99aad267e808a5ff8cc4c373a)
 
 [Phiếu PDF có 17 ô đánh dấu](docs/bang-kiem.pdf) tổng hợp các mốc từ nộp hồ sơ đến ngày thi. Dùng phiếu để ghi nơi lưu xác nhận và thông tin khi thử máy thật. Các dấu kiểm trong PDF và trên web được lưu riêng.
 

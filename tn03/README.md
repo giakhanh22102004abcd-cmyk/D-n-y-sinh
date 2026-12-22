@@ -29,9 +29,23 @@ M1 là mô-đun gắn ngoài nộm để hỗ trợ luyện tập sơ cứu hóc
 2. Trên [trang dự án](https://giakhanh22102004abcd-cmyk.github.io/tn03/), chọn **Đối chiếu với máy thật → Gối đo**. Kéo để xoay, chọn ảnh rồi bấm **Phim thật**. Xem câu hỏi bên dưới trước khi đọc lời giải.
 3. Mở [Hỏi về M1](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap), nhập “M1 đo gì?”, “R03 so với R10” rồi hỏi “Số này từ đâu ra?”. Dùng **Đối chiếu** để mở đúng trang báo cáo.
 
-### Nếu bạn cần kiểm tra căn cứ
+### Hỏi tiếp về một chi tiết
 
-Trợ lý tra cứu trong các câu trả lời biên soạn theo hồ sơ, tìm bằng từ khóa và tính trực tiếp từ 17 dòng đã lưu. Nó không gửi câu hỏi ra máy chủ. Kết quả tra cứu vẫn dùng bộ số gốc khi bạn nhập Excel khác. Hãy kiểm tra liên kết nguồn nếu câu hỏi có nhiều nghĩa.
+Có 94 câu gợi ý trong sáu chủ đề. Bạn cũng có thể gõ câu hỏi bằng tiếng Việt có dấu hoặc không dấu. Thử một trong các chuỗi sau trong [Hỏi về M1](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap).
+
+| Muốn tìm hiểu | Hỏi trước | Hỏi tiếp |
+| --- | --- | --- |
+| Mục đích và cách đo | M1 giúp người tập điều gì? | Máy đo thế nào? → Nói dễ hiểu hơn |
+| Tìm một linh kiện | Cho xem ảnh gối đo | Làm bằng gì? → Giá bao nhiêu? → Dựa vào đâu? |
+| Đọc một phép thử | R03 đo được gì? | So với nhịp thứ 10 thì sao? → Số này tính thế nào? |
+| Xem những cặp khác | Tại sao còn 8 cặp? | Mở cách tính, chọn một cặp rồi xem hai thanh lực. |
+| Phân biệt bằng chứng và mục tiêu | Ai đã kiểm chứng? | Máy đã đo đúng đến 2 mm chưa? |
+
+**Đọc minh chứng.** Bấm ảnh để xem toàn khung và đọc chú thích. Ảnh cho biết hình dạng và cách lắp. Để kiểm tra con số, bấm nguồn trong ô **Đối chiếu**. Với báo cáo PDF, bạn có thể phóng to đúng trang, chuyển trang hoặc mở bản gốc. Số trang trong trình xem tính cả trang bìa.
+
+**Phạm vi.** Chatbot tra cứu lời giải được biên soạn theo hồ sơ TN03, nhận diện cách diễn đạt và nhớ chủ đề trong phiên. Chọn **Hỏi lại từ đầu** để xóa đoạn hội thoại. Câu hỏi được xử lý trên thiết bị. Các phép so sánh luôn dùng 17 đỉnh lực trong [Bảng 6](data/bang-6.csv), kể cả khi đã nhập Excel khác hoặc đang nhận tín hiệu USB. Dự toán tháng 11 chưa phải giá mua thực tế. Nếu câu trả lời lệch ý, nêu rõ tên bộ phận hoặc mã nhịp và kiểm tra nguồn kèm theo.
+
+### Nếu bạn cần kiểm tra căn cứ
 
 | Bạn muốn kiểm tra | Mở tại đây |
 | --- | --- |
