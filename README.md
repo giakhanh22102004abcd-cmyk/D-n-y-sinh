@@ -27,7 +27,7 @@ M1 là mô-đun gắn ngoài nộm để hỗ trợ luyện tập sơ cứu hóc
 
 ### Nếu đây là lần đầu bạn xem dự án
 
-1. Xem [phim thuyết minh dài 1 phút 47 giây](https://giakhanh22102004abcd-cmyk.github.io/tn03/media/m1-3d.mp4?v=m1color4). Từ giây 19, xem các lớp tách ra. Từ giây 37, xem chốt M5 của bản tháng 11. Từ 01:16, theo dõi tám bước ráp cụm ép. Từ 01:27, so sánh hai nhịp ép.
+1. Xem [phim thuyết minh dài 1 phút 59 giây](https://giakhanh22102004abcd-cmyk.github.io/tn03/media/m1-3d.mp4?v=wires5). Từ giây 19, xem các lớp tách ra. Từ giây 37, xem chốt M5 của bản tháng 11. Từ 01:16, theo dõi tám bước ráp cụm ép. Từ 01:27, xem [ảnh gá máy và thao tác trên nộm](https://giakhanh22102004abcd-cmyk.github.io/tn03/?nom=1#cau-tao). Từ 01:39, so sánh R03 và R10.
 2. Trên [trang dự án](https://giakhanh22102004abcd-cmyk.github.io/tn03/), chọn **Đối chiếu với máy thật → Gối đo**. Kéo để xoay, chọn ảnh rồi bấm **Phim thật**. Xem câu hỏi bên dưới trước khi đọc lời giải.
 3. Mở [Hỏi về M1](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap), nhập “M1 đo gì?”, “R03 so với R10” rồi hỏi “Số này từ đâu ra?”. Dùng **Đối chiếu** để mở đúng trang báo cáo.
 

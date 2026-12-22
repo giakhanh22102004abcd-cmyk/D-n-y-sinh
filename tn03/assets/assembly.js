@@ -46,6 +46,6 @@ window.m1Pose=function(t,whole=true){
    upperScrew:up(169*left(.65,.707)),washer:up(172*left(.65,.712)),
    nut:up(186*left(.712,.78)),fsr:up(218*left(.78,.89)),leads:up(0),
    case:[dx,0,0],pcb:[dx,61*left(.89,.928),0],lid:[dx,107*left(.928,.96),0],
-   loom:[dx,0,0],ribbon:up(0)
+   loom:[dx,0,0],ribbon:[dx*.60+69*x*.4,37*left(.38,.422),-12*left(.43,.5)]
  };
 };

@@ -94,19 +94,23 @@ window.makeController = function makeController(T,nov=false) {
   mesh(base,floor.rotateX(-half),shell,0,-3.5,0,'Đáy hộp');
   frame(base,shell,w,depth,2.6,5.2,18.9+lift,-2.1,0,'Thành hộp');
   frame(base,rim,w,depth,2.6,5.2,.55,16.8+lift,0,'Vành hộp');
+  const mounts=m1Artwork(T,g,base,'Miệng ống ren và lỗ mồi ở bốn trụ');
   for(const a of both)for(const b of both){
     const x=a*49.5,z=b*28.5;
     pin(base,shell,x,8.05+lift/2,z,4.45,17.4+lift,'Trụ bắt nắp');
-    pin(base,brass,x,16.8+lift,z,2.28,.42,'Ống ren');
-    pin(base,black,x,17.05+lift,z,1.43,.15,'Lỗ vít');
+    const h=16.75+lift;
+    mounts.turn(x,z,h,[[2.66,-.08,0x84683c],[2.55,.42,0xe0a249],[2.36,.59,0xffda80],
+      [1.62,.59,0xffce6f],[1.34,.42,0x825220],[1.34,.24,0xd59944],[1.30,.04,0x422819]],24);
+    mounts.dot(x,z,h+.045,1.36,0x090e16,24);
   }
+  mounts.finish().userData.rig='case';
   const pcb=nov?'Bo mạch đục lỗ 50 × 70 mm':'Bo mạch điều khiển';
   box(base,green,-10,5.6,0,nov?70:72,1.8,nov?50:51,.75,pcb);
   for(const a of both)for(const b of both) {
     const x=-10+32*a,z=21*b;
     pin(base,black,x,2.1,z,2.8,5.3,'Đỡ mạch');
     pin(base,silver,x,6.95,z,2.1,1.05,'Vít mạch');
-    pin(base,shell,x,7.52,z,1,.18,'Rãnh vít',6);
+
   }
   // Photo z23. Tinned pads surround the much darker DevKit and its RF can.
   const mask=m1Artwork(T,g,base,'Trạm hàn và ký hiệu trên bo điều khiển');
@@ -123,6 +127,21 @@ window.makeController = function makeController(T,nov=false) {
       mask.route([[-34,z],[-20+i,z],[-16+i,z-4*a],[14+i,z-4*a],[19+i,z+1*a]],6.525,.32,0x207f60);
     }
   }
+  // Underside in local board coordinates. Skip areas occupied by the four feet,
+  // header rows and cable socket. These are illustrative pads, not a netlist.
+  const under=m1Artwork(T,g,(x,y,z)=>base(x,4.7-y,-z),'Mặt hàn của bo điều khiển');
+  for(let j=-9;j<=9;j++)for(let i=-13;i<=13;i++){
+    const x=-10+i*2.54,z=j*2.54;
+    if(Math.abs(Math.abs(x+10)-32)<3.6&&Math.abs(Math.abs(z)-21)<3.6)continue;
+    if((Math.abs(Math.abs(z)-10.6)<1.94&&x>-34&&x<18)||(x<-38&&Math.abs(z+3)<9.3))continue;
+    under.via(x,-z,.048,.79,(i+j)%5?0xb9c8be:0xd6b578);
+  }
+  for(const a of both){
+    for(const b of both)mask.drive(-10+32*a,21*b,7.475,2);
+    for(let i=0;i<20;i++)under.solder(-32.14+2.54*i,10.6*a,.90);
+    for(let j=-2;j<=2;j++)under.solder(-42.3+a*1.27,3+j*2.54,.95);
+  }
+  under.finish().userData.rig='pcb';
   // Actual soldered jumper loops lead to the edge connector, away from the RF shield.
   for(let k=0;k<5;k++){
     const x=-31+5.08*k,z=12+k*2.53;
@@ -178,7 +197,10 @@ window.makeController = function makeController(T,nov=false) {
   box(base,black,-42.3,8.8,-3,6,4.65,19,.58,'Giắc cáp dẹt');
   box(base,rim,-54.65,8.9,-3,3.3,6.2,20,1,'Khe cáp');
   box(base,black,-56.4,8.9,-3,.4,3.37,16.8,0,'Miệng khe cáp');
-  for(let i=0;i<10;i++)box(base,i?cable:stripe,-47.26,8.9,-9.75+i*1.5,10.87,1.48,1.5,.44,'Cáp dẹt trong hộp');
+  for(let i=0;i<10;i++){
+    const z=-9.75+i*1.5;
+    lead(i?cable:stripe,[base(-55,8.9,z),base(-52,8.9,z),base(-48,8.9,z),base(-42.3,8.9,z)],.75,'Cáp dẹt trong hộp',24);
+  }
 
   for(let i=0;i<10;i++)box(base,i?silver:stripe,-42,11.22,-9.75+i*1.5,2.6,.35,.67,0,'Răng ép IDC');
   for(const a of both)box(base,rim,-42.5,11.54,-3+a*8.47,5.1,1.13,1.35,.28,'Lẫy giữ cáp');
@@ -199,6 +221,18 @@ window.makeController = function makeController(T,nov=false) {
   box(lid,glass,0,34,4.13,75,48,.76,.35,'Màn hình TFT');
   // Rear solder mask and microSD shell, as seen from z18.
   const back=m1Artwork(T,g,(x,y,z)=>lid(-x,-z,-y),'Đường mạch và chữ in lưng TFT');
+  for(const a of both)for(const b of both){
+    const x=42*a,z=-34+24.5*b;
+    back.turn(x,z,5.12,[[2.23,-.02,0x6a2424],[2.14,.11,0xb59164],[1.69,.11,0xd8d5c1]],18);
+    back.drive(x,z,5.83,1.72);
+    // Reverse side of the lid has empty pilot holes while propped open.
+    const u=49.5*a,v=-34+28.5*b;
+    back.turn(u,v,3.6,[[2.60,-.09,0x22344b],[2.39,.24,0x526883],[1.74,.24,0x354e68],[1.38,.055,0x111721]],20);
+    back.dot(u,v,3.649,1.46,0x080e17,18);
+  }
+  for(let i=0;i<14;i++)back.solder(37.65,-16.49-i*2.54,.74,5.12);
+  for(let i=0;i<8;i++)back.solder(-8-i*1.72,-32.55,.61,5.12);
+  for(const a of both)for(let i=0;i<4;i++)back.solder(18+a*5.02,-33.11-i*1.27,.46,5.12);
   back.text('3.5 TFT SPI 480X320',-27,-58.24,5.2,.63);
   back.text('V1.0',25,-58.24,5.2,.54);
   back.text('SD',-17,-13.24,5.2,.5);
@@ -264,6 +298,12 @@ window.makeController = function makeController(T,nov=false) {
     if(j!==-1&&j!==1)junction.via(75.61+2.54*i,-52+j*2.54,5.61,.78,0xb7cac4);
   }
   junction.finish();
+  const jointBack=m1Artwork(T,g,(x,y,z)=>[x,3.91-y,-z],'Mặt hàn dưới hai giắc IDC');
+  for(let i=0;i<8;i++)for(let j=-2;j<=2;j++)
+    jointBack.via(75.61+2.54*i,52+j*2.54,.048,.78,0xb7cac4);
+  for(const a of both)for(const b of both)for(let i=0;i<5;i++)
+    jointBack.solder(84.5+(i-2)*2.54,52+a*10+b*1.27,.88);
+  jointBack.finish().userData.rig='ribbon';
   for(const j of both){
     box(world,rim,84.5,9.19,-52+j*10,18.44,.86,2.83,.31,'Thanh ép cáp IDC');
     for(const a of both)box(world,black,84.5+a*9,8.87,-52+j*10,1.49,2.4,4.4,.36,'Tai khóa IDC');
@@ -327,6 +367,36 @@ function m1Artwork(T,group,at,name) {
   function via(x,z,y,r,c){
     dot(x,z,y,r,c);dot(x,z,y+.033,r*.55,0x061019);
   }
+  // Revolved sections batch contact rings, solder fillets and screw faces
+  // with the existing board artwork, without one mesh per individual joint.
+  function turn(x,z,y,profile,n=10){
+    let k=pos.length/3;
+    for(let j=0;j<profile.length;j++){
+      const [r,h,c]=profile[j];
+      for(let i=0;i<n;i++){
+        const a=i*2*Math.PI/n;
+        vertex(x+r*Math.cos(a),y+h,z-r*Math.sin(a),c);
+        if(j){
+          const u=k+i,v=k+(i+1)%n;
+          idx.push(u-n,v-n,u,u,v-n,v);
+        }
+      }
+      k+=n;
+    }
+  }
+  function solder(x,z,r,y=0){
+    turn(x,z,y,[[r,-.01,0x8f754d],[r*.96,.08,0xe0bc76],[r*.74,.115,0x959e9c],
+      [r*.47,.42*r,0xd3dde0],[r*.29,.68*r,0xe0e7ee],[r*.26,.86*r,0x9da8ac]]);
+    dot(x,z,y+.86*r,.26*r,0xd5dee1,10);
+  }
+  function drive(x,z,y,r){
+    turn(x,z,y,[[r,-.065,0x828993],[r*.89,.14,0xe4eaf0],[r*.76,.23,0xc6d3dc]],20);
+    dot(x,z,y+.23,r*.76,0xc6d3dc,20);
+    for(const t of [.44,.44+Math.PI/2]){
+      const a=Math.cos(t)*r*.61,b=Math.sin(t)*r*.61;
+      line(x-a,z-b,x+a,z+b,y+.269+(t>1?.022:0),r*.32,0x24303e);
+    }
+  }
   const font={
     A:'25755',B:'65656',C:'34443',D:'65556',E:'74747',F:'74744',G:'34553',H:'55755',
     I:'72227',J:'11152',K:'55655',L:'44447',M:'57755',N:'57775',O:'25552',P:'65644',
@@ -355,7 +425,7 @@ function m1Artwork(T,group,at,name) {
     const m=new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,metalness:.27,roughness:.5,side:T.DoubleSide}));
     m.name=name;m.receiveShadow=true;group.add(m);return m;
   }
-  return {line,route,dot,via,text,finish};
+  return {line,route,dot,via,text,turn,drive,solder,finish};
 }
 
 // z06, z08–10 and z14. Details here illustrate the build, not a pinout.
@@ -427,6 +497,24 @@ window.enrichM1=function enrichM1(T,model,nov=false){
   art.text('HX711',49.87,-10.23,17.07,.43);
   art.text('E+ E- A- A+',49.46,13.91,17.07,.26);
   art.finish();
+  const bottom=m1Artwork(T,g,(x,y,z)=>top(x,13.025-y,-z),'Mặt dưới mạch đọc và chân hàn');
+  for(let i=-4;i<=4;i++)for(let j=-11;j<=11;j++){
+    const x=53+i*2.54,z=2+j*2.54;
+    if(Math.abs(i)>2&&Math.abs(j)>9)continue;
+    if(Math.abs(i)<=3&&Math.abs(Math.abs(j)-8)<=1)continue;
+    if(Math.abs(j)<=5&&Math.min(Math.abs(x-47.6),Math.abs(x-62.4))<1.72)continue;
+    bottom.via(x,-z,.046,.83,(i-j)%4?0xb9c6be:0xcfa966);
+  }
+  for(const a of both){
+    for(let i=-5;i<=5;i++)bottom.solder(55+a*7.4,-2+i*2.54,.88);
+    for(const b of both){
+      for(let i=-2;i<=2;i++)bottom.solder(53+i*2.54,-2+a*21+b*1.27,.90);
+      const x=53+9*a,z=-2+26*b;
+      bottom.turn(x,z,0,[[2,-.02,0x778384],[1.9,.12,0xc8cea9],[1.5,.12,0x787f81]],16);
+      bottom.drive(x,z,0,1.55);
+    }
+  }
+  bottom.finish();
   // Small black sounder and a few visible jumper loops on the carrier.
   pin(42.21,17.69,-7.21,3.67,5.42,polymer,'Còi báo',3.67,26);
   pin(42.21,20.38,-7.21,3.58,.36,rim,'Mặt còi',3.45,26);

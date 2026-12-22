@@ -1,4 +1,4 @@
-TN03   /   M1     •     LỜI THUYẾT MINH     •     01:47
+TN03   /   M1     •     LỜI THUYẾT MINH     •     01:59
 
 [00:00:00.400 – 00:00:04.220]  Khi tập ép bụng trên nộm, làm sao biết lực dồn về bên nào?
 
@@ -50,14 +50,20 @@ TN03   /   M1     •     LỜI THUYẾT MINH     •     01:47
 
 [00:01:24.650 – 00:01:26.700]  Gắn cảm biến, rồi nối dây.
 
-[00:01:27.230 – 00:01:30.356]  Trong 17 nhịp, hãy so sánh hai nhịp này.
+[00:01:27.230 – 00:01:29.583]  Dây đai giữ cụm ép sát vào bụng nộm.
 
-[00:01:30.890 – 00:01:33.579]  Tổng lực chỉ chênh 4,94 N.
+[00:01:30.730 – 00:01:32.388]  Màn hình đặt ngay bên cạnh.
 
-[00:01:34.000 – 00:01:35.680]  Nhịp thứ ba (R03) lệch sang phải.
+[00:01:33.230 – 00:01:38.495]  Trong lần thử tháng 11, màn hình hiện dải xanh ở ảnh trái, dải đỏ ở ảnh phải.
 
-[00:01:36.550 – 00:01:38.522]  Nhịp thứ mười (R10) lại lệch sang trái.
+[00:01:39.230 – 00:01:42.356]  Trong 17 nhịp, hãy so sánh hai nhịp này.
 
-[00:01:39.340 – 00:01:42.230]  Vì vậy, chỉ nhìn tổng lực thì chưa đủ.
+[00:01:42.890 – 00:01:45.579]  Tổng lực chỉ chênh 4,94 N.
 
-[00:01:42.920 – 00:01:46.619]  Nhờ đo riêng hai bên, chúng em biết lực dồn về phía nào.
+[00:01:46.000 – 00:01:47.680]  Nhịp thứ ba (R03) lệch sang phải.
+
+[00:01:48.550 – 00:01:50.522]  Nhịp thứ mười (R10) lại lệch sang trái.
+
+[00:01:51.340 – 00:01:54.230]  Vì vậy, chỉ nhìn tổng lực thì chưa đủ.
+
+[00:01:54.920 – 00:01:58.619]  Nhờ đo riêng hai bên, chúng em biết lực dồn về phía nào.

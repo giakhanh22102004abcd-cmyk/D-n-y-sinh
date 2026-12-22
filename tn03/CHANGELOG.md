@@ -2,7 +2,15 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 22/12/2026 · M1 trên nộm, chi tiết ốc và đường dây
+
+- Thêm [ảnh gá cụm ép trên nộm](docs/bao-cao.pdf#page=4) và [hai ảnh thao tác ngày 26/11](docs/bc-tn03.pdf#page=11) dưới mô hình. Có thể mở ảnh gốc và đi thẳng đến mốc 01:27 trong phim.
+- [Phim 01:59](media/m1-3d.mp4?v=wires5) có 16 mốc và 34 đoạn phụ đề. Từ 01:27 là ảnh gá máy, từ 01:33 là hai ảnh thử trên nộm. Phần so sánh hai nhịp R03 và R10 tháng 12 bắt đầu ở 01:39.
+- Bổ sung ren, đầu vít, mối hàn và dây nối giữa các cụm. Dây uốn theo hai đầu nối khi tách và ráp. Hình học ren, chiều dài, màu và đường đi của dây chỉ dùng để minh họa.
+
 ## 22/12/2026 · Xoay, ráp máy và lời đọc theo hình
+
+[Phiên bản 1db7814](https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/commit/1db7814119d457799c11f690a27fdee54170cc61)
 
 - Giữ tâm quay và độ phóng đại ổn định theo góc ngang. Tách hai bề mặt hiển thị bị trùng giữa đế mica và đệm.
 - Cho bu lông đi từ dưới lên, hạ tấm ép trước khi lắp vòng đệm trên và đai ốc. Mỗi bước có tên và ảnh tương ứng trong danh sách trên màn hình lớn. Các chi tiết được tô màu quy ước để dễ theo dõi.

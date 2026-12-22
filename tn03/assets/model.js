@@ -63,6 +63,7 @@ window.makeM1 = function makeM1(T,nov=false) {
     shape.setAttribute('position',new Attr(new Float32Array(verts),3));
     shape.setIndex(idx);shape.computeVertexNormals();return shape;
   }
+  const threadMetal=pbr(0xdbe1ea,.71,.36,{vertexColors:true});
   function turned(g,m,x,y,z,label,profile,n=18){
     const shape=geo('turn'+[n,...profile].join(),()=>{
       const v=[],idx=[];
@@ -79,7 +80,16 @@ window.makeM1 = function makeM1(T,nov=false) {
           idx.push(i,i+2,i+1,i+2,i+3,i+1);
         }
       });
-      return surface(v,idx);
+      const face=surface(v,idx);
+      if(m===threadMetal){
+        const a=face.attributes.position,c=new Float32Array(a.count*3);
+        for(let i=0;i<a.count;i++){
+          const k=Math.floor(i/(4*n)),shade=profile[k][3]??1;
+          c.fill(shade,3*i,3*i+3);
+        }
+        face.setAttribute('color',new a.constructor(c,3));
+      }
+      return face;
     });
     return add(g,shape,m,x,y,z,label);
   }
@@ -87,54 +97,72 @@ window.makeM1 = function makeM1(T,nov=false) {
     const head=turned(g,machined,x,y,z,'Vít lục giác chìm',[
       [r+.48,0],[r+.58,.11],[r+.58,.39],[r,.47],[r,1.42],[r-.24,1.65],
       [.47*r,1.65,1],[.4*r,1.48,1],[.4*r,.69,1],[0,.69],[0,0]
-    ],12);
+    ],24);
     head.rotation.set(up<0?pi:0,.2*Math.sin(x+z),0);
     cyl(g,rubber,x,y+up*.72,z,r*.465,.06,6,'Đáy hốc lục giác').rotation.y=half-head.rotation.y;
   }
-  // A cut helical surface at the exposed end, relieved at the last turn.
-  // The buried part of the shank is smooth to keep the mesh economical.
+  // Real helical flanks with a flat crest and a root shadow. Only one
+  // indexed geometry per fastener size, including the small through screws.
+  function thread(len,r,lead,n){
+    return geo(['thread',len,r,lead,n].join(),()=>{
+      const v=[],norm=[],color=[],idx=[],tau=2*pi,depth=.57*lead;
+      const profile=[[0,0,0,.32],[.09,0,1.08,.46],[.41,1,1.08,.89],
+                     [.5,1,0,1],[.59,1,-1.08,.89],[.91,0,-1.08,.46]];
+      for(let turn=-1;turn<=Math.ceil(len/lead);turn++){
+        for(const [phase,crest,slope,tone] of profile){
+          for(let i=0;i<=n;i++){
+            const h=Math.max(0,Math.min(len,(turn+phase+i/n)*lead));
+            const relief=Math.max(0,Math.min(1,(h/lead-.3)/.7));
+            const cut=r-depth*(1-crest)*relief,rad=Math.min(cut,r-depth-.03+len-h);
+            const grad=rad<cut?-1:slope*relief,twist=rad<cut?0:grad*lead/(tau*rad);
+            const inv=1/Math.hypot(1,grad,twist),s=Math.sin(i*tau/n),c=Math.cos(i*tau/n);
+            const k=v.length/3,tint=rad<cut?.91:1-(1-tone)*relief;
+            v.push(rad*s,h,rad*c);
+            norm.push((s+twist*c)*inv,-grad*inv,(c-twist*s)*inv);
+            color.push(tint,tint,tint);
+            if(k>n&&i)idx.push(k-n-2,k-n-1,k-1,k-n-1,k,k-1);
+          }
+        }
+      }
+      const tip=v.length/3;
+      v.push(0,len,0);norm.push(0,1,0);color.push(.72,.72,.72);
+      for(let i=0;i<n;i++)idx.push(tip,tip-n-1+i,tip-n+i);
+      const s=surface(v,idx),Attr=s.attributes.position.constructor;
+      s.setAttribute('normal',new Attr(new Float32Array(norm),3));
+      s.setAttribute('color',new Attr(new Float32Array(color),3));
+      return s;
+    });
+  }
   function stop(x,z){
     const len=nov?35:42,r=nov?2.5:2.14,h=nov?14.5:21,top=nov?underside+5:33;
-    const lead=nov?.8:.72,n=16,start=top+washer+2.85;
-    const bolt=geo('stud',()=>{
-      const v=[],idx=[];
-      let row=0;
-      function section(height,radius,helical){
-        for(let i=0;i<=n;i++){
-          const t=i*2*pi/n,k=v.length/3;
-          const y=helical?Math.min(len,Math.max(start,height+lead*i/n)):height;
-          const d=helical?Math.min(radius,r-.35+len-y,r-.35+y-start):radius;
-          v.push(Math.sin(t)*d,y,Math.cos(t)*d);
-          if(row&&i)idx.push(k-n-2,k-n-1,k-1,k-n-1,k,k-1);
-        }
-        row++;
-      }
-      section(0,0);section(0,r);section(start-.35,r);section(start,r-.35);
-      for(let j=-1;j<=(len-start)/lead+1;j++){
-        for(const [phase,depth] of [[0,.37],[.4,0],[.55,0],[.94,.37]])
-          section(start+(j+phase)*lead,r-depth,true);
-      }
-      section(len,0);return surface(v,idx);
-    });
+    const lead=nov?.8:.72,bolt=thread(len,r,lead,18);
     const startBolt=fast.children.length;
-    add(fast,bolt,steel,x,0,z,nov?'Bu lông Inox 304 M5 × 35':'Bu lông chặn hành trình');
-    turned(fast,machined,x,0,z,'Đầu bu lông',[[3.8,-3.45],[4,-3.12,1],[4,-.38,1],[3.83,0],[0,0],[0,-3.45]]).rotation.y=x/71;
+    add(fast,bolt,threadMetal,x,0,z,nov?'Bu lông Inox 304 M5 × 35':'Bu lông chặn hành trình');
+    turned(fast,threadMetal,x,0,z,'Đầu bu lông',[
+      [3.72,-3.45],[4,-2.94,1],[4,-.61,1],[3.8,-.25],[3.74,-.035],
+      [r,-.035],[r,0],[0,0],[0,-1.49,0,.075],[1.83,-1.49,1,.23],
+      [1.83,-3.17,1,.84],[2.1,-3.45,1]
+    ],36).rotation.y=x/71;
     for(const m of fast.children.slice(startBolt))m.userData.rig='stud';
     turned(fast,housing,x,5,z,nov?'Ống chặn PETG 14,5 mm':'Ống chặn',[
       [5.18,0],[5.54,.35],[5.54,1.4],[5.14,1.67],[5.14,h-1.9],[5.52,h-1.57],[5.52,h-.32],
-      [5.16,h],[r+.34,h],[r+.19,h-.19],[r+.19,.19],[r+.34,0]
+      [5.16,h],[r+.34,h],[r+.19,h-.19],[r+.19,.19],[r+.34,.035]
     ]);
     // Low ridges at the shoulders of the printed spacer.
     for(const y of [5.56,5+h-1.13])turned(fast,edge,x,y,z,'Gờ ống chặn',[
       [5.46,0],[5.59,.12],[5.59,.3],[5.46,.42]
     ],16);
     for(const y of [5+h,top])turned(fast,machined,x,y,z,'Vòng đệm thép',[
-      [5.01,0],[5.23,.17],[5.23,.66],[5.03,washer],[r+.32,washer],[r+.18,.61],[r+.18,0]
-    ]);
+      [5.06,0],[5.23,.18],[5.23,.66],[5.08,washer],[r+.34,washer],
+      [r+.18,.64],[r+.18,.18],[r+.34,.03]
+    ],36);
     fast.children.at(-1).userData.rig='washer';
-    turned(fast,silver,x,top+washer,z,'Đai ốc lục giác',[
-      [3.83,0],[4,.46,1],[4,3.54,1],[3.83,4],[r+.36,4],[r+.04,3.62],[r+.04,.36],[r+.36,0]
-    ],24).rotation.y=.45*Math.sin(x+z*.82);
+    const boreRows=[];
+    for(let k=0;k<4;k++)boreRows.push([r+.04,3.54-.8*k,0,.45],[r+.31,3.19-.8*k,0,.77]);
+    turned(fast,threadMetal,x,top+washer,z,'Đai ốc lục giác',[
+      [3.75,0],[3.82,.13],[4,.63,1],[4,3.37,1],[3.8,3.91],[3.7,4],
+      [r+.44,4],...boreRows,[r+.04,.42],[r+.44,0]
+    ],36).rotation.y=.45*Math.sin(x+z*.82);
     fast.children.at(-1).userData.rig='nut';
   }
   function rounded(p,w,d,r,x=0,z=0) {
@@ -289,7 +317,7 @@ window.makeM1 = function makeM1(T,nov=false) {
         const topY=nov?underside+5:33,bottomY=0;
         const y=b>0?topY:bottomY,inner=b>0?(nov?6.75:9.5):(nov?19.75:22.5);
         const startScrew=cells.children.length;
-        cyl(cells,steel,x,(y+inner)/2,b*z,1.56,Math.abs(y-inner),12,'Vít giữ dầm');
+        add(cells,thread(Math.abs(y-inner),1.56,.5,12),threadMetal,x,y,b*z,'Vít giữ dầm').rotation.x=b>0?pi:0;
         socket(cells,x,y,b*z,2.34,b);
         for(const m of cells.children.slice(startScrew))m.userData.rig=b>0?'upperScrew':'lowerScrew';
       }

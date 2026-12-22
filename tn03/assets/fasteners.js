@@ -12,7 +12,8 @@ window.makeBolt = function makeBolt(T) {
   const metal=(color,m,r,opts={})=>new T.MeshStandardMaterial({color,metalness:m,roughness:r,...opts});
   const steel=metal(0xc1ccd5,.8,.285),polished=metal(0xdce4ed,.78,.215);
   const turned=metal(0xa4b3c3,.73,.37);
-  const petg=metal(0x17202c,.12,.44);
+  const petg=metal(0x133b76,.12,.44);
+  const machined=metal(0xdbe1ea,.71,.36,{vertexColors:true});
   const glass=metal(0xa9d5f0,.07,.2,{transparent:true,opacity:.26,depthWrite:false,side:T.DoubleSide});
   const frost=metal(0x93c3e6,.18,.29,{transparent:true,opacity:.52,depthWrite:false,side:T.DoubleSide});
   function part(name,kind,geometry,material,y,dy){
@@ -52,7 +53,13 @@ window.makeBolt = function makeBolt(T) {
         idx.push(start,start+2,start+1,start+2,start+3,start+1);
       }
     }
-    return surface(verts,idx);
+    const s=surface(verts,idx);
+    if(rows.some(row=>row.length>3)){
+      const a=s.attributes.position,c=new Float32Array(a.count*3);
+      for(let i=0;i<a.count;i++)c.fill(rows[Math.floor(i/(4*n))][3]??1,3*i,3*i+3);
+      s.setAttribute('color',new a.constructor(c,3));
+    }
+    return s;
   }
   // Right-handed helical surface, with short flats at the crest and root.
   // Start and end reliefs are clipped to the 35 mm under-head length.
@@ -67,7 +74,7 @@ window.makeBolt = function makeBolt(T) {
         for(let i=0;i<=n;i++){
           const a=i/n*tau,h=Math.max(0,Math.min(shank,(turn+phase+i/n)*pitch));
           const relief=Math.max(0,Math.min(1,(h-.55)/.9));
-          const r=Math.min(2.48+(R-2.48)*relief,2.04+shank-h);
+          const r=Math.min(2.48+(R-2.48)*relief,2+shank-h);
           const bend=r<R-.001&&h>shank-.55?-1:slope*relief;
           const q=bend*pitch/(tau*r),len=Math.hypot(1,q,bend);
           const c=Math.cos(a),s=Math.sin(a),u=p.length/3;
@@ -80,10 +87,12 @@ window.makeBolt = function makeBolt(T) {
   }
   const boltDy=-55;
   part('Bu lông M5 × 35 · ren xoắn','bolt',screwThread(),steel,shaftBase,boltDy);
-  part('Mặt đầu bu lông','bolt',new T.CylinderGeometry(2.045,2.054,.026,56),turned,shaftBase+shank-.013,boltDy);
+  part('Mặt đầu bu lông','bolt',new T.CylinderGeometry(2,2,.026,56),turned,shaftBase+shank-.013,boltDy);
   part('Đầu lục giác','bolt',lathe([
-    [3.78,-3.5],[4,-3.1,1],[4,-.49,1],[3.84,-.21],[3.8,0],[0,0],[0,-3.5]
-  ],72,.19),steel,shaftBase,boltDy);
+    [3.72,-3.5],[4,-2.94,1],[4,-.61,1],[3.8,-.25],[3.74,-.035],
+    [2.48,-.035],[2.48,0],[0,0],[0,-1.49,0,.07],[1.83,-1.49,1,.2],
+    [1.83,-3.17,1,.84],[2.1,-3.5,1]
+  ],72,.19),machined,shaftBase,boltDy);
   // Both cut surfaces have a genuine clearance hole around the bolt.
   function acrylic(name,kind,y,dy,order){
     const w=8.65,d=7.45,r=1.36,p=new T.Shape();
@@ -99,19 +108,21 @@ window.makeBolt = function makeBolt(T) {
   // A fine corrugated sleeve surface suggests fused-filament deposition.
   const barrel=[[5.07,0],[5.28,.22],[5.28,.45]];
   for(let i=0;i<69;i++)barrel.push([5.271,.5+i*.2],[5.308,.59+i*.2]);
-  barrel.push([5.28,14.27],[5.05,sleeve],[2.91,sleeve],[2.7,sleeve-.2],[2.7,.23],[2.93,0]);
+  barrel.push([5.28,14.27],[5.05,sleeve],[2.91,sleeve],[2.7,sleeve-.2],[2.7,.23],[2.93,.03]);
   part('Ống chặn PETG · 14,5 mm','sleeve',lathe(barrel,72),petg,foot,0);
   function washerMesh(name,kind,y,dy){
     part(name,kind,lathe([
-      [5.08,0],[5.21,.1],[5.21,.68],[5.09,washer],[2.81,washer],[2.66,.65],[2.66,.15],[2.81,0]
+      [5.08,0],[5.21,.15],[5.21,.68],[5.09,washer],[2.81,washer],[2.66,.65],[2.66,.17],[2.81,.03]
     ],96),polished,y,dy);
   }
   washerMesh('Long đền chặn','stopWasher',stop,4.55);
   acrylic('Lát cắt tấm ép · 5 mm','plate',moving,9.45,3);
   washerMesh('Long đền dưới đai ốc','nutWasher',top,14);
   part('Đai ốc lục giác','nut',lathe([
-    [3.83,0],[4,.49,1],[4,3.51,1],[3.83,4],[2.89,4],[2.54,3.68],[2.54,.32],[2.89,0]
-  ],84,-.19),steel,top+washer,20);
+    [3.75,0],[3.82,.13],[4,.63,1],[4,3.37,1],[3.8,3.91],[3.7,4],[2.94,4],
+    [2.54,3.54,0,.45],[2.81,3.19,0,.78],[2.54,2.74,0,.45],[2.81,2.39,0,.78],
+    [2.54,1.94,0,.45],[2.81,1.59,0,.78],[2.54,1.14,0,.45],[2.81,.79,0,.78],[2.54,.42],[2.94,0]
+  ],84,-.19),machined,top+washer,20);
   g.userData={gap,sleeve,sheet,shank,travel:0};
   return g;
 };

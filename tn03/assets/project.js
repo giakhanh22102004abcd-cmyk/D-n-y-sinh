@@ -1,28 +1,38 @@
 // The two films share a player but keep distinct descriptions and sources.
 const mediaM1=[
- {id:'m1-3d',title:'M1 từ nguyên mẫu đến kết quả',format:'Phim thuyết minh',time:'01:47',desc:'Cảnh quay nguyên mẫu, mô hình 3D và số liệu đo trên nộm. Cảnh chốt M5 theo tài liệu tháng 11. Các cụm còn lại minh họa bản tháng 12. Màu quy ước giúp phân biệt các cụm. Trình tự ráp dựa trên ảnh và tài liệu của nhóm, chỉ dùng để minh họa.',steps:[[0,'Máy thật'],[12,'Mô hình M1'],[19,'Tách lớp'],[27,'Đế và đai'],[32,'Ngàm'],[37,'Chốt M5 · tháng 11'],[49,'Hai gối đo'],[55,'Tấm ép'],[60,'Vùng chạm'],[65,'Mạch đọc'],[70,'Hộp điều khiển'],[76,'Ráp lại'],[87,'R03 và R10'],[99,'Kết luận']]},
+ {id:'m1-3d',title:'M1 từ nguyên mẫu đến kết quả',format:'Phim thuyết minh',time:'01:59',desc:'Từ 01:27 đến 01:39 là ảnh gá máy trong Phụ lục IIIa (Hình 2) và hai ảnh thao tác trong BC-TN03 (Hình 8a, 8b). Cảnh chốt M5 theo tài liệu tháng 11. Các cụm còn lại minh họa bản tháng 12. Màu quy ước giúp phân biệt các cụm. Trình tự ráp dựa trên ảnh và tài liệu của nhóm, chỉ dùng để minh họa.',steps:[[0,'Máy thật'],[12,'Mô hình M1'],[19,'Tách lớp'],[27,'Đế và đai'],[32,'Ngàm'],[37,'Chốt M5 · tháng 11'],[49,'Hai gối đo'],[55,'Tấm ép'],[60,'Vùng chạm'],[65,'Mạch đọc'],[70,'Hộp điều khiển'],[76,'Ráp lại'],[87,'Gá lên nộm'],[93,'Thử trên nộm'],[99,'R03 và R10'],[111,'Kết luận']]},
  {id:'nguyen-mau',title:'Nhìn gần nguyên mẫu M1',format:'Quay thực tế',time:'00:17',desc:'Video ngày 02/12/2026 ghi lại hộp điều khiển, cáp dẹt và cụm ép trước khi gá lên nộm. Bản web giữ nguyên khung hình và thời lượng, đã bỏ âm thanh hiện trường.',steps:[[0,'Màn hình'],[3,'Bo điều khiển'],[7,'Cáp và đai'],[11,'Tấm ép'],[15,'Toàn cảnh']]}
 ];
-function watchM1(id){
+function watchM1(id,start=0){
  const f=mediaM1[id],src='media/'+f.id;
- modal(f.title,'<video id="filmPlayer" aria-label="'+f.title+'" src="'+src+'.mp4?v=m1color4" poster="'+src+'.jpg?v=m1color4" preload="metadata" playsinline controls '+(id?'muted':'')+'>'+(id?'':'<track label="Tiếng Việt" kind="subtitles" src="media/m1-3d.vtt?v=m1color4" srclang="vi">')+'</video>'+
+ modal(f.title,'<video id="filmPlayer" aria-label="'+f.title+'" src="'+src+'.mp4?v=wires5" poster="'+src+'.jpg?v=wires5" preload="metadata" playsinline controls '+(id?'muted':'')+'>'+(id?'':'<track label="Tiếng Việt" kind="subtitles" src="media/m1-3d.vtt?v=wires5" srclang="vi">')+'</video>'+
  '<div class="chapters">'+f.steps.map(([s,t])=>'<button data-seek="'+s+'"><small>'+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'</small>'+t+'</button>').join('')+'</div>'+
- '<p class="filmCaption">'+f.desc+'</p><div class="row filmFoot"><small>'+(id?'Tư liệu TN03 · 02/12/2026':'<a href="media/loi-thuyet-minh.txt?v=m1color4" download>Toàn văn lời đọc</a> · Giọng đọc tổng hợp bằng Piper · <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD" rel="noopener" target="_blank">VAIS 1000</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>')+'</small><a href="'+src+'.mp4?v=m1color4" download class="link">'+icon('Download')+' Tải MP4</a></div>','wide cinema');
+ '<p class="filmCaption">'+f.desc+'</p><div class="row filmFoot"><small>'+(id?'Tư liệu TN03 · 02/12/2026':'<a href="media/loi-thuyet-minh.txt?v=wires5" download>Toàn văn lời đọc</a> · Giọng đọc tổng hợp bằng Piper · <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD" rel="noopener" target="_blank">VAIS 1000</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>')+'</small><a href="'+src+'.mp4?v=wires5" download class="link">'+icon('Download')+' Tải MP4</a></div>','wide cinema');
  const v=$('#filmPlayer'),chips=$$('.chapters button');
  v.ontimeupdate=()=>chips.forEach((b,i)=>{const active=v.currentTime>=f.steps[i][0]&&v.currentTime<(f.steps[i+1]?.[0]??Infinity);b.classList.toggle('current',active);b.setAttribute('aria-current',String(active))});
- const jump=enableFilmSeeking(v);
+ const jump=enableFilmSeeking(v,start);
  for(const b of chips)b.onclick=()=>jump(+b.dataset.seek);
  dialog.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load()},{once:true});
 }
+function manikinPanel(){
+ const photo=(file,caption)=>'<button data-photo="'+ph(file)+'" class="nomPhoto"><img alt="'+caption+'" src="assets/photos/'+file+'.webp"><span>'+caption+icon('ZoomIn')+'</span></button>';
+ return '<section id="nomM1" class="panel nomPanel" aria-labelledby="nomTitle">'+
+ '<div class="nomHead"><div><div class="eyebrow">ẢNH THỰC NGHIỆM</div><h2 id="nomTitle">M1 trên nộm</h2></div><button class="btn blue" data-film="0" data-start="87">'+icon('Play')+'Xem từ 01:27</button></div>'+
+ '<div class="nomGrid"><div>'+photo('setup','Gá cụm ép bằng dây đai và nối hộp hiển thị')+
+ '<a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Phụ lục IIIa · Hình 2 ↗</a></div>'+
+ '<div><div class="nomPair">'+photo('hinh-8a','8a · Dải xanh')+photo('hinh-8b','8b · Dải đỏ')+'</div>'+
+ '<a href="docs/bc-tn03.pdf#page=11" target="_blank" rel="noopener">BC-TN03 · Hình 8a và 8b · 26/11/2026 ↗</a></div></div>'+
+ '<p>Chọn ảnh để phóng to. Hai ảnh thao tác cho thấy phản hồi trên màn hình trong lần thử tháng 11. Bảng 17 nhịp ép dùng dữ liệu đo tháng 12.</p></section>'
+}
 function projectClips(){
- return '<div class="clipGrid">'+mediaM1.map((f,i)=>'<button class="clip" data-film="'+i+'"><div class="clipPic"><img src="media/'+f.id+'.jpg?v=m1color4" alt=""><span>'+icon('Play')+'</span></div><div class="clipLabel"><small>'+f.format+' &nbsp; · &nbsp; '+f.time+'</small><h3>'+f.title+'</h3></div>'+icon('ArrowUpRight')+'</button>').join('')+'</div>'
+ return '<div class="clipGrid">'+mediaM1.map((f,i)=>'<button class="clip" data-film="'+i+'"><div class="clipPic"><img src="media/'+f.id+'.jpg?v=wires5" alt=""><span>'+icon('Play')+'</span></div><div class="clipLabel"><small>'+f.format+' &nbsp; · &nbsp; '+f.time+'</small><h3>'+f.title+'</h3></div>'+icon('ArrowUpRight')+'</button>').join('')+'</div>'
 }
 function fileLinks(){
  return '<div class="recordGrid">'+[['bc-tn03','Đề tài gốc','Tháng 11 · 13 trang'],['bao-cao','Báo cáo kết quả','IIIa · Tháng 12 · 15 trang'],['poster','Poster dự án','Tổng quan và số đo'],['poster-in','Poster in','Ba tấm'],['thuyet-trinh','Bài thuyết trình','14 trang trình chiếu']].map(([file,name,desc])=>'<a class="record" href="docs/'+file+'.pdf" target="_blank" rel="noopener">'+icon('FileText')+'<div><b>'+name+'</b><small>'+desc+' · PDF</small></div>'+icon('ArrowUpRight')+'</a>').join('')+'</div>';
 }
 function project(){
  const D=SAMPLE_TN03;
- return projectClips()+researchPath()+studyEntry()+
+ return projectClips()+manikinPanel()+researchPath()+studyEntry()+
  '<section class="question"><div><div class="eyebrow">CÂU HỎI NGHIÊN CỨU</div><h2>Khi tổng lực gần bằng nhau, lực có thể dồn về hai phía khác nhau không?</h2><p>Khi thực hành sơ cứu hóc dị vật, nút trên nộm bật ra chỉ cho biết kết quả cuối cùng. Nhóm đặt hai cảm biến dưới một tấm ép để thấy tải dồn về bên nào trong từng nhịp.</p><a class="link" href="#nhat-ky">Xem quá trình thử và sửa '+icon('ArrowRight')+'</a></div><button data-photo="0"><img src="assets/photos/setup.webp" alt="Hệ thống M1 lắp trên nộm"><span>'+icon('Expand')+' M1 trên nộm</span></button></section>'+
  designStory()+'<section class="method"><div class="eyebrow">THÁNG 12/2026 · CÁCH ĐO</div><h2>Từ hai gối đo đến vị trí hợp lực</h2><div class="buildSteps">'+[
  ['z03','Chọn cơ cấu','Cảm biến màng đơn dễ bão hòa. Thanh trượt bị kẹt khi lực xiên. Nhóm chuyển sang hai gối đo song song, mỗi gối cách tâm 13 mm.'],
@@ -35,7 +45,7 @@ function project(){
  [D.rows[2],D.rows[9]].map(r=>'<div><div class="row"><b>'+r.id+' &nbsp; '+fmt(r.total)+' N</b><strong>'+signed(r.e)+' mm</strong></div><div class="ratio"><i style="width:'+100*(1-r.share)+'%"></i></div><div class="row"><span>Trái '+fmt(r.f1)+' N</span><span>Phải '+fmt(r.f2)+' N</span></div></div>').join('')+'</div></section>'+
  '<section class="projectLimits"><h3>Điều nhóm đã kiểm tra và việc còn phải làm</h3><p>Trong hai pha liên tiếp, mỗi pha 5 giây, kênh phải có 48 lần sụt dưới −0,9 N khi bật Wi-Fi và 0 lần khi tắt lại. Nhóm cần lặp phép đối chứng, hiệu chuẩn riêng hai kênh bằng tải chuẩn và ổn định đầu nối cảm biến quán tính.</p><p>Nhóm đã thử thời gian xử lý một cây quyết định trên bo. Chưa có bộ nhãn độc lập để xác nhận độ chính xác phân loại AI hoặc hiệu quả học tập. Thử nghiệm chỉ áp dụng cho nộm.</p><div class="actions"><a class="link" href="#tai-lieu">Đọc tài liệu và nguồn '+icon('ArrowRight')+'</a><button class="link" data-do="gallery">'+icon('Images')+'Xem '+photos.length+' ảnh thực tế</button></div></section>'+nextSteps()+fileLinks();
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-film]');if(b)watchM1(+b.dataset.film)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-film]');if(b)watchM1(+b.dataset.film,Number(b.dataset.start)||0)});
 const novemberParts=[
  ['Đế mica và dây đai','145 × 145 × 5 mm','Bản gia công dùng đế mica 5 mm. Hai cụm nối qua cáp để phần gắn bụng nhẹ hơn. Đai giữ thiết bị trên nộm.','z13','§3.1.1, Bảng 2'],
  ['Ngàm lá và bu lông','PETG 1,4 mm · M5 × 35 mm','Hai lá uốn định hướng lực. Bốn bu lông và ống chặn PETG dài 14,5 mm giới hạn hành trình. Khe theo báo cáo từ 1 đến 1,5 mm.','z03','§3.1.1, Hình 4'],

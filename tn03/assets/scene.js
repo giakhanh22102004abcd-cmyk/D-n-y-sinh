@@ -17,7 +17,7 @@ window.initViewer=function(){
  function fallback(){
    stage.classList.add('flatMode');key('loads').hidden=key('ghost').hidden=true;
    
-   canvas.hidden=true;flat.hidden=false;flat.src='assets/'+(mode?'open':isWhole?'whole':'closed')+(isNov?'-nov':'-dec')+'.webp?v=assembly4';
+   canvas.hidden=true;flat.hidden=false;flat.src='assets/'+(mode?'open':isWhole?'whole':'closed')+(isNov?'-nov':'-dec')+'.webp?v=wires5';
    find('.sceneBar').hidden=true;
    for(const v of ['plus','minus','reset'])key(v).hidden=true;
    setStatus();
@@ -50,7 +50,7 @@ window.initViewer=function(){
     return {b,i,pos:new T.Vector3(x,y,z)}
  });
  // Fit from actual geometry, including the offsets of the lifted TFT and PCB.
- let pieces=[];
+ let pieces=[],routeWires;
  function measureParts(){
    pieces=window.rigM1(model,isNov).map(({m,i,rig})=>{
    const g=groups[i];
@@ -60,6 +60,7 @@ window.initViewer=function(){
     corners.push(new T.Vector3(x,y,z).applyMatrix4(m.matrix));
    return {g,i,m,rig,baseX:m.position.x,baseY:m.position.y,baseZ:m.position.z,angle:m.rotation.y,corners};
    });
+   routeWires=window.linkM1Wires(T,pieces);
  }
  measureParts();
  let bolt=null,boltMode=false,boltParts=[],boltLabels=[],boltStep=0,boltTarget=0;
@@ -104,7 +105,7 @@ window.initViewer=function(){
    if(!models[+nov]){
      const rig=window.makeM1(T,true);rig.add(window.makeController(T,true));window.enrichM1?.(T,rig,true);models[1]=rig
    }
-   clearLayers();pieces.forEach(p=>{p.m.position.set(p.baseX,p.baseY,p.baseZ);p.m.rotation.y=p.angle;p.m.visible=true});isNov=nov;scene.remove(model);model=models[+nov];groups=model.children;scene.add(model);
+   clearLayers();routeWires(window.m1Pose(1));lastLayout="";pieces.forEach(p=>{p.m.position.set(p.baseX,p.baseY,p.baseZ);p.m.rotation.y=p.angle;p.m.visible=true});isNov=nov;scene.remove(model);model=models[+nov];groups=model.children;scene.add(model);
    pins[2].pos.y=nov?13.25:19;pins[3].pos.y=nov?26.55:33;
    pins[1].pos.set(nov?-47:-49,nov?26:34,nov?42:49);
    pins[4].pos.y=nov?32:41;
@@ -223,7 +224,7 @@ window.initViewer=function(){
    [.38,'Đặt hai dầm','Nhấc hai dầm'],[.50,'Gắn mạch đọc','Rút mạch đọc'],
    [.65,'Hạ tấm ép','Nâng tấm ép'],[.712,'Lắp vòng đệm','Nhấc vòng đệm'],
    [.78,'Vặn đai ốc','Tháo đai ốc'],[.89,'Gắn màng FSR','Nhấc màng FSR'],
-   [.928,'Đặt bo vào hộp','Nhấc bo khỏi hộp'],[.96,'Gắn màn hình','Tách màn hình'],[1,'Nối cáp dẹt','Rút cáp dẹt']
+   [.928,'Đặt bo vào hộp','Nhấc bo khỏi hộp'],[.96,'Gắn màn hình','Tách màn hình'],[1,'Đưa hộp vào','Tách hộp ra']
  ];
  const phaseText=find('#phaseText');
 
@@ -244,9 +245,8 @@ window.initViewer=function(){
      const [x,y,z]=pose[rig];
      m.position.set(baseX+x,baseY+y,baseZ+z);
      if(rig==='nut')m.rotation.y=p.angle+Math.PI*4*ease((.78-t)/.032);
-     // Show flexible looms at their sockets instead of moving them through solid plates.
-     m.visible=rig==='leads'?t>=.89:rig==='loom'?t>=.96:rig==='ribbon'?t>=.999:true;
    }
+   routeWires(pose);
    if(boltMode){
      // In the M5 cutaway the sleeve is stationary. Seat the lower sheet and
      // bolt before the stop washer, upper sheet, washer and nut.
@@ -308,11 +308,11 @@ window.initViewer=function(){
    const scale=zoom*Math.min(Math.max(1,w-guard)/(2*radius),h*.955/(hi-lo)),mid=v.x+guard*.28/scale,top=v.y+(lo+hi)/2;
    const screenBoxes=groups.map(()=>[Infinity,-Infinity,Infinity,-Infinity]);
    if(!boltMode&&labels&&!spinning&&!moving&&!drag?.moved&&!loadMode&&isolated<0&&zoom<=1.5){
-     for(const {i,g,m,rig,baseX,baseY,baseZ,corners} of pieces){
+     for(const {i,g,m,rig,flex,baseX,baseY,baseZ,corners} of pieces){
        if(!g.visible||!m.visible)continue;
        // Label the body of each group. Detached fasteners have their own
        // occupied rectangles so text cannot cover them or span the stack.
-       const loose=move>0&&['stud','washer','nut','lowerScrew','upperScrew','imu'].includes(rig);
+       const loose=flex||move>0&&['stud','washer','nut','lowerScrew','upperScrew','imu'].includes(rig);
        const bounds=loose?[Infinity,-Infinity,Infinity,-Infinity]:screenBoxes[i];
        if(loose)screenBoxes.push(bounds);
        for(const p of corners){
