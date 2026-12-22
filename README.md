@@ -1,66 +1,148 @@
-# TN03 · Đo lực ép bụng trên mô hình nộm
+# TN03 · Đo lực ép bụng trên nộm với M1
 
-**Khi hai nhịp ép có tổng lực gần bằng nhau, lực có thể dồn về hai phía khác nhau không?**
+[**Mở dự án**](https://giakhanh22102004abcd-cmyk.github.io/tn03/) · [**Hỏi về M1**](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap) · [**Xoay mô hình 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/#cau-tao) · [**Trình chiếu**](https://giakhanh22102004abcd-cmyk.github.io/tn03/#thuyet-trinh) · [**Bản đọc Times New Roman**](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/huong-dan.html)
 
-Trong loạt đo ngày 21/12/2026, nhịp R03 dồn lực sang phải, còn R10 dồn lực sang trái. Tổng lực chỉ chênh **4,94 N** nhưng hai vị trí hợp lực quy đổi cách nhau **11,45 mm**. Đây là lý do nhóm chọn hai gối đo lực dưới một tấm ép thay cho phép đo tổng lực đơn kênh.
+**Hai lần ép mạnh gần bằng nhau, liệu lực có dồn về hai phía khác nhau?** Trong lần thử trên nộm ngày 21/12/2026, câu trả lời là có. Hai nhịp R03 và R10 chênh **4,94 N** về tổng lực. Vị trí hợp lực quy đổi cách nhau **11,45 mm** và nằm ở hai phía của tâm tấm ép.
 
-[Hành trình nghiên cứu](docs/hanh-trinh.md) · [Số đo và phép tính](docs/phuong-phap.md) · [Mô hình 3D](assets/M1.glb) · [Tài liệu tham khảo](docs/tai-lieu-tham-khao.md) · [Hướng dẫn kỹ thuật](docs/van-hanh.md)
+M1 là mô-đun gắn ngoài nộm để hỗ trợ luyện tập sơ cứu hóc dị vật. Hai gối đo cho biết từng bên chịu bao nhiêu lực. Nhóm cần hiệu chuẩn riêng từng kênh trước khi đánh giá độ chính xác. **Chỉ sử dụng nguyên mẫu trên nộm.**
 
-![Trang tổng quan của TN03 với mô hình tách được thành sáu nhóm chi tiết và dữ liệu 17 nhịp trên nộm](docs/tong-quan.jpg)
+![Hai gối đo trong mô hình 3D đối chiếu với ảnh thật và câu hỏi về nhịp R03](tn03/docs/doi-chieu.png)
 
-## Dùng trong buổi học
+*Màn hình tự học của M1. Người xem có thể xoay chi tiết, đổi ảnh, mở cảnh quay và kiểm tra cách đọc số liệu.*
 
-Tải kho bằng **Code → Download ZIP**, giải nén rồi mở [index.html](index.html) trong trình duyệt. Các ảnh, phông chữ, thư viện và dữ liệu mẫu đã nằm trong thư mục. Nếu máy trường chặn tệp cục bộ, xem [cách mở qua máy chủ nội bộ](docs/van-hanh.md).
+[Tải hướng dẫn bốn trang bằng Word](tn03/docs/huong-dan.docx) · [Xem tiến độ chuẩn bị](https://giakhanh22102004abcd-cmyk.github.io/tn03/#tien-do)
 
-1. Vào **Cấu tạo** và chọn **Tách lớp**. Chọn một gối đo, mở ảnh tương ứng rồi bấm **Xem riêng 3D**. Dùng hai mũi tên để chuyển qua các bộ phận.
-2. Vào **Thực nghiệm**, so sánh R03 với R10. Thử đoán bên chịu tải lớn hơn trước khi chuyển biểu đồ từ tổng lực sang hai gối đo.
-3. Xem dòng R09 trong bảng. Phân biệt giá trị lực tại đỉnh với cảnh báo khi nhả tay. Mở phần cách tính để kiểm tra dấu của độ lệch.
-4. Ghi lại nhận xét ở **Nhật ký**, kiểm tra **Tiến độ** và thực hành với [36 câu hỏi phản biện](luyen-tap.html). Câu hỏi dùng mốc dữ liệu gốc.
-5. Muốn phân tích một loạt khác, sửa bản sao của [TN03.xlsx](data/TN03.xlsx), lưu rồi chọn **Nhập Excel**. Có thể xuất CSV ngay trên trang. Tệp Excel đã chọn được xử lý trong trình duyệt.
+**Bản trình chiếu hiện tại** nằm trong [thư mục tn03](tn03/). Kho này giữ bản phát triển ban đầu ở thư mục gốc để đối chiếu. Hãy mở [trang công khai](https://giakhanh22102004abcd-cmyk.github.io/tn03/) hoặc chạy `tn03/index.html` qua máy chủ cục bộ theo mục 5.
 
-## Từ thiết kế đến hiện vật
+## Mục lục
 
-| Cụm ép trên nộm | Khung và hai gối đo | Hộp điều khiển |
+1. [Bắt đầu với M1](#1-bắt-đầu-với-m1)
+2. [Đọc và kiểm tra kết quả](#2-đọc-và-kiểm-tra-kết-quả)
+3. [Theo dõi quá trình phát triển](#3-theo-dõi-quá-trình-phát-triển)
+4. [Kết nối và trình chiếu](#4-kết-nối-và-trình-chiếu)
+5. [Chạy bản dự phòng](#5-chạy-bản-dự-phòng)
+6. [Nguồn và lịch sử cập nhật](#6-nguồn-và-lịch-sử-cập-nhật)
+
+## 1. Bắt đầu với M1
+
+### Nếu đây là lần đầu bạn xem dự án
+
+1. Xem [phim thuyết minh dài 1 phút 47 giây](https://giakhanh22102004abcd-cmyk.github.io/tn03/media/m1-3d.mp4?v=film107). Từ giây 19, xem các lớp tách ra. Từ giây 37, xem chốt M5 của bản tháng 11. Từ phút 1 giây 25, so sánh hai nhịp ép.
+2. Trên [trang dự án](https://giakhanh22102004abcd-cmyk.github.io/tn03/), chọn **Đối chiếu với máy thật → Gối đo**. Kéo để xoay, chọn ảnh rồi bấm **Phim thật**. Xem câu hỏi bên dưới trước khi đọc lời giải.
+3. Mở [Hỏi về M1](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap), nhập “M1 đo gì?”, “R03 so với R10” rồi hỏi “Số này từ đâu ra?”. Dùng **Đối chiếu** để mở đúng trang báo cáo.
+
+### Nếu bạn cần kiểm tra căn cứ
+
+Trợ lý tra cứu trong các câu trả lời biên soạn theo hồ sơ, tìm bằng từ khóa và tính trực tiếp từ 17 dòng đã lưu. Nó không gửi câu hỏi ra máy chủ. Kết quả tra cứu vẫn dùng bộ số gốc khi bạn nhập Excel khác. Hãy kiểm tra liên kết nguồn nếu câu hỏi có nhiều nghĩa.
+
+| Bạn muốn kiểm tra | Mở tại đây |
+| --- | --- |
+| Nguyên lý hai gối và cách tính độ lệch | [Hình 5 và mục 2.3.2](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/bao-cao.pdf#page=6) |
+| Số gốc tại từng đỉnh lực | [Bảng 6](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/bao-cao.pdf#page=11) · [CSV](tn03/data/bang-6.csv) · [Excel](tn03/data/TN03.xlsx) |
+| Từng bước tính và điểm cần lưu ý | [Hướng dẫn kiểm tra minh chứng](tn03/MINH-CHUNG.md) |
+| Hình ảnh, bài trình bày, báo cáo, poster | [Kho tài liệu](https://giakhanh22102004abcd-cmyk.github.io/tn03/#tai-lieu) |
+
+## 2. Đọc và kiểm tra kết quả
+
+### Từ tín hiệu tới một nhịp ép
+
+Hãy hình dung một tấm ván đặt lên hai chiếc cân. Khi bạn ấn lệch sang phải, cân bên phải nhận thêm tải. M1 dùng hai gối đo đặt đối xứng dưới tấm ép, cách tâm 13 mm về mỗi phía.
+
+Nhóm gá cụm đo lên nộm, bỏ tải rồi đưa số đọc về không. Trong từng nhịp, nhóm tìm lúc tổng lực đạt đỉnh và đọc hai kênh **cùng lúc**. Đơn vị lực là niutơn (N). Độ lệch ngang được tính theo milimét (mm).
+
+| Nhịp | Gối trái | Gối phải | Tổng lực | Phần tải bên phải | Độ lệch |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R03 | 19,48 N | 45,14 N | 64,62 N | 69,9% | +5,16 mm |
+| R10 | 51,62 N | 17,95 N | 69,56 N | 25,8% | −6,29 mm |
+
+Khi tấm gần cân bằng, **độ lệch = 13 mm × (lực phải − lực trái) / tổng lực**. Dấu cộng chỉ bên phải. Dấu trừ chỉ bên trái.
+
+- Với R03, lấy 13 × (45,14 − 19,48) / 64,62 được khoảng **+5,16 mm**.
+- Với R10, lấy 13 × (17,95 − 51,62) / 69,56 được khoảng **−6,29 mm**. Bảng gốc làm tròn từng cột nên cộng hai lực hiển thị có thể lệch 0,01 N so với cột tổng.
+
+[Hình 13a và Bảng 7](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/bao-cao.pdf#page=12) cho phép kiểm tra cả loạt. Trong 136 cặp có thể tạo từ 17 nhịp, 26 cặp chênh tối đa 5 N. Trong đó 8 cặp có độ lệch trái dấu. Các cặp dùng chung nhịp. Mốc 5 N là quy ước mô tả sau đo.
+
+### Giới hạn của phép thử
+
+Độ lệch tính trên tấm ép chưa xác định chính xác vị trí bàn tay. 17 nhịp là số lần ép, không cho biết số người được đánh giá. Nhóm chưa xác lập ngưỡng lực an toàn cho người hoặc mức tiến bộ của người học. Xem [mục 4.3 và 4.4](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/bao-cao.pdf#page=13).
+
+## 3. Theo dõi quá trình phát triển
+
+### Những thay đổi trên nguyên mẫu
+
+| Giai đoạn | Vấn đề và cách xử lý | Tư liệu |
 | --- | --- | --- |
-| ![Gá bằng dây đai](assets/photos/setup.webp) | ![Nhìn ngang qua khe giữa hai tấm](assets/photos/z03.webp) | ![Bo điều khiển và mặt sau màn hình](assets/photos/z18.webp) |
+| Tháng 3–5/2026 | Cảm biến màng bão hòa. Cơ cấu trượt dễ kẹt khi đẩy xiên. Nhóm chuyển sang hai gối. | [Nhật ký](https://giakhanh22102004abcd-cmyk.github.io/tn03/#nhat-ky) |
+| Tháng 11/2026 | Hộp điều khiển tách khỏi cụm bụng. Đế gia công 145 × 145 × 5 mm. Hai dầm dùng chung một kênh đọc. | [Báo cáo BC-TN03](tn03/docs/bc-tn03.pdf) |
+| Tháng 12/2026 | Đế 140 × 140 × 5 mm. Báo cáo ghi riêng hai lực và mô tả hai vùng chạm bụng, ba vùng chạm lưng. | [Phụ lục IIIa](tn03/docs/bao-cao.pdf) |
+| 21/12/2026 | Ở hai pha không tải liên tiếp, mỗi pha 5 giây, số lần kênh phải xuống dưới −0,9 N giảm từ 48 xuống 0 sau khi tắt Wi-Fi. Cần lặp phép thử để kiểm tra nguyên nhân. | [Hình 8](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/bao-cao.pdf#page=9) |
 
-Tấm đế và tấm ép bằng mica, cùng dày 5 mm, lần lượt rộng 140 × 140 mm và 120 × 120 mm. Hai gối đo tải đặt cách nhau 26 mm. Hai cảm biến màng ở bụng và ba cảm biến ở lưng ghi nhận vùng tiếp xúc. Cảm biến MPU-6050 theo dõi chuyển động, vi điều khiển ESP32-S3 chuyển bản ghi sang máy tính qua USB.
+### Cấu tạo và chi phí
 
-**Mô hình 3D thể hiện cụm ép.** Kích thước hai tấm và khoảng cách hai gối theo mục 2.2 của báo cáo. Dạng ngàm, linh kiện, đường dây và khoảng hở được dựng ước lệ từ ảnh. Hộp bên ngoài và vị trí trên nộm có ảnh đối chiếu. Nếu cần chế tạo, phải đo lại chi tiết và kiểm tra dung sai.
+Mở [Cấu tạo](https://giakhanh22102004abcd-cmyk.github.io/tn03/#cau-tao) và chọn phiên bản trước khi xem từng bộ phận. Sáu nhóm thuộc cụm ép, nhóm thứ bảy là hộp bên ngoài. Hình học ren, đường dây và vị trí một số linh kiện được dựng gần đúng theo ảnh. Cần đo lại trước khi gia công.
 
-## Kết quả trên nộm
+[Bảng 4 của BC-TN03](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/bc-tn03.pdf#page=8) dự toán 330.000 đồng cho cơ khí và cảm biến, 450.000 đồng cho điều khiển và hiển thị. Tổng **780.000 đồng** áp dụng cho cấu hình tháng 11, chưa gồm thân nộm. [Chín khoản dự toán](tn03/data/du-toan.csv) chưa có hóa đơn đối chiếu. Bản tháng 12 chưa có dự toán riêng.
 
-| Quan sát | Dữ liệu | Diễn giải |
-| --- | --- | --- |
-| Tổng lực tại đỉnh | 80,12 N trung bình trên 17 nhịp | Mô tả loạt ép ngày 21/12/2026 |
-| Vị trí hợp lực | 14 lệch trái, 3 lệch phải | Cần tách ảnh hưởng của cách gá, độ nhạy hai kênh và thao tác |
-| So sánh cặp | 8 trong 26 cặp lệch trái dấu khi chênh tổng lực không quá 5 N | Ngưỡng chọn sau đo. Các cặp có thể dùng chung nhịp |
-| Tiếp xúc bụng | 17/17 nhịp ghi nhận tiếp xúc tại đỉnh | R09 có cảnh báo khi nhả, kênh phải xuống −1,02 N |
-| Đối chứng không tải | 48 lần dưới −0,9 N khi bật Wi-Fi, 0 lần khi tắt lại, mỗi pha 5 giây | Nhóm chuyển sang USB. Cần thử lặp để giải thích nguyên nhân |
-| Cây quyết định mẫu | Trung vị 1 µs sau 1.000 lượt trên ESP32-S3 | Đo thời gian xử lý một cây. Cảnh báo hiện do quy tắc phần mềm tạo ra |
+## 4. Kết nối và trình chiếu
 
-**Giới hạn sử dụng.** Hai kênh lực đang chờ hiệu chuẩn. Chưa có kết quả về độ chính xác chấm kỹ thuật bằng AI, hiệu quả trên người học hoặc ngưỡng lực an toàn cho người thật. Dữ liệu chỉ phục vụ nghiên cứu trên nộm.
+### Khi có M1
 
-## Nhật ký và các mốc tiếp theo
+1. Dùng Chrome hoặc Edge trên máy tính. Đóng Serial Monitor. Cắm cáp truyền dữ liệu vào cổng USB-C UART/COM của bo.
+2. Mở [Theo dõi](https://giakhanh22102004abcd-cmyk.github.io/tn03/#theo-doi), chọn **Kết nối USB**, đúng cổng và tốc độ của chương trình trên máy. BC-TN03 ghi 921600 baud cho tháng 11. Kiểm tra lại tốc độ thực với máy tháng 12.
+3. Gá lên nộm, bỏ tải và kiểm tra điểm không. Chỉ trình diễn sau khi nhãn USB trực tiếp xuất hiện và bộ đếm mẫu tăng.
+4. Bấm **P** để chiếu. Màn hình có một mũi tên khi máy chỉ gửi tổng lực và hai mũi tên khi gửi hai kênh riêng. Cuối phiên chọn **Dừng phiên → Lưu CSV**.
 
-| Thời gian | Công việc | Tình trạng trong hồ sơ |
-| --- | --- | --- |
-| Tháng 3–5/2026 | Thử cảm biến màng, thanh trượt và phương án hai gối | Đã ghi nhật ký |
-| Tháng 6–10/2026 | Mô phỏng mạch, tách đọc tín hiệu khỏi vẽ màn hình | Đã ghi nhật ký |
-| Tháng 11/2026 | Lắp cụm ép, sửa dây và gá lên nộm | Có ảnh thử lắp |
-| 15–21/12/2026 | Kiểm tra R55, rà 268 nhịp cũ rồi ghi riêng 17 nhịp chính | Có dữ liệu trong báo cáo |
-| Trước 17 giờ ngày 24/12/2026 | Chốt hồ sơ, lấy chữ ký, gửi Sở và lưu xác nhận | Kế hoạch |
-| 25/12/2026–05/01/2027 | Chạy thử và chuẩn bị dự phòng. Chốt poster trước 05/01 | Kế hoạch |
-| Trước 07/01 và các ngày 08–10/01/2027 | Hoàn tất bài nói, tổng duyệt, kiểm tra và dự thi tỉnh | Kế hoạch |
+[Hướng dẫn USB có ảnh](tn03/docs/ket-noi-m1.pdf) · [Định dạng dữ liệu, lỗi và phím tắt](tn03/VAN-HANH.md)
 
-[Nhật ký chi tiết](docs/hanh-trinh.md) tách 15 bản ghi nghiên cứu khỏi 17 đầu việc chuẩn bị. Mục **Tiến độ** có thêm danh mục 7 biểu mẫu. Chỉ đánh dấu sau khi đã đối chiếu hồ sơ. Nhật ký mới và trạng thái được lưu trên thiết bị. Chọn **Sao lưu** để chuyển sang máy khác.
+Đã thử đường truyền trên trình duyệt bằng cổng mô phỏng. Chưa kiểm tra trực tiếp với bo M1 vật lý. Bản tin 11 cột cũ cần xác nhận thứ tự và đơn vị trước khi dùng.
 
-## Hướng nghiên cứu tiếp theo
+### Khi cần trình diễn mà chưa có máy
 
-- Dùng tải chuẩn kiểm tra riêng từng kênh và đo lại sau mỗi lần tháo, gá.
-- So sánh vị trí hợp lực ước tính với vị trí đặt tải đã biết.
-- Đánh giá bộ phân loại bằng nhãn độc lập và tách dữ liệu theo người tham gia. Chỉ triển khai nghiên cứu trên người học sau khi đủ điều kiện chuyên môn và đồng thuận.
+Chọn **Phát 17 nhịp** để minh họa từ các đỉnh đã lưu. Khoảng cách thời gian khi phát được đặt cho buổi trình diễn. Trong [14 slide](https://giakhanh22102004abcd-cmyk.github.io/tn03/#thuyet-trinh), dùng **Trạm đo USB** để xem máy thật và **Lực 3D** để xem lại Bảng 6.
 
-**Nguồn.** Phụ lục IIIa, nhất là mục 2.2, Hình 3a–3e, Bảng 5–7 và mục 4.1–4.4. Phụ lục V và ảnh phần cứng HINHANH của dự án. Xem [10 tài liệu trong báo cáo và 3 kho mã gợi ý](docs/tai-lieu-tham-khao.md).
+## 5. Chạy bản dự phòng
 
-> Khi dùng trong CV hoặc portfolio, ghi đúng phần việc của từng người. Phân biệt công việc hướng dẫn, thiết kế thí nghiệm, chế tạo nguyên mẫu, xử lý dữ liệu và xây dựng ứng dụng. Không đính kèm phiếu ký, tên người tham gia hoặc nội dung trò chuyện.
+Dùng Python 3 trong thư mục **chứa** thư mục `tn03`. Trên Windows, mở cửa sổ lệnh và chạy lệnh sau.
+
+```sh
+py -m http.server 8080 --bind 127.0.0.1
+```
+
+Trên macOS hoặc Linux, thay `py` bằng `python3`. Mở [trang trên máy](http://127.0.0.1:8080/tn03/) trong Chrome hoặc Edge. Dừng máy chủ bằng Ctrl+C sau khi lưu dữ liệu. WebGL cho phép xoay mô hình. Máy thiếu WebGL có thể xem phim và ảnh.
+
+### Các tệp cần tìm
+
+| Thư mục | Nội dung |
+| --- | --- |
+| `assets/` | Giao diện, mã 3D, nhận USB và tra cứu câu hỏi |
+| `data/` | Hai bảng CSV, Excel, dữ liệu và nội dung hỏi đáp |
+| `docs/` | Báo cáo, poster, hướng dẫn và tài liệu phương pháp |
+| `media/` | Phim, phụ đề và lời thuyết minh |
+| `slides/` | 14 trang chiếu và nội dung thuyết trình |
+
+## 6. Nguồn và lịch sử cập nhật
+
+### Nguồn nghiên cứu
+
+[BC-TN03](tn03/docs/bc-tn03.pdf) · [Phụ lục IIIa](tn03/docs/bao-cao.pdf) · [Tài liệu tham khảo của nhóm](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/tai-lieu-tham-khao.html) · [Phim máy thật](tn03/media/nguyen-mau.mp4)
+
+### Cách tổ chức tài liệu trên GitHub
+
+Các kho dưới đây là nguồn tham khảo cách viết tài liệu và cách ghi phiên bản. Số liệu thí nghiệm trên M1 đến từ hồ sơ TN03.
+
+| Dự án và phiên bản tham khảo | Cách áp dụng cho TN03 |
+| --- | --- |
+| [Three.js r160](https://github.com/mrdoob/three.js/blob/r160/README.md) | Mở đầu bằng bản chạy thử, minh họa và liên kết tài liệu. |
+| [Arduino-ESP32 3.0.0](https://github.com/espressif/arduino-esp32/blob/3.0.0/README.md) | Ghi rõ cấu hình, phần cứng tương thích và mốc thay đổi. |
+| [HX711 0.7.5](https://github.com/bogde/HX711/blob/0.7.5/README.md) | Đặt hướng dẫn đọc số, giới hạn và hiệu chuẩn cạnh cách dùng. |
+| [Serial Terminal tại 5adda5a](https://github.com/GoogleChromeLabs/serial-terminal/blob/5adda5a9b239988e172166d529be80d56a0a3a46/README.md) | Nêu trình duyệt hỗ trợ, quyền kết nối và cách chạy trên máy. |
+
+### Phiên bản và ghi công
+
+[Lịch sử thay đổi](tn03/CHANGELOG.md) · [Lịch sử mã nguồn công khai](https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/commits/main/tn03) · [Giấy phép và ghi công](tn03/VAN-HANH.md#nguồn-và-ghi-công)
+
+Giọng thuyết minh nữ được tổng hợp bằng Piper tiếng Việt. [Thông tin về giọng đọc](tn03/media/voice-credit.txt) · [Phụ đề](tn03/media/m1-3d.vtt) · [Lời đọc](tn03/media/loi-thuyet-minh.txt)
+
+### Bản phát triển ban đầu
+
+[Tài liệu ban đầu](https://github.com/giakhanh22102004abcd-cmyk/D-n-y-sinh/blob/c3a5eb843dc18812c52031bcf26a104fcd4f5133/README.md) · [Công cụ dựng bản ban đầu](tools/) · [Kiểm thử của bản ban đầu](tests/). Các tệp gốc phục vụ đối chiếu lịch sử.

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phương pháp đo và kiểm chứng của TN03 · TN03</title>
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="../assets/main.css"><link rel="stylesheet" href="docs.css">
+<link rel="canonical" href="https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/phuong-phap.html"></head>
+<body style="background:white">
+<header><div class="wrap bar"><a class="brand" href="../"><img src="../assets/logo.svg" alt="">TN03</a><a class="small" href="../#tai-lieu">← Tài liệu dự án</a></div></header>
+<main class="doc"><h1 id="phương-pháp-đo-và-kiểm-chứng-của-tn03">Phương pháp đo và kiểm chứng của TN03</h1>
+<p><strong>M1 đo phần tải truyền về hai gối dưới một tấm ép trên nộm người lớn.</strong> Trong loạt 17 nhịp ngày 21/12/2026, tỷ lệ tải ở gối phải là 69,9% ở R03 và 25,8% ở R10. Nếu chỉ nhìn tổng lực, người hướng dẫn sẽ thấy chênh lệch 4,94 N nhưng bỏ qua việc bên chịu tải nhiều hơn đã đổi.</p>
+<p>Đây là kết quả thử nguyên mẫu. Hai kênh lực còn dùng hệ số quy đổi ban đầu. Các số đo chưa xác lập ngưỡng an toàn, hiệu quả sơ cứu trên người hay mức tiến bộ của người học.</p>
+<h2 id="1-từ-tấm-ép-đến-bản-ghi">1. Từ tấm ép đến bản ghi</h2>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Thành phần</th>
+<th>Chức năng</th>
+<th>Điều cần lưu ý</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Đế 140 × 140 mm, mặt ép 120 × 120 mm</td>
+<td>Hai tấm mica dày 5 mm, bốn ngàm và bốn bu lông giới hạn hành trình. Dây đai giữ cụm đo bên ngoài nộm.</td>
+<td>Độ cong, độ cứng và mức siết đai có thể làm thay đổi tải trên hai gối.</td>
+</tr>
+<tr class="even">
+<td>Hai cảm biến tải danh định 50 kg mỗi chiếc</td>
+<td>Đo phản lực riêng ở gối trái và phải, cách nhau 26 mm.</td>
+<td>Tải danh định của linh kiện chưa cho biết dải đo chính xác của cả cụm.</td>
+</tr>
+<tr class="odd">
+<td>Năm cảm biến màng FSR</td>
+<td>Hai vùng bụng và ba vùng lưng ghi tiếp xúc.</td>
+<td>Số đọc là mã chuyển đổi tương tự sang số (ADC). Không so trực tiếp các mã này với đơn vị newton.</td>
+</tr>
+<tr class="even">
+<td>Bộ đo quán tính MPU-6050</td>
+<td>Theo dõi chuyển động của cụm ép.</td>
+<td>Đầu nối chập chờn. Chưa đủ căn cứ chấm góc đẩy.</td>
+</tr>
+<tr class="odd">
+<td>Vi điều khiển ESP32-S3 và đường truyền USB</td>
+<td>Ghi giá trị theo thời gian, gắn cờ chất lượng và chuyển dữ liệu sang máy tính để phát lại.</td>
+<td>Tần suất ghi bản tin có thể khác tần suất cập nhật thực của từng kênh.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sau khi gá cụm đo và phủ áo, người vận hành trừ bì ở trạng thái không tải. Khi phân tích một nhịp, phần mềm chọn <strong>thời điểm tổng lực đạt đỉnh</strong> và lấy số đọc hai kênh ngay tại thời điểm đó. Cộng hai cực đại riêng có thể cho một tổng chưa từng xuất hiện nếu mỗi kênh đạt đỉnh ở một thời điểm khác nhau.</p>
+<h2 id="2-cách-suy-ra-vị-trí-hợp-lực">2. Cách suy ra vị trí hợp lực</h2>
+<p>Xét tấm ép gần cân bằng, nhận tải qua hai gối song song. Lấy gốc tại trung điểm, chiều dương về gối phải. Gọi F₁ và F₂ là phản lực trái và phải. Mỗi gối cách tâm 13 mm, tương đương 0,013 m.</p>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Đại lượng</th>
+<th>Công thức</th>
+<th>Đơn vị</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tổng lực</td>
+<td>F = F₁ + F₂</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td>Mômen quanh tâm</td>
+<td>M = 0,013 × (F₂ − F₁)</td>
+<td>N·m</td>
+</tr>
+<tr class="odd">
+<td>Độ lệch ngang của hợp lực</td>
+<td>eₓ = 13 × (F₂ − F₁) / F</td>
+<td>mm</td>
+</tr>
+<tr class="even">
+<td>Tỷ lệ tải ở gối phải</td>
+<td>100 × F₂ / F</td>
+<td>%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Khi hai gối đều chịu nén, eₓ nằm trong đoạn từ −13 đến +13 mm. Giá trị âm tương ứng với gối trái chịu lực lớn hơn. Giá trị dương tương ứng với gối phải chịu lực lớn hơn. Nếu F gần 0, phép chia khuếch đại ảnh hưởng của nhiễu. Vì vậy, phân tích dưới đây dùng các giá trị tại đỉnh lực.</p>
+<p><strong>Giới hạn của mô hình.</strong> Hai điểm ép đối xứng và một điểm ép ở tâm có thể cho cùng eₓ bằng 0. Chỉ số này chưa xác định hình dạng vùng chạm, góc đẩy hoặc vị trí bàn tay. Khi tấm ép chuyển động nhanh, ảnh hưởng của quán tính cũng cần được kiểm tra.</p>
+<h2 id="3-đối-chứng-và-kiểm-tra-chất-lượng">3. Đối chứng và kiểm tra chất lượng</h2>
+<h3 id="bốn-pha-không-tải-ngày-21122026">Bốn pha không tải ngày 21/12/2026</h3>
+<p>Mỗi pha dài 5 giây. Dự án đếm số lần kênh phải F₂ xuống dưới −0,9 N và ghi độ lệch chuẩn của chính kênh này. Các giá trị dưới đây theo Hình 8 của báo cáo IIIa.</p>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Pha</th>
+<th>Trạng thái Wi-Fi</th>
+<th style="text-align: right;">Số lần dưới ngưỡng</th>
+<th style="text-align: right;">Độ lệch chuẩn F₂ (N)</th>
+<th style="text-align: right;">Biên độ lớn nhất trừ nhỏ nhất (N)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Tắt ban đầu</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,235</td>
+<td style="text-align: right;">1,37</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Tắt, sau trừ bì</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,242</td>
+<td style="text-align: right;">1,46</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Bật</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">0,527</td>
+<td style="text-align: right;">3,33</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Tắt lại</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,236</td>
+<td style="text-align: right;">1,56</td>
+</tr>
+</tbody>
+</table></div>
+<p>Khi tắt Wi-Fi, cả ba lượt trừ bì đều thành công. Dự án chọn truyền qua USB cho loạt đo chính. Bốn pha liên tiếp cho thấy sự thay đổi tín hiệu trên cấu hình này. Muốn xác định cơ chế gây nhiễu cần lặp phép đối chứng và kiểm tra thêm nguồn điện, đường dây và thứ tự các pha.</p>
+<h3 id="đo-nền-riêng-trong-30-giây">Đo nền riêng trong 30 giây</h3>
+<p>Khi tắt Wi-Fi, 5.998 bản ghi cho <strong>tổng lực</strong> trung bình −0,039 N, độ lệch chuẩn 0,287 N và độ trôi không quá 0,096 N. Tốc độ ghi trung bình xấp xỉ 199,93 dòng/giây. Độ lệch chuẩn này mô tả nền của tổng lực trong 30 giây. Các giá trị ở bảng bốn pha mô tả riêng F₂ trong từng khoảng 5 giây.</p>
+<h3 id="tiếp-xúc-và-cảnh-báo">Tiếp xúc và cảnh báo</h3>
+<ul>
+<li>Ngày 19/12, trong 735 bản tin R56, cả năm vùng đều có đáp ứng. Ở giây 13,12, Bụng 1 đạt 2.333 và Bụng 2 đồng thời đạt 2.123 mã ADC. Một tiếp xúc có thể ảnh hưởng vùng lân cận.</li>
+<li>Ngày 21/12, cả 17 nhịp đều có tín hiệu bụng tại đỉnh. Ở R09, F₂ tại đỉnh tổng lực là 23,09 N. Đến pha nhả, F₂ xuống −1,02 N. Bảng giữ R09 và ghi cờ để đối chiếu hai thời điểm. Cần xem lại tín hiệu quanh lúc nhả trước khi nhận xét thao tác.</li>
+</ul>
+<p>Xem <a href="hanh-trinh.html">lịch sử các lần thử</a> để phân biệt bản ghi minh họa R55, đợt rà lỗi 268 nhịp và 17 nhịp đo chính.</p>
+<h2 id="4-loạt-đo-chính-và-cách-đọc-kết-quả">4. Loạt đo chính và cách đọc kết quả</h2>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Nhịp</th>
+<th style="text-align: right;">F₁ trái (N)</th>
+<th style="text-align: right;">F₂ phải (N)</th>
+<th style="text-align: right;">Tổng F (N)</th>
+<th style="text-align: right;">Tỷ lệ F₂</th>
+<th style="text-align: right;">eₓ (mm)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R03</td>
+<td style="text-align: right;">19,48</td>
+<td style="text-align: right;">45,14</td>
+<td style="text-align: right;">64,62</td>
+<td style="text-align: right;">69,9%</td>
+<td style="text-align: right;">+5,16</td>
+</tr>
+<tr class="even">
+<td>R10</td>
+<td style="text-align: right;">51,62</td>
+<td style="text-align: right;">17,95</td>
+<td style="text-align: right;">69,56</td>
+<td style="text-align: right;">25,8%</td>
+<td style="text-align: right;">−6,29</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>R03 có eₓ xấp xỉ 13 × (45,14 − 19,48) / 64,62 = +5,16 mm sau làm tròn.</li>
+<li>R10 có eₓ xấp xỉ 13 × (17,95 − 51,62) / 69,56 = −6,29 mm sau làm tròn.</li>
+<li>Chênh tổng lực là 69,56 − 64,62 = <strong>4,94 N</strong>. Hai vị trí hợp lực quy đổi cách nhau 5,16 − (−6,29) = <strong>11,45 mm</strong>.</li>
+</ul>
+<p>Ở R10, cộng hai giá trị đã hiển thị cho 69,57 N. Tổng trong bảng là 69,56 N. Chênh lệch 0,01 N phù hợp với cách làm tròn riêng mỗi cột. Phép tính dưới đây giữ tổng đã công bố để có thể đối chiếu trực tiếp với báo cáo.</p>
+<h3 id="thống-kê-của-cả-loạt">Thống kê của cả loạt</h3>
+<div class="tablewrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Đại lượng</th>
+<th style="text-align: right;">Trung bình</th>
+<th style="text-align: right;">Trung vị</th>
+<th style="text-align: right;">Độ lệch chuẩn</th>
+<th style="text-align: right;">Nhỏ nhất</th>
+<th style="text-align: right;">Lớn nhất</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F₁ (N)</td>
+<td style="text-align: right;">49,69</td>
+<td style="text-align: right;">51,62</td>
+<td style="text-align: right;">11,56</td>
+<td style="text-align: right;">19,48</td>
+<td style="text-align: right;">72,03</td>
+</tr>
+<tr class="even">
+<td>F₂ (N)</td>
+<td style="text-align: right;">30,43</td>
+<td style="text-align: right;">28,68</td>
+<td style="text-align: right;">11,26</td>
+<td style="text-align: right;">11,53</td>
+<td style="text-align: right;">50,92</td>
+</tr>
+<tr class="odd">
+<td>F (N)</td>
+<td style="text-align: right;">80,12</td>
+<td style="text-align: right;">79,95</td>
+<td style="text-align: right;">12,25</td>
+<td style="text-align: right;">55,29</td>
+<td style="text-align: right;">103,16</td>
+</tr>
+<tr class="even">
+<td>eₓ (mm)</td>
+<td style="text-align: right;">−3,19</td>
+<td style="text-align: right;">−4,45</td>
+<td style="text-align: right;">3,44</td>
+<td style="text-align: right;">−7,58</td>
+<td style="text-align: right;">+5,16</td>
+</tr>
+</tbody>
+</table></div>
+<p>Độ lệch chuẩn mô tả dùng mẫu số 17, bao gồm R09. Vì lực tác động thay đổi theo từng nhịp, độ phân tán 12,25 N chưa cho biết độ lặp lại của máy khi đặt cùng tải.</p>
+<p>Trong 17 nhịp, <strong>14 nhịp lệch trái và 3 nhịp lệch phải</strong>. Toàn bộ chuỗi R05–R17 lệch trái. Trước khi quy xu hướng này cho cách ép, cần kiểm tra chênh lệch độ nhạy hai kênh, độ cân của khung và ảnh hưởng của lần gá. Vùng ±7,8 mm là quy ước theo dõi của dự án, chưa phải tiêu chuẩn chấm thao tác.</p>
+<h3 id="kiểm-tra-mọi-cặp-thay-vì-chỉ-xem-hai-nhịp">Kiểm tra mọi cặp thay vì chỉ xem hai nhịp</h3>
+<p>Có 17 × 16 / 2 = 136 cặp không lặp. Trong 26 cặp có tổng lực chênh không quá 5 N, 8 cặp có eₓ trái dấu. Ví dụ, R01 và R10 chỉ chênh 2,02 N nhưng khoảng cách giữa hai vị trí hợp lực là 8,29 mm. Mốc 5 N được chọn sau đo để mô tả loạt này. Các cặp có thể dùng chung một nhịp nên không thể coi là 136 lần thử độc lập.</p>
+<h2 id="5-tự-kiểm-tra-phép-tính">5. Tự kiểm tra phép tính</h2>
+<p>Đoạn mã sau dùng thư viện chuẩn Python 3.8 trở lên. Mỗi dòng dữ liệu lấy từ Bảng 6 của IIIa, theo thứ tự R01–R17. Đơn vị đầu vào là phần trăm của một newton hoặc một milimét, tức 7.158 đơn vị lực tương ứng 71,58 N. Lưu số nguyên giúp kiểm tra ngưỡng 5 N mà không phụ thuộc sai số số thực.</p>
+<pre class="python"><code>from itertools import combinations
+from statistics import mean, median, pstdev
+
+# Trái, phải, tổng, độ lệch. Mỗi giá trị bằng 100 lần số trong Bảng 6.
+rows = [
+    (3029, 4129, 7158, 200),
+    (7203, 3113, 10316, -515),
+    (1948, 4514, 6462, 516),
+    (4734, 5092, 9825, 47),
+    (4979, 4138, 9117, -120),
+    (4127, 3943, 8070, -30),
+    (5454, 4281, 9735, -157),
+    (4688, 3689, 8377, -155),
+    (4695, 2309, 7003, -443),
+    (5162, 1795, 6956, -629),
+    (5804, 1803, 7607, -684),
+    (5851, 2868, 8719, -445),
+    (5696, 1953, 7649, -636),
+    (5908, 2320, 8227, -567),
+    (5509, 2487, 7995, -491),
+    (5316, 2145, 7461, -553),
+    (4377, 1153, 5529, -758),
+]
+
+for left, right, total, offset in rows:
+    assert total &gt; 0 and abs(left + right - total) &lt;= 1
+    assert round(1300 * (right - left) / total) == offset
+
+for name, values in zip((&quot;F1&quot;, &quot;F2&quot;, &quot;F&quot;, &quot;ex&quot;), zip(*rows)):
+    print(name, [round(fn(values) / 100, 2)
+                 for fn in (mean, median, pstdev, min, max)])
+
+a, b = rows[2], rows[9]
+print(&quot;R03 và R10&quot;, abs(a[2] - b[2]) / 100, abs(a[3] - b[3]) / 100)
+print(&quot;Tỷ lệ bên phải (%)&quot;, [round(100 * r[1] / r[2], 1) for r in (a, b)])
+pairs = list(combinations(rows, 2))
+near = [(a, b) for a, b in pairs if abs(a[2] - b[2]) &lt;= 500]
+opposite = [(a, b) for a, b in near if a[3] * b[3] &lt; 0]
+print(&quot;Số cặp&quot;, len(pairs), len(near), len(opposite))
+print(&quot;Trái và phải&quot;, sum(r[3] &lt; 0 for r in rows), sum(r[3] &gt; 0 for r in rows))</code></pre>
+<p>Đoạn mã kiểm tra bảng giá trị tại đỉnh. Việc xác định lại đỉnh, kiểm tra mất mẫu và xác minh thời điểm cảnh báo cần chuỗi tín hiệu gốc theo thời gian.</p>
+<h2 id="6-vai-trò-của-ai-và-công-việc-còn-lại">6. Vai trò của AI và công việc còn lại</h2>
+<p><strong>Cảnh báo hiện tại do quy tắc phần mềm tạo ra.</strong> Trong 1.000 lượt chạy cây quyết định mẫu trên ESP32-S3, thời gian trung vị là 1 µs, phân vị 95% và 99% cùng bằng 2 µs, lớn nhất 10 µs. Bộ nhớ trống trước và sau khi chạy cùng là 211.344 byte. Kết quả cho biết thời gian xử lý của phép tính thử. Độ trễ từ cảm biến đến màn hình và độ chính xác nhận diện lỗi cần các phép thử riêng.</p>
+<h3 id="kế-hoạch-kiểm-chứng">Kế hoạch kiểm chứng</h3>
+<ol type="1">
+<li><strong>Hiệu chuẩn lực.</strong> Dùng sáu mức 0, 5, 10, 20, 30 và 40 kg, hai chiều tăng và giảm, ba vòng để có 36 điểm xác định hệ số. Kiểm tra lại độc lập ở 12 điểm. Mục tiêu sai số tối đa 5% áp dụng cho tám điểm từ 10 đến 40 kg. Kiểm tra điểm 0 riêng, dùng mức 5 kg để tham khảo. Quy trình D1 đặt mục tiêu hệ số biến thiên tối đa 2% khi lặp cùng tải.</li>
+<li><strong>Kiểm tra vị trí.</strong> Đặt cùng tải tại −10, 0 và +10 mm, đối chiếu với mục tiêu sai số ±2 mm. Lặp lại sau khi tháo và gá thiết bị. Kiểm tra đầu nối quán tính, độ trôi và ảnh hưởng của tải động.</li>
+<li><strong>So sánh đầu vào cho AI.</strong> C1 chỉ dùng tổng lực. C2 thêm eₓ. C3 bổ sung diễn biến theo thời gian và năm vùng chạm. Cần nhãn độc lập và tách theo người để một người không xuất hiện trong cả tập huấn luyện lẫn tập kiểm tra.</li>
+<li><strong>Đánh giá việc học.</strong> Sau khi có phê duyệt chuyên môn và đồng thuận phù hợp, kế hoạch dự kiến bốc thăm chia 52–60 sinh viên từ 18 tuổi thành hai nhóm. Mỗi người thực hiện 10 nhịp trước tập, ba lượt luyện mỗi lượt 10 nhịp, rồi 10 nhịp sau tập. Chỉ một nhóm nhận phản hồi khi luyện. Hai lần kiểm tra đều tắt phản hồi. Chỉ số chính là thay đổi số nhịp đạt trên 10 của từng người, sau đó so sánh giữa hai nhóm. Lần kiểm tra sau bảy ngày đánh giá mức duy trì.</li>
+</ol>
+<p>Các bước này chưa có kết quả xác nhận tại mốc báo cáo. Buồng thử Gen-2 ở Hình 14 cũng mới ở giai đoạn thiết kế.</p>
+<h2 id="đối-chiếu-hồ-sơ">Đối chiếu hồ sơ</h2>
+<ul>
+<li><strong>Phụ lục IIIa, Báo cáo kết quả thực hiện dự án TN03</strong>, tháng 12/2026. Mục 2.1–2.4 trình bày cấu tạo và phương pháp. Hình 8–12 cùng Bảng 3–5 ghi các phép kiểm tra. Hình 13, 13a, Bảng 6–7 và mục 4.1–4.4 ghi dữ liệu, phân tích và giới hạn.</li>
+<li><strong>Phụ lục V, Nhật ký nghiên cứu</strong>, mục II, bản ghi 13–15. Xem thêm <a href="hanh-trinh.html">hành trình phát triển</a>.</li>
+<li><strong>Quy trình hoàn chỉnh TN03 v2.0</strong>, các mục D1, D2, D6 và E1. <strong>Sổ thu thập dữ liệu minh chứng v1.0</strong>, các trang Đ1, N2 và N4. Các tài liệu này mô tả cách đo và kế hoạch đánh giá.</li>
+</ul>
+<a class="back" href="../#tai-lieu">← Quay lại tài liệu TN03</a></main></body></html>

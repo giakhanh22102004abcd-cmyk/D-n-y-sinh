@@ -1,0 +1,8 @@
+Giọng nữ tiếng Việt tổng hợp ngoại tuyến bằng Piper, mô hình vi_VN-vais1000-medium. Lời đọc được căn theo từng cảnh và cân chỉnh âm lượng.
+
+Piper Vietnamese VAIS 1000
+https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD
+
+Ngữ liệu huấn luyện VAIS 1000 Vietnamese Speech Synthesis Corpus, giấy phép CC BY 4.0
+https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus
+https://creativecommons.org/licenses/by/4.0/

@@ -1,0 +1,11 @@
+
+.doc{max-width:920px;width:91%;margin:0 auto;padding:38px 0 90px}
+.doc.single{background:white}.doc p,.doc li{color:#233d5b;line-height:1.85;font-size:1rem;overflow-wrap:anywhere;margin:12px 0}
+.doc h1{font-size:clamp(29px,4.2vw,45px);line-height:1.25;margin-bottom:24px}
+.doc h2{margin:36px 0 12px;font-size:clamp(22px,3vw,29px)}.doc h3{margin:26px 0 9px;font-size:20px}
+.doc a{color:#1853cc;text-decoration:underline;text-underline-offset:3px}.doc ul,.doc ol{padding-left:24px}.doc table{white-space:normal;text-align:left;table-layout:auto;font-size:14px}
+.doc th,.doc td{line-height:1.65;text-align:left;min-width:90px;vertical-align:top}.doc td:first-child{font-weight:500}.doc pre{overflow:auto;font-size:14px;background:#142743;color:#f6fbff;padding:16px;border-radius:10px}
+.doc .tablewrap{border:1px solid #dbe2ec;border-radius:10px}.doc hr{border:0;border-top:1px solid #dbe2ec;margin:26px 0}
+.doc a.back{display:block;margin-top:40px;border-top:1px solid #dbe2ec;padding-top:24px;font-weight:600}
+@media(max-width:750px){.doc p,.doc li{font-size:15px}.doc td,.doc th{font-size:13px;padding:9px;min-width:84px}.doc{padding:20px 0 42px}.doc pre{font-size:12px}}
+@media print{header,.doc a.back{display:none}.doc{width:100%;padding:0}.doc p,.doc li,.doc td,.doc th{font-size:10pt;min-width:auto}.doc pre{background:white;color:black;white-space:pre-wrap;overflow-wrap:anywhere}.doc .tablewrap{overflow:visible}.doc h2,.doc h3{break-after:avoid}.doc tr{break-inside:avoid}}

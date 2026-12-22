@@ -1,0 +1,86 @@
+.extras,.livehead>div,.sessionOpts,.chankey,.subsignal{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.extras{margin-top:16px;gap:24px;color:#2657b0;font-size:13px}.extras svg{width:16px}
+#stage .hint{top:3px;left:0;bottom:auto;right:auto;display:inline-flex;z-index:3;color:#2353aa;background:#fffffff2;border:1px solid #cedbed;border-radius:9px;min-height:36px;padding:5px 12px;font-weight:600}
+#stage.large .hint{top:16px;left:16px}#stage .hint[aria-pressed=true]{background:var(--soft);color:var(--blue);border-color:#bbcdfa}
+#station{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.66fr) minmax(340px,1fr);gap:16px 20px}
+.livehead,.subsignal,.sessionOpts,.telemetry{grid-column:1/-1}
+.livehead,.sessionOpts,.subsignal{flex-wrap:wrap;justify-content:space-between}
+#signal{color:#53657e;background:#e7ecf4;display:inline-flex;gap:8px;align-items:center;font-size:13px;line-height:1.5;border-radius:32px;padding:6px 12px;font-weight:600}
+#signal:before{content:'';height:8px;width:8px;background:currentColor;border-radius:50%}
+#signal[data-live=yes]{color:#007666;background:#daf7ec}#signal[data-live=recorded]{background:#ffebcf;color:#904607}
+#signal[data-live=stale]{color:#a32d19;background:#ffebe2}
+#station .actions{gap:9px}.only-beam{display:none}.small.blue .icon{color:white}
+#scope{position:relative;height:218px;width:100%}#wave{width:100%;height:100%;display:block}
+#emptyScope{position:absolute;background:#fffffff7;color:var(--mute);font-size:14px;top:48%;left:52%;transform:translate(-50%,-50%);text-align:center;padding:6px 16px;width:max-content;max-width:92%}
+.chankey,.plotfoot,.limits,#elapsed,#pointLabel,.subsignal{font-size:12px;color:var(--mute)}
+.chankey{margin:13px 0 8px;gap:20px}.chankey span{display:inline-flex;gap:6px;align-items:center}.chankey i{width:13px;height:3px;border-radius:4px;background:var(--blue)}
+.chankey span:nth-child(2) i{background:#049d8d}.chankey span:last-child i{background:#34425d}
+.plotfoot{margin-top:11px}
+.livevalues,.liveplot{font-variant-numeric:tabular-nums}
+.livevalues{display:flex;flex-direction:column;justify-content:space-between}
+.forceMain{font-weight:600;font-size:21px;color:var(--mute);line-height:1.35}
+.forceMain strong{font-size:48px;letter-spacing:-.05em;color:var(--ink)}
+.twoforces{display:grid;grid-template-columns:1fr 1fr;gap:8px;color:var(--mute);font-size:13px}
+.twoforces b{display:block;font-size:22px;color:var(--blue);letter-spacing:-.025em}.twoforces>div+div{text-align:right}.twoforces>div+div b{color:#008576}
+.forceaxis{height:10px;background:#e9eff7;border-radius:20px;position:relative;margin:14px 0 4px}
+.forceaxis.hasForce{background:#0eac9c}#sharetrack{height:100%;background:var(--blue);border-radius:20px 0 0 20px}
+#forcepin{position:absolute;background:var(--ink);width:7px;height:24px;top:50%;border-radius:5px;border:2px solid white;transform:translate(-50%,-50%);box-shadow:0 1px 3px #0015}
+.limits{margin-bottom:12px}.resultline{border-top:1px solid var(--line);padding-top:10px;font-size:14px;margin-top:6px}
+.telemetry{font-size:14px}.telemetry summary{cursor:pointer;font-weight:600}.telemetry p,.telemetry #optional{margin-top:10px;font-size:13px;overflow-wrap:anywhere}
+#popup p+p{margin-top:12px}#usbForm input,#usbForm select{width:100%;min-width:0;padding:10px 12px;font-size:15px;border-radius:8px;border:1px solid var(--line);background:#f5f9ff}
+#usbForm p{font-size:13px}#usbForm code{display:block;background:var(--soft);padding:8px 12px;border-radius:8px;margin:6px 0}
+.beam header,.beam footer,.beam .intro,.beam .telemetry,.beam .scope,.beam .sessionOpts a{display:none}
+.beam .only-beam{display:inline-flex}.beam #view,.beam #station{display:contents}
+.beam main.wrap{width:min(94vw,1960px);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(335px,1fr);grid-template-areas:'head head' 'machine vals' 'plot plot' 'note note' 'controls controls';gap:clamp(8px,1.35vh,16px) 24px;padding:2vh 0 1vh}
+.beam #hero{grid-area:machine;display:block;padding:0;min-height:0;align-self:center}
+.beam #stage:not(.large){height:clamp(310px,45dvh,695px)}
+.beam .livehead{grid-area:head}.beam .liveplot{grid-area:plot}.beam .livevalues{grid-area:vals}
+.beam .subsignal{grid-area:note}.beam .sessionOpts{grid-area:controls}
+.beam .panel{padding:clamp(14px,1.9vh,28px) 2vw}
+.beam .forceMain strong{font-size:clamp(44px,7vh,110px)}
+.beam .twoforces b{font-size:clamp(23px,3.65vh,55px)}
+.beam .resultline,.beam #signal,.beam .twoforces,.beam .chankey{font-size:clamp(14px,1.95vh,28px)}
+.beam h3{font-size:clamp(18px,2.6vh,38px)}
+.beam #scope{height:clamp(105px,18vh,330px)}
+.beam .chankey{margin:3px 0 0}.beam .plotfoot{margin:2px 0 0}
+.beam .livehead .actions{gap:6px}.beam .livehead .small{padding:0 11px}
+@media(max-width:1040px){.beam [data-live=file],.beam [data-live=save]{display:none}#station{grid-template-columns:minmax(0,1.35fr) minmax(318px,1fr)}}
+@media(max-width:940px){.modes button{padding:7px 10px}.livehead .small,.sessionOpts .small{padding:0 10px}.chankey{gap:10px}.extras{gap:14px;font-size:12px}.beam main.wrap{gap:10px}}
+@media(max-width:750px){
+  #station,.beam main.wrap{grid-template-columns:minmax(0,1fr);gap:12px}
+  .beam main.wrap{grid-template-areas:'head' 'machine' 'vals' 'plot' 'note' 'controls';padding:12px 0 24px}
+  .livehead{gap:14px}.livehead>div:first-child{justify-content:space-between;width:100%;gap:10px}
+  .livehead .actions{width:100%}.livehead .actions button{flex:1 1 auto}
+  #station .actions{gap:6px}.livehead .small,.beam .livehead .small{font-size:12px;padding:0 7px;gap:5px}.livehead .small .icon{width:14px}
+  .livevalues{grid-row:2}.beam .livevalues{grid-row:auto;grid-area:vals}.beam .panel{padding:16px}
+  .beam .chankey,.chankey,#elapsed,#pointLabel{font-size:11px}
+  .forceMain{margin:6px 0}.limits{margin:6px 0 9px}
+  #scope{height:168px}#emptyScope{font-size:12px}.chankey i{width:10px}
+  #signal{font-size:12px}.modes button{font-size:11px;padding:7px 9px;gap:5px}
+  .extras{justify-content:center;gap:22px}#stage .hint{font-size:11px;padding:5px 9px;min-height:32px}
+}
+@media(max-width:380px){.livehead .actions button .icon,.modes button .icon{display:none}.livehead h2{font-size:20px}.livehead .small{font-size:11px}#signal{font-size:11px}.extras{gap:12px}.chankey{font-size:10px}}
+
+/* In the monitor the live legend replaces, and never covers, the historical peak selector. */
+#stage.monitor3D .scene{inset:48px 0 96px}
+#stage.monitor3D.large .scene{inset:64px 0 118px}
+#live3D{position:absolute;inset:0;pointer-events:none;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+#liveOrigin{position:absolute;right:var(--pad);top:var(--pad);padding:7px 12px;background:#10273bd9;border:1px solid #8dabc752;color:#cee6ff;border-radius:10px}
+#live3D[data-state=active] #liveOrigin{color:#6efbcd}
+#live3D[data-state=stale] #liveOrigin{color:#ffb997}
+#live3D[data-state=active] #liveOrigin[data-play=true]{color:#ffd781}
+#liveForces{display:flex;align-items:center;justify-content:center;gap:24px;position:absolute;width:100%;bottom:calc(var(--pad) + 49px)}
+#liveForces b{font-size:clamp(15px,1.24vw,22px);text-shadow:0 2px 3px #0d263a;color:#ffc36b}
+#liveForces b+b{color:#47f0d4}
+#live3D[data-single=true] #liveForces b{color:#a6eafd}
+#recentUSB{margin-top:12px}
+#recentText{margin:10px 0 0;padding:10px;font:13px/1.6 monospace;background:#edf4fa;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:940px){
+ #liveOrigin{font-size:11px;padding:7px}
+ #stage.monitor3D .sceneBar [data-do=angles] span{display:none}
+}
+@media(max-width:560px){
+ #stage.monitor3D .scene{inset:40px 0 80px}
+ #liveForces{gap:14px;bottom:54px}
+ #liveOrigin{padding:6px;font-size:10px}
+}

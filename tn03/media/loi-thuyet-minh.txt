@@ -1,0 +1,51 @@
+TN03   /   M1     •     LỜI THUYẾT MINH     •     01:47
+
+[00:00:00.430 – 00:00:02.694]  Thầy cô thử nhìn tấm ép này ạ.
+
+[00:00:03.250 – 00:00:07.139]  Giả sử em ép hai lần trên nộm, với tổng lực gần bằng nhau.
+
+[00:00:07.610 – 00:00:11.546]  Làm sao biết lần nào lực dồn sang trái, lần nào dồn sang phải?
+
+[00:00:12.170 – 00:00:15.827]  Đây là mô hình 3D của M1, bản tháng 12.
+
+[00:00:16.370 – 00:00:18.286]  Mời thầy cô nhìn vào bên trong.
+
+[00:00:19.530 – 00:00:21.748]  Cụm ép ở bụng có sáu bộ phận.
+
+[00:00:22.670 – 00:00:26.873]  Hộp điều khiển đặt ở bên ngoài, để phần đeo trên nộm nhẹ hơn.
+
+[00:00:27.590 – 00:00:31.143]  Dây đai luồn qua tấm đế, giữ cụm đo trên bụng nộm.
+
+[00:00:32.340 – 00:00:36.578]  Bốn ngàm giữ hai tấm song song, còn bu lông giới hạn hành trình.
+
+[00:00:37.290 – 00:00:41.216]  Thầy cô nhìn chốt chặn này nhé. Đây là bản tháng 11.
+
+[00:00:41.800 – 00:00:44.819]  Bu lông M5 dài 35 mm.
+
+[00:00:45.550 – 00:00:48.441]  Ống chặn dài 14,5 mm.
+
+[00:00:49.400 – 00:00:54.299]  Trở lại bản tháng 12, hai cảm biến đo riêng lực bên trái và bên phải.
+
+[00:00:55.170 – 00:00:59.733]  Khi em ấn xuống tấm mica, lực truyền đến cả hai đầu đo.
+
+[00:01:00.360 – 00:01:04.390]  Hai cảm biến trên mặt tấm thì khác. Chúng chỉ nhận biết vùng chạm.
+
+[00:01:05.630 – 00:01:09.020]  Mạch đọc nhận tín hiệu, rồi chuyển qua sợi cáp dẹt này.
+
+[00:01:10.460 – 00:01:15.396]  Kết quả hiện ngay trên màn hình. Máy tính nhận dữ liệu qua cáp USB.
+
+[00:01:16.310 – 00:01:19.898]  Bây giờ, chúng em lắp lại từng phần, rồi đeo lên nộm.
+
+[00:01:20.720 – 00:01:24.412]  Trước khi ép, em nhấc tay ra và đưa số đọc về không.
+
+[00:01:25.230 – 00:01:29.282]  Trong 17 nhịp đo được, mời thầy cô so sánh hai nhịp này.
+
+[00:01:29.800 – 00:01:32.644]  Tổng lực chỉ chênh 4,94 N.
+
+[00:01:33.340 – 00:01:35.720]  Ở nhịp thứ ba (R03), lực dồn sang phải.
+
+[00:01:36.120 – 00:01:38.709]  Đến nhịp thứ mười (R10), lực lại dồn sang trái.
+
+[00:01:39.390 – 00:01:42.292]  Vậy trên nộm, chỉ nhìn tổng lực thì chưa đủ.
+
+[00:01:42.880 – 00:01:46.607]  Nhờ đo riêng hai bên, chúng em biết lực dồn về phía nào.

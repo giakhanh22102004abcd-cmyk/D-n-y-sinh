@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TN03 · Thiết bị hỗ trợ luyện ép bụng trên nộm</title>
+<meta name="description" content="Khám phá mô hình 3D, dữ liệu hai gối đo và nhật ký nghiên cứu M1, mô-đun hỗ trợ học sơ cứu trên nộm.">
+<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/main.css">
+<link rel="canonical" href="https://giakhanh22102004abcd-cmyk.github.io/tn03/">
+<meta property="og:title" content="TN03 · Mô-đun cảm biến lực ép bụng M1">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://giakhanh22102004abcd-cmyk.github.io/tn03/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://giakhanh22102004abcd-cmyk.github.io/tn03/assets/tn03.jpg">
+<meta property="og:image:alt" content="Cấu tạo mô-đun M1 và đồ thị 17 nhịp ép trên nộm.">
+<meta property="og:description" content="Xoay mô hình 3D, khám phá từng bộ phận và so sánh 17 nhịp ép thực nghiệm trên nộm.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#225fed">
+<link rel="preload" href="assets/fonts/400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/live.css?v=usb3"><link rel="stylesheet" href="assets/rtc.css"><link rel="stylesheet" href="assets/studio.css"><link rel="stylesheet" href="assets/talk.css"><link rel="stylesheet" href="assets/inspection.css"><link rel="stylesheet" href="assets/path.css?v=1"><link rel="stylesheet" href="assets/ask.css"></head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#tong-quan"><img src="assets/logo.svg" alt="">TN03</a>
+<nav aria-label="Điều hướng chính" id="nav">
+<a href="#tong-quan">Dự án</a>
+<a href="#theo-doi">Theo dõi</a>
+<a href="#cau-tao">Cấu tạo</a>
+<a href="#du-lieu">Thực nghiệm</a>
+<a href="#nhat-ky">Nhật ký</a>
+<a href="#tien-do">Tiến độ</a>
+<a href="#tai-lieu">Tài liệu</a>
+</nav>
+<div class="actions">
+<a class="git" href="https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/tree/main/tn03" target="_blank" rel="noopener" title="Mã nguồn TN03 trên GitHub" aria-label="Kho GitHub" data-i="GitHub"></a>
+<button class="small openAsk" data-ask aria-haspopup="dialog">Hỏi về M1</button><button class="small openTalk" data-talk="start"><i data-i="Monitor"></i>Trình chiếu</button><button class="small" data-do="import" aria-label="Nhập Excel"><i data-i="Upload"></i>Nhập Excel</button>
+<button aria-label="Mở danh mục" aria-expanded="false" aria-controls="nav" class="mobile" data-do="menu" data-i="Menu"></button>
+</div>
+</div></header>
+<main class="wrap">
+<section id="hero">
+<div class="intro">
+<div class="eyebrow"><span></span> TRẠM ĐO TN03 <b>/</b> ESP32-S3</div>
+<h1>Theo dõi lực ép<br>trên mô-đun <em>M1</em></h1>
+<p>Kết nối USB để xem đồ thị và mũi tên lực 3D cùng lúc. Máy một kênh hiển thị tổng lực. Máy hai kênh hiển thị lực tại từng gối.</p>
+<div class="actions"><button class="btn blue" data-live="usb"><i data-i="usb"></i>Kết nối USB</button><button class="btn" data-live="show"><i data-i="Monitor"></i>Trình chiếu</button></div>
+<div class="extras"><button data-live="help"><i data-i="CircleHelp"></i>Cách kết nối</button><button data-live="phone"><i data-i="phone"></i>Ghép điện thoại</button><button data-do="gallery"><i data-i="Images"></i>Ảnh thực tế</button></div>
+</div>
+<div id="stage">
+<div class="scene" id="scene"><canvas id="webgl" tabindex="0" aria-label="Mô hình M1. Kéo hoặc dùng phím mũi tên để xoay. Dùng phím cộng và trừ để thay đổi tỷ lệ."></canvas><img id="rendered" alt="Mô phỏng cụm ép M1" hidden>
+<div id="markers"></div></div>
+<div class="sceneBar"><button type="button" class="hint" data-do="spin" aria-pressed="false" title="Tự xoay hoặc dừng mô hình"><i data-i="Orbit"></i>Xoay 360°</button>
+<button class="lens" data-do="angles"><i data-i="Focus"></i><span>Góc nhìn</span></button>
+<button class="lens" data-do="labels" aria-pressed="true" aria-label="Hiện hoặc ẩn chú thích" title="Hiện hoặc ẩn chú thích"><i data-i="Eye"></i></button><button class="layersIndex" aria-label="Danh sách 7 cụm"><i data-i="Layers"></i><span>7 bộ phận</span><i class="short">7 cụm</i></button>
+</div>
+<div class="scrub" hidden><span id="phaseText">Tách lớp</span><input type="range" min="0" max="1000" value="0" aria-label="Vị trí tách lớp" id="separate"><button class="runMotion" data-do="motion" title="Tạm dừng" aria-label="Tạm dừng"><i data-i="Pause"></i></button></div>
+<div class="partRail" hidden></div>
+<div id="live3D" data-state="idle" data-count="0" hidden><span id="liveOrigin"></span><div id="liveForces"><b></b><b></b></div></div>
+<div id="loadPanel" hidden><div class="measureMode"><b>Bảng 6</b><button data-r="2">R03</button><button data-r="9">R10</button><select id="peakId" aria-label="Nhịp trong Bảng 6"></select><span id="shiftTotal"></span></div><div class="forceLegend"><b id="forceA"></b><b id="forceB"></b></div></div>
+<div class="tools"><button data-do="ghost" aria-label="Nhìn xuyên tấm ép" title="Nhìn xuyên tấm ép" aria-pressed="false" data-i="ScanLine"></button><button data-do="reset" title="Đặt lại góc nhìn" aria-label="Đặt lại góc nhìn" data-i="RotateCcw"></button><button data-do="plus" aria-label="Phóng to" title="Phóng to" data-i="ZoomIn"></button><button data-do="minus" aria-label="Thu nhỏ" title="Thu nhỏ" data-i="ZoomOut"></button><button data-do="full" title="Mở rộng" aria-label="Mở rộng mô hình" data-i="Expand"></button></div>
+<div class="isopart" hidden></div><div class="modes"><button data-do="whole" aria-pressed="false"><i data-i="Boxes"></i>Toàn bộ</button><button data-do="closed" aria-pressed="true"><i data-i="Box"></i>Cụm ép</button><button data-do="open" aria-pressed="false"><i data-i="Layers"></i><span>Tách lớp</span></button><button data-do="loads" aria-pressed="false" title="So sánh 17 đỉnh đo trên hai gối"><i data-i="Activity"></i>Lực 3D</button></div>
+</div></section>
+<div id="view"></div>
+</main>
+<footer class="wrap"><div><b>TN03</b> · <a href="docs/huong-dan.html">Hướng dẫn</a> · <a href="docs/minh-chung.html">Minh chứng</a> · <a href="docs/cap-nhat.html">Cập nhật</a></div><button data-do="shortcuts"><i data-i="Keyboard"></i>Phím tắt</button></footer>
+<div id="message" role="status" hidden></div>
+<dialog id="popup"></dialog>
+<input id="excel" type="file" accept=".xlsx" hidden><input id="backup" type="file" accept=".json" hidden>
+<script src="data/sample.js"></script><script src="data/history.js?v=learn1"></script><script src="data/gallery.js"></script><script src="data/refs.js"></script>
+<script src="assets/icons.js"></script><script src="assets/workbook.js"></script><script src="assets/vendor/three.min.js"></script>
+<script src="assets/protocol.js"></script><script src="assets/rtc.js"></script><script src="assets/box.js?v=parts3"></script><script src="assets/live.js?v=usb3"></script><script src="assets/model.js?v=parts3"></script><script src="assets/fasteners.js"></script><script src="assets/scene.js?v=usb3"></script><script src="assets/path.js?v=1"></script><script src="assets/project.js?v=film107"></script><script src="data/parts.js"></script><script src="assets/inspection.js?v=learn1"></script><script src="assets/app.js?v=study1"></script>
+<dialog id="slides" aria-label="Bài thuyết trình TN03"></dialog>
+<button id="resumeDeck" hidden data-talk="start"></button>
+<script src="slides/deck.js"></script><script src="assets/mic.js"></script><script src="assets/talk.js"></script>
+<script src="data/knowledge.js"></script><script src="assets/ask.js"></script></body></html>
