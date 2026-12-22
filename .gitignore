@@ -1,0 +1,15 @@
+# Bản ghi và bản sao cục bộ
+*.xlsx
+!data/TN03.xlsx
+*.docx
+*.pptx
+*.xlsm
+*.mp4
+*.zip
+*.log
+*.env*
+*.json
+.DS_Store
+Thumbs.db
+node_modules/
+private/
