@@ -10,7 +10,11 @@
 
 [**▶ Xem video 01:28**](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [MP4 gốc](https://giakhanh22102004abcd-cmyk.github.io/tn03/media/m1-bantin.mp4) · [Phụ đề tiếng Việt](tn03/media/m1-bantin.vtt) · [Lời thuyết minh](tn03/media/m1-bantin.txt)
 
-Bản tin đi từ **bảy cụm của M1** và đường tín hiệu đến cảnh lắp thử trên nộm. Hai nhịp R03 và R10 ở cuối phim cho thấy điều mà một con số tổng lực dễ bỏ sót.
+Bản tin đi từ **bảy cụm của M1** và đường tín hiệu đến cảnh lắp thử trên nộm. Ảnh gá máy ở **01:09** và cảnh 3D nút xốp bật ra ở **01:11** được tách riêng. M1 đo lực và vùng chạm. Số liệu R03, R10 không cho biết nút có bật ra ở hai nhịp đó hay không.
+
+[![Mô phỏng trên nộm xanh. Hai tay ép tấm M1, túi khí của áo tập bị nén và nút xốp màu cam bật ra.](tn03/media/3d/m1-nut-xop.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=plug&v=outro1#cau-tao)
+
+[**Thử ép trên nộm 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=plug&v=outro1#cau-tao) · [Cảnh quay chậm 00:05](tn03/media/nut-xop.mp4) · [Ảnh gá máy thực tế](tn03/assets/photos/setup.webp)
 
 ## M1 dưới bốn góc nhìn
 

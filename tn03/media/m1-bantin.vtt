@@ -1,9 +1,9 @@
 WEBVTT
 
 1
-00:00:00.100 --> 00:00:05.911
-Hai nhịp ép trên nộm có tổng lực gần bằng nhau.
-Vì sao R03 dồn lực sang phải, còn R10 sang trái?
+00:00:00.100 --> 00:00:05.910
+Xin chào! Hai nhịp ép có tổng lực gần nhau.
+Vì sao R03 lệch phải, còn R10 lệch trái?
 
 2
 00:00:06.030 --> 00:00:09.835
@@ -46,8 +46,8 @@ Hộp điều khiển đặt rời bên ngoài để giảm tải trên nộm.
 Bo mạch trong hộp đưa kết quả lên màn hình.
 
 10
-00:00:45.030 --> 00:00:47.975
-Từ hai gối đo, các dây nhỏ dẫn tín hiệu về mạch đọc.
+00:00:45.040 --> 00:00:47.950
+Giờ hãy theo đường dây từ hai gối đo về mạch đọc.
 
 11
 00:00:48.030 --> 00:00:50.902
@@ -83,20 +83,21 @@ Nối cáp với hộp điều khiển, rồi kết nối máy tính
 để lưu dữ liệu.
 
 18
-00:01:11.030 --> 00:01:15.908
-Đây là ảnh lắp thử trên nộm.
-Trong tháng 12, nhóm ghi được 17 nhịp ép để so sánh.
+00:01:11.050 --> 00:01:15.900
+Đây là cảnh minh họa nút xốp bật ra.
+M1 không đo việc đẩy dị vật.
 
 19
-00:01:16.030 --> 00:01:18.975
-Nhịp thứ ba (R03), hợp lực lệch phải 5,16 mm.
+00:01:16.040 --> 00:01:20.140
+Trong 17 nhịp trên nộm,
+R03 lệch phải, còn R10 lệch trái.
 
 20
-00:01:19.030 --> 00:01:21.975
-Nhịp thứ mười (R10), hợp lực lệch trái 6,29 mm.
+00:01:20.280 --> 00:01:22.440
+Hai kênh lực vẫn cần hiệu chuẩn.
 
 21
-00:01:22.030 --> 00:01:27.696
-Hai kênh đo lực vẫn cần được hiệu chuẩn riêng.
-Thử nghiệm trên nộm chưa cho biết mức lực an toàn cho người.
+00:01:22.950 --> 00:01:26.780
+Mời bạn khám phá M1
+và tự so sánh từng nhịp ép.
 

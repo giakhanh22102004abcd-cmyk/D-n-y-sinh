@@ -70,3 +70,17 @@
  .spokenLine:not([hidden]){display:block;min-height:5.2em;padding:5px 13px 11px;text-align:left;font-size:14px;color:#f4f8fc;line-height:1.4;background:#0e253e;font-weight:500}
  .filmUnder{background:#0e253e}
 }
+
+.filmViewport{position:relative}
+.filmUnder .filmMute{margin-left:auto;background:#1f3652;border:1px solid #476182;border-radius:8px;padding:6px 10px;color:#e6f5ff;font-size:12px;white-space:nowrap}
+.filmUnder .filmMute[aria-pressed=true]{color:#8af4e5;border-color:#62d5c2}
+.filmContinue:not([hidden]){position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(12px,2vw,26px);background:radial-gradient(ellipse at 50% 28%,#173c51 0,#061326 80%);color:#e9f4ff;text-align:center;animation:filmResolve .45s ease-out}
+.filmContinue span{font-size:clamp(10px,1.25vw,14px);color:#73efdb;letter-spacing:.13em;font-weight:700}
+.filmContinue strong{font-size:clamp(19px,3vw,38px);line-height:1.25}
+.filmContinue>div{display:flex;gap:10px}
+.filmContinue button{border-radius:10px;background:#7ceadf;color:#0b293d;padding:11px 16px;font-weight:700;border:1px solid transparent}
+.filmContinue button[data-replay]{background:#122539;border-color:#41627a;color:#e8f6ff}
+.filmContinue button:hover,.filmMute:hover{filter:brightness(1.18)}
+@keyframes filmResolve{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.filmContinue:not([hidden]){animation:none}}
+@media(max-width:550px){.filmUnder{flex-wrap:wrap;gap:6px}.filmUnder .filmMute{padding:5px 8px;font-size:11px}.filmContinue button{font-size:12px;padding:9px 10px}}

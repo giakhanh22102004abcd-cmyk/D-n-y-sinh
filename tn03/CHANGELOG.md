@@ -2,6 +2,11 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 22/12/2026 · Từ thao tác ép đến kết quả trên nộm
+
+- [Bản tin 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=outro1#ban-tin) mở bằng câu hỏi về R03 và R10. Sau ảnh lắp thử và cảnh minh họa nút xốp, biểu đồ trả lời câu hỏi bằng số liệu [Bảng 6](data/bang-6.csv). Đoạn kết có mã QR đến trang M1 và ghi công nhóm học sinh TN03 cùng người hỗ trợ kỹ thuật.
+- [Mô phỏng 00:41](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=1&v=outro1#cau-tao) tách riêng cơ chế áo tập khỏi hai nhịp đo. Chuyển động nút xốp chỉ dùng để minh họa. Lời đọc, phụ đề và các mốc chuyển cảnh được đồng bộ.
+
 ## 22/12/2026 · Tách từng nhóm dây và ráp nhanh
 
 - [Xem từ khi M1 còn nguyên khối](https://giakhanh22102004abcd-cmyk.github.io/tn03/?tach=1#cau-tao). Mô hình tách lớp trong khoảng 9,9 giây, sau đó tách lần lượt sáu nhóm dây từ trên xuống trong 5,4 giây. Thanh điều khiển hiển thị tên và thứ tự nhóm đang tách.

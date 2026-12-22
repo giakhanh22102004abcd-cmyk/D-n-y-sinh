@@ -24,12 +24,14 @@ Trong bản tin 88 giây, bấm mốc dưới khung hình để đến phần c�
 | Dây và đầu nối | 00:45 | Dây hai gối đo ở 00:45, dây màng chạm ở 00:48, cáp dẹt ở 00:51 và bó dây màn hình ở 00:54. |
 | Ráp máy | 00:57 | Bu lông và ngàm vào trước hai gối đo, mạch đọc và tấm ép. |
 | Gá lên nộm | 01:04 | Đai giữ cụm ép sát bụng nộm. Hộp điều khiển đặt ngoài. |
-| Ảnh thử nghiệm | 01:11 | Đối chiếu [Hình 2 của Phụ lục IIIa](docs/bao-cao.pdf#page=4) với [hai ảnh thao tác tháng 11](docs/bc-tn03.pdf#page=11). |
+| Ảnh thử nghiệm | 01:09 | Đối chiếu [Hình 2 của Phụ lục IIIa](docs/bao-cao.pdf#page=4) với [hai ảnh thao tác tháng 11](docs/bc-tn03.pdf#page=11). |
+| Nút xốp bật ra | 01:11 | Cảnh 3D mô tả cơ chế của áo tập. M1 ghi lực và vùng chạm, không xác định dị vật có bật ra hay không. |
 | So sánh hai nhịp | 01:16 | R03 lệch phải. Từ 01:19, R10 lệch trái. Kiểm tra hai dòng trong [Bảng 6](docs/bao-cao.pdf#page=11) của loạt đo tháng 12. |
-| Giới hạn phép đo | 01:22 | Hai kênh lực cần được hiệu chuẩn riêng. Phép thử trên nộm chưa xác lập ngưỡng an toàn cho người. |
+| Giới hạn phép đo | 01:20 | Hai kênh lực cần được hiệu chuẩn riêng. Phép thử trên nộm chưa xác lập ngưỡng an toàn cho người. |
+| Kết phim | 01:22,5 | Câu trả lời cho câu hỏi mở đầu và mã QR tới trang M1. |
 
 1. Xem [cảnh quay nguyên mẫu](media/nguyen-mau.mp4) để nhận ra cụm ép, cáp dẹt và hộp điều khiển trên máy thật. Sau mục ảnh trên nộm có ba thẻ **Cách làm**, **Lỗi đã gặp** và **Kết quả**. Mục **Đối chiếu với máy thật** cho phép chọn một trong bảy cụm, xoay 3D, xem ảnh, xem đoạn phim thực tế và tự kiểm tra.
-2. Trong mục **Cấu tạo**, bấm **Trên nộm 3D**. Lần lượt chọn **Toàn cảnh**, **Cụm ép**, **Đường dây** và **Màn hình**. Kéo mô hình để xoay, dùng nút + hoặc − để phóng to hoặc thu nhỏ. Chọn ảnh thật để phóng to rồi bấm lần nữa để trở về. Trong bản tin, ảnh gá máy xuất hiện ở 01:11. Muốn xem dữ liệu trực tiếp, hãy đóng khung 3D và vào **Theo dõi**.
+2. Trong mục **Cấu tạo**, bấm **Trên nộm 3D**. Lần lượt chọn **Toàn cảnh**, **Cụm ép**, **Đường dây** và **Màn hình**. Kéo mô hình để xoay, dùng nút + hoặc − để phóng to hoặc thu nhỏ. Chọn ảnh thật để phóng to rồi bấm lần nữa để trở về. Trong bản tin, ảnh gá máy xuất hiện ở 01:09. Muốn xem dữ liệu trực tiếp, hãy đóng khung 3D và vào **Theo dõi**.
 
    Để phân tích từng bộ phận, mở **Cấu tạo** rồi chọn **Phân tích**. Trong hình đã tách lớp, bấm **Phân tích 7 cụm** ở phía trên danh sách bên trái. Chọn tên chi tiết để làm mờ các phần còn lại. Dùng **Chỉ xem phần này** khi cần xoay một chi tiết, **Cả cụm** để nhìn các bộ phận cạnh nhau và **Về mô hình** để quay lại 7 cụm. Khi bấm vào ảnh gốc có thể phóng to và tải ảnh. Vật liệu và chi phí được ghi theo cụm, không chia đơn giá khi hồ sơ chưa tách riêng.
 

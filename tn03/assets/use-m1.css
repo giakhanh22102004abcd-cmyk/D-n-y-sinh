@@ -116,3 +116,57 @@ dialog.muDialog{width:min(1160px,96vw);padding:18px 22px;max-height:96dvh;oversc
 .mu .muScene .muVoice[aria-pressed=true]{color:#e0fbff;background:#102942eb;border-color:#91eada80}
 .mu .muScene .muVoice:hover{box-shadow:0 0 0 2px #81f4ed77}
 @media(max-width:600px){.mu .muScene .muVoice{top:8px;right:8px;font-size:11px;padding:5px 9px}}
+.muSteps{grid-template-columns:repeat(7,minmax(0,1fr))}
+.muSteps button{gap:6px}
+.muSteps b{flex:none}
+.muShade,.muEnd,.muDiagram{position:absolute;inset:0;pointer-events:none}
+.muShade{background:#0b2139;opacity:0}
+.muDiagram svg{width:100%;height:100%}
+.mu .muEnd:not([hidden]){display:grid;align-items:center;padding:6%;color:#f6fbff;background:radial-gradient(ellipse at 88% 16%,#13506a,#0d2f4c 48%,#071d32);opacity:var(--reveal,1)}
+.muEnd>div{transform:translateY(var(--lift,0));text-align:left}
+.muEnd small{color:#94f3df;font-size:clamp(10px,1.1vw,14px);font-weight:700;letter-spacing:.13em}
+.muEnd strong{display:block;font-size:clamp(21px,3.5vw,46px);line-height:1.2;letter-spacing:-.04em;margin:9px 0}
+.mu .muEnd p{font-size:clamp(13px,1.7vw,21px);line-height:1.42;color:#d9edf8;max-width:30em}
+.muBy{margin-top:clamp(15px,3.6vh,42px);padding-top:clamp(12px,2.2vh,23px);border-top:1px solid #8bdae44f;display:flex;align-items:center;gap:12px;font-size:clamp(12px,1.35vw,18px);line-height:1.5}
+.mu .muBy img{position:static;width:clamp(30px,3.5vw,45px);height:auto;cursor:default}
+.muFinal :is(.muPhase,.muFocus,.muBadge,.muPin){display:none}
+.muFinal canvas{pointer-events:none}
+.muDetails .muAction{display:flex;align-items:center;justify-content:center;gap:9px;background:#2154cd;color:#fff;font-weight:700;padding:12px 15px;font-size:15px;line-height:1.3;border-radius:10px}
+.muDetails .muAction.secondary{background:#e1f5f4;color:#07565b}
+.muDetails .muAction:hover{background:#113a60;color:white}
+.muDetails .muSource{color:#1a53af;font-weight:600;font-size:13px;text-align:center}
+@media(max-width:1040px){.muSteps button{font-size:13px}}
+@media(max-width:800px){
+ .muSteps{grid-template-columns:repeat(12,minmax(0,1fr))}
+ .muSteps button{grid-column:span 3;font-size:12px;flex-direction:row;gap:4px;min-height:33px}
+ .muSteps button:nth-child(n+5){grid-column:span 4}
+ .muBy{gap:9px;margin-top:15px;padding-top:12px}
+ .mu .muEnd:not([hidden]){padding:30px 5% 6px}
+ .muDetails .muAction{font-size:14px;padding:10px 12px}
+}
+@media(max-width:420px){.muSteps button{font-size:11px}.muSteps b{width:16px;height:16px}}
+@media(max-width:360px){.muSteps button{font-size:10px}.muBy{font-size:11px}.muEnd strong{margin:6px 0}}
+@media(max-height:510px){.mu .muEnd:not([hidden]){padding:34px 5% 4px}.muBy{margin-top:8px;padding-top:7px}.muEnd strong{font-size:21px;margin:4px 0}.mu .muEnd p{font-size:13px}.muBy img{max-width:26px}}
+@media(max-width:800px) and (max-height:800px){
+ .muScene{min-height:clamp(196px,30dvh,238px)}
+ .muText,.muDetails{gap:7px}
+ .muTitle p,.muTip{font-size:13px}
+ .muNote{font-size:11px}
+}
+.muFoam .muPin:after{width:6px;height:6px;left:-3px;top:-3px;border-width:1px;box-shadow:0 0 0 1px #093354}
+@media(max-width:600px){
+ .muFoam .muScene .muVoice{padding:5px 7px;min-height:26px;font-size:10px;right:6px;top:6px}
+ .muFoam .muBadge{top:6px;left:6px}
+}
+
+.muShots,.muRefs{display:flex;align-items:center;justify-content:center;gap:6px}
+.muRefs{gap:18px}
+.muShots button{flex:1;border:1px solid #bed2ea;background:#f5faff;border-radius:9px;color:#28466c;font-weight:600;min-height:37px;font-size:14px}
+.muShots button[aria-pressed=true]{background:#d5f7f3;color:#08605e;border-color:#46b7ae}
+.muShots button:hover{border-color:#135fc8}
+.muScene .muFallback{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;background:#d4e4f0}
+.muScene .muFallback[hidden]{display:none}
+@media(max-width:800px){.muShots button{font-size:13px;min-height:34px}.muDetails:has(.muShots){gap:6px}.muDetails:has(.muShots) .muTip{padding:8px 10px}.muRefs a.muSource{font-size:12px}}
+
+.mu .muScene .muVoice{z-index:3}
+.mu .muScene .muVoice[hidden]{display:none}

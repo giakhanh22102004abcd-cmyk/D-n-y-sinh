@@ -13,12 +13,14 @@
   ['Kết nối','Nối cáp và trừ bì','Nối mạch đọc với hộp bằng cáp dẹt. Kết nối máy tính qua USB. Sau khi gá và phủ áo, nhấc tay khỏi tấm ép rồi trừ bì để đặt mốc 0.','z14'],
   ['Nhịp R03','Quan sát một lần ép','Khi tay ép lên tấm mica, hai gối bên dưới cùng nhận lực. Khi tay nhả ra, bảng vẫn giữ số đo tại đỉnh của từng bên.','z02'],
   ['Nhịp R10','So lại hai gối đo','Quan sát lần ép thứ hai. Vẫn là hai gối đo ấy, nhưng ở nhịp R10 gối trái nhận phần lực lớn hơn.','z04'],
-  ['Kết quả','Lực dồn về bên nào?','Hai tổng lực gần nhau, nhưng gối chịu lực lớn hơn đã đổi bên. Chọn một nhịp để xem lại lúc đạt đỉnh.','setup']
+  ['Kết quả','Lực dồn về bên nào?','Hai tổng lực gần nhau, nhưng gối chịu lực lớn hơn đã đổi bên. Chọn một nhịp để xem lại lúc đạt đỉnh.','setup'],
+  ['Nút xốp','Vì sao nút xốp bật ra?','Ở một số áo tập, nén túi khí sẽ đẩy nút xốp tượng trưng cho dị vật ra khỏi ống.','setup'],
+  ['Kết luận','Hai nhịp, hai hướng dồn lực','R03 và R10 có tổng lực gần nhau. Nhờ hai gối đo, ta thấy lực dồn sang phải ở R03 và sang trái ở R10. Hai kênh vẫn cần hiệu chuẩn riêng.','setup']
  ];
- const marks=[0,5,11,17,23,28],end=marks.at(-1);
+ const marks=[0,5,11,17,23,28,35,41],end=marks.at(-1);
  const stepAt=t=>marks.slice(1,-1).filter(v=>t>=v).length;
  const bpm=t=>t-(t>=17?17:11);
- const phase=t=>t<2.3?'Đưa đế vào vị trí':t<5?'Cài đai giữ đế':t<7.9?'Nối cáp tín hiệu':t<9.4?'Tấm ép không tải':t<11?'Trừ bì':t>=23?'Đối chiếu hai đỉnh':bpm(t)<1.7?'Đưa tay vào':bpm(t)<2.62?'Ép trên nộm':bpm(t)<3.42?'Đỉnh lực':bpm(t)<4.65?'Nhả tay':'Đọc kết quả';
+ const phase=t=>t>=35?'':t>=33.65?'Nút xốp đã rời ống':t>=30.55?'Xem chậm đường bay':t>=30.1?'Cửa thoát khí':t>=29.25?'Ép trên nộm':t>=28?'Đưa tay vào':t<2.3?'Đưa đế vào vị trí':t<5?'Cài đai giữ đế':t<7.9?'Nối cáp tín hiệu':t<9.4?'Tấm ép không tải':t<11?'Trừ bì':t>=23?'Đối chiếu hai đỉnh':bpm(t)<1.7?'Đưa tay vào':bpm(t)<2.62?'Ép trên nộm':bpm(t)<3.42?'Đỉnh lực':bpm(t)<4.65?'Nhả tay':'Đọc kết quả';
  // Elliptical lofts along the arm and the flexed joints keep a continuous
  // silhouette. The gloves are a visual cue, not a required piece of equipment.
  function gloves(T){
@@ -74,7 +76,9 @@
   loft(support,'Ngón cái',outer,[[-46,16,47,11,12],[-31,28,40,13,10],[-17,35,28,11.2,10],[1,36,18,9,9],[15,33,16,7,8],[20,31,16,0,0]],[0,0,1]);
   return pair
  }
- function simulation(T,{scene,plate,straps,display,lid}){
+ function simulation(T,models){
+  const {scene,plate,straps,display}=models;
+  const foam=window.foamDemo(T,models);
   const hands=gloves(T),arrow=new T.Group(),ink=new T.MeshBasicMaterial({color:0xff7424});
   scene.add(hands,arrow);
   for(const [y,top,bottom,h] of [[6,4,4,55],[-29,11,0,21]]){
@@ -137,60 +141,106 @@
    });
    plugs[0].visible=t>=6.94;plugs[1].visible=t>=7.72;
    const u=bpm(t),action=t>=11&&t<23;
-   const contact=ramp(1.42,2.62,u)-ramp(3.39,4.55,u);
-   const travel=1-ramp(.65,1.94,u)+ramp(4.25,5.66,u);
-   hands.visible=action&&travel<1;
-   hands.position.set(0,-14,73+travel*290-17*contact);
+   // A separate illustrative press. No sample IDs, force readings or thresholds.
+   const practice=t>=28&&t<32;
+   const compress=ramp(29.12,29.9,t)-ramp(30.36,31,t);
+   const contact=practice?compress:ramp(1.42,2.62,u)-ramp(3.39,4.55,u);
+   const travel=practice ? .44*(1-ramp(28.2,29.38,t))+ramp(30.56,31.9,t):1-ramp(.65,1.94,u)+ramp(4.25,5.66,u);
+   hands.visible=(practice||action)&&travel<1;
+   hands.position.set(0,practice?-26+12*compress:-14,73+travel*290-17*contact);
    hands.children[1].position.z=(1-contact)*8+travel*35;
-   const push=action?ramp(2.23,2.65,u)-ramp(3.39,3.84,u):0;
+   const push=practice?compress:action?ramp(2.23,2.65,u)-ramp(3.39,3.84,u):0;
    plate.children[3].position.y=plate.children[4].position.y=-1.8*push;
    arrow.visible=action&&u>1.32&&u<4.62;
    arrow.position.set(0,56,110-22*contact);
    arrow.rotation.x=(u>3.42?-1:1)*Math.PI/2;
    ink.color.setHex(u>3.42?0x087f89:0xf16c19);
-   lcd(t<8.65?-1:t<13.62?-3:t<19.62?0:1);
+   const demo=foam(Math.min(35,t));
+   models.foamPin=t>=28?demo.pin:null;
+   if(practice&&t<30.48)demo.shadow=160+Math.round(26*(travel+1-contact));
+   lcd(t>=28||t<8.65?-1:t<13.62?-3:t<19.62?0:1);
    const shadow=t<4.36?Math.floor(t*6):action&&hands.visible?30+Math.floor(5*(travel+1-contact)):29;
-   return {camera:camera(t),shadow}
+   return t>=28?demo:{camera:camera(t),shadow}
   }
  }
  function gauge(r,i){
   return '<button class="muGauge" data-peak="'+i+'" aria-label="Xem đỉnh nhịp '+r.id+'"><span><b>'+r.id+'</b><strong>'+peak(r)+'</strong></span><i><i style="width:'+100*r.f1/(r.f1+r.f2)+'%"></i></i><span><b>Trái '+num(r.f1)+' N</b><b>Phải '+num(r.f2)+' N</b></span><small>Lệch '+side(r)+' '+num(Math.abs(r.e))+' mm</small></button>'
  }
- function open(withVoice=false){
+ function open(withVoice=false,plugOnly=false){
   if(dialog.open&&dialog.classList.contains('muDialog'))return;
   if(typeof viewer!=='undefined')viewer?.spin?.(false);
   modal('Cách dùng M1 trên nộm',
    '<div class="mu"><div class="muSteps">'+steps.map(([label],i)=>'<button data-lesson="'+i+'"><b>'+(i+1)+'</b>'+label+'</button>').join('')+'</div>'+
-   '<div class="muScene"><canvas aria-label="Mô phỏng M1 trên nộm. Kéo để xoay hoặc dùng các phím mũi tên." tabindex="0"></canvas><div class="muPin" hidden><i></i><b></b></div><span class="muBadge">MINH HỌA 3D</span><strong class="muPhase"></strong><button class="muVoice" data-op="voice" type="button"></button><button class="muFocus" title="Về góc máy hướng dẫn" aria-label="Về góc máy hướng dẫn">'+icon('Focus')+'</button></div>'+
+   '<div class="muScene"><canvas aria-label="Mô phỏng M1 trên nộm. Kéo để xoay hoặc dùng các phím mũi tên." tabindex="0"></canvas><div class="muPin" hidden><i></i><b></b></div><span class="muBadge">MINH HỌA 3D</span><div class="muShade"></div><div class="muEnd" hidden><div><small>NHÓM NGHIÊN CỨU</small><strong>Nhóm học sinh TN03</strong><p>Hai gối đo cho thấy lực dồn về bên nào.</p><div class="muBy"><img alt="GK" src="assets/logo-GK.svg"><b>Đặng Gia Khánh · Hỗ trợ kỹ thuật</b></div></div></div><strong class="muPhase"></strong><button class="muVoice" data-op="voice" type="button"></button><button class="muFocus" title="Về góc máy hướng dẫn" aria-label="Về góc máy hướng dẫn">'+icon('Focus')+'</button></div>'+
    '<div class="muText"><div class="muTitle" aria-live="polite"><h3></h3><p></p></div><div class="muDetails"></div></div>'+
    '<div class="muBar"><button data-op="back" title="Bước trước" aria-label="Bước trước">'+icon('ChevronLeft')+'</button><button data-op="play"></button><button data-op="next" title="Bước tiếp" aria-label="Bước tiếp">'+icon('ChevronRight')+'</button><input type="range" min="0" max="'+end+'" value="0" step=".01" aria-label="Tua mô phỏng"><span class="muClock"></span><button data-op="reset" aria-label="Phát lại từ đầu" title="Phát lại từ đầu">'+icon('RotateCcw')+'</button></div>'+
-   '<div class="muNote"><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 · Phụ lục IIIa ↗</a> · <a href="media/cach-dung.txt" target="_blank" rel="noopener">Lời đọc ↗</a> · Chỉ thử trên nộm. Chuyển động, thời gian và màn hình là minh họa. Chỉ các giá trị tại đỉnh lấy từ hồ sơ.</div></div>','wide muDialog');
+   '<div class="muNote"><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 · Phụ lục IIIa ↗</a> · <a href="media/cach-dung.txt?v=outro1" target="_blank" rel="noopener">Lời đọc ↗</a> · Chỉ thử trên nộm. Chuyển động, thời gian và màn hình là minh họa. Chỉ các giá trị tại đỉnh lấy từ hồ sơ.</div></div>','wide muDialog');
   const root=dialog.querySelector('.mu'),get=s=>root.querySelector(s),cv=get('canvas'),range=get('input'),btn=get('[data-op="play"]');
   const chips=[...root.querySelectorAll('[data-lesson]')],detail=get('.muDetails'),phaseHint=get('.muPhase');
+  let stopAtPlug=plugOnly,clip=null;
   let viewer3D=null,at=0,index=-1,playing=false,last,raf=0,closed=false,details='';
   // Narration is opt-in on direct links. Using the audio clock keeps the
   // hands in time even if the GPU misses frames during a camera change.
-  const voice=new Audio('media/cach-dung.mp3?v=mach10'),toggle=get('.muVoice');
+  const voice=new Audio('media/cach-dung.mp3?v=outro1'),toggle=get('.muVoice');
   voice.preload='metadata';
-  let speaking=withVoice,serial=0;
+  let speaking=withVoice,serial=0,localVoice='',fetching=false;
+  const audioAbort=new AbortController();
   function labelVoice(){
-    toggle.textContent=speaking?'Tắt lời đọc':'Nghe hướng dẫn';
+    const label=speaking?'Tắt lời đọc':'Nghe hướng dẫn';
+    toggle.textContent=index===5&&!speaking?'Nghe lời đọc':label;
+    toggle.setAttribute('aria-label',label);
     toggle.setAttribute('aria-pressed',String(speaking))
   }
   function syncVoice(){
     const ticket=++serial;
-    if(!speaking||!playing){voice.pause();return}
+    if(!speaking||!playing||at>=voice.duration){voice.pause();return}
+    if(fetching)return;
+    // Basic HTTP servers often send a single non-seekable MP3. Use a
+    // short-lived local URL in that case so chapter jumps stay in sync.
+    if(at>.15&&!localVoice&&location.protocol!=='file:'&&voice.readyState>=1&&
+       (!voice.seekable.length||voice.seekable.end(voice.seekable.length-1)<at)){
+     fetching=true;voice.pause();
+     fetch(voice.src,{signal:audioAbort.signal}).then(r=>{
+      if(!r.ok)throw Error();
+      return r.blob()
+     }).then(blob=>{
+      if(closed)return;
+      localVoice=URL.createObjectURL(blob);
+      voice.src=localVoice;
+      voice.onloadedmetadata=()=>{voice.onloadedmetadata=null;fetching=false;if(!closed)syncVoice()};
+      voice.load()
+     }).catch(()=>{fetching=false;if(!closed){speaking=false;labelVoice();last=performance.now()}});
+     return
+    }
     voice.currentTime=at;
     voice.play().catch(()=>{
       if(ticket!==serial||closed)return;
       speaking=false;labelVoice();last=performance.now()
     })
   }
-  voice.onended=()=>{if(!closed&&speaking&&playing)update(end)};
+  voice.onended=()=>{
+    if(closed||!speaking||!playing)return;
+    last=performance.now();update(voice.duration>end-.25?end:Math.max(at,voice.duration))
+  };
   labelVoice();
   // Project an actual model anchor into CSS pixels after the camera moves.
   const pin=get('.muPin'),tag=pin.querySelector('b'),line=pin.querySelector('i');
-  function annotate(cam,{plate}){
+  function annotate(cam,{plate,foamPin}){
+   if(at>=35||at>=27.65&&at<28.37||at>29.74&&at<30.52){pin.hidden=true;return}
+   if(foamPin){
+    const q=foamPin.clone().project(cam),w=cv.clientWidth,h=cv.clientHeight;
+    const x=w*(q.x+1)/2,y=h*(1-q.y)/2;
+    tag.textContent='Nút xốp';
+    pin.hidden=false;
+    const tw=tag.offsetWidth;
+    const dir=x>w*.46?-1:1;
+    const dest=x+dir*Math.min(.18*w,95),dy=at<29.95?Math.max(63-y,8):Math.max(61-y,-Math.min(h*.105,40));
+    pin.hidden=Math.abs(q.z)>1||y<28||y>h-92||(dir<0?dest-tw<9:dest+tw>w-9);
+    pin.style.transform='translate('+x+'px,'+y+'px)';
+    line.style.width=Math.hypot(dest-x,dy)+'px';line.style.transform='rotate('+Math.atan2(dy,dest-x)+'rad)';
+    tag.style.transform='translate('+(dest-x-(dir<0?tw:0))+'px,'+(dy-tag.offsetHeight/2)+'px)';
+    return
+   }
    const p=plate.position.clone();
    let label='Cụm ép';
    p.add(new window.THREE.Vector3(56,37,33));
@@ -222,34 +272,93 @@
   try{viewer3D=window.makeM1UsageViewer(cv,simulation,annotate)}catch(e){
    console.warn('M1 · 3D',e);
    cv.hidden=true;get('.muFocus').hidden=true;get('.muBadge').textContent='ẢNH ĐỐI CHIẾU';
-   cv.insertAdjacentHTML('afterend','<img alt="Ảnh tư liệu của bước thực hành">')
+   cv.insertAdjacentHTML('afterend','<img alt="Ảnh tư liệu của bước thực hành"><div class="muDiagram" hidden><svg viewBox="0 0 360 200" role="img" aria-label="Sơ đồ nút xốp rời cửa thoát khí"><g transform="translate(159 132) rotate(39)"><path d="M-60 75L-36 12Q-32 0 0 0T36 12L60 75" fill="#254967"/><ellipse rx="34" ry="11" fill="#0f2839" stroke="#16a8aa" stroke-width="5"/><path d="M0 -15 V-58 M-12 -42 L0 -58 L12 -42" fill="none" stroke="#008b92" stroke-width="5"/><rect x="-20" y="-102" width="40" height="34" fill="#ff811f" rx="5"/><rect x="-26" y="-104" width="52" height="17" fill="#ff9a29" rx="5"/></g></svg></div>')
+  }
+  // Keep the same press visible on devices that lack WebGL. This local
+  // five-second film is rendered from this model, with no measured inputs.
+  function videoPose(){
+   if(viewer3D)return;
+   if(!clip&&index===5){
+    clip=document.createElement('video');
+    clip.className='muFallback';clip.muted=true;clip.playsInline=true;
+    clip.setAttribute('aria-label','Minh họa tay ép và nút xốp bật ra trên nộm');
+    clip.onloadeddata=()=>{if(!closed)videoPose()};
+    clip.onerror=()=>{clip.hidden=true;get('.muDiagram').hidden=index!==5};
+    clip.src='media/nut-xop.mp4?v=outro1';
+    get('.muDiagram').before(clip);
+   }
+   if(!clip)return;
+   clip.hidden=index!==5||clip.readyState<2||!!clip.error;
+   if(index!==5)return;
+   get('.muDiagram').hidden=!clip.hidden;
+   if(clip.readyState>=1&&!clip.error){
+    const time=Math.max(0,Math.min(4.94,(at-28)*5/5.95));
+    if(Math.abs(clip.currentTime-time)>.05)clip.currentTime=time
+   }
   }
   function events(id){
    if(id==='0')return '<div class="muTip">'+icon('Info')+'<span>Mạch đọc nằm dưới đế. Hộp hiển thị đặt riêng trên bàn. Kéo mô hình để nhìn từ bên cạnh.</span></div>';
    if(id==='1')return '<div class="muTip">'+icon('Gauge')+'<span>Trừ bì lấy mốc không tải. Hai kênh vẫn cần hiệu chuẩn riêng. Mô hình ẩn áo phủ để thấy rõ linh kiện.</span></div>';
    if(id==='4')return gauge(rows[0],0)+gauge(rows[1],1)+'<p class="muDiff">Chênh <b>'+num(Math.abs(rows[0].total-rows[1].total))+' N</b> về tổng lực. Hai vị trí hợp lực cách nhau <b>'+num(Math.abs(rows[0].e-rows[1].e))+' mm</b>.</p>';
+   if(id==='5')return '<div class="muShots" role="group" aria-label="Dừng hình theo thao tác"><button data-pose="28.45">Đặt tay</button><button data-pose="29.84">Ép</button><button data-pose="31.52">Nút bật</button></div>'+
+     '<button class="muAction" data-op="again">'+icon('Play')+' Thử ép trên nộm</button>'+
+     '<div class="muTip">'+icon('Info')+'<span>M1 chỉ đo lực và ghi vùng chạm. Nút bật ra là minh họa riêng, không phải kết quả đo R03 hay R10.</span></div>'+
+     '<div class="muRefs"><a class="muSource" href="assets/photos/setup.webp" target="_blank" rel="noopener">Ảnh gá M1 ↗</a><a class="muSource" href="docs/bc-tn03.pdf#page=3" target="_blank" rel="noopener">Cơ chế áo tập ↗</a></div>';
+   if(id==='6')return '<button class="muAction" data-op="reset">'+icon('RotateCcw')+' Xem lại từ đầu</button><a class="muAction secondary" href="#ban-tin">'+icon('Play')+' Xem bản tin M1</a>';
    if(id.length===1)return '<div class="muTip">'+icon('Hand')+'<span>Quan sát mũi tên khi ép và nhả. Số liệu sẽ hiện khi tay ép tới đỉnh.</span></div>';
    return gauge(rows[Number(id[0])-2],Number(id[0])-2)+'<p class="muDiff">Đỉnh lực trong Bảng 6. Độ lệch chỉ là ước tính, chưa xác định vị trí bàn tay.</p>'
   }
-  function update(t,reset=false){
+  function update(t,reset=false,precise=false){
    at=Math.max(0,Math.min(t,end));
+   toggle.hidden=at>=end;
    const i=stepAt(at),s=steps[i],change=index!==i;
    if(change){
-    index=i;chips.forEach((c,k)=>c.setAttribute('aria-pressed',String(i===k)));
-    get('h3').textContent=s[1];get('p').textContent=s[2];
-    get('[data-op="back"]').disabled=i===0;get('[data-op="next"]').disabled=i===4;
-    if(!viewer3D)get('img').src='assets/photos/'+s[3]+'.webp'
+    index=i;labelVoice();chips.forEach((c,k)=>c.setAttribute('aria-pressed',String(i===k)));
+    get('.muTitle h3').textContent=s[1];get('.muTitle p').textContent=s[2];
+    get('[data-op="back"]').disabled=i===0;get('[data-op="next"]').disabled=i===steps.length-1;
+    const done=i===6;
+    root.classList.toggle('muFinal',done);
+    get('.muEnd').hidden=!done;
+    root.classList.toggle('muFoam',i===5);
+    get('.muBadge').textContent=i===5?'MINH HỌA':viewer3D?'MINH HỌA 3D':'ẢNH ĐỐI CHIẾU';
+    cv.tabIndex=done?-1:0;
+    if(!viewer3D){
+     const photo=get('.muScene>img');
+     photo.hidden=i>=5;photo.src='assets/photos/'+s[3]+'.webp';
+     get('.muDiagram').hidden=i!==5
+    }
    }
    const id=String(i)+((i===2||i===3)&&bpm(at)>=2.62?'f':'');
    if(id!==details){details=id;detail.innerHTML=events(id)}
-   const label=phase(at);if(phaseHint.textContent!==label)phaseHint.textContent=label;
-   range.value=at;get('.muClock').textContent='0:'+String(Math.floor(at)).padStart(2,'0')+' / 0:28';
-   viewer3D?.pose(at,change||reset);
+   if(i===5){
+    const stage=at<29.25?0:at<30.96?1:2;
+    detail.querySelectorAll('[data-pose]').forEach((el,n)=>{
+     if(el.getAttribute('aria-pressed')!==String(stage===n))el.setAttribute('aria-pressed',String(stage===n))
+    });
+   }
+   videoPose();
+   const label=!viewer3D&&i===5&&clip?.hidden?'Sơ đồ cơ chế áo tập':phase(at);if(phaseHint.textContent!==label)phaseHint.textContent=label;
+   range.value=at;get('.muClock').textContent='0:'+String(Math.floor(at)).padStart(2,'0')+' / 0:41';
+   const fade=precise?0:1-smooth(Math.abs(at-28)/.4);
+   get('.muShade').style.opacity=fade;
+   const outro=precise?1:ramp(35,35.66,at);
+   get('.muEnd').style.setProperty('--reveal',String(outro));
+   get('.muEnd').style.setProperty('--lift',(1-outro)*15+'px');
+   if(i!==6||change||reset)viewer3D?.pose(at,change||reset);
    if(at===end&&playing)play(false)
   }
   function loop(now){
    if(!playing||closed)return;
-   if(now-last>=32){const dt=Math.min(1,(now-last)/1000);last=now;update(speaking?voice.currentTime:at+dt)}
+   if(now-last>=32){
+    const dt=Math.min(1,(now-last)/1000);
+    last=now;
+    const followsVoice=speaking&&!voice.ended&&(!Number.isFinite(voice.duration)||at<voice.duration);
+    if(!followsVoice||!fetching){
+     const next=followsVoice?voice.currentTime:at+dt;
+     if(stopAtPlug&&next>=34.88){stopAtPlug=false;update(34.88);play(false)}
+     else update(next)
+    }
+   }
    if(playing)raf=requestAnimationFrame(loop)
   }
   function play(active){
@@ -262,7 +371,7 @@
   }
   function select(i){
    if(i<0||i>=steps.length)return;
-   update(marks[i],true);play(true)
+   stopAtPlug=false;update(marks[i],true);play(true)
   }
   root.onclick=e=>{
    const hit=e.target.closest('button');if(!hit)return;
@@ -276,28 +385,43 @@
    if(op==='play')play(!playing);
    if(op==='next'||op==='back')select(index+(op==='next'?1:-1));
    if(op==='reset')select(0);
+   if(hit.dataset.pose!==undefined){seek(+hit.dataset.pose);stopAtPlug=true}
+   if(op==='again'){
+     stopAtPlug=true;update(28.28,true,true);play(true)
+   }
    if(hit.classList.contains('muFocus'))update(at,true)
   };
-  range.oninput=()=>{update(+range.value,true);play(false)};
+  range.oninput=()=>seek(+range.value);
   root.onkeydown=e=>{
    if(e.target===cv||e.target===range||e.altKey||e.ctrlKey||e.metaKey)return;
    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1))}
   };
+  const seek=t=>{if(!closed&&Number.isFinite(t)){stopAtPlug=false;update(t,true,true);play(false)}};
+  window.seekM1Usage=seek;
   const watch=new MutationObserver(()=>{if(!root.isConnected)clean()});
   function clean(){
    if(closed)return;closed=true;playing=false;cancelAnimationFrame(raf);
-   serial++;voice.onended=null;voice.pause();voice.removeAttribute("src");voice.load();
+   if(clip){clip.onloadeddata=clip.onerror=null;clip.removeAttribute('src');clip.load()}
+   if(window.seekM1Usage===seek)delete window.seekM1Usage;
+   serial++;audioAbort.abort();voice.onloadedmetadata=voice.onended=null;
+   voice.pause();voice.removeAttribute("src");voice.load();
+   if(localVoice)URL.revokeObjectURL(localVoice);
    watch.disconnect();dialog.removeEventListener('close',clean);
    root.onclick=root.onkeydown=range.oninput=null;viewer3D?.close();viewer3D=null
   }
   watch.observe(dialog,{childList:true});dialog.addEventListener('close',clean,{once:true});
+  if(plugOnly){update(28.45,true,true);play(false);return}
   update(0);play(withVoice||!matchMedia('(prefers-reduced-motion: reduce)').matches)
  }
- document.addEventListener('click',e=>{if(e.target.closest('[data-use-m1]')){e.preventDefault();open(e.isTrusted)}});
+ document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-use-m1]');if(!button)return;
+  e.preventDefault();const demo=button.dataset.useM1==='plug';
+  open(!demo&&e.isTrusted&&button.dataset.quiet!=='true',demo)
+ });
  function route(){
   const u=new URL(location.href);
-  if(u.searchParams.get('use')!=='1')return;
-  u.searchParams.delete('use');history.replaceState(history.state,'',u);open()
+  const mode=u.searchParams.get('use');if(!['1','plug'].includes(mode))return;
+  u.searchParams.delete('use');history.replaceState(history.state,'',u);open(false,mode==='plug')
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',route,{once:true});else route()
 })();

@@ -3,8 +3,8 @@ const filmSpeech = {
  "m1-bantin": [
   [
    0.1,
-   5.911,
-   "Hai nhịp ép trên nộm có tổng lực gần bằng nhau. Vì sao R03 dồn lực sang phải, còn R10 sang trái?"
+   5.91,
+   "Xin chào! Hai nhịp ép có tổng lực gần nhau. Vì sao R03 lệch phải, còn R10 lệch trái?"
   ],
   [
    6.03,
@@ -47,9 +47,9 @@ const filmSpeech = {
    "Hộp điều khiển đặt rời bên ngoài để giảm tải trên nộm. Bo mạch trong hộp đưa kết quả lên màn hình."
   ],
   [
-   45.03,
-   47.975,
-   "Từ hai gối đo, các dây nhỏ dẫn tín hiệu về mạch đọc."
+   45.04,
+   47.95,
+   "Giờ hãy theo đường dây từ hai gối đo về mạch đọc."
   ],
   [
    48.03,
@@ -87,24 +87,24 @@ const filmSpeech = {
    "Nối cáp với hộp điều khiển, rồi kết nối máy tính để lưu dữ liệu."
   ],
   [
-   71.03,
-   75.908,
-   "Đây là ảnh lắp thử trên nộm. Trong tháng 12, nhóm ghi được 17 nhịp ép để so sánh."
+   71.05,
+   75.9,
+   "Đây là cảnh minh họa nút xốp bật ra. M1 không đo việc đẩy dị vật."
   ],
   [
-   76.03,
-   78.975,
-   "Nhịp thứ ba (R03), hợp lực lệch phải 5,16 mm."
+   76.04,
+   80.14,
+   "Trong 17 nhịp trên nộm, R03 lệch phải, còn R10 lệch trái."
   ],
   [
-   79.03,
-   81.975,
-   "Nhịp thứ mười (R10), hợp lực lệch trái 6,29 mm."
+   80.28,
+   82.44,
+   "Hai kênh lực vẫn cần hiệu chuẩn."
   ],
   [
-   82.03,
-   87.696,
-   "Hai kênh đo lực vẫn cần được hiệu chuẩn riêng. Thử nghiệm trên nộm chưa cho biết mức lực an toàn cho người."
+   82.95,
+   86.78,
+   "Mời bạn khám phá M1 và tự so sánh từng nhịp ép."
   ]
  ],
  "nguyen-mau": [
@@ -154,6 +154,48 @@ const filmSpeech = {
    9.11,
    11.94,
    "Khi khe hở khép lại, chốt giữ cho tấm ép không xuống quá sâu."
+  ]
+ ],
+ "cach-dung": [
+  [
+   0.06,
+   4.94,
+   "Xin chào! Đặt đế lên bụng nộm, vòng đai qua vai và quanh thân rồi cài khóa."
+  ],
+  [
+   5.06,
+   10.94,
+   "Nối cáp dẹt với hộp điều khiển, rồi kết nối máy tính. Nhấc tay khỏi tấm ép và trừ bì để đặt mốc 0."
+  ],
+  [
+   11.06,
+   16.94,
+   "Ở nhịp R03, khi tay ép xuống, lực dồn nhiều hơn về bên phải. Khi nhả tay, số đo tại đỉnh vẫn hiện trên bảng."
+  ],
+  [
+   17.06,
+   22.94,
+   "Bây giờ, hãy xem nhịp R10. Cũng một lần ép rồi nhả, nhưng lần này, gối bên trái nhận phần lực lớn hơn."
+  ],
+  [
+   23.06,
+   27.94,
+   "Các số đo tại đỉnh lấy từ lần thử trên nộm. Chuyển động và thời gian chỉ để minh họa."
+  ],
+  [
+   28.28,
+   31.8,
+   "Đây là cảnh minh họa nút xốp bật ra trên áo tập."
+  ],
+  [
+   32.02,
+   34.75,
+   "M1 chỉ ghi lực và vùng chạm."
+  ],
+  [
+   35.64,
+   39.55,
+   "Cùng xem lại hai nhịp ép, để thấy lực dồn về bên nào."
   ]
  ]
 };
