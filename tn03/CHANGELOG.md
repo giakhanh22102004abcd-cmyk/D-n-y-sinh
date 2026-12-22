@@ -2,7 +2,13 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 22/12/2026 · Bảng kiểm dự thi
+
+[Phiếu PDF có 17 ô đánh dấu](docs/bang-kiem.pdf) tổng hợp các mốc từ nộp hồ sơ đến ngày thi. Dùng phiếu để ghi nơi lưu xác nhận và thông tin khi thử máy thật. Các dấu kiểm trong PDF và trên web được lưu riêng.
+
 ## 22/12/2026 · Hỏi đáp và đối chiếu với nguyên mẫu
+
+[Thay đổi 7b410b2](https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/commit/7b410b21d1531cc72dc26237978d1ef64b2eecde)
 
 ### Bổ sung
 
