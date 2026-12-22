@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#225fed">
 <link rel="preload" href="assets/fonts/400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/live.css?v=usb3"><link rel="stylesheet" href="assets/rtc.css"><link rel="stylesheet" href="assets/studio.css"><link rel="stylesheet" href="assets/talk.css"><link rel="stylesheet" href="assets/inspection.css?v=detail7"><link rel="stylesheet" href="assets/path.css?v=1"><link rel="stylesheet" href="assets/ask.css?v=guide2"><link rel="stylesheet" href="assets/m1-chat.css?v=1"><link rel="stylesheet" href="assets/cinema.css?v=ysinh9"></head>
+<link rel="stylesheet" href="assets/live.css?v=usb3"><link rel="stylesheet" href="assets/rtc.css"><link rel="stylesheet" href="assets/studio.css"><link rel="stylesheet" href="assets/talk.css"><link rel="stylesheet" href="assets/inspection.css?v=detail7"><link rel="stylesheet" href="assets/path.css?v=1"><link rel="stylesheet" href="assets/ask.css?v=guide2"><link rel="stylesheet" href="assets/m1-chat.css?v=1"><link rel="stylesheet" href="assets/cinema.css?v=mach10"><link rel="stylesheet" href="assets/detach.css?v=mach10"><link rel="stylesheet" href="assets/use-m1.css?v=mach10"><link rel="stylesheet" href="assets/clarity.css?v=mach10"></head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#tong-quan"><img src="assets/logo.svg" alt="">TN03</a>
@@ -55,19 +55,28 @@
 <div id="live3D" data-state="idle" data-count="0" hidden><span id="liveOrigin"></span><div id="liveForces"><b></b><b></b></div></div>
 <div id="loadPanel" hidden><div class="measureMode"><b>Bảng 6</b><button data-r="2">R03</button><button data-r="9">R10</button><select id="peakId" aria-label="Nhịp trong Bảng 6"></select><span id="shiftTotal"></span></div><div class="forceLegend"><b id="forceA"></b><b id="forceB"></b></div></div>
 <div class="tools"><button data-do="ghost" aria-label="Nhìn xuyên tấm ép" title="Nhìn xuyên tấm ép" aria-pressed="false" data-i="ScanLine"></button><button data-do="reset" title="Đặt lại góc nhìn" aria-label="Đặt lại góc nhìn" data-i="RotateCcw"></button><button data-do="plus" aria-label="Phóng to" title="Phóng to" data-i="ZoomIn"></button><button data-do="minus" aria-label="Thu nhỏ" title="Thu nhỏ" data-i="ZoomOut"></button><button data-do="full" title="Mở rộng" aria-label="Mở rộng mô hình" data-i="Expand"></button></div>
-<div class="isopart" hidden></div><div class="modes"><button data-do="whole" aria-pressed="false"><i data-i="Boxes"></i>Toàn bộ</button><button data-do="closed" aria-pressed="true"><i data-i="Box"></i>Cụm ép</button><button data-do="open" aria-pressed="false"><i data-i="Layers"></i><span>Tách lớp</span></button><button data-do="loads" aria-pressed="false" title="So sánh 17 đỉnh đo trên hai gối"><i data-i="Activity"></i>Lực 3D</button></div>
+<div class="isopart" hidden></div><div class="modes"><button data-do="whole" aria-pressed="false"><i data-i="Boxes"></i>Toàn bộ</button><button data-do="closed" aria-pressed="true"><i data-i="Box"></i>Cụm ép</button><button data-do="open" aria-pressed="false"><i data-i="Layers"></i><span>Tách lớp</span></button><button data-do="detach" aria-pressed="false"><i data-i="Layers"></i><span>Tách dây</span></button><button data-do="loads" aria-pressed="false" title="So sánh 17 đỉnh đo trên hai gối"><i data-i="Activity"></i>Lực 3D</button></div>
 </div></section>
 <div id="view"></div>
 </main>
-<footer class="wrap"><div><b>TN03</b> · <a href="docs/huong-dan.html">Hướng dẫn</a> · <a href="docs/minh-chung.html">Minh chứng</a> · <a href="docs/cap-nhat.html">Cập nhật</a></div><button data-do="shortcuts"><i data-i="Keyboard"></i>Phím tắt</button></footer>
+<footer class="wrap"><section class="gkCredit" aria-labelledby="gkName">
+ <img src="assets/logo-GK.svg" width="74" height="74" alt="GK">
+ <div class="gkName"><div>Thiết kế và phát triển website</div><strong id="gkName">Đặng Gia Khánh</strong></div>
+ <p>Tôi xây dựng giao diện kết nối M1, mô hình 3D và biểu đồ tương tác để bạn có thể theo dõi từng nhịp ép trên nộm.</p>
+ <div class="gkActions">
+  <a href="https://giakhanh22102004abcd-cmyk.github.io/" target="_blank" rel="noopener">Xem portfolio <span aria-hidden="true">↗</span></a>
+  <a href="https://giakhanh22102004abcd-cmyk.github.io/#lien-he" target="_blank" rel="noopener">Liên hệ hợp tác <span aria-hidden="true">↗</span></a>
+ </div>
+</section>
+<div><b>TN03</b> · <a href="docs/huong-dan.html">Hướng dẫn</a> · <a href="docs/minh-chung.html">Minh chứng</a> · <a href="docs/cap-nhat.html">Cập nhật</a></div><button id="gkReview" type="button"><span aria-hidden="true">☆</span> Đánh giá website</button><button data-do="shortcuts"><i data-i="Keyboard"></i>Phím tắt</button></footer>
 <div id="message" role="status" hidden></div>
 <dialog id="popup"></dialog>
 <input id="excel" type="file" accept=".xlsx" hidden><input id="backup" type="file" accept=".json" hidden>
 <script src="data/sample.js"></script><script src="data/history.js?v=learn1"></script><script src="data/gallery.js"></script><script src="data/refs.js"></script>
 <script src="assets/icons.js"></script><script src="assets/workbook.js"></script><script src="assets/vendor/three.min.js"></script>
-<script src="assets/protocol.js"></script><script src="assets/rtc.js"></script><script src="assets/box.js?v=wires5"></script><script src="assets/beats.js?v=1"></script><script src="assets/live.js?v=usb4"></script><script src="assets/model.js?v=wires5"></script><script src="assets/fasteners.js?v=wires5"></script><script src="assets/assembly.js?v=wires5"></script><script src="assets/harness.js?v=wires5"></script><script src="assets/scene.js?v=detail7"></script><script src="assets/path.js?v=ysinh8"></script><script src="data/film-text.js?v=ysinh9"></script><script src="assets/project.js?v=ysinh9"></script><script src="data/parts.js"></script><script src="data/details.js?v=detail7"></script><script src="assets/details.js?v=detail7"></script><script src="assets/inspection.js?v=detail7"></script><script src="assets/app.js?v=ysinh8"></script>
+<script src="assets/protocol.js"></script><script src="assets/rtc.js"></script><script src="assets/box.js?v=wires5"></script><script src="assets/beats.js?v=1"></script><script src="assets/live.js?v=usb4"></script><script src="assets/model.js?v=wires5"></script><script src="assets/fasteners.js?v=wires5"></script><script src="assets/assembly.js?v=wires5"></script><script src="assets/harness.js?v=wires5"></script><script src="assets/detach.js?v=mach10"></script><script src="assets/callouts.js?v=mach10"></script><script src="assets/scene.js?v=mach10"></script><script src="assets/path.js?v=mach10"></script><script src="data/film-text.js?v=mach10"></script><script src="assets/project.js?v=mach10"></script><script src="data/parts.js"></script><script src="data/details.js?v=detail7"></script><script src="assets/details.js?v=detail7"></script><script src="assets/inspection.js?v=detail7"></script><script src="assets/app.js?v=mach10"></script>
 <dialog id="slides" aria-label="Bài thuyết trình TN03"></dialog>
 <button id="resumeDeck" hidden data-talk="start"></button>
-<script src="slides/deck.js"></script><script src="assets/mic.js"></script><script src="assets/talk.js?v=ysinh8"></script>
-<script src="data/knowledge.js"></script><script src="data/ask-extra.js?v=guide2"></script><script src="data/ask-proof.js?v=ysinh8"></script><script src="assets/ask-engine.js?v=guide2"></script><script src="assets/m1-chat.js?v=1"></script><script src="assets/ask.js?v=ysinh8"></script><script src="assets/torso.js?v=mount6"></script><script src="assets/straps.js?v=mount6"></script><script src="assets/mounted.js?v=ysinh8"></script>
-</body></html>
+<script src="slides/deck.js"></script><script src="assets/mic.js"></script><script src="assets/talk.js?v=mach10"></script>
+<script src="data/knowledge.js"></script><script src="data/ask-extra.js?v=guide2"></script><script src="data/ask-proof.js?v=mach10"></script><script src="assets/ask-engine.js?v=guide2"></script><script src="assets/m1-chat.js?v=1"></script><script src="assets/ask.js?v=mach10"></script><script src="assets/torso.js?v=mount6"></script><script src="assets/straps.js?v=mount6"></script><script src="assets/mounted.js?v=mach10"></script>
+<script src="assets/use-m1.js?v=mach10"></script><script src="assets/feedback.js?v=mach10"></script></body></html>

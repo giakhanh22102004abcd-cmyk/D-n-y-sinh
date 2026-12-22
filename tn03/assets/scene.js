@@ -15,7 +15,7 @@ window.initViewer=function(){
    key('open').querySelector('span').textContent=mode&&(move>0||moving)?'Ráp lại':'Tách lớp';
  }
  function fallback(){
-   stage.classList.add('flatMode');key('loads').hidden=key('ghost').hidden=true;
+   stage.classList.add('flatMode');key('detach').hidden=true;key('loads').hidden=key('ghost').hidden=true;
    
    canvas.hidden=true;flat.hidden=false;flat.src='assets/'+(mode?'open':isWhole?'whole':'closed')+(isNov?'-nov':'-dec')+'.webp?v=wires5';
    find('.sceneBar').hidden=true;
@@ -50,7 +50,33 @@ window.initViewer=function(){
     return {b,i,pos:new T.Vector3(x,y,z)}
  });
  // Fit from actual geometry, including the offsets of the lifted TFT and PCB.
- let pieces=[],routeWires;
+ let pieces=[],routeWires,rack;
+ let detach=1,desired=1,wireView=-1,unplug=0;
+ const callouts=window.M1Callouts(T,axis,value=>{focusCables(value);sync();update()});
+ let selectedDetail=-1;
+ const rackSelect=document.createElement('select');
+ rackSelect.id='wirePick';rackSelect.hidden=true;
+ rackSelect.setAttribute('aria-label','Phóng to nhóm dây hoặc trở về máy');
+ bar.insertBefore(rackSelect,slider);
+ const note=document.createElement('div');note.className='rackNote';note.hidden=true;
+ stage.append(note);
+ function focusCables(value,adjust=true){
+   wireView=value;rackSelect.value=String(value);
+   camera.layers.set(value<0?0:value===6?8:value+1);
+   stage.classList.toggle('wireFocus',value>=0);
+   frameBox=null;lastLayout='';
+   if(adjust){spinning=false;zoom=1;tween=null;yaw=value<0?.14:.065;pitch=value<0?.19:.105}
+   if(value>=0){
+     const pair=value===6?['Dây mạch M1','Chọn nhóm dây để xem riêng. Màu và khoảng cách dùng để minh họa.']:rack.kinds[value].slice(1);
+     note.innerHTML='<button type="button" aria-label="Trở về bảy cụm">← Về máy</button><b>'+pair[0]+'</b><span>'+pair[1]+'</span>';
+   }
+   note.hidden=value<0;
+ }
+ note.addEventListener('click',e=>{if(e.target.closest('button')){focusCables(-1);sync();update()}});
+ rackSelect.addEventListener('change',()=>{focusCables(+rackSelect.value);sync();update()});
+ key('detach').title='Tách riêng các dây khỏi giắc hoặc nối lại để theo dõi đường đi';
+ scene.traverse(m=>{if(m.isLight)m.layers.enableAll()});
+ 
  function measureParts(){
    pieces=window.rigM1(model,isNov).map(({m,i,rig})=>{
    const g=groups[i];
@@ -61,6 +87,8 @@ window.initViewer=function(){
    return {g,i,m,rig,baseX:m.position.x,baseY:m.position.y,baseZ:m.position.z,angle:m.rotation.y,corners};
    });
    routeWires=window.linkM1Wires(T,pieces);
+   rack=window.M1CableRack(T,pieces,scene);
+   rackSelect.innerHTML='<option value="-1">Soi từng dây</option><option value="6">Tất cả dây</option>'+rack.kinds.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('');
  }
  measureParts();
  let bolt=null,boltMode=false,boltParts=[],boltLabels=[],boltStep=0,boltTarget=0;
@@ -105,7 +133,7 @@ window.initViewer=function(){
    if(!models[+nov]){
      const rig=window.makeM1(T,true);rig.add(window.makeController(T,true));window.enrichM1?.(T,rig,true);models[1]=rig
    }
-   clearLayers();routeWires(window.m1Pose(1));lastLayout="";pieces.forEach(p=>{p.m.position.set(p.baseX,p.baseY,p.baseZ);p.m.rotation.y=p.angle;p.m.visible=true});isNov=nov;scene.remove(model);model=models[+nov];groups=model.children;scene.add(model);
+   clearLayers();rack.dispose();routeWires(window.m1Pose(1));lastLayout="";pieces.forEach(p=>{p.m.position.set(p.baseX,p.baseY,p.baseZ);p.m.rotation.y=p.angle;p.m.visible=true});isNov=nov;scene.remove(model);model=models[+nov];groups=model.children;scene.add(model);
    pins[2].pos.y=nov?13.25:19;pins[3].pos.y=nov?26.55:33;
    pins[1].pos.set(nov?-47:-49,nov?26:34,nov?42:49);
    pins[4].pos.y=nov?32:41;
@@ -142,6 +170,7 @@ window.initViewer=function(){
  const dimmed=new T.MeshBasicMaterial({color:0x75afcd,opacity:.078,transparent:true,depthWrite:false,side:T.DoubleSide});
  let masking=[],soloDetail=false;
  function restoreDetail(){
+   selectedDetail=-1;
    if(!masking.length)return;
    for(const {m,material,castShadow,visible,renderOrder} of masking){
      Object.assign(m,{material,castShadow,visible,renderOrder})
@@ -157,7 +186,7 @@ window.initViewer=function(){
      const re=new RegExp(item.match,'i');
      const keep=list.filter(m=>re.test(m.name)&&m.visible);
      if(!keep.length){update();return false}
-     soloDetail=alone;
+     selectedDetail=j;soloDetail=alone;
      for(const m of list){
        if(keep.includes(m))continue;
        masking.push({m,material:m.material,castShadow:m.castShadow,visible:m.visible,renderOrder:m.renderOrder});
@@ -168,6 +197,8 @@ window.initViewer=function(){
    frameBox=null;zoom=1;spin(false);return true
  }
  function clearLayers(){
+   if(wireView>=0)focusCables(-1,false);
+   rack.restore();lastLayout='';
    restoreDetail();
    stationMode=false;previousPaint='';meter.hidden=true;meter.dataset.state='idle';meter.dataset.count='0';
    stage.classList.remove('monitor3D');
@@ -239,7 +270,7 @@ window.initViewer=function(){
  function through(){
    if(loadMode||isolated>=0)return;
    if(xray){clearLayers()}
-   else{fade(false);xray=true}
+   else{rack.restore();lastLayout='';fade(false);xray=true}
    sync();update()
  }
  const clamp=n=>Math.max(0,Math.min(1,n)),ease=u=>{u=clamp(u);return u*u*(3-2*u)};
@@ -261,15 +292,24 @@ window.initViewer=function(){
 
  let lastLayout='',frameBox;
  function layout(){
-   const a=isolated<0?move:0,progress=1-a;
+   const a=isolated<0&&!boltMode?move:0;
+   // The final fifth of the slider pulls the exposed harness free. Reverse it
+   // on assembly so the plugs are seated before closing the housing.
+   const progress=1-Math.min(1,a/.80);
+   unplug=loadMode||!isWhole?0:ease((a-.8)/.2)*ease(detach);
    // Reserve enough time to seat the PCB, display and ribbon individually.
    const t=progress===1?1:progress<=.76?progress*.89/.76:.89+(progress-.76)*.11/.24;
    ground.visible=isolated<0&&pitch>0&&!boltMode;ground.position.set(isWhole?70:0,-18,0);
    ground.scale.x=isWhole?1.09:.7;ground.material.opacity=(.77-.5*a)*ease(pitch/.1);
-   const key=[isNov,isWhole,isolated,a,boltMode,boltStep,loadMode,target].join('/');
+   const key=[isNov,isWhole,isolated,a,boltMode,boltStep,loadMode,target,unplug,wireView].join('/');
    if(key===lastLayout)return;
    lastLayout=key;frameBox=null;
+   rack.restore();
    const pose=window.m1Pose(t,isWhole);
+   if(unplug){
+     for(const rig of ['case','pcb','lid','loom'])pose[rig][0]+=177*unplug;
+     pose.reader[0]+=279*unplug;pose.reader[1]+=142*unplug;
+   }
    groups[6].visible=isolated<0?isWhole:isolated===6;
    for(const p of pieces){
      const {m,rig,baseX,baseY,baseZ}=p;
@@ -278,6 +318,17 @@ window.initViewer=function(){
      if(rig==='nut')m.rotation.y=p.angle+Math.PI*4*ease((.78-t)/.032);
    }
    routeWires(pose);
+   rack.spread(unplug);
+   const free=unplug>.9999;
+   const showPick=free&&!moving&&desired===1;
+   rackSelect.hidden=!showPick;
+   stage.classList.toggle('cableFree',showPick);
+   stage.dataset.wires=free?'detached':unplug?'moving':'connected';
+   const cab=find('[data-do=detach]');
+   cab.setAttribute('aria-pressed',String(free));
+   cab.querySelector('span').textContent=(a>=.999&&desired)?'Nối dây':'Tách dây';
+   cab.hidden=boltMode||isolated>=0||loadMode;
+   
    if(boltMode){
      // In the M5 cutaway the sleeve is stationary. Seat the lower sheet and
      // bolt before the stop washer, upper sheet, washer and nut.
@@ -290,7 +341,7 @@ window.initViewer=function(){
    }
    slider.value=Math.round(move*1000);
    const step=phases.findIndex(([end])=>t<=end);
-   const label=a<=.00001?'Đã ráp':a>=.99999?'Đã tách lớp':phases[step][target?2:1];
+   const label=a<=.00001?'Đã ráp':free?'Đã tách dây':a>=.8?(unplug?(moving?target:desired)?'Tách dây':'Nối dây':'Dây đã nối'):phases[step][target?2:1];
    if(phaseText.dataset.step!==String(step)||a>0&&a<1&&!rail.querySelector('.currentPart')){
      phaseText.dataset.step=step;
      const focus=[1,1,2,5,3,1,1,4,6,6,6][step];
@@ -308,7 +359,7 @@ window.initViewer=function(){
    function visit(fn){
      for(const p of parts){
        const {g,m}=p;
-       if(!g.visible||!m.visible)continue;
+       if(!g.visible||!m.visible||!camera.layers.test(m.layers))continue;
        const dx=g.position.x+(boltMode?0:m.position.x-p.baseX),dy=g.position.y+m.position.y-p.baseY,dz=g.position.z+(boltMode?0:m.position.z-p.baseZ);
        for(const v of p.corners)fn(v.x+dx,v.y+dy,v.z+dz);
      }
@@ -325,6 +376,7 @@ window.initViewer=function(){
    });
    return frameBox={x,z,radius,lo,hi,pitch};
  }
+ let shadowKey,shadowModel,shadowGhost,shadowDetail,shadowSolo;
  function draw(){
    if(!w||!h)return;
    layout();
@@ -336,14 +388,20 @@ window.initViewer=function(){
    const {x,z,radius,lo,hi}=envelope(boltMode?boltParts:pieces);
    const guard=w<540?44:66;
    v.set(x,0,z).applyMatrix4(camera.matrixWorldInverse);
-   const scale=zoom*Math.min(Math.max(1,w-guard)/(2*radius),h*.955/(hi-lo)),mid=v.x+guard*.28/scale,top=v.y+(lo+hi)/2;
+   const split=unplug>.999&&wireView<0&&isolated<0;
+   const annotate=labels&&!boltMode&&!loadMode&&(isolated>=0||wireView>=0);
+   const singleWire=wireView>=0&&wireView<6;
+   const margin=annotate?(singleWire?Math.min(76,w*.038):(w<520?74:Math.min(128,w*.204))+9):0;
+   const wide=split&&w>=810;
+   const budget=w-guard-2*margin-(w>=810?Math.min(236,w*.245)*unplug:0);
+   const scale=zoom*Math.min(Math.max(52,budget)/(2*radius+(wireView>=0?24:0)),h*(annotate?.89:.955)/(hi-lo)),mid=v.x+guard*(annotate?.48:.28)/scale,top=v.y+(lo+hi)/2;
    const screenBoxes=groups.map(()=>[Infinity,-Infinity,Infinity,-Infinity]);
-   if(!boltMode&&labels&&!spinning&&!moving&&!drag?.moved&&!loadMode&&isolated<0&&zoom<=1.5){
-     for(const {i,g,m,rig,flex,baseX,baseY,baseZ,corners} of pieces){
+   if(wireView<0&&!boltMode&&labels&&!spinning&&!moving&&!drag?.moved&&!loadMode&&isolated<0&&zoom<=1.5){
+     for(const {i,g,m,rig,flex,branch,baseX,baseY,baseZ,corners} of pieces){
        if(!g.visible||!m.visible)continue;
        // Label the body of each group. Detached fasteners have their own
        // occupied rectangles so text cannot cover them or span the stack.
-       const loose=flex||move>0&&['stud','washer','nut','lowerScrew','upperScrew','imu'].includes(rig);
+       const loose=flex||(unplug>0&&branch!==undefined)||move>0&&['stud','washer','nut','lowerScrew','upperScrew','imu'].includes(rig);
        const bounds=loose?[Infinity,-Infinity,Infinity,-Infinity]:screenBoxes[i];
        if(loose)screenBoxes.push(bounds);
        for(const p of corners){
@@ -354,6 +412,12 @@ window.initViewer=function(){
      }
    }
    camera.left=mid-w/2/scale;camera.right=mid+w/2/scale;camera.top=top+h/2/scale;camera.bottom=top-h/2/scale;camera.updateProjectionMatrix();
+   // Keep the turntable pivot fixed and avoid rerendering all shadow casters
+   // during a camera-only move. A new pose or a part selection invalidates it.
+   ren.shadowMap.autoUpdate=false;
+   if(shadowKey!==lastLayout||shadowModel!==model||shadowGhost!==xray||shadowDetail!==selectedDetail||shadowSolo!==soloDetail){
+     ren.shadowMap.needsUpdate=true;shadowKey=lastLayout;shadowModel=model;shadowGhost=xray;shadowDetail=selectedDetail;shadowSolo=soloDetail
+   }
    ren.render(scene,camera);
    if(boltMode){
      const placed=[];
@@ -367,14 +431,17 @@ window.initViewer=function(){
        placed.push([y,west]);tag.style.top=y+'px';tag.style.left=x+(west?-len:len)+'px';tag.style.setProperty('--stem',len+'px');
      }
    }
+   const withKeys=labels&&!boltMode&&!loadMode&&!spinning&&!moving&&!drag?.moved&&!tween;
+   if(withKeys)callouts.draw({w,h,camera,pieces,isolated,nov:isNov,wire:wireView,selected:selectedDetail,split,zoom});
+   else callouts.clear();
    // Place all type and leader lines outside screen-space geometry, even after a drag.
    const rects=screenBoxes.map(([l,r,b,t])=>[(l-mid)*scale+w/2,(r-mid)*scale+w/2,(top-t)*scale+h/2,(top-b)*scale+h/2]);
    const taken=[];
    const allClear=([l,r,t,b])=>![...rects,...taken].some(([x,q,y,z])=>q>l-3&&x<r+3&&z>t-3&&y<b+3);
    for(const {b,pos,i} of pins){
-     const chosen=move>.965||((isWhole?[4,5,6]:[3,2,5]).includes(i));
+     const chosen=split&&(!wide||i>=5)?false:move>.965||((isWhole?[4,5,6]:[3,2,5]).includes(i));
      b.hidden=true;
-     if(boltMode||loadMode||!labels||isolated>=0||!chosen||!groups[i].visible||moving||drag?.moved||spinning||zoom>1.5)continue;
+     if(wireView>=0||boltMode||loadMode||!labels||isolated>=0||!chosen||!groups[i].visible||moving||drag?.moved||spinning||zoom>1.5)continue;
      const [l,r,t,d]=rects[i];
      if(!Number.isFinite(l))continue;
      b.hidden=false;
@@ -387,7 +454,7 @@ window.initViewer=function(){
          const Y=midY+diff;
          if(Y<bh/2+1||Y>h-bh/2-1||Y<t-4||Y>d+4)continue;
          const end=left?l-6:r+6,space=left?end:w-end-((Y/h>.13&&Y/h<.90)?58:10);
-         const stem=Math.min(34,space-bw-6);
+         const stem=Math.min(w>910?57:34,space-bw-6);
          if(stem<5)continue;
          const X=end+(left?-stem:stem);
          const box=[left?X-bw:end,left?end:X+bw,Y-bh/2,Y+bh/2];
@@ -421,9 +488,10 @@ window.initViewer=function(){
    key('loads').setAttribute('aria-pressed',String(loadMode));
    key('ghost').hidden=loadMode||isolated>=0;
    key('ghost').setAttribute('aria-pressed',String(xray));
-   key('labels').hidden=loadMode||isolated>=0;
+   key('labels').hidden=loadMode||boltMode;
    stage.classList.toggle('rotating',spinning);
    const cut=isolated<0&&(mode||move>0||moving);
+   if(!cut){note.hidden=true;rackSelect.hidden=true}
    stage.classList.toggle('sliced',!!cut);bar.hidden=!cut;rail.hidden=!cut;
    const c=key('motion');c.title=moving?'Tạm dừng':move>=1?'Ráp lại':'Tiếp tục';
    c.setAttribute('aria-label',c.title);c.innerHTML=icon(moving?'Pause':'Play');
@@ -433,8 +501,8 @@ window.initViewer=function(){
  function update(){if(!frame)frame=requestAnimationFrame(animate)}
  function animate(time){
    frame=0;
-   if(!el.clientWidth||document.hidden||document.querySelector('dialog[open]')){clock=0;if(spinning||moving||tween||boltTarget!==boltStep)update();return}
-   const dt=clock?Math.min(.12,(time-clock)/1000):0;clock=time;
+   if(!el.clientWidth||document.hidden||document.querySelector('dialog[open]')){clock=0;if(spinning||moving||tween||desired!==detach||boltTarget!==boltStep)update();return}
+   const dt=clock?Math.min(.85,(time-clock)/1000):0;clock=time;
    if(boltStep!==boltTarget)boltStep+=Math.sign(boltTarget-boltStep)*Math.min(Math.abs(boltTarget-boltStep),dt/4.2);
    if(tween){
      tween.s+=dt;
@@ -443,12 +511,13 @@ window.initViewer=function(){
      if(u>=1)tween=null
    }else if(spinning)yaw-=dt*Math.PI/13;
    if(moving){
-     const advance=dt/14.4;
+     const advance=dt/8.4;
      move+=Math.sign(target-move)*Math.min(Math.abs(target-move),advance);
      if(Math.abs(move-target)<.0001){move=target;moving=false;sync()}
    }
+   if(desired!==detach)detach+=Math.sign(desired-detach)*Math.min(Math.abs(desired-detach),dt/1.25);
    draw();
-   if(spinning||moving||tween||boltTarget!==boltStep)update();else clock=0
+   if(spinning||moving||tween||desired!==detach||boltTarget!==boltStep)update();else clock=0
  }
  function spin(on){if(on)tween=null;spinning=on;sync();update()}
  function toAngle(a,b,d=.8){
@@ -464,14 +533,26 @@ window.initViewer=function(){
    key('angles').querySelector('span').textContent='Góc nhìn';sync();update()
  }
  function explode(on,quick=false){
+   if(wireView>=0)focusCables(-1,false);
+   if(on){detach=desired=1}else if(detach!==desired)desired=detach;
    mode=on?1:0;target=mode;zoom=1;angle=0;spinning=false;
-   if(quick||reduced.matches){move=target;moving=false;yaw=on?.26:.57;pitch=on?.22:.57;tween=null}
-   else{moving=move!==target;toAngle(on?.26:.57,on?.22:.48,on?1.9:7.5)}
+   if(quick||reduced.matches){move=target;moving=false;yaw=on?.13:.57;pitch=on?.19:.57;tween=null}
+   else{moving=move!==target;toAngle(on?.13:.57,on?.19:.48,on?1.45:5.4)}
    key('angles').querySelector('span').textContent='Góc nhìn';sync();update()
  }
  function change(v){
+   if(v==='tray'){if(move===1){focusCables(-1);sync();update()}return}
+   if(v==='detach'){
+     if(wireView>=0)focusCables(-1);
+     if(move<.999||!isWhole||loadMode){
+       clearLayers();isWhole=true;explode(true,true);detach=0;desired=1;
+     }else desired=desired?0:1;
+     moving=false;spinning=false;tween=null;
+     if(reduced.matches)detach=desired;
+     lastLayout='';sync();update();return
+   }
    if(v==='loads')return viewLoads();
-   if(v==='ghost')return through();
+   if(v==='ghost'){if(wireView>=0)focusCables(-1);return through()}
    if(['home','explode','whole','closed','open'].includes(v))clearLayers();
    if(v==='spin'){drag=null;return spin(!spinning)}
    if(v==='labels'){labels=!labels;sync();update();return}
@@ -498,6 +579,8 @@ window.initViewer=function(){
  }
  slider.addEventListener('input',()=>{
    moving=spinning=false;tween=null;
+   if(wireView>=0)focusCables(-1,false);
+   detach=desired=1;
    const next=+slider.value/1000;
    const direction=next>move;
    target=next===1?0:next===0?1:Number(direction);
@@ -546,15 +629,20 @@ window.initViewer=function(){
    const r=canvas.getBoundingClientRect();
    if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)return;
    const ray=new T.Raycaster();ray.setFromCamera({x:2*(e.clientX-r.left)/w-1,y:1-2*(e.clientY-r.top)/h},camera);
+   ray.layers.mask=camera.layers.mask;
    const hit=ray.intersectObjects(groups.filter((g,i)=>g.visible&&!(xray&&(i===3||i===4))),true).find(h=>h.object.visible);
-   if(hit){const i=groups.indexOf(hit.object.parent);if(i<0)return;if(isolated>=0){if(!window.M1Detail.pick(i,hit.object.name))window.showPart(i)}else isolate(i)}
+   if(hit){
+     const branch=pieces.find(p=>p.m===hit.object)?.branch;
+     if(unplug>.999&&branch!==undefined){focusCables(branch);sync();update();return}
+     if(wireView>=0)return;
+     const i=groups.indexOf(hit.object.parent);if(i<0)return;if(isolated>=0){if(!window.M1Detail.pick(i,hit.object.name))window.showPart(i)}else isolate(i)}
  }
  stage.addEventListener('pointerdown',startDrag);
  stage.addEventListener('pointermove',turn);
  for(const type of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(type,finishDrag);
  window.addEventListener('blur',()=>{touches.clear();drag=pinch=null;update()});
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stage.classList.add('gl-lost');spinning=moving=false;sync()});
- canvas.addEventListener('webglcontextrestored',()=>{stage.classList.remove('gl-lost');resize();update()});
+ canvas.addEventListener('webglcontextrestored',()=>{stage.classList.remove('gl-lost');shadowKey=undefined;resize();update()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){clock=0;resize();update()}});
   canvas.addEventListener('keydown',e=>{
     const cmd={'ArrowLeft':[-.14,0],'ArrowRight':[.14,0],'ArrowDown':[0,-.12],'ArrowUp':[0,.12]}[e.key];

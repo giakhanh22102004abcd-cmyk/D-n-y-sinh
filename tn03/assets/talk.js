@@ -7,7 +7,7 @@
  const highlight=v=>text(v).replace(new RegExp('('+keywords.join('|')+')','gi'),'<strong>$1</strong>');
  const notesExtra=['Đặt câu hỏi, rồi dừng một nhịp.','Tách lớp để chỉ hai gối dưới tấm ép.','Chỉ chiều dương về phía gối phải.','Nếu không có máy, nói “Em xin dùng ảnh để chỉ vị trí đo” rồi mở phim thật.','Mở Lực 3D, chọn lần lượt R03 và R10.','17 nhịp liên tiếp thuộc cùng một loạt.','Phân biệt số lần sụt tín hiệu với số nhịp ép.','Tốc độ xử lý chưa đánh giá được độ chính xác.','Nêu phép thử tiếp theo cho từng câu hỏi.','Dừng đồng hồ. Bốn slide tiếp theo dành cho phản biện.'];
  let now=0,cues=false,spent=0,start=null,interval=null,fullscreenHere=false,down;
- const instruments=[['news','Play','Bản tin'],['film','Play','Phim 3D'],['actual','Camera','Phim thật'],['split','Layers','Tách lớp'],['bolt','Focus','Bu lông M5'],['force','Activity','Lực 3D'],['usb','Monitor','Trạm đo USB']];
+ const instruments=[['news','Play','Bản tin'],['actual','Camera','Phim thật'],['split','Layers','Tách lớp'],['bolt','Focus','Bu lông M5'],['force','Activity','Lực 3D'],['usb','Monitor','Trạm đo USB']];
  const mic='<svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>';
  deck.innerHTML='<div class="podium"><div class="talkHead"><b class="mark">TN03</b><select id="choosePage" aria-label="Chọn slide">'+slides.map((s,i)=>'<option value="'+i+'">'+pad(i+1)+' · '+text(s.title)+'</option>').join('')+'</select>'+
  '<div id="talkTimer"><button data-talk="time" title="Bấm giờ cho bài 5 phút" aria-label="Bắt đầu tính giờ">'+icon('Play')+'<b id="talkElapsed">00:00</b></button>'+act('clear','RotateCcw','','Đặt lại đồng hồ')+'</div>'+
@@ -53,20 +53,13 @@
    if(document.body.classList.contains('beam'))Live.exit();
    history.pushState(null,'','#'+where);render()
  }
- function boltFilm(){
-   modal('Chốt giới hạn hành trình · 11/2026','<video id="filmPlayer" src="media/chot.mp4" poster="media/chot.jpg" controls autoplay muted playsinline loop aria-label="Minh họa tách và ráp chốt M5"></video>'+
-     '<p class="filmCaption">Mô phỏng một trong bốn chốt ở Hình 4a của BC-TN03. Khoảng cách tách được phóng đại để thấy từng chi tiết. Phim không có âm thanh.</p>'+
-     '<div class="row filmFoot"><a href="docs/bc-tn03.pdf#page=6" class="link" target="_blank" rel="noopener">Hình 4a · Báo cáo gốc '+icon('ExternalLink')+'</a><a class="link" href="media/chot.mp4" download>Tải MP4 '+icon('Download')+'</a></div>','wide cinema');
-   const movie=$('#filmPlayer');
-   dialog.addEventListener('close',()=>{movie.pause();movie.removeAttribute('src');movie.load()},{once:true});
- }
  function openBolt(){
    goTo('cau-tao');
    if(!nov){pickVersion(true);render(false)}
    if(!viewer?.viewBolt)return modal('Chốt M5 · Hình 4a','<img style="width:100%;max-height:50vh;object-fit:contain" src="assets/m5.jpeg" alt="Chốt M5"><p>Bu lông M5 × 35 mm và ống chặn PETG dài 14,5 mm. Cần WebGL để xoay mô hình.</p><button class="small blue" data-bolt="movie">Xem phim tách chốt</button>');
    isolate(1);viewer.viewBolt();
    $('.isopart').innerHTML='<div class="boltTop">BC-TN03 &nbsp; / &nbsp; 11.2026</div><h3>Chốt giới hạn hành trình</h3><small>M5 × 35 mm &nbsp; · &nbsp; Inox 304 &nbsp; · &nbsp; 4 vị trí</small>'+
-    '<div class="actions boltControls"><button data-bolt="split" class="small">'+icon('Layers')+'Tách chốt</button><button class="small" data-bolt="movie">'+icon('Play')+'Phim</button><button class="small" data-do="backfull">'+icon('Boxes')+'Về cụm ép</button></div>'+
+    '<div class="actions boltControls"><button data-bolt="split" class="small">'+icon('Layers')+'Tách chốt</button><button class="small" data-bolt="movie">'+icon('Play')+'Phim · 00:12</button><button class="small" data-do="backfull">'+icon('Boxes')+'Về cụm ép</button></div>'+
     '<button class="matchPhoto" data-bolt="pic"><img src="assets/m5.jpeg" style="object-fit:contain;background:#101c30" alt="Bu lông và ống chặn giữa hai tấm, Hình 4a"><span>'+icon('Expand')+' Hình 4a</span></button>'+
     '<p>Ống chặn PETG dài <b>14,5 mm</b> lồng ngoài bu lông. Khe hở <b>1–1,5 mm</b> giới hạn quãng đường tấm ép có thể dịch chuyển.</p>'+
     '<small>Minh họa một góc với khe 1,25 mm. Ren và vòng đệm được dựng ước lệ. Mục 3.1.1 ghi vòng đệm M4 cùng bu lông M5. Cần đối chiếu lại trước khi gia công.</small>'+
@@ -92,11 +85,11 @@
    if(fullscreenHere&&document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{});
    fullscreenHere=false;
  }
- function demo(id){
+ function demo(id,playNow){
    TalkMic.stop();deck.close();
    back.innerHTML=icon('ArrowLeft')+'Slide '+pad(now+1);back.hidden=false;
-   if(id==='film'||id==='actual'||id==='news'){
-     watchM1(id==='actual'?1:id==='news'?0:2);dialog.addEventListener('close',()=>{if(!back.hidden)show()},{once:true});return
+   if(id==='actual'||id==='news'){
+     watchM1(id==='actual'?1:0,0,playNow);dialog.addEventListener('close',()=>{if(!back.hidden)show()},{once:true});return
    }
    if(id==='bolt')return openBolt();
    if(id==='usb'){goTo('theo-doi');Live.present();return}
@@ -118,13 +111,13 @@
  document.addEventListener('click',e=>{
    const b=e.target.closest('button');if(!b)return;
    if(b.dataset.bolt==='open')return openBolt();
-   if(b.dataset.bolt==='movie')return boltFilm();
+   if(b.dataset.bolt==='movie')return watchM1(2,0,e.isTrusted);
    if(b.dataset.bolt==='split'){
      const out=viewer.splitBolt();b.innerHTML=icon(out?'Box':'Layers')+(out?'Ráp chốt':'Tách chốt');return
    }
    if(b.dataset.bolt==='pic')return modal('Hình 4a · BC-TN03','<img style="margin:auto;max-height:63dvh;width:100%;object-fit:contain" src="assets/m5.jpeg" alt="Chốt giữa tấm ép và đế mica"><p>Ảnh nguyên mẫu trong báo cáo tháng 11, mục 3.1.1.</p>');
    const id=b.dataset.talk;
-   if(id){if(commands[id])commands[id]();else if(instruments.some(v=>v[0]===id))demo(id)}
+   if(id){if(commands[id])commands[id]();else if(instruments.some(v=>v[0]===id))demo(id,e.isTrusted)}
  });
  deck.addEventListener('cancel',e=>{e.preventDefault();if(deck.classList.contains('clean'))clean(false);else finish()});
  choose.onchange=()=>{display(+choose.value);choose.blur();deck.focus()};

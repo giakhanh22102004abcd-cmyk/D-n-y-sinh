@@ -1,10 +1,14 @@
-Giọng nữ tiếng Việt tổng hợp ngoại tuyến bằng Piper, mô hình vi_VN-vais1000-medium. Lời đọc được căn theo từng cảnh và cân chỉnh âm lượng.
+TN03  •  Thông tin giọng đọc và âm nhạc
 
-Piper Vietnamese VAIS 1000
-https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD
+Ba video Bản tin y sinh, Nguyên mẫu M1, Chốt giới hạn hành trình cùng phần hướng dẫn Cách dùng M1 trên nộm đều dùng giọng nữ tiếng Việt tổng hợp ngoại tuyến bằng VieNeu-TTS v3 Turbo với giọng có sẵn Mai Anh. Phần lời được dựng riêng và căn theo từng cảnh. Không dùng giọng của người trong video tham khảo.
 
-Ngữ liệu huấn luyện VAIS 1000 Vietnamese Speech Synthesis Corpus, giấy phép CC BY 4.0
-https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus
-https://creativecommons.org/licenses/by/4.0/
+Mô hình VieNeu-TTS v3 Turbo
+https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo
 
-Bản tin y sinh 01:28 và phim thuyết trình 03:24 dùng nhạc nền không lời tổng hợp riêng cho M1. Giọng đọc và nội dung của TN03 được dựng mới.
+Bộ mã hóa âm thanh MOSS-Audio-Tokenizer-Nano
+https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano
+
+Giấy phép Apache 2.0
+https://www.apache.org/licenses/LICENSE-2.0
+
+Nhạc nền không lời được tổng hợp riêng cho dự án TN03. Âm thanh hiện trường trong cảnh quay nguyên mẫu đã được thay bằng lời thuyết minh và nhạc nền.

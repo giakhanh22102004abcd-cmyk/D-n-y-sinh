@@ -218,17 +218,17 @@ function render(reset=true){
  const hero=$('#hero');hero.hidden=index>1&&index!==6;
  if(index<2||index===6){
    const intro=$('.intro');if(!intro.dataset.home)intro.dataset.home=intro.innerHTML;
-   intro.innerHTML=index===0?'<div class="eyebrow"><span></span> VẬT LÝ KỸ THUẬT <b>/</b> TN03</div><h1>Đo lực ép bụng<br>trên nộm với <em>M1</em></h1><p>Khi tập sơ cứu hóc dị vật trên nộm, làm sao biết lực dồn về bên nào? Xem M1 đo riêng hai bên trong 17 nhịp ép thử.</p><div class="actions"><button class="btn blue" data-film="0">'+icon('Play')+'Bản tin · 1:28</button><button class="btn" data-live="usb">'+icon('usb')+'Kết nối USB</button></div><div class="extras"><button data-film="2">'+icon('Play')+'Phim 3D · 3:24</button><button data-mount>'+icon('Box')+'Trên nộm 3D</button><button data-talk="start">'+icon('Monitor')+'14 slide</button><button data-do="gallery">'+icon('Images')+'Ảnh thực tế</button><button data-bolt="open">'+icon('Focus')+'Bu lông M5</button></div>':index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn số trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=wires5" download>'+icon('Download')+'Tải GLB</a></div>';
+   intro.innerHTML=index===0?'<div class="eyebrow"><span></span> VẬT LÝ KỸ THUẬT <b>/</b> TN03</div><h1>Đo lực ép bụng<br>trên nộm với <em>M1</em></h1><p>Khi tập sơ cứu hóc dị vật trên nộm, làm sao biết lực dồn về bên nào? Xem M1 đo riêng hai bên trong 17 nhịp ép thử.</p><div class="actions"><button class="btn blue" data-film="0">'+icon('Play')+'Bản tin · 1:28</button><button class="btn" data-live="usb">'+icon('usb')+'Kết nối USB</button></div><div class="extras"><button data-use-m1>'+icon('Play')+'Mô phỏng cách dùng</button><button data-mount>'+icon('Box')+'Trên nộm 3D</button><button data-talk="start">'+icon('Monitor')+'14 slide</button><button data-do="gallery">'+icon('Images')+'Ảnh thực tế</button><button data-bolt="open">'+icon('Focus')+'Bu lông M5</button></div>':index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=wires5" download>'+icon('Download')+'Tải GLB</a></div>';
    if(index===1){
      intro.querySelector('h1').innerHTML=nov?'Cụm ép và <em>SideDock 05</em>':'Cấu tạo mô-đun <em>M1</em>';
      intro.querySelector('.eyebrow').innerHTML=nov?'<span></span>BC-TN03 <b>/</b> MỤC 3.1':'<span></span>PHỤ LỤC IIIa <b>/</b> MỤC 2.2';
-     const f=nov?'Bản gốc dùng hai dầm chung một kênh, đế 145 mm. Màu, khoảng cách dầm và vị trí dây dùng để minh họa.':'Bản tháng 12 có hai kênh lực, đế 140 mm. Chọn tên cụm để xem từng chi tiết. Dây được kéo dài khi tách lớp.';
+     const f=nov?'Bản gốc dùng hai dầm chung một kênh, đế 145 mm. Màu, khoảng cách dầm và vị trí dây dùng để minh họa.':'Bản tháng 12 có hai kênh lực, đế 140 mm. Chọn tên cụm để xem từng chi tiết. Chọn Nối dây để xem đường đi, hoặc chọn từng nhóm dây để phóng to.';
      intro.querySelector('.actions').insertAdjacentHTML('beforebegin','<div class="editionPicker"><button data-rev="nov" aria-pressed="'+nov+'">Gốc · 11/2026</button><button data-rev="dec" aria-pressed="'+(!nov)+'">M1 · 12/2026</button></div><p class="revCaption">'+f+'</p>');
-     intro.insertAdjacentHTML('beforeend','<div class="extras"><button data-parts-index>'+icon('Layers')+'Phân tích</button><button data-mount>'+icon('Box')+'Trên nộm 3D</button><button data-film="2">'+icon('Play')+'Phim 3D · 3:24</button><button data-bolt="open">'+icon('Focus')+'Bu lông M5 × 35</button><button data-talk="start">'+icon('Monitor')+'14 slide</button></div>');
+     intro.insertAdjacentHTML('beforeend','<div class="extras"><button data-film="0">'+icon('Play')+'Bản tin · 1:28</button><button data-parts-index>'+icon('Layers')+'Phân tích</button><button data-mount>'+icon('Box')+'Trên nộm 3D</button><button data-use-m1>'+icon('Play')+'Mô phỏng cách dùng</button><button data-bolt="open">'+icon('Focus')+'Bu lông M5 × 35</button><button data-talk="start">'+icon('Monitor')+'14 slide</button></div>');
      intro.querySelector('.actions').insertAdjacentHTML('afterbegin','<button data-costs class="btn">'+icon('Table2')+'Dự toán</button>');
      if(nov)intro.querySelector('.actions a').outerHTML='<a href="docs/bc-tn03.pdf" class="btn" target="_blank" rel="noopener">'+icon('FileText')+'Bản gốc</a>'
    }
-   if(viewer&&reset){viewer.toggle('reset');viewer.toggle(index===1?'explode':'home')}
+   if(viewer&&reset){viewer.toggle('reset');viewer.toggle(index===1?'explode':'home');if(index===1&&new URLSearchParams(location.search).get('day')==='1')viewer.toggle('tray')}
  }
  observed.disconnect();view.innerHTML=[project,hardware,results,historyPage,progress,docs,Live.panel][index]();
  if(index===1)view.insertAdjacentHTML('afterbegin',manikinPanel());
@@ -285,7 +285,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.photo!==undefined)return gallery(+t.dataset.photo,t.dataset.back===undefined?null:+t.dataset.back);
  if(t.dataset.edit!==undefined)return editNote(+t.dataset.edit);
  const c=t.dataset.do;if(!c)return;
- if(['whole','spin','closed','open','reset','plus','minus','motion','angles','labels','loads','ghost'].includes(c))viewer?.toggle(c);else cmds[c]?.()
+ if(['whole','spin','closed','open','detach','reset','plus','minus','motion','angles','labels','loads','ghost'].includes(c))viewer?.toggle(c);else cmds[c]?.()
 });
 document.addEventListener('change',async e=>{
  const el=e.target;

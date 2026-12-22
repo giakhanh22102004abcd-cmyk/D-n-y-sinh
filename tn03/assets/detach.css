@@ -1,0 +1,43 @@
+#stage .modes [data-do=detach]{color:#76f5dc}
+#stage .modes [data-do=detach][aria-pressed=true]{background:#15504e;color:#aaffed;box-shadow:inset 0 0 0 1px #72f3d666}
+#stage.cableFree .scrub{width:min(94%,560px)}
+#stage .scrub select{appearance:auto;display:block;background:#123751;color:#b3fff0;border:1px solid #63e6d672;font:600 12px Be,sans-serif;padding:5px;border-radius:7px;max-width:135px;cursor:pointer}
+#stage .scrub select[hidden],#stage .rackNote[hidden],#stage.wireFocus .partRail,#stage.wireFocus .layersIndex,#stage.wireFocus [data-do=ghost],#stage.wireFocus [data-do=labels],#stage.flatMode [data-do=detach]{display:none!important}
+.rackNote{position:absolute;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 14px;z-index:4;color:#f8fbff;top:64px;left:24px;max-width:calc(100% - 90px);font-size:14px;pointer-events:none}
+.rackNote button{grid-row:span 2;background:#10344d;padding:10px;color:#b6fff4;border:1px solid #92e8df59;border-radius:10px;font-size:12px;pointer-events:auto;cursor:pointer}
+.rackNote span{color:#c0d6e6;font-size:12px}
+#stage.wireFocus.sliced:not(.solo) .scene{top:115px;left:0}
+#stage.wireFocus.sliced:not(.solo) .scrub,#stage.wireFocus.sliced:not(.solo) .modes{left:50%}
+#stage.wireFocus .tools{max-height:calc(100% - 183px)}
+@media(max-width:740px){
+ #stage .modes{padding:4px;gap:0;justify-content:center;max-width:99%;width:max-content}
+ #stage .modes button{padding:9px 7px;font-size:11px;min-width:0}
+ #stage .modes button .icon{display:none}
+ #stage .rackNote{font-size:12px;top:52px;left:10px;gap:2px 9px;max-width:calc(100% - 22px)}
+ #stage .rackNote span{font-size:10px}
+ #stage .rackNote button{font-size:11px;padding:8px}
+ #stage .scrub select{max-width:111px;font-size:11px}
+ #stage.cableFree .scrub{width:min(96%,460px);gap:7px}
+ #stage.cableFree #phaseText{font-size:10px;width:auto;flex:none}
+}
+@media(max-width:450px){
+ #stage .modes button{font-size:10.5px;padding-inline:5px}
+ #stage.cableFree #phaseText{display:none}
+}
+@media(max-width:389px){
+ #stage .modes button{font-size:9.5px;padding-inline:4px}
+}
+/* The same two-colour key as the axial M5 drawing. */
+#stage .beacon,#stage .partKeys button{font:700 clamp(12px,1.11vw,18px)/1.2 Be,sans-serif;letter-spacing:0;white-space:nowrap;text-shadow:0 1px 4px #001326,0 0 6px #07182b;background:transparent;padding:3px 4px;color:#b8f5ff;box-shadow:none;border:0;opacity:1}
+#stage .beacon.west{color:#ffe6af}
+#stage .beacon:before{display:none}
+#stage .beacon:after{background:currentColor;opacity:.74}
+#stage .partKeys,#stage .partKeys svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+#stage .partKeys path{fill:none;stroke-width:1.15px;opacity:.84}
+#stage .partKeys circle{stroke:#112941;stroke-width:1px}
+#stage .partKeys button{position:absolute;pointer-events:auto;transform:translateY(-50%);border-radius:6px;cursor:pointer}
+#stage .partKeys button:disabled{pointer-events:none;cursor:default}
+#stage .partKeys button:not(:disabled):is(:hover,:focus-visible),#stage .beacon:is(:hover,:focus-visible){background:#0a283f;box-shadow:0 0 0 1px #b8f5ff88}
+#stage.wireFocus .rackNote b{font-size:clamp(14px,1.3vw,20px);color:#ffe6af}
+#stage.wireFocus .rackNote span{font-size:clamp(12px,1vw,16px);color:#e0f5ff}
+@media(max-width:740px){#stage .beacon,#stage .partKeys button{font-size:11px;padding:2px}#stage.wireFocus .rackNote span{font-size:11px}}

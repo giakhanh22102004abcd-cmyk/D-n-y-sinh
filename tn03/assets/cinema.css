@@ -1,4 +1,4 @@
-/* TN03 — two narrations with a shared chapter navigator. */
+/* TN03 — three narrated films with a shared chapter navigator. */
 .clipGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .clipGrid .clip{gap:14px}.clipGrid .clip h3{font-size:16px;line-height:1.35}
 .clipGrid .clip>.icon{display:none}
@@ -46,7 +46,7 @@
  .readM1,.clipGrid,.filmTheater{grid-template-columns:1fr}.clipGrid .clip{flex-direction:row;align-items:center;gap:15px}.clipGrid .clipPic{width:31%}.clipGrid .clip h3{font-size:15px}
  .readMarks button{font-size:14px}.readM1{padding:21px 18px;border-radius:18px}.readM1 p{font-size:14px}.readIntro h2{font-size:22px}
  #popup.cinema{padding:13px;width:97vw;max-height:95dvh;border-radius:16px}
- .cinema .modalbar{gap:9px;margin-bottom:10px}.cinema .filmTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:11px}
+ .cinema .modalbar{gap:9px;margin-bottom:10px}.cinema .filmTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:11px}
  .cinema .filmTabs button{display:flex;flex-direction:column;gap:4px;font-size:11px;line-height:1.25;padding:7px 3px;min-height:53px}
  .cinema .filmIndex{height:auto;min-height:auto}
  .cinema .chapters{flex-direction:row;overflow:auto;padding:0 0 6px;gap:6px;scroll-snap-type:x proximity}
@@ -56,13 +56,17 @@
  .cinema .filmCaption{font-size:12px;margin-top:8px}.cinema .filmFoot small{gap:9px 12px}
 }
 @media(max-height:520px) and (orientation:landscape){
- #popup.cinema{padding:8px 13px}.cinema .modalbar{margin-bottom:6px}.cinema .filmTabs{display:none}
+ #popup.cinema{padding:8px 13px}.cinema .modalbar{margin-bottom:6px}.cinema .filmTabs{display:flex;gap:6px;margin-bottom:8px}.cinema .filmTabs button{flex-direction:row;padding:5px 8px;min-height:30px;font-size:11px}
  .filmTheater{grid-template-columns:minmax(0,1fr) 190px}.cinema .filmIndex{height:0;min-height:100%}
  .cinema #filmPlayer{max-height:65dvh}.cinema .chapters{flex-direction:column;overflow:auto}
 }
 
 .spokenLine{display:none}
+.cinema .filmTabs button:focus-visible,.cinema .chapters button:focus-visible,.clipGrid .clip:focus-visible{outline:3px solid #1474e6;outline-offset:2px}
+.cinema .chapters button:focus-visible{outline-offset:-3px;outline-color:#0c998f}
+.studyNote .studyLinks{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}
+.studyLinks a{font-size:13px;text-decoration:underline;text-underline-offset:3px;color:inherit}
 @media(max-width:790px) and (min-height:521px){
- .spokenLine{display:block;min-height:5.2em;padding:5px 13px 11px;text-align:left;font-size:14px;color:#f4f8fc;line-height:1.4;background:#0e253e;font-weight:500}
+ .spokenLine:not([hidden]){display:block;min-height:5.2em;padding:5px 13px 11px;text-align:left;font-size:14px;color:#f4f8fc;line-height:1.4;background:#0e253e;font-weight:500}
  .filmUnder{background:#0e253e}
 }

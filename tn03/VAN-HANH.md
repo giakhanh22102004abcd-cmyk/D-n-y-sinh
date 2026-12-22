@@ -8,36 +8,37 @@ TN03 nghiên cứu cách quan sát phân bố lực khi thực hành sơ cứu h
 
 ## Trình diễn
 
-Hai phim dùng [giọng nữ tiếng Việt tổng hợp bằng Piper](media/voice-credit.txt).
+Cả ba video có lời thuyết minh tiếng Việt đồng bộ với hình ảnh. Trong cảnh quay nguyên mẫu, lời đọc thay cho âm thanh hiện trường. Phần mô phỏng và ba phim dùng [giọng nữ Mai Anh, tổng hợp bằng VieNeu-TTS v3 Turbo](media/voice-credit.txt).
 
-[Bản tin khoa học · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [MP4](media/m1-bantin.mp4) · [Phụ đề](media/m1-bantin.vtt) · [Lời đọc](media/m1-bantin.txt)
+[Bản tin y sinh · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [MP4](media/m1-bantin.mp4) · [Phụ đề](media/m1-bantin.vtt) · [Lời đọc](media/m1-bantin.txt)
 
-[Bài thuyết trình của học sinh · 03:24](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-m1) · [MP4](media/m1-3d.mp4) · [Phụ đề](media/m1-3d.vtt) · [Lời đọc](media/loi-thuyet-minh.txt)
+[Cảnh quay nguyên mẫu · 00:17](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-that) · [MP4](media/nguyen-mau.mp4) · [Phụ đề](media/nguyen-mau.vtt) · [Lời đọc](media/nguyen-mau.txt)
 
-Chọn mốc dưới phim để đến phần cần xem. Bản tin mở đầu bằng câu hỏi về R03 và R10. Bài thuyết trình dành 14 giây cho mỗi cụm, sau đó dùng bốn cảnh để chỉ đường dây.
+[Tháo và ráp chốt M5 · 00:12](https://giakhanh22102004abcd-cmyk.github.io/tn03/#chot-m5) · [MP4](media/chot.mp4) · [Phụ đề](media/chot.vtt) · [Lời đọc](media/chot.txt)
 
-| Nội dung | Bản tin | Thuyết trình |
-| --- | :---: | :---: |
-| Bảy cụm của M1 | 00:10 | 00:12 |
-| Đường dây và đầu nối | 00:45 | 01:50 |
-| Ráp thiết bị | 00:57 | 02:14 |
-| Gá lên nộm bằng dây đai | 01:04 | 02:32 |
-| Ảnh gá máy trong báo cáo | 01:11 | 02:50 |
-| So sánh R03 và R10 | 01:16 | 03:04 |
-| Giới hạn phép đo và kết luận | 01:22 | 03:16 |
+Trong bản tin 88 giây, bấm mốc dưới khung hình để đến phần cần xem. Đoạn quay dài khoảng 17 giây ghi lại nguyên mẫu ngày 02/12/2026 trước khi gá lên nộm.
 
-**Tìm từng cụm trong bài thuyết trình** · 00:12 đế và đai · 00:26 ngàm và bu lông · 00:40 hai gối đo · 00:54 tấm ép · 01:08 màng FSR · 01:22 mạch đọc · 01:36 hộp điều khiển.
+| Nội dung | Mốc | Điều cần quan sát |
+| --- | :---: | --- |
+| Bảy cụm của M1 | 00:10 | Đế và đai, ngàm, hai gối đo, tấm ép, màng FSR, mạch đọc và hộp điều khiển. |
+| Dây và đầu nối | 00:45 | Dây hai gối đo ở 00:45, dây màng chạm ở 00:48, cáp dẹt ở 00:51 và bó dây màn hình ở 00:54. |
+| Ráp máy | 00:57 | Bu lông và ngàm vào trước hai gối đo, mạch đọc và tấm ép. |
+| Gá lên nộm | 01:04 | Đai giữ cụm ép sát bụng nộm. Hộp điều khiển đặt ngoài. |
+| Ảnh thử nghiệm | 01:11 | Đối chiếu [Hình 2 của Phụ lục IIIa](docs/bao-cao.pdf#page=4) với [hai ảnh thao tác tháng 11](docs/bc-tn03.pdf#page=11). |
+| So sánh hai nhịp | 01:16 | R03 lệch phải. Từ 01:19, R10 lệch trái. Kiểm tra hai dòng trong [Bảng 6](docs/bao-cao.pdf#page=11) của loạt đo tháng 12. |
+| Giới hạn phép đo | 01:22 | Hai kênh lực cần được hiệu chuẩn riêng. Phép thử trên nộm chưa xác lập ngưỡng an toàn cho người. |
 
-**Theo đường tín hiệu** · 01:50 dây từ gối đo · 01:56 dây từ màng FSR · 02:02 cáp dẹt qua bo nối · 02:08 dây nối bo điều khiển với màn hình.
-
-Đối chiếu [ảnh gá máy](docs/bao-cao.pdf#page=4) ở 02:50 với [hai ảnh thao tác](docs/bc-tn03.pdf#page=11) ở 02:56 trong bài thuyết trình. Dải xanh và đỏ là phản hồi của bản chạy thử tháng 11. Số liệu 17 nhịp trong [Bảng 6](docs/bao-cao.pdf#page=11) thuộc loạt đo tháng 12. Các số đo trên nộm chưa xác lập ngưỡng lực an toàn cho người.
-
-1. Xem [cảnh quay nguyên mẫu](media/nguyen-mau.mp4) để nhận ra cụm ép, cáp dẹt và hộp điều khiển trên máy thật. Đoạn quay đã bỏ tiếng hiện trường. Sau mục ảnh trên nộm có ba thẻ **Cách làm**, **Lỗi đã gặp** và **Kết quả**. Mục **Đối chiếu với máy thật** cho phép chọn một trong bảy cụm, xoay 3D, xem ảnh, xem đoạn phim thực tế và tự kiểm tra.
-2. Trong mục **Cấu tạo**, bấm **Trên nộm 3D**. Lần lượt chọn **Toàn cảnh**, **Cụm ép**, **Đường dây** và **Màn hình**. Kéo mô hình để xoay, dùng nút + hoặc − để phóng to hoặc thu nhỏ. Chọn ảnh thật để phóng to rồi bấm lần nữa để trở về. Trong bài thuyết trình, ảnh gá máy xuất hiện ở 02:50. Muốn xem dữ liệu trực tiếp, hãy đóng khung 3D và vào **Theo dõi**.
+1. Xem [cảnh quay nguyên mẫu](media/nguyen-mau.mp4) để nhận ra cụm ép, cáp dẹt và hộp điều khiển trên máy thật. Sau mục ảnh trên nộm có ba thẻ **Cách làm**, **Lỗi đã gặp** và **Kết quả**. Mục **Đối chiếu với máy thật** cho phép chọn một trong bảy cụm, xoay 3D, xem ảnh, xem đoạn phim thực tế và tự kiểm tra.
+2. Trong mục **Cấu tạo**, bấm **Trên nộm 3D**. Lần lượt chọn **Toàn cảnh**, **Cụm ép**, **Đường dây** và **Màn hình**. Kéo mô hình để xoay, dùng nút + hoặc − để phóng to hoặc thu nhỏ. Chọn ảnh thật để phóng to rồi bấm lần nữa để trở về. Trong bản tin, ảnh gá máy xuất hiện ở 01:11. Muốn xem dữ liệu trực tiếp, hãy đóng khung 3D và vào **Theo dõi**.
 
    Để phân tích từng bộ phận, mở **Cấu tạo** rồi chọn **Phân tích**. Trong hình đã tách lớp, bấm **Phân tích 7 cụm** ở phía trên danh sách bên trái. Chọn tên chi tiết để làm mờ các phần còn lại. Dùng **Chỉ xem phần này** khi cần xoay một chi tiết, **Cả cụm** để nhìn các bộ phận cạnh nhau và **Về mô hình** để quay lại 7 cụm. Khi bấm vào ảnh gốc có thể phóng to và tải ảnh. Vật liệu và chi phí được ghi theo cụm, không chia đơn giá khi hồ sơ chưa tách riêng.
 
-   Mở **Cấu tạo** để chọn bản tháng 11 hoặc tháng 12. Kéo để xoay, nhấn **Tách lớp**, tạm dừng hoặc kéo thanh trượt. Chọn một điểm trên mô hình để xem riêng và so với ảnh. Dùng **Ráp lại** để trở về cấu hình lắp. Màu mô hình được chọn để phân biệt các cụm. So sánh ảnh thật với cảnh ráp máy ở 02:14–02:32 trong bài thuyết trình. Độ dài dây thay đổi khi tách lớp để thấy các kết nối. Ren, màu dây và đường đi của dây chỉ minh họa cấu tạo.
+   Mở **Cấu tạo** để chọn bản tháng 11 hoặc tháng 12. Kéo để xoay, nhấn **Tách lớp**, tạm dừng hoặc kéo thanh trượt. Chọn một điểm trên mô hình để xem riêng và so với ảnh. [**Mô phỏng cách dùng M1 trên nộm**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=1#cau-tao) · Quan sát cách gá đế, đi cáp, trừ bì rồi ép và nhả trên nộm. Chọn “Nghe hướng dẫn” để bật lời đọc. Bấm tên một bước để phát lại từ đầu bước đó. Chuyển động bàn tay là minh họa. Các giá trị đỉnh R03 và R10 lấy từ Bảng 6, trang 11 của báo cáo tháng 12. Mô phỏng không ghi vào phiên USB.
+
+Chọn “Soi từng dây” rồi “Tất cả dây” để thấy sáu nhóm. Bấm tên một nhóm để phóng to, hoặc chọn “Về máy” để xem lại cả bảy cụm. Đầu nối và màu dây được vẽ để giải thích chức năng, không dùng để suy ra thứ tự chân cắm.
+
+Bấm **Tách dây** để xem riêng đường tín hiệu từ cụm ép tới hộp điều khiển, hoặc mở thẳng [mô hình đã tách dây](https://giakhanh22102004abcd-cmyk.github.io/tn03/?day=1#cau-tao). Khi tách hết các lớp, dây cũng tự tách ra. Bấm **Nối dây** để nối lại cáp hoặc **Ráp lại** để đưa cả máy về vị trí lắp. Màu, chiều dài và đường đi dây chỉ để minh họa. Không dùng mô hình làm sơ đồ đấu điện.
+
 3. Trên máy có Chrome hoặc Edge hỗ trợ Web Serial, cắm cáp dữ liệu USB vào cổng UART/COM của thiết bị và đóng ứng dụng khác đang dùng cổng. Mở **Theo dõi**, chọn **Kết nối USB** và chọn đúng tốc độ của chương trình trên máy. Trang chỉ đọc dữ liệu sau khi người dùng cấp quyền.
 4. Dùng **P** để trình chiếu, **R** để bật hoặc tắt tự xoay, **T** để tách hoặc ráp khi ở góc nhìn chung. Phím **Esc** thu gọn. Khi không có máy, nhấn **Phát 17 nhịp**. Trang luôn ghi nhãn phát lại. Khoảng thời gian giữa các đỉnh được đặt để trình diễn.
 5. Khi cần xem hai kênh trên điện thoại, mở **Theo dõi** trên cả hai máy, chọn **Ghép điện thoại** và trao đổi mã qua kênh riêng. WebRTC cần mạng nội bộ cho phép liên lạc ngang hàng. Không bật Wi-Fi trên bo M1 để thực hiện bước này. Khi mạng chặn kết nối, chuyển tệp CSV bằng kênh riêng.
@@ -55,7 +56,7 @@ Trang nhận văn bản UTF-8, mỗi dòng một bản tin, dấu chấm thập 
 
 ## Giới hạn
 
-Mô hình Three.js dựng lại theo báo cáo và ảnh. [GLB](assets/M1.glb) và phần chính của phim minh họa cấu hình tháng 12. [Phim riêng về chốt M5](media/chot.mp4) minh họa cấu hình tháng 11 theo BC-TN03. Khe lắp, đường đi dây, vị trí mạch, khoảng cách trong chế độ tách và một số chi tiết bề mặt được ước lượng. Cần bản vẽ và đo lại trước khi gia công. Dữ liệu của dự án chưa xác nhận ngưỡng lực an toàn cho người, hiệu quả huấn luyện hay độ chính xác phân loại AI. Lộ trình bàn giao chỉ là đề xuất.
+Mô hình Three.js dựng lại theo báo cáo và ảnh. [GLB](assets/M1.glb) và các cảnh 3D trong bản tin minh họa cấu hình tháng 12. [Phim riêng về chốt M5](media/chot.mp4) minh họa cấu hình tháng 11 theo BC-TN03. Khe lắp, đường đi dây, vị trí mạch, khoảng cách trong chế độ tách và một số chi tiết bề mặt được ước lượng. Cần bản vẽ và đo lại trước khi gia công. Dữ liệu của dự án chưa xác nhận ngưỡng lực an toàn cho người, hiệu quả huấn luyện hay độ chính xác phân loại AI. Lộ trình bàn giao chỉ là đề xuất.
 
 ## Mở bản sao cục bộ
 
@@ -63,7 +64,7 @@ Giải nén, vào thư mục chứa thư mục tn03 rồi chạy `python -m http
 
 ## Nguồn và ghi công
 
-[Hành trình phát triển](docs/hanh-trinh.html) · [Tài liệu tham khảo](docs/tai-lieu-tham-khao.html) · [Thư viện Three.js](assets/vendor/Three-LICENSE.txt) · [Biểu tượng Lucide](assets/vendor/Lucide-LICENSE.txt) · [Phông chữ](assets/fonts/OFL.txt) · [Giọng thuyết minh tổng hợp bằng Piper Việt ngữ, VAIS 1000, CC BY 4.0](media/voice-credit.txt).
+[Hành trình phát triển](docs/hanh-trinh.html) · [Tài liệu tham khảo](docs/tai-lieu-tham-khao.html) · [Thư viện Three.js](assets/vendor/Three-LICENSE.txt) · [Biểu tượng Lucide](assets/vendor/Lucide-LICENSE.txt) · [Phông chữ](assets/fonts/OFL.txt) · [Giọng Mai Anh và giấy phép của VieNeu-TTS v3 Turbo](media/voice-credit.txt).
 
 ## Trình chiếu tại hội thi
 

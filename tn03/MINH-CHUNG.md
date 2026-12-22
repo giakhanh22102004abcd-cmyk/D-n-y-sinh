@@ -24,9 +24,15 @@ Số trang PDF tính cả bìa và mục lục.
 
 ## Phân biệt hai cấu hình và chi phí
 
-- **Tháng 11/2026** · [BC-TN03, mục 3.1.1](docs/bc-tn03.pdf#page=5) mô tả đế 145 × 145 × 5 mm, bu lông M5 × 35 mm và ống chặn PETG dài 14,5 mm. [Hình 4a](docs/bc-tn03.pdf#page=6) là nguồn cho [phim minh họa tháo và ráp chốt M5](media/chot.mp4). [Mục 3.2.1](docs/bc-tn03.pdf#page=8) ghi hai dầm chung một kênh HX711 nên chỉ biết tổng lực.
+- **Tháng 11/2026** · [BC-TN03, mục 3.1.1](docs/bc-tn03.pdf#page=5) mô tả đế 145 × 145 × 5 mm, bu lông M5 × 35 mm và ống chặn PETG dài 14,5 mm. [Hình 4a](docs/bc-tn03.pdf#page=6) là nguồn cho [phim 12 giây minh họa tháo và ráp chốt M5](media/chot.mp4). [Mục 3.2.1](docs/bc-tn03.pdf#page=8) ghi hai dầm chung một kênh HX711 nên chỉ biết tổng lực.
 - **Tháng 12/2026** · [Phụ lục IIIa, mục 2.2](docs/bao-cao.pdf#page=4) mô tả đế 140 × 140 × 5 mm, hai gối cách nhau 26 mm và năm vùng tiếp xúc. [Bảng 6](docs/bao-cao.pdf#page=11) ghi riêng hai lực. Hồ sơ chưa xác định thời điểm đổi đế hoặc cách tách kênh.
 - **Dự toán tháng 11** · Trong [chín khoản linh kiện](data/du-toan.csv), cộng dòng 1–6 được 330.000 đồng, dòng 7–9 được 450.000 đồng. [Bảng 4 của BC-TN03](docs/bc-tn03.pdf#page=8) ước tính **780.000 đồng**, chưa gồm thân nộm. Chưa có hóa đơn xác nhận hay bảng giá riêng cho bản tháng 12.
+
+## Đối chiếu đường tín hiệu
+
+Trong [cảnh quay nguyên mẫu dài 17 giây](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-that), dừng ở 00:07 để tìm cáp dẹt. Lời thuyết minh tiếng Việt thay cho âm thanh hiện trường. Dùng [Hình 3d và 3e](docs/bao-cao.pdf#page=5) để lần theo cáp qua bo trung gian. Từ 00:45, [bản tin y sinh](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) minh họa lần lượt dây hai gối đo, dây cảm biến chạm, cáp dẹt và dây màn hình.
+
+Mở [mô hình đã tách dây](https://giakhanh22102004abcd-cmyk.github.io/tn03/?day=1#cau-tao) để so vị trí các cụm với ảnh. Nút **Tách dây** và thao tác tách hết các lớp đều tách dây khỏi cụm. Dùng **Nối dây** để xem các kết nối hoặc **Ráp lại** để xem cả máy. Màu và đường đi dây trên mô hình chỉ minh họa chức năng. Ảnh không đủ để xác định sơ đồ chân điện.
 
 ## Dữ liệu trên trang web
 

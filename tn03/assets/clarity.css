@@ -1,0 +1,222 @@
+/* TN03 · Reading and projection. Keep chart-series colours, warning states and 3D controls independent. */
+:root{
+ --cl-night:#102b43;
+ --cl-well:#0b2238;
+ --cl-gold:#ffe8ad;
+ --cl-mint:#83f4dd;
+ --cl-ink:#102c40;
+ --cl-copy:#354e64;
+ --cl-link:#00685f;
+ --cl-stroke:#cbdce4;
+ --cl-pale:#e7f6f3;
+}
+@media screen{
+ /* The page stays light. Use the two light annotation colours only against dark surfaces. */
+ body>header{border-bottom-color:var(--cl-stroke);box-shadow:0 3px 12px #112d4206}
+ .bar #nav a{color:#344e63}
+ .bar #nav a.active,.bar #nav a:hover{color:var(--cl-link);border-bottom-color:#148c80}
+ .bar #nav a.active{font-weight:700}
+ .bar .actions .openAsk{color:var(--cl-link);background:var(--cl-pale)}
+ .bar .actions .openTalk{background:var(--cl-night);color:var(--cl-gold);box-shadow:none}
+ .bar .actions .openTalk svg{color:var(--cl-mint)}
+ .bar .actions .openTalk:hover,.bar .actions .openAsk:hover{background:#005e55!important}
+ .intro h1,#view h2,#view h3,#askM1 .askWelcome h3{letter-spacing:-.025em;text-wrap:balance}
+ .intro h1 em{color:var(--cl-link)}
+ .intro .eyebrow,#view :not(.readIntro)>.eyebrow,#askM1 .askTag{
+   color:var(--cl-link);font-size:12px;letter-spacing:.085em;line-height:1.5
+ }
+ .intro .eyebrow span{height:1px;background:var(--cl-link);position:relative}
+ .intro .eyebrow span:after,.milestones time:before,#view .head h2:before,.clipLabel small:before{
+   content:"";display:inline-block;height:6px;width:6px;background:currentColor;border-radius:50%;flex:none
+ }
+ .intro .eyebrow span:after{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+ .intro p,.intro p.revCaption,#view .head p,#view .method p,#view .question p,#view .projectResults p,
+ #view .timeline p,#view .studyEntry p,#view .pathCopy p,.gallerytext p{color:var(--cl-copy)}
+ body:not(.inspecting) .intro p{font-size:clamp(15px,1.22vw,17px);line-height:1.68}
+ .intro .actions .btn.blue,#view>.head .btn.blue,#view>.actions .small.blue,.nomHead [data-film]{
+   color:white;background:var(--cl-link);box-shadow:none;border-color:transparent
+ }
+ .intro .actions .btn.blue:hover,#view>.head .btn.blue:hover,#view>.actions .small.blue:hover,
+ .nomHead [data-film]:hover{background:#004e4a!important}
+ .intro .extras{color:#234a61;row-gap:7px}
+ .intro .extras button,.intro .extras a{font-size:13px;font-weight:600;text-align:left;line-height:1.4;min-height:31px}
+ .intro .extras .icon{color:var(--cl-link)}
+ .intro .extras button:hover,.intro .extras a:hover{color:var(--cl-link);text-decoration:underline;text-underline-offset:4px}
+ #view>.head h2{display:flex;align-items:center;gap:10px;color:var(--cl-ink);line-height:1.35}
+ #view>.head h2:before{height:8px;width:8px;background:#008576;box-shadow:0 0 0 4px var(--cl-pale)}
+ #view>.head p{line-height:1.65;font-size:15px}
+ #view>.actions a.small{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+ #view .panel,#view .record{border-color:var(--cl-stroke)}
+ #view .panel h3,#view .milestones h3,#view .buildSteps h3{letter-spacing:-.016em;line-height:1.4}
+ #view :is(.record,.resource,.photo):hover{border-color:#138277;background:#f8fffe;color:var(--cl-link)}
+ #view :is(.record,.resource)>.icon,#view .buildSteps em,#view .pathCopy summary,
+ #view .nomGrid a,#view .pathLinks a,#view .projectLimits .link,footer.wrap a{color:var(--cl-link)}
+ #view :is(.record,.resource,.photo) small{color:#43596c;font-size:13px;line-height:1.5}
+ #view :is(.record,.resource,.photo)>:not(.icon){min-width:0;overflow-wrap:anywhere}
+ .pathNav button{color:var(--cl-copy)}
+ .pathNav button[aria-selected=true]{border-color:#118678;color:var(--cl-link);font-weight:700}
+ .pathCopy details p{border-left:1px solid #248d84}
+ #view .milestones>div{border-top:1px solid #88aaa9}
+ .milestones time{font-size:13px;color:var(--cl-link);position:relative}
+ .milestones time:before{position:absolute;top:-17px;left:0}
+ #view .timeline time,#view .tasks h3{color:var(--cl-link)}
+ #view .timeline article>div{border-left:1px solid #8db9b5}
+ #view .timeline article>div:before{left:-5px;width:9px;height:9px;background:#007e74;box-shadow:0 0 0 4px #e4f6f3}
+ #view .task small{font-size:13px}
+ #view .task input,#view progress{accent-color:var(--cl-link)}
+ #view progress::-webkit-progress-value{background:var(--cl-link)}
+ .nomPhoto span,.pathPhoto span,.question button span,.fieldPic span{
+   color:var(--cl-gold);background:var(--cl-night);line-height:1.5
+ }
+ .nomPhoto span svg,.pathPhoto span svg,.question button span svg,.fieldPic span svg{color:var(--cl-mint)}
+ .nomPhoto:hover span,.pathPhoto:hover span{background:#15465a}
+
+ /* The film cards repeat the thumbnail / thin guide / name treatment. */
+ .clipGrid .clip{background:#fff;border-color:var(--cl-stroke);min-width:0}
+ .clipLabel{min-width:0;flex:1}
+ .clipGrid .clipLabel small{display:flex;align-items:center;gap:7px;line-height:1.45;color:var(--cl-link);font-weight:600;font-size:13px}
+ .clipLabel small:before{width:19px;height:1px;border-radius:0}
+ .clipGrid .clipLabel h3{font-size:clamp(15px,1.23vw,17px);line-height:1.4;text-wrap:pretty}
+ .clipGrid .clipPic span{background:var(--cl-night);box-shadow:0 0 0 1px var(--cl-mint)}
+ .clipGrid .clipPic span svg{color:var(--cl-gold);fill:var(--cl-gold)}
+ .clipGrid .clip:hover{color:var(--cl-link);background:#f7fffd;border-color:#198f83}
+ .cinema .filmIndex h4{color:var(--cl-ink)}
+ .cinema .filmTabs button[aria-pressed=true],.cinema .chapters button.current,
+ .muSteps button[aria-pressed=true],#askM1 .askTabs button[aria-pressed=true]{
+   background:var(--cl-night);border-color:var(--cl-night);color:var(--cl-gold)
+ }
+ .cinema .chapters button.current small,.cinema .filmTabs button[aria-pressed=true] b,
+ .cinema .filmUnder b{color:var(--cl-mint);opacity:1}
+ .cinema .chapters button.current{box-shadow:inset 3px 0 var(--cl-mint)}
+ .cinema .filmUnder b{font-weight:600;letter-spacing:0}
+ .cinema .filmUnder select{color:var(--cl-gold)}
+ .cinema .filmCaption{color:var(--cl-copy);font-size:14px}
+ .cinema .filmFoot small a,.cinema .filmFoot .link{color:var(--cl-link);font-size:13px;font-weight:600}
+ .cinema .filmFoot small a:hover,.nomGrid a:hover{text-decoration:underline;text-underline-offset:4px}
+ .cinema .filmTabs button:focus-visible,.cinema .chapters button:focus-visible,
+ #askM1 .askTabs button:focus-visible{outline:2px solid #0ca997;outline-offset:-2px}
+
+ /* Numbers are aligned. Chart bars keep their original legend colours. */
+ #view .readM1,.kpis.panel,.mechanics,.askNumeric{background:var(--cl-night)}
+ .readIntro .eyebrow,.readIntro a,.readMarks h3,.readM1 .readLimit b{color:var(--cl-mint)}
+ .readIntro h2,.readM1 .readMarks h3{color:var(--cl-gold)}
+ .readM1 .readAxis,.readM1 .readMarks .readAxis{color:#d0e3ed}
+ .readM1 .readMarks button{--accent:var(--cl-mint);color:#fff}
+ .readM1 .readMarks button+button{--accent:var(--cl-gold)}
+ .readM1 .readMarks button:hover{color:white}
+ .readM1 .readMarks i{height:2px;background:#9db5c5}
+ .readM1 .readMarks i:before{background:#d9ecf5}
+ .readM1 .readIntro a:hover{color:var(--cl-gold)}
+ #view .kpis.panel,.mechanics{border-color:transparent}
+ .kpis .kpi+.kpi{border-left-color:#446073}
+ .kpi .meta,.kpi .icon,.mechanics b,.askNumeric strong,.askNumeric span{color:var(--cl-mint)}
+ .kpi:last-child .icon,.kpi strong,.mechanics b:first-child,.mechanics a{color:var(--cl-gold)}
+ .kpi strong,.peakCompare,.pick,.askNumeric{font-variant-numeric:tabular-nums}
+ .kpi p,.mechanics span{color:#deebf3;font-size:13px}
+ .kpi strong small{font-weight:500}
+ .mechanics a:hover{color:#fff}
+ .peakCompare .row:first-child strong{color:var(--cl-link)}
+ .peakCompare .row:last-child{line-height:1.6}
+ #view .tablewrap th{background:var(--cl-night);color:var(--cl-gold);border-bottom-color:#516e82}
+ #view .tablewrap th:first-child{color:var(--cl-mint)}
+ #view .tablewrap tbody tr:nth-child(even):not(.flag){background:#f6fafb}
+ #view .tablewrap tbody tr:not(.flag):hover{background:#e6f6f3}
+ #view .tablewrap td{border-color:#dce7eb}
+ #view .tablewrap tr.flag{color:#754301}
+ #plot text{fill:#41556a}
+ #view #legend span,#view .directions small,#station .chankey,#station .plotfoot{color:#384f64}
+ body:not(.beam) #station .forceMain{color:var(--cl-copy)}
+ body:not(.beam) #station .forceMain strong{color:var(--cl-ink)}
+ #station .livevalues strong{font-variant-numeric:tabular-nums}
+ #station .livehead #signal:not([data-live]){color:var(--cl-copy)}
+
+ /* Questions, sources and the training walkthrough. */
+ #askM1 .askHead{background:var(--cl-night);color:var(--cl-gold)}
+ #askM1 .askHead p{color:#dcf1f3}
+ #askM1 #resetQA,#askM1 #exitQA{background:#214662;color:var(--cl-mint)}
+ #askM1 #resetQA:hover,#askM1 #exitQA:hover{background:#305b77;color:white}
+ #askM1 .askTabs button:not([aria-pressed=true]),#askM1 .askStarters button,#askM1 .askFurther button{color:var(--cl-link);border-color:#c4dcd9}
+ #askM1 .askStarters button:hover,#askM1 .askFurther button:hover,#askM1 #askChoices button:hover{background:var(--cl-pale);color:#114944}
+ #askForm:focus-within{border-color:#138378;box-shadow:0 0 0 3px #d7f2ed}
+ #askForm button,.askUser{background:var(--cl-link);color:white}
+ .askExchange article>p strong{color:var(--cl-link)}
+ .askExchange .askEvidence .askRefs a{color:#0b584e}
+ .askNumeric{color:var(--cl-gold)}
+ .muTitle h3{color:var(--cl-ink)}
+ .muTip{color:var(--cl-copy);background:#eaf6f4}
+ .muTitle p,.muTip{font-size:14px}
+}
+@media screen and (min-width:751px){
+ #view .tablewrap table{font-size:14px}
+ #view .timeline p,#view .explainer p,#view .milestones p,#view .buildSteps p{font-size:15px}
+}
+@media screen and (max-width:790px){
+ .clipGrid .clipLabel small{font-size:12px}
+ .intro .extras{gap:6px 14px}
+ .intro .extras button,.intro .extras a{font-size:12px}
+ #view .head p,#view .timeline p,#view .explainer p,#view .milestones p,#view .buildSteps p,.gallerytext p{font-size:14px}
+ #view .timeline time,#view .pathLinks .link,.pathPhoto span,.kpi p{font-size:12.5px}
+ .clipGrid .clipLabel h3{font-size:15px}
+ #view .milestones,#view .buildSteps{column-gap:15px}
+ .cinema .filmCaption{font-size:13px}
+ #askM1 .askStarters button{font-size:13px}
+}
+@media screen and (max-width:420px){
+ .clipLabel small:before{display:none}
+ .clipGrid .clipLabel small{display:block}
+ .milestones,.buildSteps{grid-template-columns:1fr}
+ #view .kpis .kpi{padding-inline:10px;min-width:0}
+ #view .kpis .kpi .meta{font-size:12px;gap:5px}
+ #view .kpis .kpi strong{font-size:20px}
+ #view .kpis .kpi p{font-size:12px}
+ .mechanics{padding:15px}
+ .mechanics b{font-size:15px}
+ footer.wrap{font-size:12px}
+ .readM1 .readMarks button{font-size:13px}
+}
+
+/* Website credit is separate from the research and the experimental results. */
+footer.wrap{flex-wrap:wrap;row-gap:19px}
+footer.wrap .gkCredit{box-sizing:border-box;width:100%;display:grid;grid-template-columns:74px minmax(225px,1fr) auto;align-items:center;column-gap:24px;row-gap:8px;padding:30px clamp(22px,3.4vw,46px);border-radius:20px;color:#fff;background:radial-gradient(ellipse at 82% 0%,#1e465c00 16%,#0b2035 81%),radial-gradient(#90d5d222 1px,transparent 1.3px) 0 0 / 17px 17px,linear-gradient(120deg,#102842 25%,#195263);text-align:left}
+.gkCredit img{grid-row:1 / 3;width:100%;height:auto;filter:drop-shadow(0 4px 14px #60edcf27)}
+.gkName div{color:#8bf0de;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.gkName strong{display:block;color:#fff;font-size:clamp(24px,2.25vw,32px);line-height:1.24;letter-spacing:-.04em;margin-top:4px}
+footer.wrap .gkCredit p{grid-column:2;max-width:590px;font-size:14px;color:#deebf6;line-height:1.6}
+.gkActions{grid-column:3;grid-row:1/3;display:flex;flex-wrap:wrap;gap:9px}
+footer.wrap .gkActions a{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#112d45;color:#f1fbff;font-weight:600;font-size:14px;border-radius:10px;padding:10px 17px;text-decoration:none;border:1px solid #b3eeff60}
+footer.wrap .gkActions a:last-child{background:#97f4e0;color:#0e3046}
+footer.wrap .gkActions a:is(:hover,:focus-visible){background:#fff;color:#08294b}
+.gkActions span{font-size:17px;line-height:1}
+#gkReview{margin-left:auto;color:#154ea2;display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;min-height:34px}
+#gkReview span{font:700 23px/1 Arial}
+.gkReview form{display:grid;gap:14px}
+.gkReview fieldset{border:0;margin:0;padding:0;min-width:0}
+.gkReview legend,.gkReview label{font-weight:600;color:#102e4a;font-size:15px}
+.gkReview .scores{display:flex;gap:8px;margin:10px 0 6px}
+.gkReview .scores label{flex:1;position:relative;cursor:pointer}
+.gkReview .scores input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.gkReview .scores span{display:block;border-radius:10px;text-align:center;padding:10px 0;background:#f0f5fa;border:1px solid #c8daeb}
+.gkReview .scores input:checked+span{color:#a4ffe6;background:#103558;border-color:#103558}
+.gkReview .scores input:focus-visible+span{outline:3px solid #3477eb}
+.gkReview .ends{display:flex;justify-content:space-between;font-size:13px;color:#425976}
+.gkReview form textarea,.gkReview form select{display:block;width:100%;min-width:0;margin-top:6px;border-radius:10px;border:1px solid #b8cce1;font-size:15px;padding:11px;background:#fff;font-weight:400;resize:vertical}
+.gkReview form p,.gkReview output{font-size:13px;line-height:1.6;color:#324e67}
+.gkReview .actions{flex-wrap:wrap;gap:10px}
+@media (min-width:801px) and (max-width:1060px){.gkActions{flex-direction:column}}
+@media(max-width:800px){
+ footer.wrap .gkCredit{grid-template-columns:56px 1fr;padding:22px;column-gap:15px;row-gap:15px}
+ .gkCredit img{grid-row:1}
+ footer.wrap .gkCredit p,.gkActions{grid-column:1/-1;grid-row:auto}
+ footer.wrap .gkActions a{font-size:13px;flex:1;white-space:nowrap;padding:10px 7px;gap:5px}
+ .gkName div{font-size:10px;letter-spacing:.065em}
+ .gkName strong{font-size:23px}
+ #gkReview{margin-left:0;font-size:13px}
+}
+@media(max-width:400px){
+ footer.wrap .gkCredit{padding:17px;grid-template-columns:42px 1fr;column-gap:12px}
+ .gkName strong{font-size:21px}
+ footer.wrap .gkCredit p{font-size:13px}
+ footer.wrap .gkActions a{font-size:12px;gap:4px;padding:9px 4px}
+ .gkActions{gap:6px}
+}
+footer.wrap{column-gap:22px}

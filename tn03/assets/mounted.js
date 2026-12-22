@@ -8,9 +8,10 @@
   ['Đường dây','Từ mạch đọc đến hộp hiển thị','Các dây nhỏ đi từ cụm ép đến mạch đọc. Theo cáp dẹt màu xám qua bo nối màu xanh trên bàn đến khe của hộp.','z14',[-.28,1.03,63,-113,141,387]],
   ['Màn hình','Hộp hiển thị trên bàn','Mặt màn hình lấy từ ảnh thử lắp. Ảnh đối chiếu cho thấy các dây nối bo điều khiển với màn hình khi mở nắp.','z15',[.05,1.29,132,-127,258,190]]
  ];
- function withManikin(T,scene,redraw){
+ function withManikin(T,scene,redraw,lesson){
   const v=(...args)=>new T.Vector3(...args), bust=window.trainingBust(T);
-  scene.add(bust,window.trainingStraps(T,bust));
+  const straps=window.trainingStraps(T,bust);
+  scene.add(bust,straps);
   const plate=window.makeM1(T);window.enrichM1(T,plate);
   const base=plate.children[0],board=plate.children[5];
   for(const p of base.children){
@@ -94,7 +95,7 @@
   displayCtx.fillStyle='#0c1b32';displayCtx.fillRect(0,0,990,391);
   displayCtx.fillStyle='#91eef3';displayCtx.font='bold 18px sans-serif';displayCtx.fillText('M1',842,282);
   const texture=new T.CanvasTexture(screenImage);
-  if(location.protocol!=='file:'){
+  if(!lesson&&location.protocol!=='file:'){
    const img=new Image();
    img.onload=()=>{displayCtx.drawImage(img,0,0,990,391);texture.needsUpdate=true;redraw()};
    img.src='assets/photos/setup.webp'
@@ -141,18 +142,19 @@
    const s=add(new T.PlaneGeometry(w,h),shade,x,-147.42,z,'Bóng tiếp xúc');
    s.rotation.x=-Math.PI/2;s.castShadow=s.receiveShadow=false
   }
+  return {plate,bust,straps,display,lid,scene};
  }
- function makeMountedViewer(canvas){
+ function makeMountedViewer(canvas,lesson,annotate){
   const T=window.THREE,scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,1,4000);
   const ren=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
-  ren.outputColorSpace=T.SRGBColorSpace;ren.setPixelRatio(Math.min(devicePixelRatio,1.7));
+  ren.outputColorSpace=T.SRGBColorSpace;ren.setPixelRatio(Math.min(devicePixelRatio,lesson?1.45:1.7));
   ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.shadowMap.autoUpdate=false;ren.shadowMap.needsUpdate=true;
-  const pm=new T.PMREMGenerator(ren),room=new T.RoomEnvironment(),env=pm.fromScene(room,.045);
+  const pm=new T.PMREMGenerator(ren),room=new T.RoomEnvironment(),env=pm.fromScene(room,.036);
   scene.environment=env.texture;pm.dispose();room.dispose?.();
   scene.add(new T.HemisphereLight(0xecf5ff,0x9fb1cc,1.17));
   const sun=new T.DirectionalLight(0xfff1d9,2.02);sun.position.set(-385,735,476);
   sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-410,right:410,top:410,bottom:-410,near:40,far:1710});
-  sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(1536,1536);sun.shadow.normalBias=.32;sun.shadow.bias=-.00021;
+  sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(lesson?1024:1536,lesson?1024:1536);sun.shadow.normalBias=.32;sun.shadow.bias=-.00021;
   scene.add(sun);
   const rim=new T.DirectionalLight(0xc0e2ff,1.44);rim.position.set(135,180,-345);scene.add(rim);
   let frame=0,stopped=false,drag=null,move=null,current=views[0][4].slice(),size=1;
@@ -167,50 +169,64 @@
    }
    const [yaw,pitch,x,y,z,span]=current,dist=span*1.635*size;
    camera.position.set(x+Math.sin(yaw)*Math.cos(pitch)*dist,y+Math.sin(pitch)*dist,z+Math.cos(yaw)*Math.cos(pitch)*dist);
-   camera.lookAt(x,y,z);ren.render(scene,camera)
+   camera.lookAt(x,y,z);ren.render(scene,camera);
+   if(annotate)annotate(camera,models)
   }
-  withManikin(T,scene,queue);
+  const models=withManikin(T,scene,queue,lesson);
+  const guide=lesson?.(T,models);
+  let manual=false,shadowKey;
+  function pose(at,reset=false){
+   if(stopped||!guide)return;
+   if(reset)manual=false;
+   const state=guide(at);
+   if(!manual)current=state.camera;
+   if(shadowKey!==state.shadow){shadowKey=state.shadow;ren.shadowMap.needsUpdate=true}
+   queue()
+  }
   const resize=new ResizeObserver(()=>{
    if(stopped||!canvas.clientHeight||!canvas.clientWidth)return;
    const w=canvas.clientWidth,h=canvas.clientHeight;
    camera.aspect=w/h;size=Math.max(1,1.12/camera.aspect);camera.updateProjectionMatrix();ren.setSize(w,h,false);queue()
   });resize.observe(canvas);
-  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);move=null;drag=[e.clientX,e.clientY,current[0],current[1],e.pointerId]};
+  canvas.onpointerdown=e=>{manual=true;canvas.setPointerCapture(e.pointerId);move=null;drag=[e.clientX,e.clientY,current[0],current[1],e.pointerId]};
   canvas.onpointermove=e=>{
    if(!drag||e.pointerId!==drag[4])return;
    current[0]=drag[2]-(e.clientX-drag[0])*.009;
    current[1]=Math.max(.05,Math.min(1.51,drag[3]+(e.clientY-drag[1])*.006));queue()
   };
   canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
-  function zoom(factor){move=null;current[5]=Math.max(108,Math.min(1025,current[5]*factor));queue()}
+  function zoom(factor){manual=true;move=null;current[5]=Math.max(108,Math.min(1025,current[5]*factor));queue()}
   canvas.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?.88:1.14)};
   canvas.onkeydown=e=>{
    if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','+','-'].includes(e.key)){
-    e.preventDefault();e.stopPropagation();move=null;
+    e.preventDefault();e.stopPropagation();manual=true;move=null;
     if(e.key.length===1)zoom(e.key==='+'?.83:1.2);
     else if(e.key==='ArrowLeft'||e.key==='ArrowRight')current[0]+=e.key==='ArrowLeft'?.16:-.16;
     else current[1]=Math.min(1.51,Math.max(.05,current[1]+(e.key==='ArrowUp'?.13:-.13)));
     queue()
    }
   };
-  return {zoom,focus(i){
+  return {zoom,pose,focus(i){
    const to=views[i][4].slice();
    const diff=to[0]-current[0];to[0]=current[0]+Math.atan2(Math.sin(diff),Math.cos(diff));
    move={from:current.slice(),to,at:performance.now()};
    if(matchMedia('(prefers-reduced-motion: reduce)').matches){move=null;current=to}
    queue()
   },close(){
+   if(stopped)return;
    stopped=true;cancelAnimationFrame(frame);resize.disconnect();
+   canvas.onwheel=canvas.onkeydown=canvas.onpointerdown=canvas.onpointermove=canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=null;
    scene.traverse(o=>{o.geometry?.dispose();for(const m of [].concat(o.material||[])){m.map?.dispose();m.dispose()}});
    sun.shadow.dispose?.();env.dispose();ren.dispose();ren.forceContextLoss?.()
   }}
  }
+ window.makeM1UsageViewer=makeMountedViewer;
  function openMounted(){
   if(typeof viewer!=='undefined')viewer?.spin?.(false);
   modal('M1 trên nộm · Bản tháng 12',
    '<div class="nomNav">'+views.map(([label],i)=>'<button data-pov="'+i+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')+'</div>'+
    '<div class="nomStage"><div class="nomField"><canvas tabindex="0" aria-label="Kéo hoặc dùng phím mũi tên để xoay M1 trên nộm"></canvas><div class="nomHint">Kéo để xoay 360°</div><div class="nomZoom"><button aria-label="Phóng to" data-factor=".8">+</button><button aria-label="Thu nhỏ" data-factor="1.25">−</button></div></div>'+
-   '<aside><div class="eyebrow">ẢNH THỰC TẾ</div><button class="nomRef" title="Phóng to ảnh"><img></button><h3></h3><p></p><button data-film="2" data-start="170" class="btn blue">'+icon('Play')+'Xem ảnh trong phim</button></aside></div>'+
+   '<aside><div class="eyebrow">ẢNH THỰC TẾ</div><button class="nomRef" title="Phóng to ảnh"><img></button><h3></h3><p></p><button data-film="0" data-start="71" class="btn blue">'+icon('Play')+'Ảnh gá máy · 01:11</button></aside></div>'+
    '<div class="nomNote"><a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Phụ lục IIIa · Hình 2 ↗</a> · Dáng nộm, đường đi dây và chiều dài đai được dựng theo ảnh. Màn hình trong mô hình dùng ảnh tĩnh.</div>','wide mountedView');
   const el=dialog.querySelector('.nomStage'),ref=el.querySelector('.nomRef'),cv=el.querySelector('canvas');
   let stage=null;

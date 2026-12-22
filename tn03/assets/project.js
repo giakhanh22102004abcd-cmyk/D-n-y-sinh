@@ -5,29 +5,31 @@ function m1Scenes(offset,span,startWire,wireSpan){
  return [...filmGroups.map((name,i)=>[offset+i*span,'0'+(i+1)+'  '+name]),...filmWires.map((name,i)=>[startWire+i*wireSpan,name])];
 }
 const mediaM1=[
- {id:'m1-bantin',route:'#ban-tin',title:'Lực dồn về bên nào?',format:'Bản tin y sinh',time:'01:28',script:'m1-bantin',
+ {id:'m1-bantin',route:'#ban-tin',title:'Lực dồn về bên nào?',format:'Bản tin y sinh',time:'01:28',
   desc:'M1 ghi lực lên hai gối khi luyện tập sơ cứu hóc dị vật trên nộm. Vị trí hợp lực là giá trị ước tính từ hai kênh đo. Thử nghiệm này chưa xác định mức lực an toàn trên người.',
   steps:[[0,'Hai nhịp ép'],[6,'M1 dùng để làm gì?'],...m1Scenes(10,5,45,3),[57,'Ráp máy'],[64,'Gá lên nộm'],[71,'Ảnh thử nghiệm'],[76,'R03 · Lệch phải'],[79,'R10 · Lệch trái'],[82,'Giới hạn phép đo']]},
- {id:'nguyen-mau',route:'#phim-that',title:'Nhìn gần nguyên mẫu M1',format:'Quay thực tế',time:'00:17',silent:true,
-  desc:'Video ngày 02/12/2026 ghi lại hộp điều khiển, cáp dẹt và cụm ép trước khi gá lên nộm. Đã bỏ âm thanh hiện trường.',
-  steps:[[0,'Màn hình'],[3,'Bo điều khiển'],[7,'Cáp và đai'],[11,'Tấm ép'],[15,'Toàn cảnh']]},
- {id:'m1-3d',route:'#phim-m1',title:'Bảy cụm và bốn đường dây của M1',format:'Phim thuyết trình',time:'03:24',script:'loi-thuyet-minh',
-  desc:'Cảnh 3D dựng lại nguyên mẫu theo ảnh và Phụ lục IIIa. Màu, độ dài dây và chuyển động lắp ráp dùng để minh họa. Ảnh tháng 11 ghi phản hồi màn hình, còn 17 nhịp ép được ghi ngày 21/12/2026.',
-  steps:[[0,'Nguyên mẫu'],[6.5,'Tách bảy cụm'],...m1Scenes(12,14,110,6),[134,'Ráp máy'],[152,'Gá lên nộm'],[170,'Ảnh lắp thử'],[176,'Phản hồi màn hình'],[184,'R03 và R10'],[196,'Hiệu chuẩn']]}
+ {id:'nguyen-mau',route:'#phim-that',title:'Nhìn gần nguyên mẫu M1',format:'Quay thực tế',time:'00:17',
+  desc:'Cảnh quay ngày 02/12/2026 cho thấy hộp điều khiển, cáp dẹt và cụm ép trước khi gá lên nộm. Lời thuyết minh tiếng Việt được bổ sung sau khi quay.',
+  steps:[[0,'Mở nắp hộp'],[4.06,'Dây màn hình và cáp'],[8.8,'Bo nối và mạch đọc'],[11.5,'Hai màng cảm biến'],[14.4,'Dây đai']]},
+ {id:'chot',route:'#chot-m5',title:'Chốt giới hạn hành trình',format:'Bu lông M5',time:'00:12',
+  desc:'Mô hình minh họa một trong bốn chốt của bản tháng 11/2026. Khoảng cách khi tách được phóng đại để thấy bu lông M5 × 35 mm và ống chặn PETG dài 14,5 mm.',
+  source:'<a href="docs/bc-tn03.pdf#page=6" target="_blank" rel="noopener">Hình 4a · BC-TN03 ↗</a>',
+  steps:[[0,'Cụm chốt tháng 11'],[3.1,'Bu lông M5 × 35 mm'],[6.2,'Ống chặn PETG'],[9.05,'Giới hạn hành trình']]}
 ];
 const filmClock=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
-function watchM1(id,start=0){
+function watchM1(id,start=0,playNow=false){
  const f=mediaM1[id];if(!f)return;
- const src='media/'+f.id, key='?v=ysinh8';
+ document.querySelectorAll('.studyView video').forEach(v=>v.pause());
+ const src='media/'+f.id, key='?v=mach10';
  const previous=document.getElementById('filmPlayer');
  if(previous){previous.pause();previous.removeAttribute('src');previous.load()}
  const initial=Number.isFinite(start)?Math.max(0,start):0;
- const tabs=[0,2,1].map(t=>'<button data-film="'+t+'" aria-pressed="'+(t===id)+'"><b>'+mediaM1[t].format+'</b> '+mediaM1[t].time+'</button>').join('');
+ const tabs=mediaM1.map((item,t)=>'<button data-film="'+t+'" aria-pressed="'+(t===id)+'"><b>'+item.format+'</b> '+item.time+'</button>').join('');
  const chapters=f.steps.map(([s,t])=>'<button data-seek="'+s+'"><small>'+filmClock(s)+'</small><span>'+t+'</span></button>').join('');
- const resources=f.silent?'Tư liệu TN03  ·  02/12/2026':'<a href="media/'+f.script+'.txt'+key+'" download>Lời đọc</a><a href="'+src+'.vtt'+key+'" download>Phụ đề VTT</a><a href="media/voice-credit.txt" target="_blank" rel="noopener">Giọng nữ tổng hợp · Piper</a>';
- modal(f.title,'<div class="filmTabs">'+tabs+'</div>'+
- '<div class="filmTheater"><div class="filmStage"><video id="filmPlayer" aria-label="'+f.title+'" src="'+src+'.mp4'+key+'" poster="'+src+'.jpg'+key+'" preload="metadata" playsinline controls '+(f.silent?'muted':'')+'></video>'+
- '<div class="filmUnder"><b id="filmScene"></b><label>Tốc độ <select id="filmRate" aria-label="Tốc độ phát"><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option selected value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label></div>'+(f.silent?'':'<div class="spokenLine" aria-label="Lời thuyết minh"></div>')+'</div>'+
+ const resources=(f.source||'')+'<a href="'+src+'.txt'+key+'" download>Lời đọc</a><a href="'+src+'.vtt'+key+'" download>Phụ đề VTT</a><a href="media/voice-credit.txt?v=mach10" target="_blank" rel="noopener">Thông tin giọng đọc</a>';
+ modal(f.title,'<div class="filmTabs" role="group" aria-label="Chọn phim">'+tabs+'</div>'+
+ '<div class="filmTheater"><div class="filmStage"><video id="filmPlayer" aria-label="'+f.title+'" src="'+src+'.mp4'+key+'" poster="'+src+'.jpg'+key+'" preload="metadata" playsinline controls>'+filmTrack(f.id)+'</video>'+
+ '<div class="filmUnder"><b id="filmScene"></b><label>Tốc độ <select id="filmRate" aria-label="Tốc độ phát"><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option selected value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label></div><div class="spokenLine" aria-label="Lời thuyết minh"></div></div>'+
  '<section class="filmIndex"><h4>Chọn cảnh <small>'+f.steps.length+' cảnh</small></h4><div class="chapters" aria-label="Các cảnh phim">'+chapters+'</div></section></div>'+
  '<p class="filmCaption">'+f.desc+'</p><div class="row filmFoot"><small>'+resources+'</small><a href="'+src+'.mp4'+key+'" download class="link">'+icon('Download')+' Tải MP4</a></div>','wide cinema');
  const v=$('#filmPlayer'),chips=$$('.cinema .chapters button'),list=$('.cinema .chapters'),label=$('#filmScene'),rate=$('#filmRate');
@@ -35,7 +37,7 @@ function watchM1(id,start=0){
  let active=-1, lastLine='';
  const sync=t=>{
    if(speech){
-     const now=cues.find(([a,b])=>t>=a-.08&&t<=b+.14);
+     const now=cues.find(([a,b])=>t>=a&&t<b);
      const line=now?.[2]||'';
      if(line!==lastLine){speech.textContent=line;lastLine=line}
    }
@@ -52,7 +54,10 @@ function watchM1(id,start=0){
  v.onseeked=()=>sync(v.currentTime);
  v.onerror=()=>{if(v.isConnected&&v.hasAttribute('src'))label.textContent='Không thể phát. Hãy thử tải MP4.'};
  rate.onchange=()=>{v.playbackRate=Number(rate.value)};
- const jump=enableFilmSeeking(v,initial);
+ const jump=enableFilmSeeking(v,initial,playNow);
+ const captions=()=>{speech.hidden=Array.from(v.textTracks).some(t=>t.mode==='showing')};
+ v.textTracks.addEventListener('change',captions);
+ captions();
  for(const b of chips)b.onclick=()=>{sync(+b.dataset.seek);jump(+b.dataset.seek)};
  if(mediaM1.some(x=>x.route===location.hash))history.replaceState(null,'',f.route);
  const stop=()=>{if(v.hasAttribute('src')){v.pause();v.removeAttribute('src');v.load()}};
@@ -67,6 +72,8 @@ function watchM1(id,start=0){
  dialog.addEventListener('close',onFilmClosed);
 }
 function openM1FilmRoute(){
+ // Preserve existing bookmarks and QR links, without adding a browser history entry.
+ if(location.hash==='#phim-m1')history.replaceState(history.state,'',mediaM1[0].route);
  const i=mediaM1.findIndex(f=>f.route===location.hash);
  if(i!==-1)watchM1(i);
 }
@@ -77,7 +84,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 function manikinPanel(){
  const photo=(file,caption)=>'<button data-photo="'+ph(file)+'" class="nomPhoto"><img alt="'+caption+'" src="assets/photos/'+file+'.webp"><span>'+caption+icon('ZoomIn')+'</span></button>';
  return '<section id="nomM1" class="panel nomPanel" aria-labelledby="nomTitle">'+
- '<div class="nomHead"><div><div class="eyebrow">ẢNH THỰC NGHIỆM</div><h2 id="nomTitle">M1 trên nộm</h2></div><button class="btn" data-mount>'+icon('Box')+'Xoay nộm 3D</button><button class="btn blue" data-film="2" data-start="170">'+icon('Play')+'Ảnh thật · 02:50</button></div>'+
+ '<div class="nomHead"><div><div class="eyebrow">ẢNH THỰC NGHIỆM</div><h2 id="nomTitle">M1 trên nộm</h2></div><button class="btn" data-mount>'+icon('Box')+'Xoay nộm 3D</button><button class="btn blue" data-film="0" data-start="71">'+icon('Play')+'Ảnh thật · 01:11</button><button class="btn" data-use-m1>Học cách dùng M1</button></div>'+
  '<div class="nomGrid"><div>'+photo('setup','Gá cụm ép bằng dây đai và nối hộp hiển thị')+
  '<a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Phụ lục IIIa · Hình 2 ↗</a></div>'+
  '<div><div class="nomPair">'+photo('hinh-8a','8a · Dải xanh')+photo('hinh-8b','8b · Dải đỏ')+'</div>'+
@@ -85,7 +92,7 @@ function manikinPanel(){
  '<p>Chọn ảnh để phóng to. Hai ảnh thao tác cho thấy phản hồi trên màn hình trong lần thử tháng 11. Bảng 17 nhịp ép dùng dữ liệu đo tháng 12.</p></section>'
 }
 function projectClips(){
- return '<div class="clipGrid">'+[0,2,1].map(i=>[mediaM1[i],i]).map(([f,i])=>'<button class="clip" data-film="'+i+'"><div class="clipPic"><img src="media/'+f.id+'.jpg?v=ysinh8" alt=""><span>'+icon('Play')+'</span></div><div class="clipLabel"><small>'+f.format+' &nbsp; · &nbsp; '+f.time+'</small><h3>'+f.title+'</h3></div>'+icon('ArrowUpRight')+'</button>').join('')+'</div>'
+ return '<div class="clipGrid">'+mediaM1.map((f,i)=>'<button class="clip" data-film="'+i+'"><div class="clipPic"><img src="media/'+f.id+'.jpg?v=mach10" alt=""><span>'+icon('Play')+'</span></div><div class="clipLabel"><small>'+f.format+' &nbsp; · &nbsp; '+f.time+'</small><h3>'+f.title+'</h3></div>'+icon('ArrowUpRight')+'</button>').join('')+'</div>'
 }
 function fileLinks(){
  return '<div class="recordGrid">'+[['bc-tn03','Đề tài gốc','Tháng 11 · 13 trang'],['bao-cao','Báo cáo kết quả','IIIa · Tháng 12 · 15 trang'],['poster','Poster dự án','Tổng quan và số đo'],['poster-in','Poster in','Ba tấm'],['thuyet-trinh','Bài thuyết trình','14 trang trình chiếu']].map(([file,name,desc])=>'<a class="record" href="docs/'+file+'.pdf" target="_blank" rel="noopener">'+icon('FileText')+'<div><b>'+name+'</b><small>'+desc+' · PDF</small></div>'+icon('ArrowUpRight')+'</a>').join('')+'</div>';
@@ -105,7 +112,7 @@ function project(){
  [D.rows[2],D.rows[9]].map(r=>'<div><div class="row"><b>'+r.id+' &nbsp; '+fmt(r.total)+' N</b><strong>'+signed(r.e)+' mm</strong></div><div class="ratio"><i style="width:'+100*(1-r.share)+'%"></i></div><div class="row"><span>Trái '+fmt(r.f1)+' N</span><span>Phải '+fmt(r.f2)+' N</span></div></div>').join('')+'</div></section>'+
  '<section class="projectLimits"><h3>Điều nhóm đã kiểm tra và việc còn phải làm</h3><p>Trong hai pha liên tiếp, mỗi pha 5 giây, kênh phải có 48 lần sụt dưới −0,9 N khi bật Wi-Fi và 0 lần khi tắt lại. Nhóm cần lặp phép đối chứng, hiệu chuẩn riêng hai kênh bằng tải chuẩn và ổn định đầu nối cảm biến quán tính.</p><p>Nhóm đã thử thời gian xử lý một cây quyết định trên bo. Chưa có bộ nhãn độc lập để xác nhận độ chính xác phân loại AI hoặc hiệu quả học tập. Thử nghiệm chỉ áp dụng cho nộm.</p><div class="actions"><a class="link" href="#tai-lieu">Đọc tài liệu và nguồn '+icon('ArrowRight')+'</a><button class="link" data-do="gallery">'+icon('Images')+'Xem '+photos.length+' ảnh thực tế</button></div></section>'+nextSteps()+fileLinks();
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-film]');if(b)watchM1(+b.dataset.film,Number(b.dataset.start)||0)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-film]');if(b)watchM1(+b.dataset.film,Number(b.dataset.start)||0,e.isTrusted)});
 const novemberParts=[
  ['Đế mica và dây đai','145 × 145 × 5 mm','Bản gia công dùng đế mica 5 mm. Hai cụm nối qua cáp để phần gắn bụng nhẹ hơn. Đai giữ thiết bị trên nộm.','z13','§3.1.1, Bảng 2'],
  ['Ngàm lá và bu lông','PETG 1,4 mm · M5 × 35 mm','Hai lá uốn định hướng lực. Bốn bu lông và ống chặn PETG dài 14,5 mm giới hạn hành trình. Khe theo báo cáo từ 1 đến 1,5 mm.','z03','§3.1.1, Hình 4'],

@@ -6,7 +6,7 @@
 
 M1 là mô-đun gắn ngoài nộm để hỗ trợ luyện tập sơ cứu hóc dị vật. Hai gối đo cho biết từng bên chịu bao nhiêu lực. Nhóm cần hiệu chuẩn riêng từng kênh trước khi đánh giá độ chính xác. **Chỉ sử dụng nguyên mẫu trên nộm.**
 
-[Bản tin khoa học · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [Bài thuyết trình của học sinh · 03:24](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-m1)
+[**Mô phỏng cách dùng**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=1#cau-tao) · [**Tách dây 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?day=1#cau-tao) · [Bản tin y sinh · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [Cảnh quay nguyên mẫu · 00:17](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-that) · [Tháo và ráp chốt M5 · 00:12](https://giakhanh22102004abcd-cmyk.github.io/tn03/#chot-m5)
 
 ![Hai gối đo trong mô hình 3D đối chiếu với ảnh thật và câu hỏi về nhịp R03](tn03/docs/doi-chieu.png)
 
@@ -33,13 +33,19 @@ M1 là mô-đun gắn ngoài nộm để hỗ trợ luyện tập sơ cứu hóc
 
 Mở [góc nhìn M1 trên nộm](https://giakhanh22102004abcd-cmyk.github.io/tn03/?nom=3d#cau-tao) để xem cụm ép, đường dây và hộp hiển thị. Kéo để xoay. Bấm ảnh chụp bên cạnh để xem rõ chi tiết. Bản dựng bám theo [Hình 2 của Phụ lục IIIa](tn03/docs/bao-cao.pdf#page=4). Hình dáng nộm, kích thước đai và đường đi dây là ước lượng từ ảnh. Ảnh trên màn hình hộp trong góc nhìn này là ảnh tĩnh.
 
-1. Xem [bản tin khoa học](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) và thử đoán vì sao hai nhịp có tổng lực gần bằng nhau lại dồn tải về hai phía. Trong [bài thuyết trình](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-m1), chọn 00:12 để xem lần lượt bảy cụm, 01:50 để theo đường dây, 02:14 để xem cách ráp máy và 02:32 để xem M1 được gá lên nộm. Từ 03:04, đối chiếu R03 và R10 với [Bảng 6](tn03/docs/bao-cao.pdf#page=11).
+1. Xem [bản tin y sinh](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) và thử đoán vì sao hai nhịp có tổng lực gần nhau lại dồn tải về hai phía. Từ 00:20, tìm hai gối đo. Đến 01:16, đối chiếu R03 và R10 với [Bảng 6](tn03/docs/bao-cao.pdf#page=11).
 2. Trên [trang dự án](https://giakhanh22102004abcd-cmyk.github.io/tn03/), chọn **Đối chiếu với máy thật → Gối đo**. Kéo để xoay, chọn ảnh rồi bấm **Phim thật**. Xem câu hỏi bên dưới trước khi đọc lời giải.
 3. Mở [Hỏi về M1](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap), nhập “M1 đo gì?”, “R03 so với R10” rồi hỏi “Số này từ đâu ra?”. Dùng **Đối chiếu** để mở đúng trang báo cáo.
 
 ### Cách xem thứ tự lắp M1
 
-Trong [Cấu tạo](https://giakhanh22102004abcd-cmyk.github.io/tn03/#cau-tao), bấm **Ráp lại**. Dùng nút tạm dừng hoặc kéo thanh trượt để xem vị trí của bu lông, vòng đệm và tấm ép. Bấm **Xoay 360°** hoặc kéo trực tiếp mô hình để xem mặt dưới. Chọn tên cụm để đối chiếu với ảnh.
+Trong [Cấu tạo](https://giakhanh22102004abcd-cmyk.github.io/tn03/#cau-tao), bấm **Tách lớp**. Tạm dừng hoặc kéo thanh trượt để xem vị trí bu lông, vòng đệm và tấm ép. Bấm **Xoay 360°** hoặc kéo mô hình để xem mặt dưới. Chọn tên cụm để đối chiếu với ảnh.
+
+[**Mô phỏng cách dùng M1 trên nộm**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=1#cau-tao) · Quan sát cách gá đế, đi cáp, trừ bì rồi ép và nhả trên nộm. Chọn “Nghe hướng dẫn” để bật lời đọc. Bấm tên một bước để phát lại từ đầu bước đó. Chuyển động bàn tay là minh họa. Các giá trị đỉnh R03 và R10 lấy từ Bảng 6, trang 11 của báo cáo tháng 12. Mô phỏng không ghi vào phiên USB.
+
+Chọn “Soi từng dây” rồi “Tất cả dây” để thấy sáu nhóm. Bấm tên một nhóm để phóng to, hoặc chọn “Về máy” để xem lại cả bảy cụm. Đầu nối và màu dây được vẽ để giải thích chức năng, không dùng để suy ra thứ tự chân cắm.
+
+Bấm **Tách dây** để xem riêng đường tín hiệu từ cụm ép tới hộp điều khiển, hoặc mở thẳng [mô hình đã tách dây](https://giakhanh22102004abcd-cmyk.github.io/tn03/?day=1#cau-tao). Khi tách hết các lớp, dây cũng tự tách ra. Bấm **Nối dây** để nối lại cáp hoặc **Ráp lại** để đưa cả máy về vị trí lắp. Màu, chiều dài và đường đi dây chỉ để minh họa. Không dùng mô hình làm sơ đồ đấu điện.
 
 - Ngàm màu xanh lam, hai dầm màu bạc có ô vàng, màng FSR viền đỏ và mạch đọc xanh lá. Màu trên mô hình giúp phân biệt chi tiết khi trình chiếu. Ảnh nguyên mẫu giữ nguyên màu thực tế.
 - Trong mô phỏng, bu lông đi từ dưới đế lên. Ngàm và hai gối vào vị trí trước khi hạ tấm ép. Vòng đệm trên và đai ốc được lắp sau đó. Màn hình được để mở để nhìn thấy bo mạch trong hộp.
@@ -180,11 +186,19 @@ Các kho dưới đây là nguồn tham khảo cách viết tài liệu và các
 
 [Lịch sử thay đổi](tn03/CHANGELOG.md) · [Lịch sử mã nguồn công khai](https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/commits/main/tn03) · [Giấy phép và ghi công](tn03/VAN-HANH.md#nguồn-và-ghi-công)
 
-Hai phim dùng [giọng nữ tiếng Việt tổng hợp bằng Piper](tn03/media/voice-credit.txt).
+Cả ba video có lời thuyết minh tiếng Việt đồng bộ với hình ảnh. Trong cảnh quay nguyên mẫu, lời đọc thay cho âm thanh hiện trường. Phần mô phỏng và ba phim dùng [giọng nữ Mai Anh, tổng hợp bằng VieNeu-TTS v3 Turbo](tn03/media/voice-credit.txt).
 
-[Bản tin khoa học · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [MP4](tn03/media/m1-bantin.mp4) · [Phụ đề](tn03/media/m1-bantin.vtt) · [Lời đọc](tn03/media/m1-bantin.txt)
+[Bản tin y sinh · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [MP4](tn03/media/m1-bantin.mp4) · [Phụ đề](tn03/media/m1-bantin.vtt) · [Lời đọc](tn03/media/m1-bantin.txt)
 
-[Bài thuyết trình của học sinh · 03:24](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-m1) · [MP4](tn03/media/m1-3d.mp4) · [Phụ đề](tn03/media/m1-3d.vtt) · [Lời đọc](tn03/media/loi-thuyet-minh.txt)
+[Cảnh quay nguyên mẫu · 00:17](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-that) · [MP4](tn03/media/nguyen-mau.mp4) · [Phụ đề](tn03/media/nguyen-mau.vtt) · [Lời đọc](tn03/media/nguyen-mau.txt)
+
+[Tháo và ráp chốt M5 · 00:12](https://giakhanh22102004abcd-cmyk.github.io/tn03/#chot-m5) · [MP4](tn03/media/chot.mp4) · [Phụ đề](tn03/media/chot.vtt) · [Lời đọc](tn03/media/chot.txt)
+
+## Thiết kế và phát triển website
+
+**[Đặng Gia Khánh](https://giakhanh22102004abcd-cmyk.github.io/)** phụ trách giao diện kết nối M1, mô hình 3D và biểu đồ tương tác. Các tài liệu nghiên cứu, số đo và hình ảnh nguyên mẫu có nguồn riêng trong [bảng minh chứng](tn03/MINH-CHUNG.md).
+
+[Liên hệ hợp tác](https://giakhanh22102004abcd-cmyk.github.io/#lien-he) · [Đánh giá website ở chân trang](https://giakhanh22102004abcd-cmyk.github.io/tn03/?gk=1) · [Lời hướng dẫn mô phỏng](tn03/media/cach-dung.txt)
 
 ### Bản phát triển ban đầu
 
