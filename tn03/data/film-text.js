@@ -2,14 +2,14 @@
 const filmSpeech = {
  "m1-bantin": [
   [
-   0.1,
+   0.08,
    5.91,
-   "Xin chào! Hai nhịp ép có tổng lực gần nhau. Vì sao R03 lệch phải, còn R10 lệch trái?"
+   "Kính chào Ban giám khảo và các bạn! Nhóm TN03 xin giới thiệu bộ đo lực ép bụng M1."
   ],
   [
-   6.03,
-   9.835,
-   "Bộ đo M1 giúp phân tích từng lần ép bụng khi thực hành trên mô hình nộm."
+   6.04,
+   9.91,
+   "Hai nhịp ép trên nộm có tổng lực gần nhau. Vì sao hướng lệch lại khác nhau?"
   ],
   [
    10.03,
@@ -92,7 +92,7 @@ const filmSpeech = {
    "Đây là cảnh minh họa nút xốp bật ra. M1 không đo việc đẩy dị vật."
   ],
   [
-   76.04,
+   76.03999999999999,
    80.14,
    "Trong 17 nhịp trên nộm, R03 lệch phải, còn R10 lệch trái."
   ],
@@ -158,9 +158,9 @@ const filmSpeech = {
  ],
  "cach-dung": [
   [
-   0.06,
-   4.94,
-   "Xin chào! Đặt đế lên bụng nộm, vòng đai qua vai và quanh thân rồi cài khóa."
+   0.09,
+   4.91,
+   "Kính chào Ban giám khảo và các bạn! Đầu tiên, nhóm em cố định M1 vào bụng nộm."
   ],
   [
    5.06,

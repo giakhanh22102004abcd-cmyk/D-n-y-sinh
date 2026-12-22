@@ -134,6 +134,8 @@
     seam('Gấu áo',loop(a=>window.bustPoint(-134,a)),1.3,piping,true);
     seam('Bo cổ',loop(a=>neckPoint(collar[2],a)),1.85,piping,true);
     seam('Viền cổ',loop(a=>[54*sin(a),297,-109+47*cos(a)]),1.45,piping,true);
+    g.add(window.trainingHead(T));
+    window.trainingLimbs(T,g);
     return g;
   };
 })();

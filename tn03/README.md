@@ -6,15 +6,18 @@
 
 ## Video · Lực dồn về bên nào?
 
-[![M1 · Lực dồn về bên nào? Hai nhịp ép R03 và R10 trên nộm. Video có thuyết minh tiếng Việt, dài 1 phút 28 giây.](media/m1-bantin.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin)
+[![M1 · Lực dồn về bên nào? Hai nhịp ép R03 và R10 trên nộm. Video có thuyết minh tiếng Việt, dài 1 phút 28 giây.](media/m1-bantin.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=nom2#ban-tin)
 
-[**▶ Xem video 01:28**](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [MP4 gốc](https://giakhanh22102004abcd-cmyk.github.io/tn03/media/m1-bantin.mp4) · [Phụ đề tiếng Việt](media/m1-bantin.vtt) · [Lời thuyết minh](media/m1-bantin.txt)
+[**▶ Xem video 01:28**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=nom2#ban-tin) · [MP4 gốc](https://giakhanh22102004abcd-cmyk.github.io/tn03/media/m1-bantin.mp4) · [Phụ đề tiếng Việt](media/m1-bantin.vtt) · [Lời thuyết minh](media/m1-bantin.txt)
 
 Bản tin đi từ **bảy cụm của M1** và đường tín hiệu đến cảnh lắp thử trên nộm. Đoạn phim đối chiếu ảnh gá máy ở **01:09** với cảnh **minh họa 3D** nút xốp bật ra ở **01:11**. Từ **01:16**, hai nhịp R03 và R10 cho thấy lực dồn về hai phía khác nhau. M1 ghi lực và vùng chạm. Số liệu không cho biết nút xốp có bật ra trong hai nhịp đó hay không.
 
-[![Mô phỏng trên nộm xanh. Hai tay ép tấm M1, túi khí của áo tập bị nén và nút xốp màu cam bật ra.](media/3d/m1-nut-xop.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=plug&v=outro1#cau-tao)
+**Mô phỏng ép trên nộm người lớn**  
+Nộm mặc áo xanh lam và đặt hai tay trên bàn. Người thực hành mặc áo xanh ngọc đứng phía sau. Khuôn mặt, tư thế và chuyển động được dựng để giải thích thao tác. [Đối chiếu hình 3D với hồ sơ TN03 và tài liệu tham khảo](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/tai-lieu-tham-khao.html?v=nom2#mo-phong).
 
-[**Thử ép trên nộm 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=plug&v=outro1#cau-tao) · [Cảnh quay chậm 00:05](media/nut-xop.mp4) · [Ảnh gá máy thực tế](assets/photos/setup.webp)
+[![Người thực hành đứng sau nộm, ép lên tấm M1. Nút xốp màu cam bật ra khỏi miệng nộm.](media/3d/m1-nut-xop.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=plug&v=nom2#cau-tao)
+
+[**Thử ép trên nộm 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=plug&v=nom2#cau-tao) · [Cảnh quay chậm 00:05](media/nut-xop.mp4) · [Ảnh gá máy thực tế](assets/photos/setup.webp)
 
 ## M1 dưới bốn góc nhìn
 

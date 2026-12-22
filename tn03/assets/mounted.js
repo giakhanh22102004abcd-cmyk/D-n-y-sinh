@@ -3,7 +3,7 @@
 // is a texture sampled from the right-hand photo, never a simulated measurement.
 (function(){
  const views=[
-  ['Toàn cảnh','M1 được gắn ở đâu?','Hai đai ngang ôm thân nộm. Hai dây qua vai giữ cụm ép ở phía trước. Cáp dẹt nối mạch đọc bên dưới với hộp hiển thị trên bàn.','setup',[-.57,.38,15,38,24,631]],
+  ['Toàn cảnh','M1 được gắn ở đâu?','Hai đai ngang ôm thân nộm. Hai dây qua vai giữ cụm ép ở phía trước. Cáp dẹt nối mạch đọc bên dưới với hộp hiển thị trên bàn.','setup',[-.51,.22,53,119,-5,967]],
   ['Cụm ép','Quan sát từ phía trước','Hai vùng tròn trên tấm ép là màng cảm biến tiếp xúc. Xoay ngang để thấy khoảng hở giữa hai tấm mica và các bu lông ở bốn góc.','z02',[-.31,.18,0,-7,27,233]],
   ['Đường dây','Từ mạch đọc đến hộp hiển thị','Các dây nhỏ đi từ cụm ép đến mạch đọc. Theo cáp dẹt màu xám qua bo nối màu xanh trên bàn đến khe của hộp.','z14',[-.28,1.03,63,-113,141,387]],
   ['Màn hình','Hộp hiển thị trên bàn','Mặt màn hình lấy từ ảnh thử lắp. Ảnh đối chiếu cho thấy các dây nối bo điều khiển với màn hình khi mở nắp.','z15',[.05,1.29,132,-127,258,190]]
@@ -122,7 +122,7 @@
   add(new T.RoundedBoxGeometry(268,172,7,2,3),slate,0,86,0,'Khung màn hình',lid);
   add(new T.BoxGeometry(250,149,1),mat(0x192736,.21,.27),0,87,3.6,'Màn hình máy tính',lid);
   box(200,-143,-34,18,6,14,1.2,black,'Đầu USB');
-  tube([[193,-135,257],[209,-137,257],[245,-146,220],[220,-146,140],[182,-146,80],[173,-146,0],[174,-145,-26],[193,-143,-34]],2.35,black,'Dây nối máy tính',110);
+  tube([[193,-135,257],[200,-137,256],[198,-145,243],[179,-146,196],[169,-146,140],[166,-146,80],[173,-146,0],[174,-145,-26],[193,-143,-34]],2.35,black,'Dây nối máy tính',110);
   // Soft white work surface. Its edge is outside all three close-up views.
   const tableGeo=new T.PlaneGeometry(1460,1220,150,136),pos=tableGeo.attributes.position;
   for(let i=0;i<pos.count;i++){
@@ -227,7 +227,7 @@
    '<div class="nomNav">'+views.map(([label],i)=>'<button data-pov="'+i+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')+'</div>'+
    '<div class="nomStage"><div class="nomField"><canvas tabindex="0" aria-label="Kéo hoặc dùng phím mũi tên để xoay M1 trên nộm"></canvas><div class="nomHint">Kéo để xoay 360°</div><div class="nomZoom"><button aria-label="Phóng to" data-factor=".8">+</button><button aria-label="Thu nhỏ" data-factor="1.25">−</button></div></div>'+
    '<aside><div class="eyebrow">ẢNH THỰC TẾ</div><button class="nomRef" title="Phóng to ảnh"><img></button><h3></h3><p></p><button data-film="0" data-start="69" class="btn blue">'+icon('Play')+'Ảnh gá máy · 01:09</button></aside></div>'+
-   '<div class="nomNote"><a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Phụ lục IIIa · Hình 2 ↗</a> · Dáng nộm, đường đi dây và chiều dài đai được dựng theo ảnh. Màn hình trong mô hình dùng ảnh tĩnh.</div>','wide mountedView');
+   '<div class="nomNote"><a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Phụ lục IIIa · Hình 2 ↗</a> · Cụm M1 và dây đai dựa trên ảnh gá thử. Đầu và tay được dựng thêm. Màn hình dùng ảnh tĩnh. <a href="docs/tai-lieu-tham-khao.html?v=nom2#mo-phong" target="_blank" rel="noopener">Nguồn đối chiếu ↗</a></div>','wide mountedView');
   const el=dialog.querySelector('.nomStage'),ref=el.querySelector('.nomRef'),cv=el.querySelector('canvas');
   let stage=null;
   try{stage=makeMountedViewer(cv)}catch(err){

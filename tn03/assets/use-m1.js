@@ -14,7 +14,7 @@
   ['Nhịp R03','Quan sát một lần ép','Khi tay ép lên tấm mica, hai gối bên dưới cùng nhận lực. Khi tay nhả ra, bảng vẫn giữ số đo tại đỉnh của từng bên.','z02'],
   ['Nhịp R10','So lại hai gối đo','Quan sát lần ép thứ hai. Vẫn là hai gối đo ấy, nhưng ở nhịp R10 gối trái nhận phần lực lớn hơn.','z04'],
   ['Kết quả','Lực dồn về bên nào?','Hai tổng lực gần nhau, nhưng gối chịu lực lớn hơn đã đổi bên. Chọn một nhịp để xem lại lúc đạt đỉnh.','setup'],
-  ['Nút xốp','Vì sao nút xốp bật ra?','Ở một số áo tập, nén túi khí sẽ đẩy nút xốp tượng trưng cho dị vật ra khỏi ống.','setup'],
+  ['Nút xốp','Vì sao nút xốp bật ra?','Người mặc áo xanh ngọc đứng sau nộm. Khi tay ép làm túi khí bị nén, luồng khí đẩy nút xốp ra ngoài.','setup'],
   ['Kết luận','Hai nhịp, hai hướng dồn lực','R03 và R10 có tổng lực gần nhau. Nhờ hai gối đo, ta thấy lực dồn sang phải ở R03 và sang trái ở R10. Hai kênh vẫn cần hiệu chuẩn riêng.','setup']
  ];
  const marks=[0,5,11,17,23,28,35,41],end=marks.at(-1);
@@ -81,6 +81,7 @@
   const foam=window.foamDemo(T,models);
   const hands=gloves(T),arrow=new T.Group(),ink=new T.MeshBasicMaterial({color:0xff7424});
   scene.add(hands,arrow);
+  const demonstrate=window.makeRescuer(T,scene,hands);
   for(const [y,top,bottom,h] of [[6,4,4,55],[-29,11,0,21]]){
    const part=new T.Mesh(new T.CylinderGeometry(top,bottom,h,24),ink);
    part.position.y=y;arrow.add(part)
@@ -116,10 +117,10 @@
    tex.needsUpdate=true
   }
   const shots=[
-   [0,-.82,.28,0,37,27,551],[4,-.36,.24,0,36,12,505],[5,-.36,.24,0,36,12,505],
+   [0,-.69,.19,8,133,-12,968],[3.3,-.47,.18,4,116,0,895],[5,-.37,.22,0,38,17,506],
    [6.4,-.21,1,108,-116,131,418],[8,-.21,1,108,-116,131,418],[9.35,.025,1.27,132,-118,250,156],
-   [11,.025,1.27,132,-118,250,156],[12.36,-.94,.27,0,3,55,288],[15.6,-.82,.23,0,3,55,288],
-   [17,-.82,.23,0,3,55,288],[19,.89,.33,0,3,55,289],[21.6,1,.32,0,3,55,288],
+   [10.26,.025,1.27,132,-118,250,156],[11.03,-.77,.20,0,142,-69,1045],[12.16,-.74,.21,0,134,-60,1014],[13.1,-.83,.26,0,3,55,333],[15.6,-.82,.23,0,3,55,288],
+   [17,-.82,.23,0,3,55,304],[18.18,.68,.18,0,143,-72,1041],[19.36,.83,.29,0,3,55,320],[21.6,1,.32,0,3,55,288],
    [23,.09,.33,18,4,39,413],[24.5,.015,1.26,132,-117,252,157],[28,.015,1.26,132,-117,252,157]
   ];
   function camera(t){
@@ -149,6 +150,7 @@
    hands.visible=(practice||action)&&travel<1;
    hands.position.set(0,practice?-26+12*compress:-14,73+travel*290-17*contact);
    hands.children[1].position.z=(1-contact)*8+travel*35;
+   demonstrate(t);
    const push=practice?compress:action?ramp(2.23,2.65,u)-ramp(3.39,3.84,u):0;
    plate.children[3].position.y=plate.children[4].position.y=-1.8*push;
    arrow.visible=action&&u>1.32&&u<4.62;
@@ -159,7 +161,7 @@
    models.foamPin=t>=28?demo.pin:null;
    if(practice&&t<30.48)demo.shadow=160+Math.round(26*(travel+1-contact));
    lcd(t>=28||t<8.65?-1:t<13.62?-3:t<19.62?0:1);
-   const shadow=t<4.36?Math.floor(t*6):action&&hands.visible?30+Math.floor(5*(travel+1-contact)):29;
+   const shadow=t<4.36?Math.floor(t*6):hands.visible?30+Math.floor(5*(travel+1-contact)):29;
    return t>=28?demo:{camera:camera(t),shadow}
   }
  }
@@ -174,14 +176,14 @@
    '<div class="muScene"><canvas aria-label="Mô phỏng M1 trên nộm. Kéo để xoay hoặc dùng các phím mũi tên." tabindex="0"></canvas><div class="muPin" hidden><i></i><b></b></div><span class="muBadge">MINH HỌA 3D</span><div class="muShade"></div><div class="muEnd" hidden><div><small>NHÓM NGHIÊN CỨU</small><strong>Nhóm học sinh TN03</strong><p>Hai gối đo cho thấy lực dồn về bên nào.</p><div class="muBy"><img alt="GK" src="assets/logo-GK.svg"><b>Đặng Gia Khánh · Hỗ trợ kỹ thuật</b></div></div></div><strong class="muPhase"></strong><button class="muVoice" data-op="voice" type="button"></button><button class="muFocus" title="Về góc máy hướng dẫn" aria-label="Về góc máy hướng dẫn">'+icon('Focus')+'</button></div>'+
    '<div class="muText"><div class="muTitle" aria-live="polite"><h3></h3><p></p></div><div class="muDetails"></div></div>'+
    '<div class="muBar"><button data-op="back" title="Bước trước" aria-label="Bước trước">'+icon('ChevronLeft')+'</button><button data-op="play"></button><button data-op="next" title="Bước tiếp" aria-label="Bước tiếp">'+icon('ChevronRight')+'</button><input type="range" min="0" max="'+end+'" value="0" step=".01" aria-label="Tua mô phỏng"><span class="muClock"></span><button data-op="reset" aria-label="Phát lại từ đầu" title="Phát lại từ đầu">'+icon('RotateCcw')+'</button></div>'+
-   '<div class="muNote"><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 · Phụ lục IIIa ↗</a> · <a href="media/cach-dung.txt?v=outro1" target="_blank" rel="noopener">Lời đọc ↗</a> · Chỉ thử trên nộm. Chuyển động, thời gian và màn hình là minh họa. Chỉ các giá trị tại đỉnh lấy từ hồ sơ.</div></div>','wide muDialog');
+   '<div class="muNote"><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 · Phụ lục IIIa ↗</a> · <a href="media/cach-dung.txt?v=nom2" target="_blank" rel="noopener">Lời đọc ↗</a> · Thử nghiệm trên nộm. Các đỉnh lực lấy từ hồ sơ. Người và chuyển động là minh họa 3D.</div></div>','wide muDialog');
   const root=dialog.querySelector('.mu'),get=s=>root.querySelector(s),cv=get('canvas'),range=get('input'),btn=get('[data-op="play"]');
   const chips=[...root.querySelectorAll('[data-lesson]')],detail=get('.muDetails'),phaseHint=get('.muPhase');
   let stopAtPlug=plugOnly,clip=null;
   let viewer3D=null,at=0,index=-1,playing=false,last,raf=0,closed=false,details='';
   // Narration is opt-in on direct links. Using the audio clock keeps the
   // hands in time even if the GPU misses frames during a camera change.
-  const voice=new Audio('media/cach-dung.mp3?v=outro1'),toggle=get('.muVoice');
+  const voice=new Audio('media/cach-dung.mp3?v=nom2'),toggle=get('.muVoice');
   voice.preload='metadata';
   let speaking=withVoice,serial=0,localVoice='',fetching=false;
   const audioAbort=new AbortController();
@@ -232,10 +234,14 @@
     const x=w*(q.x+1)/2,y=h*(1-q.y)/2;
     tag.textContent='Nút xốp';
     pin.hidden=false;
-    const tw=tag.offsetWidth;
-    const dir=x>w*.46?-1:1;
-    const dest=x+dir*Math.min(.18*w,95),dy=at<29.95?Math.max(63-y,8):Math.max(61-y,-Math.min(h*.105,40));
-    pin.hidden=Math.abs(q.z)>1||y<28||y>h-92||(dir<0?dest-tw<9:dest+tw>w-9);
+    // Route the leader away from the projected face, including after an orbit.
+    const tw=tag.offsetWidth,center=foamPin.clone().set(0,374,-57).project(cam);
+    const dir=q.x>=center.x?1:-1;
+    const room=dir>0?w-x:x;
+    const run=Math.min(.15*w,101,room-tw-13);
+    const dest=x+dir*run;
+    const dy=at<29.95?Math.max(63-y,8):Math.max(65-y,-Math.min(h*.21,85));
+    pin.hidden=Math.abs(q.z)>1||y<29||y>h-42||run<9||cam.position.z<-112;
     pin.style.transform='translate('+x+'px,'+y+'px)';
     line.style.width=Math.hypot(dest-x,dy)+'px';line.style.transform='rotate('+Math.atan2(dy,dest-x)+'rad)';
     tag.style.transform='translate('+(dest-x-(dir<0?tw:0))+'px,'+(dy-tag.offsetHeight/2)+'px)';
@@ -284,7 +290,7 @@
     clip.setAttribute('aria-label','Minh họa tay ép và nút xốp bật ra trên nộm');
     clip.onloadeddata=()=>{if(!closed)videoPose()};
     clip.onerror=()=>{clip.hidden=true;get('.muDiagram').hidden=index!==5};
-    clip.src='media/nut-xop.mp4?v=outro1';
+    clip.src='media/nut-xop.mp4?v=nom2';
     get('.muDiagram').before(clip);
    }
    if(!clip)return;
@@ -302,8 +308,8 @@
    if(id==='4')return gauge(rows[0],0)+gauge(rows[1],1)+'<p class="muDiff">Chênh <b>'+num(Math.abs(rows[0].total-rows[1].total))+' N</b> về tổng lực. Hai vị trí hợp lực cách nhau <b>'+num(Math.abs(rows[0].e-rows[1].e))+' mm</b>.</p>';
    if(id==='5')return '<div class="muShots" role="group" aria-label="Dừng hình theo thao tác"><button data-pose="28.45">Đặt tay</button><button data-pose="29.84">Ép</button><button data-pose="31.52">Nút bật</button></div>'+
      '<button class="muAction" data-op="again">'+icon('Play')+' Thử ép trên nộm</button>'+
-     '<div class="muTip">'+icon('Info')+'<span>M1 chỉ đo lực và ghi vùng chạm. Nút bật ra là minh họa riêng, không phải kết quả đo R03 hay R10.</span></div>'+
-     '<div class="muRefs"><a class="muSource" href="assets/photos/setup.webp" target="_blank" rel="noopener">Ảnh gá M1 ↗</a><a class="muSource" href="docs/bc-tn03.pdf#page=3" target="_blank" rel="noopener">Cơ chế áo tập ↗</a></div>';
+     '<div class="muTip">'+icon('Info')+'<span>M1 đo lực và ghi vùng chạm. Cảnh nút bật khỏi miệng nộm là minh họa riêng, độc lập với R03 và R10.</span></div>'+
+     '<div class="muRefs"><a class="muSource" href="assets/photos/setup.webp" target="_blank" rel="noopener">Ảnh gá M1 ↗</a><a class="muSource" href="docs/tai-lieu-tham-khao.html?v=nom2#mo-phong" target="_blank" rel="noopener">Cơ chế và nguồn ↗</a></div>';
    if(id==='6')return '<button class="muAction" data-op="reset">'+icon('RotateCcw')+' Xem lại từ đầu</button><a class="muAction secondary" href="#ban-tin">'+icon('Play')+' Xem bản tin M1</a>';
    if(id.length===1)return '<div class="muTip">'+icon('Hand')+'<span>Quan sát mũi tên khi ép và nhả. Số liệu sẽ hiện khi tay ép tới đỉnh.</span></div>';
    return gauge(rows[Number(id[0])-2],Number(id[0])-2)+'<p class="muDiff">Đỉnh lực trong Bảng 6. Độ lệch chỉ là ước tính, chưa xác định vị trí bàn tay.</p>'

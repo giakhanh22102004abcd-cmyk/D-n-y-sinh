@@ -94,13 +94,13 @@ function studyEntry(){
 // Local file:// browsers often refuse .vtt requests. The same cues ship with the page.
 function filmTrack(id){
  // The news clip already has captions printed in the picture.
- return location.protocol==='file:'?'':'<track kind="captions" label="Tiếng Việt" srclang="vi" src="media/'+id+'.vtt?v=outro1"'+(id==='m1-bantin'?'':' default')+'>';
+ return location.protocol==='file:'?'':'<track kind="captions" label="Tiếng Việt" srclang="vi" src="media/'+id+'.vtt?v=nom2"'+(id==='m1-bantin'?'':' default')+'>';
 }
 function lessonView(i,k){
  const s=studyParts[i];
- if(k<0)return '<video controls preload="metadata" playsinline poster="media/nguyen-mau.jpg?v=outro1" src="media/nguyen-mau.mp4?v=outro1#t='+s.time+'" aria-label="'+s.cue+'">'+filmTrack('nguyen-mau')+'</video>'+
+ if(k<0)return '<video controls preload="metadata" playsinline poster="media/nguyen-mau.jpg?v=nom2" src="media/nguyen-mau.mp4?v=nom2#t='+s.time+'" aria-label="'+s.cue+'">'+filmTrack('nguyen-mau')+'</video>'+
    '<div class="studyNote"><b>'+s.cue+'</b><br>Cảnh quay ngày 02/12/2026 có thuyết minh. Xem ảnh cận cảnh để nhận ra các chi tiết bên trong.'+
-   '<div class="studyLinks"><a href="media/nguyen-mau.txt?v=outro1" download>Lời đọc</a><a href="media/nguyen-mau.vtt?v=outro1" download>Phụ đề VTT</a></div></div>';
+   '<div class="studyLinks"><a href="media/nguyen-mau.txt?v=nom2" download>Lời đọc</a><a href="media/nguyen-mau.vtt?v=nom2" download>Phụ đề VTT</a></div></div>';
  const j=ph(s.photos[k]),f=photos[j];
  return '<button class="studyPhoto" data-photo="'+j+'" aria-label="Phóng to ảnh '+text(f.title)+'"><img src="assets/photos/'+f.file+'" alt="'+text(f.title)+'">'+icon('Expand')+'</button><div class="studyNote"><b>'+text(f.title)+'</b><br>'+text(f.note)+'</div>';
 }

@@ -2,6 +2,12 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 23/12/2026 · Tư thế thực hành trên nộm người lớn
+
+- Nộm mặc áo xanh lam có đầu, cổ và hai tay đặt trên bàn. Người thao tác mặc áo xanh ngọc, hai tay đeo găng nối liền từ vai đến cổ tay. Có thể dừng và xoay cả hai hình khi quan sát thao tác.
+- Phim mở bằng lời chào Ban giám khảo và giới thiệu nhóm TN03. Cảnh gá máy, cảnh minh họa nút xốp và mô hình GLB dùng chung hình dáng nộm.
+- [Nguồn đối chiếu](docs/tai-lieu-tham-khao.html#mo-phong) phân biệt ảnh gá máy, 17 đỉnh lực trên nộm và phần mô phỏng bổ sung. Số liệu nghiên cứu được giữ nguyên.
+
 ## 22/12/2026 · Từ thao tác ép đến kết quả trên nộm
 
 - [Bản tin 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=outro1#ban-tin) mở bằng câu hỏi về R03 và R10. Sau ảnh lắp thử và cảnh minh họa nút xốp, biểu đồ trả lời câu hỏi bằng số liệu [Bảng 6](data/bang-6.csv). Đoạn kết có mã QR đến trang M1 và ghi công nhóm học sinh TN03 cùng người hỗ trợ kỹ thuật.
