@@ -306,11 +306,7 @@ window.initViewer=function(){
    lastLayout=key;frameBox=null;
    rack.restore();
    const pose=window.m1Pose(t,isWhole);
-   if(unplug){
-     const space=pace.clearance(a);
-     for(const rig of ['case','pcb','lid','loom'])pose[rig][0]+=177*space;
-     pose.reader[0]+=279*space;pose.reader[1]+=142*space;
-   }
+   if(unplug)pace.placeBoards(pose,a);
    groups[6].visible=isolated<0?isWhole:isolated===6;
    for(const p of pieces){
      const {m,rig,baseX,baseY,baseZ}=p;
@@ -324,10 +320,11 @@ window.initViewer=function(){
    const showPick=free&&!moving;
    rackSelect.hidden=!showPick;
    stage.classList.toggle('cableFree',showPick);
-   stage.dataset.wires=free?'detached':unplug?'moving':'connected';
+   const state=pace.controls(a,target,moving);
+   stage.dataset.wires=free?'detached':unplug?(state.paused?'paused':'moving'):'connected';
    const cab=find('[data-do=detach]');
    cab.setAttribute('aria-pressed',String(free));
-   cab.querySelector('span').textContent=(free||unplug>0&&target===1)?'Nối dây':'Tách dây';
+   cab.querySelector('span').textContent=state.connect?'Nối dây':'Tách dây';
    cab.hidden=boltMode||isolated>=0||loadMode;
    
    if(boltMode){
@@ -342,7 +339,7 @@ window.initViewer=function(){
    }
    slider.value=Math.round(move*1000);
    const step=phases.findIndex(([end])=>t<=end);
-   const label=!a?'Đã ráp':free?'Đã tách dây':unplug?pace.caption(a,target):
+   const label=!a?'Đã ráp':free?'Đã tách dây':state.paused?state.status:unplug?pace.caption(a,target):
      a===pace.joint?'Dây đã nối':phases[step][target>move?2:1];
    const active=unplug?[4,5,2,5,6,6][pace.wireIndex(a)]:[1,1,2,5,3,1,1,4,6,6,6][step];
    if(phaseText.dataset.step!==String(active)||a>0&&a<1&&!rail.querySelector('.currentPart')){
@@ -351,8 +348,10 @@ window.initViewer=function(){
      phaseText.style.setProperty('--step-color',shades[focus]);
      for(const b of rail.querySelectorAll('[data-isolate]'))b.classList.toggle('currentPart',Number(b.dataset.isolate)===focus&&a>.00001&&a<.99999);
    }
-   if(!a||a===1)rail.querySelector('.currentPart')?.classList.remove('currentPart');
-   phaseText.textContent=label;slider.setAttribute('aria-valuetext',label);
+   if(!a||a===1||a===pace.joint)rail.querySelector('.currentPart')?.classList.remove('currentPart');
+   phaseText.textContent=label;
+   phaseText.title=state.paused?state.title:label;
+   slider.setAttribute('aria-valuetext',state.paused?label+' · '+state.title:label);
  }
  // The orthographic camera orbits a fixed centre. Fit the swept radius and
  // vertical envelope once, independently of yaw and the frame capture rate.
@@ -389,15 +388,20 @@ window.initViewer=function(){
    camera.lookAt(0,0,0);camera.updateMatrixWorld();
    const v=new T.Vector3();
    const {x,z,radius,lo,hi}=envelope(boltMode?boltParts:pieces);
-   const guard=w<540?44:66;
+   const dock=w<540&&h>Math.max(w*.85,277)&&stage.classList.contains('sliced')&&
+     !boltMode&&!loadMode&&wireView<0&&isolated<0;
+   stage.classList.toggle('bottomTools',dock);
+   if(dock)stage.style.setProperty('--tool-top',(el.offsetTop+h-37)+'px');
+   const guard=dock?0:w<540?44:66;
    v.set(x,0,z).applyMatrix4(camera.matrixWorldInverse);
-   const split=unplug>.999&&wireView<0&&isolated<0;
+   const split=unplug===1&&wireView<0&&isolated<0;
+   const columns=unplug>=.155&&wireView<0&&isolated<0&&Math.cos(yaw)>.95&&Math.abs(pitch)<.34;
    const annotate=labels&&!boltMode&&!loadMode&&(isolated>=0||wireView>=0);
    const singleWire=wireView>=0&&wireView<6;
    const margin=annotate?(singleWire?Math.min(76,w*.038):(w<520?74:Math.min(128,w*.204))+9):0;
-   const wide=split&&w>=810;
-   const budget=w-guard-2*margin-(w>=810?Math.min(236,w*.245)*unplug:0);
-   const scale=zoom*Math.min(Math.max(52,budget)/(2*radius+(wireView>=0?24:0)),h*(annotate?.89:.955)/(hi-lo)),mid=v.x+guard*(annotate?.48:.28)/scale,top=v.y+(lo+hi)/2;
+   const wide=w>=810;
+   const budget=w-guard-(dock?16:0)-2*margin-(w>=810?Math.min(236,w*.245)*pace.column(move):0);
+   const scale=zoom*Math.min(Math.max(52,budget)/(2*radius+(wireView>=0?24:0)),(h-(dock?50:0))*(annotate?.89:.955)/(hi-lo)),mid=v.x+guard*(annotate?.48:.28)/scale,top=v.y+(lo+hi)/2-(dock?15/scale:0);
    const screenBoxes=groups.map(()=>[Infinity,-Infinity,Infinity,-Infinity]);
    if(wireView<0&&!boltMode&&labels&&!spinning&&!moving&&!drag?.moved&&!loadMode&&isolated<0&&zoom<=1.5){
      for(const {i,g,m,rig,flex,branch,baseX,baseY,baseZ,corners} of pieces){
@@ -435,14 +439,16 @@ window.initViewer=function(){
      }
    }
    const withKeys=labels&&!boltMode&&!loadMode&&!spinning&&!moving&&!drag?.moved&&!tween;
-   if(withKeys)callouts.draw({w,h,camera,pieces,isolated,nov:isNov,wire:wireView,selected:selectedDetail,split,zoom});
+   if(withKeys)callouts.draw({w,h,camera,pieces,isolated,nov:isNov,wire:wireView,selected:selectedDetail,split:split||columns,ready:split,zoom});
    else callouts.clear();
    // Place all type and leader lines outside screen-space geometry, even after a drag.
    const rects=screenBoxes.map(([l,r,b,t])=>[(l-mid)*scale+w/2,(r-mid)*scale+w/2,(top-t)*scale+h/2,(top-b)*scale+h/2]);
    const taken=[];
    const allClear=([l,r,t,b])=>![...rects,...taken].some(([x,q,y,z])=>q>l-3&&x<r+3&&z>t-3&&y<b+3);
+   // One type edge for each column in the presentation view.
+   const edge=columns&&wide?Math.min(...rects.slice(0,5).map(r=>r[0]))-25:null;
    for(const {b,pos,i} of pins){
-     const chosen=split&&(!wide||i>=5)?false:move>.965||((isWhole?[4,5,6]:[3,2,5]).includes(i));
+     const chosen=columns||split ? wide&&i<5 : (move>=pace.joint&&wide)||(isWhole?[4,5,6]:[3,2,5]).includes(i);
      b.hidden=true;
      if(wireView>=0||boltMode||loadMode||!labels||isolated>=0||!chosen||!groups[i].visible||moving||drag?.moved||spinning||zoom>1.5)continue;
      const [l,r,t,d]=rects[i];
@@ -457,7 +463,7 @@ window.initViewer=function(){
          const Y=midY+diff;
          if(Y<bh/2+1||Y>h-bh/2-1||Y<t-4||Y>d+4)continue;
          const end=left?l-6:r+6,space=left?end:w-end-((Y/h>.13&&Y/h<.90)?58:10);
-         const stem=Math.min(w>910?57:34,space-bw-6);
+         const stem=Math.min(edge!==null&&left&&i<5?end-edge:w>910?57:34,space-bw-6);
          if(stem<5)continue;
          const X=end+(left?-stem:stem);
          const box=[left?X-bw:end,left?end:X+bw,Y-bh/2,Y+bh/2];
@@ -468,7 +474,7 @@ window.initViewer=function(){
        if(fit)break
      }
      b.classList.remove('vertical');
-     if(!fit&&t>bh+22&&move>.965){
+     if(!fit&&t>bh+22&&move>=pace.joint&&w>=810){
        const x=(l+r)/2,stem=Math.min(25,t-bh-10),Y=t-stem-6;
        const bounds=[x-bw/2,x+bw/2,Y-bh,t-5];
        if(bounds[0]>=4&&bounds[1]<w-56&&bounds[2]>0&&allClear(bounds)){
@@ -496,7 +502,7 @@ window.initViewer=function(){
    const cut=isolated<0&&(mode||move>0||moving);
    if(!cut){note.hidden=true;rackSelect.hidden=true}
    stage.classList.toggle('sliced',!!cut);bar.hidden=!cut;rail.hidden=!cut;
-   const c=key('motion');c.title=moving?'Tạm dừng':move>=1?'Ráp lại':'Tiếp tục';
+   const c=key('motion');c.title=pace.controls(move,target,moving).title;
    c.setAttribute('aria-label',c.title);c.innerHTML=icon(moving?'Pause':'Play');
    const btn=key('spin');btn.setAttribute('aria-pressed',String(spinning));btn.innerHTML=icon(spinning?'Pause':'Orbit')+(spinning?'Dừng xoay':'Xoay 360°');
    key('labels').setAttribute('aria-pressed',String(labels));
@@ -554,7 +560,7 @@ window.initViewer=function(){
    if(v==='tray'){if(move===1){focusCables(-1);sync();update()}return}
    if(v==='detach'){
      if(wireView>=0)focusCables(-1);
-     const connect=move===1||(move>pace.joint&&target===1);
+     const {connect}=pace.controls(move,target,moving);
      if(!isWhole||loadMode)clearLayers();
      isWhole=true;
      travel(connect?pace.joint:1);
@@ -575,7 +581,7 @@ window.initViewer=function(){
    if(v==='open'){if(!move&&!moving){isWhole=true;return explode(true)}return explode(!mode)}
    if(v==='motion'){
      if(moving){moving=false;tween=null;sync();update()}
-     else travel(move>=1?0:move<=0||target===move?1:target);
+     else travel(pace.controls(move,target,moving).resume);
      return
    }
    if(v==='angles'){
@@ -591,8 +597,7 @@ window.initViewer=function(){
    if(wireView>=0)focusCables(-1,false);
    clock=0;
    const next=+slider.value/1000;
-   const direction=next>move;
-   target=next===0?1:Number(direction);
+   target=pace.scrubTarget(move,next);
    move=next;mode=1;
    sync();update()
  });
@@ -640,6 +645,13 @@ window.initViewer=function(){
    const ray=new T.Raycaster();ray.setFromCamera({x:2*(e.clientX-r.left)/w-1,y:1-2*(e.clientY-r.top)/h},camera);
    ray.layers.mask=camera.layers.mask;
    const hit=ray.intersectObjects(groups.filter((g,i)=>g.visible&&!(xray&&(i===3||i===4))),true).find(h=>h.object.visible);
+   if(!hit&&!moving&&unplug===1&&w<810&&wireView<0&&Math.cos(yaw)>.95&&Math.abs(pitch)<.34){
+     // On a phone the gaps are much easier to hit than a single 1px wire.
+     const v=ray.ray.at(-ray.ray.origin.z/ray.ray.direction.z,new T.Vector3());
+     if(v&&v.x>100&&v.x<322&&v.y>-73&&v.y<275){
+       focusCables(6);sync();update();return
+     }
+   }
    if(hit){
      const branch=pieces.find(p=>p.m===hit.object)?.branch;
      if(unplug>.999&&branch!==undefined){focusCables(branch);sync();update();return}

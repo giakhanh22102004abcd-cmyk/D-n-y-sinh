@@ -41,3 +41,7 @@
 #stage.wireFocus .rackNote b{font-size:clamp(14px,1.3vw,20px);color:#ffe6af}
 #stage.wireFocus .rackNote span{font-size:clamp(12px,1vw,16px);color:#e0f5ff}
 @media(max-width:740px){#stage .beacon,#stage .partKeys button{font-size:11px;padding:2px}#stage.wireFocus .rackNote span{font-size:11px}}
+
+/* In portrait view keep the full shelf clear of the zoom/rotate controls. */
+#stage.sliced.bottomTools .tools{top:var(--tool-top);right:auto;left:50%;transform:translateX(-50%);flex-direction:row;width:max-content;max-height:none}
+#stage.sliced.bottomTools .tools button{width:34px;height:31px}

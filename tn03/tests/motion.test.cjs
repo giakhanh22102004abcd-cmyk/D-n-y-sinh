@@ -154,3 +154,53 @@ test('M1 · đủ 11 bước cơ khí, sau đó mới tới sáu nhóm dây', ()
     near(motion.advance(next, goal, .075), motion.advance(origin, goal, first + .075));
   }
 });
+
+test('M1 · chừa chỗ cho hàng FSR và giữ mạch đọc bên trái đến khi cáp dẹt rời giắc', () => {
+  const rig = {};
+  Function('window', js('assembly.js'))(rig);
+  function poseAt(p) {
+    const offsets = rig.m1Pose(motion.pose(p), true);
+    motion.placeBoards(offsets, p);
+    return offsets;
+  }
+  const base = poseAt(.8), opened = poseAt(1);
+  const partial = poseAt(.828);
+  near(partial.reader[0], base.reader[0]);
+  for (const k of ['pcb','case','lid','loom']) {
+    near(partial[k][0], opened[k][0]);
+    near(partial[k][0] - base[k][0], 212);
+  }
+  near(opened.reader[0] - base.reader[0], 314);
+  near(opened.reader[1] - base.reader[1], 142);
+  assert.ok(133 + motion.rowOffset(2) - (89 + motion.rowOffset(3)) >= 70);
+  let prev = base;
+  for (let i = 0; i <= 200; i++) {
+    const p = .8 + i / 1000;
+    const offsets = poseAt(p);
+    if (motion.cables(p)[3] < 1) near(offsets.reader[0], base.reader[0]);
+    if (offsets.reader[0] < base.reader[0] + 220)
+      assert.ok(offsets.reader[1] <= base.reader[1] + 7);
+    for (const k of ['reader','ribbon','case']) {
+      assert.ok(offsets[k][0] >= prev[k][0]);
+      assert.ok(offsets[k][1] >= prev[k][1]);
+    }
+    prev = offsets;
+  }
+  assert.deepEqual(poseAt(.828), partial);
+});
+
+test('M1 · tiếp tục nối dây sau khi kéo lùi, chỉ ráp máy khi chọn ráp', () => {
+  const p = .828, goal = motion.scrubTarget(1, p);
+  assert.equal(goal, motion.joint);
+  const state = motion.controls(p, goal, false);
+  assert.ok(state.paused && state.connect);
+  assert.match(state.status, /Dừng.*FSR/);
+  assert.match(state.title, /nối dây/);
+  const connected = motion.advance(p, state.resume, 1);
+  assert.equal(connected, motion.joint);
+  const next = motion.controls(connected, goal, false);
+  assert.equal(next.title, 'Ráp lại');
+  assert.equal(next.resume, 0);
+  assert.equal(motion.controls(p, 0, false).resume, 0);
+  assert.equal(motion.controls(p, motion.scrubTarget(.8, p), false).resume, 1);
+});

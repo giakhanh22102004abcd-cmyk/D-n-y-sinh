@@ -6,12 +6,13 @@ const fs = require('node:fs');
 const api = {};
 const js = file => fs.readFileSync(path.join(__dirname, '../assets', file), 'utf8');
 const T = Function('window', js('vendor/three.min.js') + ';return THREE')(api);
-for (const file of ['model', 'box', 'assembly', 'harness', 'detach']) {
+for (const file of ['model', 'box', 'assembly', 'harness', 'motion', 'detach']) {
   Function('window', js(file + '.js'))(api);
 }
 
 function measure({ m, i, rig }) {
   m.geometry.computeBoundingBox();
+  m.geometry.computeBoundingSphere();
   m.updateMatrix();
   const { min, max } = m.geometry.boundingBox;
   const corners = [];
@@ -59,7 +60,7 @@ function checkTips(tips, wires, nov) {
     // Two pairs can terminate on the same x coordinate.
     const near = contacts.filter(v => Math.abs(v.y - tip.position.y) < tip.children[0].scale.y / 2);
     const n = group === 0 ? 2 : group === 2 ? 3 : group === 3 ? 10 : group === 4 ? 7 :
-      group === 1 || tip.position.y < -30 ? 4 : tip.position.x < 200 ? 3 : 5;
+      group === 1 || tip.position.y - api.M1Motion.rowOffset(group) < -30 ? 4 : tip.position.x < 200 ? 3 : 5;
     assert.equal(near.length, n, 'Số lõi vào đầu nối ' + tip.position.toArray());
     const offsets = near.map(v => v.y - tip.position.y).sort((a, b) => a - b);
     assert.ok(Math.abs(offsets[0] + offsets.at(-1)) < .001);
@@ -112,15 +113,25 @@ for (const nov of [false, true]) test('M1 tháng ' + (nov ? 11 : 12) + ' · tác
     rack.restore();
     assert.equal(tips.visible, false);
     const pose = api.m1Pose(t, true);
-    for (const rig of ['case', 'pcb', 'lid', 'loom']) pose[rig][0] += 177 * f;
-    pose.reader[0] -= 28 * f;
-    pose.reader[1] -= 37 * f;
+    const motion = api.M1Motion;
+    const pos = motion.joint + f * (1 - motion.joint);
+    motion.placeBoards(pose, pos);
     for (const { m, baseX, baseY, baseZ, rig } of pieces) {
       const [x, y, z] = pose[rig];
       m.position.set(baseX + x, baseY + y, baseZ + z);
     }
     route(pose);
-    rack.spread(f);
+    rack.spread(f, motion.cables(pos));
+    // The board artwork is baked in world coordinates. It must keep its
+    // exact local transform relative to the moving PCB, including mid-turn.
+    const board = parts.find(p => p.m.name === 'Mạch nối cáp');
+    const inv = board.m.quaternion.clone().invert();
+    const pivot = new T.Vector3(board.baseX, board.baseY, board.baseZ);
+    for (const p of parts.filter(p => p.branch === 3 && p.m.geometry.type !== 'TubeGeometry')) {
+      const local = p.m.position.clone().sub(board.m.position).applyQuaternion(inv);
+      const expected = new T.Vector3(p.baseX, p.baseY, p.baseZ).sub(pivot);
+      assert.ok(local.distanceTo(expected) < 1e-5, 'Chi tiết tách rời khỏi PCB: ' + p.m.name);
+    }
     for (const { m, corners } of parts) {
       assert.ok([...m.position.toArray(), ...m.quaternion.toArray(), ...corners.flatMap(v => v.toArray())].every(Number.isFinite), m.name);
       const { position, normal } = m.geometry.attributes;
@@ -148,7 +159,7 @@ for (const nov of [false, true]) test('M1 tháng ' + (nov ? 11 : 12) + ' · tác
     });
   }
   for (let i = 0; i < 2; i++) {
-    for (const f of [0, .1, .5, .97, 1, 1, .93, .2, 0]) frame(f);
+    for (const f of [0, .1, .5, .546, .58, .61, .97, 1, 1, .93, .58, .2, 0]) frame(f);
     frame(0, .54); frame(0, 1);
   }
   frame(1);

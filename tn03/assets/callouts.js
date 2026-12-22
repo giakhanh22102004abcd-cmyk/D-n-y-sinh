@@ -35,7 +35,7 @@ window.M1Callouts=function(T,axis,onBranch){
    return pool[i]={b,line,dot}
  }
  function clear(){wrap.hidden=true}
- function draw({w,h,camera,pieces,isolated,nov,wire,selected,split,zoom}){
+ function draw({w,h,camera,pieces,isolated,nov,wire,selected,split,ready,zoom}){
    if(!split&&wire<0&&isolated<0||zoom>1.22)return clear();
    const points=[],project=p=> {
      const {m,baseX,baseY,baseZ,corners}=p;
@@ -55,7 +55,7 @@ window.M1Callouts=function(T,axis,onBranch){
    const overview=split&&w<810&&wire<0&&isolated<0;
    if(overview){
       if(w<270||h<168)return clear();
-      const d=[['Cụm ép',0,263,()=>document.querySelector('#stage [data-parts-index]')?.click()],['Dây mạch',210,253,()=>onBranch(6)],['Hộp máy',402,245,()=>window.M1Detail.open(6)]];
+      const d=[['Cụm ép',0,263,()=>document.querySelector('#stage [data-parts-index]')?.click()],['Dây mạch',210,266,ready?()=>onBranch(6):null],['Hộp máy',437,ready?245:199,()=>window.M1Detail.open(6)]];
       for(const [label,x,y,action] of d){
         point.set(x,y,0).project(camera);
         const u=(1+point.x)*w/2;
@@ -64,7 +64,7 @@ window.M1Callouts=function(T,axis,onBranch){
       }
    }else if(wire>=0){
      const add=(label,x,y,j,west,go)=>{
-       point.set(x,y,0).project(camera);
+       point.set(x,y+window.M1Motion.rowOffset(wire===6?j:wire),0).project(camera);
        button(label,{x:(1+point.x)*w/2,y:(1-point.y)*h/2},j,go,west)
      };
      if(wire===6){
@@ -94,6 +94,7 @@ window.M1Callouts=function(T,axis,onBranch){
      // A separated controller has three independent assemblies. Do not draw
      // a single line to the empty space between its display and its case.
      for(const [rig,name,i] of [['reader','Mạch đọc',5],['lid','Màn TFT',6],['pcb','Bo điều khiển',6],['case','Vỏ hộp',6]]){
+       if(!ready&&rig==='reader')continue;
        const marks=pieces.filter(p=>p.rig===rig&&p.branch===undefined).map(project);
        if(!marks.length)continue;
        const a=marks.reduce((p,q)=>p.x>q.x?p:q),ys=marks.map(p=>p.y);
@@ -105,6 +106,7 @@ window.M1Callouts=function(T,axis,onBranch){
    wrap.hidden=false;
    let n=0;
    const right=w-(compact?44:58),lim=wire>=0&&wire<6;
+   const edge=split&&!overview&&wire<0?Math.min(right-1,Math.max(...points.map(p=>p.x))+24):0;
    const step=Math.min(compact?28:36,(h-20)/Math.max(2,points.length-1));
    const pad=compact?13:18;
    // When a small component has all its anchors on one side, balance the
@@ -127,7 +129,7 @@ window.M1Callouts=function(T,axis,onBranch){
        const offset=lim?(ix%2?1:-1)*Math.min(97,h*.28):0;
        const y=overview?Math.max(14,Math.min(...points.map(q=>q.y))-29):Math.min(h-pad-step*(column.length-ix-1),Math.max(prev+step,p.y+offset));prev=y;
        let x=west?side:right-side;
-       if(split&&isolated===-1&&wire<0)x=Math.min(right-b.offsetWidth-1,p.x+Math.min(65,w*.052));
+       if(edge)x=Math.min(right-b.offsetWidth-1,edge);
        const l=overview?Math.max(2,Math.min(w-b.offsetWidth-4,p.x-b.offsetWidth/2)):west?Math.max(3,x-b.offsetWidth):Math.min(right-b.offsetWidth,x);
        b.style.top=y+'px';b.style.left=l+'px';
        const x1=lim&&compact?l+b.offsetWidth/2:west?l+b.offsetWidth+4:l-4;

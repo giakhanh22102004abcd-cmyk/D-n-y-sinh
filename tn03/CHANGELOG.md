@@ -6,6 +6,8 @@ Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản
 
 - [Xem từ khi M1 còn nguyên khối](https://giakhanh22102004abcd-cmyk.github.io/tn03/?tach=1#cau-tao). Mô hình tách lớp trong khoảng 9,9 giây, sau đó tách lần lượt sáu nhóm dây từ trên xuống trong 5,4 giây. Thanh điều khiển hiển thị tên và thứ tự nhóm đang tách.
 - **Nối dây** mất khoảng 0,85 giây và giữ các cụm ở vị trí mở. **Ráp lại** đưa cả máy từ trạng thái tách hoàn toàn về trạng thái lắp trong khoảng 2,8 giây. Có thể tạm dừng, kéo thanh trượt hoặc đảo chiều. Nếu thiết bị bật chế độ giảm chuyển động, mô hình chuyển thẳng tới trạng thái đích.
+- Khi tách lớp, cụm cơ khí nằm bên trái, sáu nhóm dây ở giữa, màn hình và bộ điều khiển bên phải. Mạch đọc chờ cáp dẹt rời giắc rồi đi qua khoảng trống giữa hai hàng dây. Bo nối, giắc IDC và các điểm hàn xoay cùng nhau. Khoảng cách và đường di chuyển dùng để minh họa.
+- Kéo thanh trượt lùi trong phần dây rồi nhấn ▶ để nối nốt dây. Mô hình dừng ở **Dây đã nối**. Trên điện thoại, chạm vào khoảng trống giữa các hàng dây đã tách để mở cả sáu nhóm hoặc chạm vào một dây để xem riêng.
 - Phần ghi công nêu rõ phạm vi hỗ trợ kỹ thuật về website cho nhóm học sinh TN03.
 
 ## 22/12/2026 · Thực hành trên nộm và chú thích 3D

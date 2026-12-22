@@ -11,6 +11,7 @@ window.M1CableRack=function(T,pieces,scene){
   ['Dây bo','Dây ngắn trên bo','Dây nối bộ đọc HX711 và dây trên bo điều khiển.']
  ];
  const wires=[],rigid=[],counts={};
+ const rowOffset=window.M1Motion?.rowOffset || (()=>0);
  const origin=V(84.5,6.5,-52),joint=V(211,89,0);
  const jq=pieces[0].m.quaternion.clone().identity().setFromAxisAngle(Z,Math.PI/2).multiply(pieces[0].m.quaternion.clone().identity().setFromAxisAngle(X,1.25));
  const q0=pieces[0].m.quaternion.clone().identity(),direction=new T.Vector3(), tmp=V(),tmp2=V();
@@ -42,6 +43,7 @@ window.M1CableRack=function(T,pieces,scene){
      const id=name==='Cáp dẹt'?name+n:name;
      const j=counts[id]||0;counts[id]=j+1;
      const [idx,d]=layout(name,n,j);mark(p,idx);
+     d.y+=rowOffset(idx);
      const copy=geo.clone(), stride=r+1;
      // Store cross-sections once. Surface normals are rotated with the path
      // during separation instead of shearing the round insulation flat.
@@ -72,7 +74,7 @@ window.M1CableRack=function(T,pieces,scene){
        idx=3;goal=v.clone().sub(origin).applyQuaternion(jq).add(joint);
        rot=jq.clone().multiply(m.quaternion)
      }
-     mark(p,idx);rigid.push({p,goal,rot,initial:m.quaternion.clone(),corners:p.corners.map(v=>v.clone())})
+     goal.y+=rowOffset(idx);mark(p,idx);rigid.push({p,goal,rot,initial:m.quaternion.clone(),corners:p.corners.map(v=>v.clone())})
    }
  }
  // Illustrative terminations, present only in the separated teaching view.
@@ -82,7 +84,7 @@ window.M1CableRack=function(T,pieces,scene){
  const finish=[0x172333,0x53667e,0xf4b74c,0xd0deeb].map((color,j)=>new T.MeshStandardMaterial({color,metalness:j>=2?.56:.15,roughness:.4}));
  function cap(k,x,y,count,pitch,right=false){
    const sign=right?1:-1,socket=new T.Group(),total=pitch*count+1;
-   socket.userData.branch=k;tips.add(socket);socket.position.set(x,y,0);
+   socket.userData.branch=k;tips.add(socket);socket.position.set(x,y+rowOffset(k),0);
    function block(off,v,z,w,h,d,c){
      const m=new T.Mesh(box,finish[c]);m.layers.enable(k+1);m.layers.enable(8);
      m.position.set(off*sign,v,z);m.scale.set(w,h,d);socket.add(m)
@@ -127,6 +129,27 @@ window.M1CableRack=function(T,pieces,scene){
    }
    tips.visible=false;used=false
  }
+ // Release both ends together, then straighten each group in free space
+ // before sliding it onto its own shelf. The first three groups unfold on
+ // the left, while the TFT loom clears the display on the right.
+ function transfer(p,f){
+   if(f<=0||f>=1)return [f,0,0];
+   const ease=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x));
+   const t=f,lift=Math.sin(Math.PI*t);
+   if(p.branch<3)return [t,-24*lift,(p.branch===0?14:6)*lift];
+   if(p.branch===4)return [t,-10*lift,-28*lift];
+   if(p.branch===5){
+     const short=p.m.name==='Dây nối bo HX711';
+     // Clear the side of the rack before passing under the TFT loom.
+     const u=ease((f-.49)/.51);
+     const x=p.m.position.x-p.baseX+(short?58:125);
+     const y=p.m.position.y-p.baseY+(short?17:12);
+     const aim=short?344:410;
+     const row=p.m.name==='Dây mô-đun áp suất'?-65:-37;
+     return [u,(aim-x)*ease(f/.23)*(1-u),(row-y)*ease(f/.53)*(1-u)];
+   }
+   return [t,0,0]
+ }
  function spread(amount,rows){
   if(amount<=0)return;
   used=true;tips.visible=false;
@@ -141,25 +164,47 @@ window.M1CableRack=function(T,pieces,scene){
   for(const {p,goal,initial,rot} of rigid){
     const f=rows?.[p.branch]??amount;
     if(!f)continue;
-    p.m.position.lerp(goal,f);p.m.quaternion.copy(initial).slerp(rot,f);bounds(p)
+    const [u,dx,dy]=transfer(p,f);
+    if(p.branch===3){
+      // All IDC parts, including the solder artwork with a world-space
+      // origin, turn around the same board pivot for the entire movement.
+      q0.identity().slerp(jq,u);
+      tmp.set(p.baseX,p.baseY,p.baseZ).sub(origin);
+      tmp2.copy(p.m.position).sub(tmp).lerp(joint,u);
+      tmp2.y+=rowOffset(3)*u;
+      p.m.position.copy(tmp.applyQuaternion(q0)).add(tmp2);
+      p.m.quaternion.copy(q0).multiply(initial);
+    }else{
+      p.m.position.lerp(goal,u);p.m.position.x+=dx;p.m.position.y+=dy;
+      p.m.quaternion.copy(initial).slerp(rot,u);
+    }
+    bounds(p)
   }
-  for(const {p,geo,copy,bright,sections,n,r,rad} of wires){
+  for(const {p,geo,copy,bright,sections,centers,n,r,rad} of wires){
    const f=rows?.[p.branch]??amount;
-    if(!f)continue;
-    const m=p.m,src=geo.attributes,attr=copy.attributes,stride=r+1;
+   if(!f)continue;
+   const [u,dx,dy]=transfer(p,f);
+   const m=p.m,src=geo.attributes,attr=copy.attributes,stride=r+1;
    m.geometry=copy;if(f>.25)m.material=bright;
+   // Interpolate the centreline, not opposing edges. A cross-section
+   // cannot collapse into a hairline when the two tangents are opposite.
+   const tilt=p.branch===4?Math.sin(Math.PI*u):0;
+   const radius=geo.parameters.radius*(1-u)+rad*u;
+   for(let j=0;j<=n;j++){
+     const center=centers[j].set(0,0,0);
+     for(let k=0;k<r;k++)center.add(tmp.fromBufferAttribute(src.position,j*stride+k));
+     center.multiplyScalar(1/r).add(m.position).lerp(sections[j],u).sub(m.position);
+     const lateral=tilt*(sections[j].x-210);
+     center.x+=dx+.24*lateral;center.y+=dy-.23*lateral;
+   }
    for(let j=0;j<=n;j++){
      const a=Math.max(0,j-1),b=Math.min(n,j+1);
-     direction.subVectors(sections[b],sections[a]).normalize();
+     direction.subVectors(centers[b],centers[a]).normalize();
      q0.setFromUnitVectors(X,direction);
      for(let k=0;k<=r;k++){
        const i=j*stride+k,theta=k/r*2*Math.PI;
        tmp.set(0,-Math.cos(theta),Math.sin(theta)).applyQuaternion(q0);
-       tmp2.copy(tmp).multiplyScalar(rad).add(sections[j]).sub(m.position);
-       if(f<1){
-         tmp2.lerp(direction.fromBufferAttribute(src.position,i),1-f);
-         tmp.lerp(direction.fromBufferAttribute(src.normal,i),1-f).normalize()
-       }
+       tmp2.copy(tmp).multiplyScalar(radius).add(centers[j]);
        attr.position.setXYZ(i,tmp2.x,tmp2.y,tmp2.z);
        attr.normal.setXYZ(i,tmp.x,tmp.y,tmp.z)
      }
