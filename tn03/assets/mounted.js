@@ -210,7 +210,7 @@
   modal('M1 trên nộm · Bản tháng 12',
    '<div class="nomNav">'+views.map(([label],i)=>'<button data-pov="'+i+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')+'</div>'+
    '<div class="nomStage"><div class="nomField"><canvas tabindex="0" aria-label="Kéo hoặc dùng phím mũi tên để xoay M1 trên nộm"></canvas><div class="nomHint">Kéo để xoay 360°</div><div class="nomZoom"><button aria-label="Phóng to" data-factor=".8">+</button><button aria-label="Thu nhỏ" data-factor="1.25">−</button></div></div>'+
-   '<aside><div class="eyebrow">ẢNH THỰC TẾ</div><button class="nomRef" title="Phóng to ảnh"><img></button><h3></h3><p></p><button data-film="0" data-start="87" class="btn blue">'+icon('Play')+'Xem ảnh trong phim</button></aside></div>'+
+   '<aside><div class="eyebrow">ẢNH THỰC TẾ</div><button class="nomRef" title="Phóng to ảnh"><img></button><h3></h3><p></p><button data-film="2" data-start="170" class="btn blue">'+icon('Play')+'Xem ảnh trong phim</button></aside></div>'+
    '<div class="nomNote"><a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Phụ lục IIIa · Hình 2 ↗</a> · Dáng nộm, đường đi dây và chiều dài đai được dựng theo ảnh. Màn hình trong mô hình dùng ảnh tĩnh.</div>','wide mountedView');
   const el=dialog.querySelector('.nomStage'),ref=el.querySelector('.nomRef'),cv=el.querySelector('canvas');
   let stage=null;

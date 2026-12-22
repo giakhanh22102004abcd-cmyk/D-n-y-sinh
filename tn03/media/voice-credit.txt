@@ -7,4 +7,4 @@ Ngữ liệu huấn luyện VAIS 1000 Vietnamese Speech Synthesis Corpus, giấy
 https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus
 https://creativecommons.org/licenses/by/4.0/
 
-Bản dựng 22/12/2026 dùng nhạc nền không lời được tổng hợp riêng cho M1. Nhịp gõ theo cảnh ráp máy ở 01:16–01:27. Không sử dụng âm thanh gốc của clip tham khảo.
+Bản tin y sinh 01:28 và phim thuyết trình 03:24 dùng nhạc nền không lời tổng hợp riêng cho M1. Giọng đọc và nội dung của TN03 được dựng mới.

@@ -1,69 +1,93 @@
-TN03   /   M1     •     LỜI THUYẾT MINH     •     01:59
+TN03   /   M1     •     LỜI THUYẾT MINH     •     03:24
 
-[00:00:00.400 – 00:00:04.220]  Khi tập ép bụng trên nộm, làm sao biết lực dồn về bên nào?
+[00:00:00.320 – 00:00:05.451]  Thưa thầy cô, khi tập ép bụng trên nộm, làm sao biết lực dồn về bên nào?
 
-[00:00:05.300 – 00:00:07.742]  Đây là bộ đo mà chúng em đã làm.
+[00:00:06.720 – 00:00:11.717]  Để trả lời, chúng em đã làm bộ đo M1. Mời thầy cô xem bên trong.
 
-[00:00:08.650 – 00:00:11.227]  Mời thầy cô nhìn vào tấm ép này.
+[00:00:12.200 – 00:00:15.818]  Ở dưới cùng là tấm đế bằng mica và dây đai.
 
-[00:00:12.350 – 00:00:15.061]  Đây là mô hình 3D của máy M1.
+[00:00:16.590 – 00:00:19.279]  Đai giữ cả bộ đo sát vào bụng nộm.
 
-[00:00:16.280 – 00:00:17.927]  Hộp điều khiển nằm bên phải.
+[00:00:20.150 – 00:00:25.460]  Nhìn ngang trong ảnh, thầy cô sẽ thấy dây đai màu đen luồn qua hai khe ở đế.
 
-[00:00:19.300 – 00:00:21.518]  Bây giờ, ta tách riêng cụm ép.
+[00:00:26.200 – 00:00:29.639]  Nối hai tấm mica là bốn ngàm và bốn bu lông.
 
-[00:00:23.000 – 00:00:26.271]  Nhìn từ dưới lên, thầy cô sẽ thấy từng lớp.
+[00:00:30.570 – 00:00:33.247]  Ngàm giữ cho hai tấm song song khi ép.
 
-[00:00:27.350 – 00:00:31.103]  Dây đai luồn qua đế màu xanh, giữ máy trên bụng nộm.
+[00:00:34.160 – 00:00:39.650]  Trong ảnh, đầu bu lông nhô lên ở hai bên. Chúng giữ cho tấm ép không xuống quá sâu.
 
-[00:00:32.320 – 00:00:34.612]  Bốn ngàm giữ hai tấm song song.
+[00:00:40.220 – 00:00:44.376]  Đây là hai gối đo lực, cách nhau 26 mm.
 
-[00:00:34.810 – 00:00:36.390]  Bu lông giới hạn hành trình.
+[00:00:44.590 – 00:00:47.738]  Một gối đo lực bên trái, một gối đo lực bên phải.
 
-[00:00:37.350 – 00:00:39.848]  Đây là chốt chặn của phiên bản tháng 11.
+[00:00:48.160 – 00:00:53.615]  Trong ảnh, thầy cô có thấy hai khối kim loại sáng màu nằm hai bên tâm tấm ép không ạ?
 
-[00:00:41.360 – 00:00:44.385]  Bu lông M5 dài 35 mm.
+[00:00:54.180 – 00:00:57.956]  Ngay phía trên hai gối là tấm ép bằng mica trong suốt.
 
-[00:00:45.260 – 00:00:48.486]  Ống chặn dài 14,5 mm.
+[00:00:58.590 – 00:01:01.581]  Tấm này truyền lực từ tay xuống cả hai gối.
 
-[00:00:49.340 – 00:00:51.020]  Trở lại bản tháng 12.
+[00:01:02.180 – 00:01:07.759]  Trong ảnh chụp từ trên, hãy nhìn qua lớp mica. Ta thấy hai gối nằm dưới vùng đặt tay.
 
-[00:00:51.890 – 00:00:54.567]  Hai gối đo riêng lực bên trái và bên phải.
+[00:01:08.200 – 00:01:11.953]  Trên mặt tấm ép, chúng em gắn hai cảm biến chạm dạng màng FSR.
 
-[00:00:55.260 – 00:00:59.483]  Khi tay ấn xuống tấm mica, lực truyền tới cả hai gối.
+[00:01:12.580 – 00:01:15.582]  Hai màng này cho biết tay chạm vào vùng nào.
 
-[00:01:00.280 – 00:01:03.865]  Còn hai màng viền đỏ trên mặt tấm cho biết tay chạm vào đâu.
+[00:01:16.140 – 00:01:21.730]  Trong ảnh, mỗi màng có một đầu tròn. Phần đo lực trái và phải vẫn do hai gối đảm nhiệm.
 
-[00:01:05.310 – 00:01:09.035]  Mạch màu xanh lá nhận tín hiệu, rồi gửi qua cáp dẹt.
+[00:01:22.180 – 00:01:25.798]  Bên cạnh cụm ép là mạch đọc tín hiệu từ cảm biến.
 
-[00:01:10.270 – 00:01:12.051]  Màn hình hiển thị kết quả.
+[00:01:26.580 – 00:01:29.795]  Mạch chuyển tín hiệu điện của hai gối thành số đo.
 
-[00:01:13.160 – 00:01:15.469]  Dữ liệu cũng được gửi tới máy tính.
+[00:01:30.140 – 00:01:35.338]  Thầy cô nhìn dải cáp xám trong ảnh. Cáp cắm vào giắc đen trên bo mạch màu xanh.
 
-[00:01:16.100 – 00:01:18.128]  Luồn bu lông, rồi lắp ngàm.
+[00:01:36.190 – 00:01:39.764]  Đầu kia của cáp nối với hộp điều khiển đặt bên ngoài.
 
-[00:01:18.690 – 00:01:20.873]  Đặt hai gối đo, gắn mạch đọc.
+[00:01:40.580 – 00:01:43.459]  Hộp xử lý số đo rồi đưa lên màn hình.
 
-[00:01:21.560 – 00:01:22.400]  Hạ tấm ép.
+[00:01:44.130 – 00:01:49.339]  Khi mở nắp hộp, ta thấy bó dây nhiều màu nối bo mạch với mặt sau màn hình.
 
-[00:01:23.060 – 00:01:24.270]  Thêm vòng đệm, siết ốc.
+[00:01:50.180 – 00:01:54.975]  Từ hai gối đo, hai nhóm dây nhỏ đưa tín hiệu lực về mạch đọc.
 
-[00:01:24.650 – 00:01:26.700]  Gắn cảm biến, rồi nối dây.
+[00:01:56.180 – 00:02:01.186]  Đây là dây của hai màng cảm biến chạm, đi từ mặt tấm ép xuống bo mạch.
 
-[00:01:27.230 – 00:01:29.583]  Dây đai giữ cụm ép sát vào bụng nộm.
+[00:02:02.180 – 00:02:07.188]  Hai đoạn cáp dẹt màu xám gặp nhau ở bo nối, rồi đi vào hộp điều khiển.
 
-[00:01:30.730 – 00:01:32.388]  Màn hình đặt ngay bên cạnh.
+[00:02:08.180 – 00:02:12.919]  Trong hộp, bó dây nhiều màu nối bo điều khiển với màn hình trên nắp.
 
-[00:01:33.230 – 00:01:38.495]  Trong lần thử tháng 11, màn hình hiện dải xanh ở ảnh trái, dải đỏ ở ảnh phải.
+[00:02:14.150 – 00:02:17.836]  Khi lắp lại, chúng em luồn bu lông từ dưới, rồi lắp ngàm.
 
-[00:01:39.230 – 00:01:42.356]  Trong 17 nhịp, hãy so sánh hai nhịp này.
+[00:02:18.060 – 00:02:20.301]  Đặt hai gối đo và mạch đọc.
 
-[00:01:42.890 – 00:01:45.579]  Tổng lực chỉ chênh 4,94 N.
+[00:02:21.100 – 00:02:23.285]  Hạ tấm ép xuống hai gối.
 
-[00:01:46.000 – 00:01:47.680]  Nhịp thứ ba (R03) lệch sang phải.
+[00:02:24.020 – 00:02:25.665]  Thêm vòng đệm và đai ốc.
 
-[00:01:48.550 – 00:01:50.522]  Nhịp thứ mười (R10) lại lệch sang trái.
+[00:02:26.080 – 00:02:27.480]  Gắn hai cảm biến chạm.
 
-[00:01:51.340 – 00:01:54.230]  Vì vậy, chỉ nhìn tổng lực thì chưa đủ.
+[00:02:28.100 – 00:02:31.192]  Cuối cùng, nối cáp dẹt với hộp điều khiển.
 
-[00:01:54.920 – 00:01:58.619]  Nhờ đo riêng hai bên, chúng em biết lực dồn về phía nào.
+[00:02:32.200 – 00:02:36.102]  Bây giờ, chúng em đưa cụm ép đến sát vùng bụng của nộm.
+
+[00:02:37.150 – 00:02:40.242]  Vòng dây đai quanh thân nộm và cài khóa.
+
+[00:02:41.140 – 00:02:44.221]  Cáp dẹt dẫn tín hiệu về hộp có màn hình.
+
+[00:02:45.150 – 00:02:49.082]  Máy tính đặt bên cạnh để lưu số đo của từng lần ép.
+
+[00:02:50.190 – 00:02:55.677]  Đây là ảnh lắp thử trên nộm. Thầy cô có thể thấy đường cáp từ cụm ép tới hộp.
+
+[00:02:56.180 – 00:02:59.216]  Hai ảnh này chụp trong lần thử tháng 11.
+
+[00:03:00.020 – 00:03:03.280]  Ảnh trái có dải xanh, còn ảnh phải có dải đỏ.
+
+[00:03:04.140 – 00:03:07.770]  Tháng 12, chúng em ghi được 17 nhịp ép trên nộm.
+
+[00:03:08.040 – 00:03:10.236]  Nhịp thứ ba (R03), lực dồn sang phải.
+
+[00:03:10.530 – 00:03:12.603]  Nhịp thứ mười (R10), lực dồn sang trái.
+
+[00:03:12.960 – 00:03:15.716]  Tổng lực chỉ chênh 4,94 N.
+
+[00:03:16.120 – 00:03:19.604]  Đo riêng hai bên giúp chúng em biết lực dồn về đâu.
+
+[00:03:20.030 – 00:03:23.296]  Chúng em vẫn cần hiệu chuẩn từng kênh bằng quả cân.

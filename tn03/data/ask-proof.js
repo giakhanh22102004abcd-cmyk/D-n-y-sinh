@@ -23,7 +23,7 @@ window.M1_PROOF = (() => {
     proof: item(['z04','setup'], 'Bảng kiểm tra ghi nhận M1 phân biệt được bên chịu lực lớn hơn. Sai số vị trí vẫn chờ đối chiếu với các vị trí chuẩn.', iii(7,'Bảng 1'), ['c18','m19','refs']),
     pairs: item(['z04','z07'], 'Từ 17 nhịp có 136 cặp khác nhau. Trong 26 cặp chênh tổng lực tối đa 5 N, có 8 cặp lệch về hai phía của tâm.', iii(12,'Mục 4.2'), ['m6','m4','sample']),
     mean: item(['z04','setup'], 'Lực đỉnh thấp nhất là 55,29 N ở R17 và cao nhất là 103,16 N ở R02. Hai giá trị cách nhau 47,87 N.', peaks, ['m7','m9','m20']),
-    learn: item(['z01','z07'], 'Từ giây 19, phim tách các lớp của M1. Từ giây 37, cảnh cận chốt M5 minh họa bản tháng 11. Giây 87 có ảnh gá máy trên nộm. Giây 93 có hai ảnh thao tác. Giây 99 bắt đầu so sánh lực.', ['Phim thuyết minh M1','media/m1-3d.mp4?v=wires5'], ['hardware','m4','u12']),
+    learn: item(['z01','z07'], 'Bản tin trở lại số liệu R03 và R10 ở 01:16. Trong bài thuyết trình, ảnh gá máy ở 02:50 lấy từ Hình 2 của Phụ lục IIIa. Hai ảnh thao tác ở 02:56 thuộc lần thử tháng 11, còn đồ thị ở 03:04 dùng số đo tháng 12.', ['Bản tin khoa học · 01:28','#ban-tin'], ['hardware','m4','u12']),
     schedule: item(['z01','setup'], 'Theo kế hoạch, nhóm tổng duyệt ngày 08/01/2027, kiểm tra thiết bị ngày 09/01 và dự thi ngày 10/01.', ['Lịch dự kiến của nhóm','#tien-do'], ['u11','u13','u1']),
     photos: item(['z01','z15'], 'Hình 3a đến 3e tập hợp 23 góc chụp phần cứng. Dùng ảnh để xem cách lắp và đường dây, không suy ra độ chính xác phép đo.', iii(5,'Hình 3a đến 3e'), ['c17','hardware','pt5']),
     author: item(['setup','z01'], 'Bìa báo cáo tháng 12 ghi lĩnh vực Vật lý kỹ thuật và năm học 2026–2027. Bản công khai không nêu tên cá nhân.', iii(1,'Bìa báo cáo'), ['origin','proof','refs']),

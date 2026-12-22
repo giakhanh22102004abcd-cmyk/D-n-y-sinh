@@ -6,6 +6,8 @@
 
 M1 là mô-đun gắn ngoài nộm để hỗ trợ luyện tập sơ cứu hóc dị vật. Hai gối đo cho biết từng bên chịu bao nhiêu lực. Nhóm cần hiệu chuẩn riêng từng kênh trước khi đánh giá độ chính xác. **Chỉ sử dụng nguyên mẫu trên nộm.**
 
+[Bản tin khoa học · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [Bài thuyết trình của học sinh · 03:24](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-m1)
+
 ![Hai gối đo trong mô hình 3D đối chiếu với ảnh thật và câu hỏi về nhịp R03](tn03/docs/doi-chieu.png)
 
 *Màn hình tự học của M1. Người xem có thể xoay chi tiết, đổi ảnh, mở cảnh quay và kiểm tra cách đọc số liệu.*
@@ -31,7 +33,7 @@ M1 là mô-đun gắn ngoài nộm để hỗ trợ luyện tập sơ cứu hóc
 
 Mở [góc nhìn M1 trên nộm](https://giakhanh22102004abcd-cmyk.github.io/tn03/?nom=3d#cau-tao) để xem cụm ép, đường dây và hộp hiển thị. Kéo để xoay. Bấm ảnh chụp bên cạnh để xem rõ chi tiết. Bản dựng bám theo [Hình 2 của Phụ lục IIIa](tn03/docs/bao-cao.pdf#page=4). Hình dáng nộm, kích thước đai và đường đi dây là ước lượng từ ảnh. Ảnh trên màn hình hộp trong góc nhìn này là ảnh tĩnh.
 
-1. Xem [phim thuyết minh dài 1 phút 59 giây](https://giakhanh22102004abcd-cmyk.github.io/tn03/media/m1-3d.mp4?v=wires5). Từ giây 19, xem các lớp tách ra. Từ giây 37, xem chốt M5 của bản tháng 11. Từ 01:16, theo dõi tám bước ráp cụm ép. Từ 01:27, xem [ảnh gá máy và thao tác trên nộm](https://giakhanh22102004abcd-cmyk.github.io/tn03/?nom=1#cau-tao). Từ 01:39, so sánh R03 và R10.
+1. Xem [bản tin khoa học](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) và thử đoán vì sao hai nhịp có tổng lực gần bằng nhau lại dồn tải về hai phía. Trong [bài thuyết trình](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-m1), chọn 00:12 để xem lần lượt bảy cụm, 01:50 để theo đường dây, 02:14 để xem cách ráp máy và 02:32 để xem M1 được gá lên nộm. Từ 03:04, đối chiếu R03 và R10 với [Bảng 6](tn03/docs/bao-cao.pdf#page=11).
 2. Trên [trang dự án](https://giakhanh22102004abcd-cmyk.github.io/tn03/), chọn **Đối chiếu với máy thật → Gối đo**. Kéo để xoay, chọn ảnh rồi bấm **Phim thật**. Xem câu hỏi bên dưới trước khi đọc lời giải.
 3. Mở [Hỏi về M1](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap), nhập “M1 đo gì?”, “R03 so với R10” rồi hỏi “Số này từ đâu ra?”. Dùng **Đối chiếu** để mở đúng trang báo cáo.
 
@@ -178,7 +180,11 @@ Các kho dưới đây là nguồn tham khảo cách viết tài liệu và các
 
 [Lịch sử thay đổi](tn03/CHANGELOG.md) · [Lịch sử mã nguồn công khai](https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/commits/main/tn03) · [Giấy phép và ghi công](tn03/VAN-HANH.md#nguồn-và-ghi-công)
 
-Giọng thuyết minh nữ được tổng hợp bằng Piper tiếng Việt. [Thông tin về giọng đọc](tn03/media/voice-credit.txt) · [Phụ đề](tn03/media/m1-3d.vtt) · [Lời đọc](tn03/media/loi-thuyet-minh.txt)
+Hai phim dùng [giọng nữ tiếng Việt tổng hợp bằng Piper](tn03/media/voice-credit.txt).
+
+[Bản tin khoa học · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [MP4](tn03/media/m1-bantin.mp4) · [Phụ đề](tn03/media/m1-bantin.vtt) · [Lời đọc](tn03/media/m1-bantin.txt)
+
+[Bài thuyết trình của học sinh · 03:24](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-m1) · [MP4](tn03/media/m1-3d.mp4) · [Phụ đề](tn03/media/m1-3d.vtt) · [Lời đọc](tn03/media/loi-thuyet-minh.txt)
 
 ### Bản phát triển ban đầu
 

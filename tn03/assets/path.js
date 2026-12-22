@@ -127,36 +127,46 @@ document.addEventListener('click',e=>{
 // Basic offline HTTP servers can return the entire file without supporting byte ranges.
 // In that case a local media URL keeps chapter jumps and timed comparisons usable.
 function enableFilmSeeking(v,initial=0){
- const raw=v.src.split('#')[0];
- let fallbackURL,goal=initial,observer;
- const playAt=at=>{
-   if(!v.isConnected||!v.hasAttribute('src'))return;
-   if(at>0||v.currentTime>0)v.currentTime=at;
-   v.play().catch(()=>{});
- };
- function cleanup(){
-   if(v.isConnected&&v.hasAttribute('src'))return;
-   observer.disconnect();
-   URL.revokeObjectURL(fallbackURL)
+ const raw=v.src.split('#')[0],abort=new AbortController();
+ let goal=initial,local='',loading=false,check;
+ const valid=()=>v.isConnected&&v.hasAttribute('src')&&!abort.signal.aborted;
+ const observer=new MutationObserver(()=>{
+   if(valid())return;
+   clearTimeout(check);observer.disconnect();abort.abort();
+   if(local)URL.revokeObjectURL(local);
+ });
+ observer.observe(document.body,{childList:true,subtree:true});
+ observer.observe(v,{attributes:true,attributeFilter:['src']});
+ const canSeek=()=>v.seekable.length&&v.seekable.end(v.seekable.length-1)>=Math.min(v.duration-.1,goal+.01);
+ function play(){
+   if(!valid()||loading)return;
+   if(Math.abs(v.currentTime-goal)>.05)v.currentTime=goal;
+   v.play().catch(()=>{}); // A deep link may require a tap to allow sound.
  }
- async function ready(){
-   if(!v.isConnected||!v.hasAttribute('src'))return;
-   if(v.seekable.length && v.seekable.end(0)>0){if(initial>0)playAt(goal);return}
-   if(location.protocol==='file:'){playAt(goal);return}
+ async function fallback(){
+   if(!valid()||loading||local||location.protocol==='file:')return;
+   loading=true;v.pause();
    try{
-     const r=await fetch(raw);
+     const r=await fetch(raw,{signal:abort.signal,cache:'reload'});
      if(!r.ok)throw Error();
      const data=await r.blob();
-     if(!v.isConnected||!v.hasAttribute('src'))return;
-     fallbackURL=URL.createObjectURL(data);
-     observer=new MutationObserver(cleanup);
-     observer.observe(document.body,{childList:true,subtree:true});
-     observer.observe(v,{attributes:true,attributeFilter:['src']});
-     v.addEventListener('loadedmetadata',()=>playAt(goal),{once:true});
-     v.src=fallbackURL;
-   }catch{playAt(goal)}
+     if(!valid())return;
+     local=URL.createObjectURL(data);
+     v.addEventListener('loadedmetadata',()=>{loading=false;play()},{once:true});
+     v.src=local;v.load();
+   }catch{loading=false;play()}
  }
- v.addEventListener('loadedmetadata',ready,{once:true});
+ function seek(at){
+   goal=at;clearTimeout(check);
+   if(!valid()||loading||v.readyState<1)return;
+   if(!local&&location.protocol!=='file:'&&!canSeek()&&(goal>0||v.currentTime>.25)){fallback();return}
+   play();
+   if(!local&&goal>0)check=setTimeout(()=>{
+     if(valid()&&!loading&&!v.seeking&&v.currentTime<goal-.5&&!canSeek())fallback()
+   },430);
+ }
+ if(v.readyState>=1)seek(goal);
+ else v.addEventListener('loadedmetadata',()=>seek(goal),{once:true});
  v.play().catch(()=>{});
- return at=>{goal=at;playAt(at)}
+ return seek;
 }

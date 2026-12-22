@@ -2,6 +2,12 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 22/12/2026 · Bản tin khoa học và bài thuyết trình của học sinh
+
+- [Bản tin khoa học · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) mở đầu bằng hai nhịp R03 và R10. Người xem theo dõi bảy cụm của M1, đường dây và cách gá máy trước khi trở lại số liệu ở 01:16.
+- [Bài thuyết trình của học sinh · 03:24](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-m1) dành 14 giây cho mỗi cụm. Từ 01:50, bốn cảnh nối dây dẫn đến phần ráp máy ở 02:14 và gá lên nộm ở 02:32. Ảnh thật bắt đầu ở 02:50, đồ thị R03 và R10 ở 03:04.
+- Cả hai phim có giọng nữ tiếng Việt tổng hợp, phụ đề và lời đọc riêng. [Cảnh quay nguyên mẫu](media/nguyen-mau.mp4) vẫn giữ nguyên thời lượng và không có tiếng hiện trường.
+
 ## 22/12/2026 · Phân tích từng chi tiết trong 7 cụm
 
 - [Chọn chi tiết](https://giakhanh22102004abcd-cmyk.github.io/tn03/?ct=all#cau-tao) theo tên hoặc bấm vào vật khi xem riêng cụm. Mô hình làm mờ các vật xung quanh và có thể ẩn chúng để xem riêng.
@@ -20,7 +26,7 @@ Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản
 [Phiên bản 28aa47f](https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/commit/28aa47f02ed6ed87af5a0fd307c99102c98ec124)
 
 - Thêm [ảnh gá cụm ép trên nộm](docs/bao-cao.pdf#page=4) và [hai ảnh thao tác ngày 26/11](docs/bc-tn03.pdf#page=11) dưới mô hình. Có thể mở ảnh gốc và đi thẳng đến mốc 01:27 trong phim.
-- [Phim 01:59](media/m1-3d.mp4?v=wires5) có 16 mốc và 34 đoạn phụ đề. Từ 01:27 là ảnh gá máy, từ 01:33 là hai ảnh thử trên nộm. Phần so sánh hai nhịp R03 và R10 tháng 12 bắt đầu ở 01:39.
+- Phim 01:59 có 16 mốc và 34 đoạn phụ đề. Từ 01:27 là ảnh gá máy, từ 01:33 là hai ảnh thử trên nộm. Phần so sánh hai nhịp R03 và R10 tháng 12 bắt đầu ở 01:39.
 - Bổ sung ren, đầu vít, mối hàn và dây nối giữa các cụm. Dây uốn theo hai đầu nối khi tách và ráp. Hình học ren, chiều dài, màu và đường đi của dây chỉ dùng để minh họa.
 
 ## 22/12/2026 · Xoay, ráp máy và lời đọc theo hình
@@ -29,7 +35,7 @@ Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản
 
 - Giữ tâm quay và độ phóng đại ổn định theo góc ngang. Tách hai bề mặt hiển thị bị trùng giữa đế mica và đệm.
 - Cho bu lông đi từ dưới lên, hạ tấm ép trước khi lắp vòng đệm trên và đai ốc. Mỗi bước có tên và ảnh tương ứng trong danh sách trên màn hình lớn. Các chi tiết được tô màu quy ước để dễ theo dõi.
-- Dựng lại [phim 01:47](media/m1-3d.mp4?v=m1color4). Tám bước ráp cụm ép bắt đầu ở 01:16, phần so sánh hai nhịp bắt đầu ở 01:27. Chỉnh lời nữ tổng hợp và 31 đoạn [phụ đề](media/m1-3d.vtt) theo hình. Bổ sung nhạc nền sáng tác riêng.
+- Dựng lại phim 01:47. Tám bước ráp cụm ép bắt đầu ở 01:16, phần so sánh hai nhịp bắt đầu ở 01:27. Chỉnh lời nữ tổng hợp và 31 đoạn phụ đề theo hình. Bổ sung nhạc nền sáng tác riêng.
 - [Xem ảnh và mô hình](https://giakhanh22102004abcd-cmyk.github.io/tn03/#cau-tao). Màu và chuyển động minh họa không quy định thao tác gia công hoặc lắp đặt thực tế.
 
 ## 22/12/2026 · Phân tích từng nhịp USB và kết nối GPT
@@ -67,7 +73,7 @@ Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản
 
 - [Hỏi về M1](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoi-dap) tra cứu nội dung theo chủ đề và mở trang báo cáo. Có thể so sánh bất kỳ hai nhịp R01–R17.
 - Bảy nhóm chi tiết có ảnh, mốc cảnh quay và câu hỏi tự kiểm tra. Ba mục Cách làm, Lỗi đã gặp và Kết quả dẫn tới tài liệu gốc.
-- [Phim thuyết minh](media/m1-3d.mp4) dài 1 phút 47 giây, 14 mốc chuyển cảnh, 25 đoạn phụ đề và bản lời đọc.
+- Phim thuyết minh dài 1 phút 47 giây, 14 mốc chuyển cảnh, 25 đoạn phụ đề và bản lời đọc.
 - README có mục lục, cách tính lại kết quả, phiên bản [Times New Roman](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/huong-dan.html) và liên kết tài liệu.
 
 ### Điều chỉnh và giới hạn

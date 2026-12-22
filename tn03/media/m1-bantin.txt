@@ -1,0 +1,43 @@
+TN03   /   M1     •     BẢN TIN KHOA HỌC     •     01:28
+
+[00:00:00.140 – 00:00:05.646]  Hai nhịp ép trên nộm có tổng lực gần bằng nhau. Vì sao R03 dồn lực sang phải, còn R10 sang trái?
+
+[00:00:06.070 – 00:00:09.570]  Bộ đo M1 giúp phân tích từng lần ép bụng khi thực hành trên mô hình nộm.
+
+[00:00:10.070 – 00:00:14.687]  Bắt đầu từ tấm đế bằng mica. Dây đai luồn qua khe ở hai bên, giữ cụm đo sát vào bụng nộm.
+
+[00:00:15.070 – 00:00:19.654]  Bốn ngàm giữ hai tấm song song khi chịu lực. Bốn bu lông ở góc chặn tấm ép đi xuống quá sâu.
+
+[00:00:20.070 – 00:00:24.709]  Ở giữa là hai gối đo lực, cách nhau 26 mm. Mỗi gối đo riêng lực ở một bên.
+
+[00:00:25.070 – 00:00:29.643]  Phía trên hai gối là tấm ép trong suốt. Khi tay ấn xuống, tấm này truyền lực đến cả hai gối.
+
+[00:00:30.070 – 00:00:34.843]  Hai cảm biến màng FSR cho biết tay chạm vào vùng nào. Lực bên trái và bên phải do hai gối bên dưới đo.
+
+[00:00:35.070 – 00:00:39.492]  Mạch đọc đặt bên cạnh khung nhận tín hiệu từ hai gối, rồi chuyển tín hiệu điện thành số đo.
+
+[00:00:40.070 – 00:00:44.587]  Hộp điều khiển đặt rời bên ngoài để giảm tải trên nộm. Bo mạch trong hộp đưa kết quả lên màn hình.
+
+[00:00:45.070 – 00:00:47.726]  Từ hai gối đo, các dây nhỏ dẫn tín hiệu về mạch đọc.
+
+[00:00:48.070 – 00:00:50.637]  Dây của hai màng chạm đi từ mặt tấm ép xuống bo mạch.
+
+[00:00:51.070 – 00:00:53.881]  Hai đoạn cáp dẹt nối qua bo trung gian, dẫn tới hộp điều khiển.
+
+[00:00:54.070 – 00:00:56.648]  Bó dây nhiều màu nối bo điều khiển với màn hình trên nắp.
+
+[00:00:57.070 – 00:01:00.348]  Khi lắp ráp, luồn bu lông từ dưới, lắp ngàm, đặt hai gối và mạch đọc.
+
+[00:01:00.570 – 00:01:03.892]  Tiếp đến, hạ tấm ép, lắp vòng đệm, siết đai ốc, rồi gắn cảm biến.
+
+[00:01:04.070 – 00:01:07.070]  Đặt cụm ép lên bụng nộm, vòng dây đai quanh thân và cài khóa.
+
+[00:01:07.570 – 00:01:10.559]  Nối cáp với hộp điều khiển, rồi kết nối máy tính để lưu dữ liệu.
+
+[00:01:11.070 – 00:01:15.643]  Đây là ảnh lắp thử trên nộm. Trong tháng 12, nhóm ghi được 17 nhịp ép để so sánh.
+
+[00:01:16.070 – 00:01:18.919]  Nhịp thứ ba (R03), hợp lực lệch phải 5,16 mm.
+
+[00:01:19.070 – 00:01:21.908]  Nhịp thứ mười (R10), hợp lực lệch trái 6,29 mm.
+
+[00:01:22.070 – 00:01:27.431]  Hai kênh đo lực vẫn cần được hiệu chuẩn riêng. Thử nghiệm trên nộm chưa cho biết mức lực an toàn cho người.

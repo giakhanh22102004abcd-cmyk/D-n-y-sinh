@@ -24,7 +24,7 @@ Số trang PDF tính cả bìa và mục lục.
 
 ## Phân biệt hai cấu hình và chi phí
 
-- **Tháng 11/2026** · [BC-TN03, mục 3.1.1](docs/bc-tn03.pdf#page=5) mô tả đế 145 × 145 × 5 mm, bu lông M5 × 35 mm và ống chặn PETG dài 14,5 mm. [Hình 4a](docs/bc-tn03.pdf#page=6) là nguồn cảnh cận chốt ở giây 37–49 trong [phim 3D](media/m1-3d.mp4). [Mục 3.2.1](docs/bc-tn03.pdf#page=8) ghi hai dầm chung một kênh HX711 nên chỉ biết tổng lực.
+- **Tháng 11/2026** · [BC-TN03, mục 3.1.1](docs/bc-tn03.pdf#page=5) mô tả đế 145 × 145 × 5 mm, bu lông M5 × 35 mm và ống chặn PETG dài 14,5 mm. [Hình 4a](docs/bc-tn03.pdf#page=6) là nguồn cho [phim minh họa tháo và ráp chốt M5](media/chot.mp4). [Mục 3.2.1](docs/bc-tn03.pdf#page=8) ghi hai dầm chung một kênh HX711 nên chỉ biết tổng lực.
 - **Tháng 12/2026** · [Phụ lục IIIa, mục 2.2](docs/bao-cao.pdf#page=4) mô tả đế 140 × 140 × 5 mm, hai gối cách nhau 26 mm và năm vùng tiếp xúc. [Bảng 6](docs/bao-cao.pdf#page=11) ghi riêng hai lực. Hồ sơ chưa xác định thời điểm đổi đế hoặc cách tách kênh.
 - **Dự toán tháng 11** · Trong [chín khoản linh kiện](data/du-toan.csv), cộng dòng 1–6 được 330.000 đồng, dòng 7–9 được 450.000 đồng. [Bảng 4 của BC-TN03](docs/bc-tn03.pdf#page=8) ước tính **780.000 đồng**, chưa gồm thân nộm. Chưa có hóa đơn xác nhận hay bảng giá riêng cho bản tháng 12.
 
