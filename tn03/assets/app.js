@@ -228,7 +228,14 @@ function render(reset=true){
      intro.querySelector('.actions').insertAdjacentHTML('afterbegin','<button data-costs class="btn">'+icon('Table2')+'Dự toán</button>');
      if(nov)intro.querySelector('.actions a').outerHTML='<a href="docs/bc-tn03.pdf" class="btn" target="_blank" rel="noopener">'+icon('FileText')+'Bản gốc</a>'
    }
-   if(viewer&&reset){viewer.toggle('reset');viewer.toggle(index===1?'explode':'home');if(index===1&&new URLSearchParams(location.search).get('day')==='1')viewer.toggle('tray')}
+   if(viewer&&reset){
+     const args=new URLSearchParams(location.search);
+     const demo=index===1&&args.get('tach')==='1';
+     viewer.toggle('reset');
+     viewer.toggle(index===1&&!demo?'explode':'home');
+     if(demo)viewer.toggle('open');
+     else if(index===1&&args.get('day')==='1')viewer.toggle('tray');
+   }
  }
  observed.disconnect();view.innerHTML=[project,hardware,results,historyPage,progress,docs,Live.panel][index]();
  if(index===1)view.insertAdjacentHTML('afterbegin',manikinPanel());

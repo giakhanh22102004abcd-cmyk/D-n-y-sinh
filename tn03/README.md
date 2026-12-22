@@ -6,7 +6,7 @@
 
 M1 là mô-đun gắn ngoài nộm để hỗ trợ luyện tập sơ cứu hóc dị vật. Hai gối đo cho biết từng bên chịu bao nhiêu lực. Nhóm cần hiệu chuẩn riêng từng kênh trước khi đánh giá độ chính xác. **Chỉ sử dụng nguyên mẫu trên nộm.**
 
-[**Mô phỏng cách dùng**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=1#cau-tao) · [**Tách dây 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?day=1#cau-tao) · [Bản tin y sinh · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [Cảnh quay nguyên mẫu · 00:17](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-that) · [Tháo và ráp chốt M5 · 00:12](https://giakhanh22102004abcd-cmyk.github.io/tn03/#chot-m5)
+[**Mô phỏng cách dùng**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=1#cau-tao) · [**Xem tách chậm, ráp nhanh**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?tach=1#cau-tao) · [**Tách dây 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?day=1#cau-tao) · [Bản tin y sinh · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [Cảnh quay nguyên mẫu · 00:17](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-that) · [Tháo và ráp chốt M5 · 00:12](https://giakhanh22102004abcd-cmyk.github.io/tn03/#chot-m5)
 
 ![Hai gối đo trong mô hình 3D đối chiếu với ảnh thật và câu hỏi về nhịp R03](docs/doi-chieu.png)
 
@@ -192,8 +192,8 @@ Cả ba video có lời thuyết minh tiếng Việt đồng bộ với hình �
 
 [Tháo và ráp chốt M5 · 00:12](https://giakhanh22102004abcd-cmyk.github.io/tn03/#chot-m5) · [MP4](media/chot.mp4) · [Phụ đề](media/chot.vtt) · [Lời đọc](media/chot.txt)
 
-## Thiết kế và phát triển website
+## Hỗ trợ kỹ thuật
 
-**[Đặng Gia Khánh](https://giakhanh22102004abcd-cmyk.github.io/)** phụ trách giao diện kết nối M1, mô hình 3D và biểu đồ tương tác. Các tài liệu nghiên cứu, số đo và hình ảnh nguyên mẫu có nguồn riêng trong [bảng minh chứng](MINH-CHUNG.md).
+**[Đặng Gia Khánh](https://giakhanh22102004abcd-cmyk.github.io/)** hỗ trợ kỹ thuật cho nhóm học sinh TN03 trong việc xây dựng giao diện kết nối M1 qua USB, mô hình 3D và biểu đồ tương tác. Các tài liệu nghiên cứu, số đo và hình ảnh nguyên mẫu có nguồn riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
 [Liên hệ hợp tác](https://giakhanh22102004abcd-cmyk.github.io/#lien-he) · [Đánh giá website ở chân trang](https://giakhanh22102004abcd-cmyk.github.io/tn03/?gk=1) · [Lời hướng dẫn mô phỏng](media/cach-dung.txt)

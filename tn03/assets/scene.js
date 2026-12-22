@@ -51,7 +51,8 @@ window.initViewer=function(){
  });
  // Fit from actual geometry, including the offsets of the lifted TFT and PCB.
  let pieces=[],routeWires,rack;
- let detach=1,desired=1,wireView=-1,unplug=0;
+ const pace=window.M1Motion;
+ let wireView=-1,unplug=0;
  const callouts=window.M1Callouts(T,axis,value=>{focusCables(value);sync();update()});
  let selectedDetail=-1;
  const rackSelect=document.createElement('select');
@@ -125,10 +126,11 @@ window.initViewer=function(){
  function splitBolt(){
    if(!boltMode)return;
    boltTarget=1-boltTarget;if(reduced.matches)boltStep=boltTarget;
-   toAngle(.48,.15,1.1);zoom=1;spinning=false;sync();update();
+   toAngle(.48,.15,boltTarget?1.1:.48);zoom=1;spinning=false;sync();update();
    return boltTarget===1
  }
  function revise(nov) {
+   clock=0;
    leaveBolt();
    if(!models[+nov]){
      const rig=window.makeM1(T,true);rig.add(window.makeController(T,true));window.enrichM1?.(T,rig,true);models[1]=rig
@@ -295,20 +297,19 @@ window.initViewer=function(){
    const a=isolated<0&&!boltMode?move:0;
    // The final fifth of the slider pulls the exposed harness free. Reverse it
    // on assembly so the plugs are seated before closing the housing.
-   const progress=1-Math.min(1,a/.80);
-   unplug=loadMode||!isWhole?0:ease((a-.8)/.2)*ease(detach);
-   // Reserve enough time to seat the PCB, display and ribbon individually.
-   const t=progress===1?1:progress<=.76?progress*.89/.76:.89+(progress-.76)*.11/.24;
+   const t=pace.pose(a);
+   unplug=loadMode||!isWhole?0:clamp((a-pace.joint)/(1-pace.joint));
    ground.visible=isolated<0&&pitch>0&&!boltMode;ground.position.set(isWhole?70:0,-18,0);
    ground.scale.x=isWhole?1.09:.7;ground.material.opacity=(.77-.5*a)*ease(pitch/.1);
-   const key=[isNov,isWhole,isolated,a,boltMode,boltStep,loadMode,target,unplug,wireView].join('/');
+   const key=[isNov,isWhole,isolated,a,boltMode,boltStep,loadMode,target,unplug,wireView,moving].join('/');
    if(key===lastLayout)return;
    lastLayout=key;frameBox=null;
    rack.restore();
    const pose=window.m1Pose(t,isWhole);
    if(unplug){
-     for(const rig of ['case','pcb','lid','loom'])pose[rig][0]+=177*unplug;
-     pose.reader[0]+=279*unplug;pose.reader[1]+=142*unplug;
+     const space=pace.clearance(a);
+     for(const rig of ['case','pcb','lid','loom'])pose[rig][0]+=177*space;
+     pose.reader[0]+=279*space;pose.reader[1]+=142*space;
    }
    groups[6].visible=isolated<0?isWhole:isolated===6;
    for(const p of pieces){
@@ -318,15 +319,15 @@ window.initViewer=function(){
      if(rig==='nut')m.rotation.y=p.angle+Math.PI*4*ease((.78-t)/.032);
    }
    routeWires(pose);
-   rack.spread(unplug);
-   const free=unplug>.9999;
-   const showPick=free&&!moving&&desired===1;
+   rack.spread(unplug,unplug?pace.cables(a):null);
+   const free=unplug===1;
+   const showPick=free&&!moving;
    rackSelect.hidden=!showPick;
    stage.classList.toggle('cableFree',showPick);
    stage.dataset.wires=free?'detached':unplug?'moving':'connected';
    const cab=find('[data-do=detach]');
    cab.setAttribute('aria-pressed',String(free));
-   cab.querySelector('span').textContent=(a>=.999&&desired)?'Nối dây':'Tách dây';
+   cab.querySelector('span').textContent=(free||unplug>0&&target===1)?'Nối dây':'Tách dây';
    cab.hidden=boltMode||isolated>=0||loadMode;
    
    if(boltMode){
@@ -341,10 +342,12 @@ window.initViewer=function(){
    }
    slider.value=Math.round(move*1000);
    const step=phases.findIndex(([end])=>t<=end);
-   const label=a<=.00001?'Đã ráp':free?'Đã tách dây':a>=.8?(unplug?(moving?target:desired)?'Tách dây':'Nối dây':'Dây đã nối'):phases[step][target?2:1];
-   if(phaseText.dataset.step!==String(step)||a>0&&a<1&&!rail.querySelector('.currentPart')){
-     phaseText.dataset.step=step;
-     const focus=[1,1,2,5,3,1,1,4,6,6,6][step];
+   const label=!a?'Đã ráp':free?'Đã tách dây':unplug?pace.caption(a,target):
+     a===pace.joint?'Dây đã nối':phases[step][target>move?2:1];
+   const active=unplug?[4,5,2,5,6,6][pace.wireIndex(a)]:[1,1,2,5,3,1,1,4,6,6,6][step];
+   if(phaseText.dataset.step!==String(active)||a>0&&a<1&&!rail.querySelector('.currentPart')){
+     phaseText.dataset.step=active;
+     const focus=active;
      phaseText.style.setProperty('--step-color',shades[focus]);
      for(const b of rail.querySelectorAll('[data-isolate]'))b.classList.toggle('currentPart',Number(b.dataset.isolate)===focus&&a>.00001&&a<.99999);
    }
@@ -501,9 +504,12 @@ window.initViewer=function(){
  function update(){if(!frame)frame=requestAnimationFrame(animate)}
  function animate(time){
    frame=0;
-   if(!el.clientWidth||document.hidden||document.querySelector('dialog[open]')){clock=0;if(spinning||moving||tween||desired!==detach||boltTarget!==boltStep)update();return}
-   const dt=clock?Math.min(.85,(time-clock)/1000):0;clock=time;
-   if(boltStep!==boltTarget)boltStep+=Math.sign(boltTarget-boltStep)*Math.min(Math.abs(boltTarget-boltStep),dt/4.2);
+   if(!el.clientWidth||document.hidden||document.querySelector('dialog[open]')){clock=0;if(spinning||moving||tween||boltTarget!==boltStep)update();return}
+   // Preserve at least two frames per step when teaching. Returning to
+   // the assembled pose follows elapsed time even on a slow projector.
+   const elapsed=clock?Math.max(0,(time-clock)/1000):0;clock=time;
+   const dt=moving&&target<move ? elapsed : Math.min(.45,elapsed);
+   if(boltStep!==boltTarget)boltStep+=Math.sign(boltTarget-boltStep)*Math.min(Math.abs(boltTarget-boltStep),dt/(boltTarget?5.4:1.1));
    if(tween){
      tween.s+=dt;
      const u=ease(tween.s/tween.d);
@@ -511,13 +517,11 @@ window.initViewer=function(){
      if(u>=1)tween=null
    }else if(spinning)yaw-=dt*Math.PI/13;
    if(moving){
-     const advance=dt/8.4;
-     move+=Math.sign(target-move)*Math.min(Math.abs(target-move),advance);
-     if(Math.abs(move-target)<.0001){move=target;moving=false;sync()}
+     move=reduced.matches?target:pace.advance(move,target,dt);
+     if(move===target){moving=false;sync()}
    }
-   if(desired!==detach)detach+=Math.sign(desired-detach)*Math.min(Math.abs(desired-detach),dt/1.25);
    draw();
-   if(spinning||moving||tween||desired!==detach||boltTarget!==boltStep)update();else clock=0
+   if(spinning||moving||tween||boltTarget!==boltStep)update();else clock=0
  }
  function spin(on){if(on)tween=null;spinning=on;sync();update()}
  function toAngle(a,b,d=.8){
@@ -532,24 +536,29 @@ window.initViewer=function(){
    if(boltMode){pitch=.21;yaw=.55}
    key('angles').querySelector('span').textContent='Góc nhìn';sync();update()
  }
- function explode(on,quick=false){
+ function travel(goal,quick=false){
    if(wireView>=0)focusCables(-1,false);
-   if(on){detach=desired=1}else if(detach!==desired)desired=detach;
-   mode=on?1:0;target=mode;zoom=1;angle=0;spinning=false;
+   const on=goal>0;
+   mode=Number(on);target=goal;zoom=1;angle=0;spinning=false;clock=performance.now();
    if(quick||reduced.matches){move=target;moving=false;yaw=on?.13:.57;pitch=on?.19:.57;tween=null}
-   else{moving=move!==target;toAngle(on?.13:.57,on?.19:.48,on?1.45:5.4)}
+   else{
+     moving=move!==target;
+     // A wire-only transition preserves the angle chosen by the presenter.
+     if(on&&move>=pace.joint)tween=null;
+     else toAngle(on?.13:.57,on?.19:.57,on?1.45:.85);
+   }
    key('angles').querySelector('span').textContent='Góc nhìn';sync();update()
  }
+ function explode(on,quick=false){travel(Number(on),quick)}
  function change(v){
    if(v==='tray'){if(move===1){focusCables(-1);sync();update()}return}
    if(v==='detach'){
      if(wireView>=0)focusCables(-1);
-     if(move<.999||!isWhole||loadMode){
-       clearLayers();isWhole=true;explode(true,true);detach=0;desired=1;
-     }else desired=desired?0:1;
-     moving=false;spinning=false;tween=null;
-     if(reduced.matches)detach=desired;
-     lastLayout='';sync();update();return
+     const connect=move===1||(move>pace.joint&&target===1);
+     if(!isWhole||loadMode)clearLayers();
+     isWhole=true;
+     travel(connect?pace.joint:1);
+     return
    }
    if(v==='loads')return viewLoads();
    if(v==='ghost'){if(wireView>=0)focusCables(-1);return through()}
@@ -566,7 +575,7 @@ window.initViewer=function(){
    if(v==='open'){if(!move&&!moving){isWhole=true;return explode(true)}return explode(!mode)}
    if(v==='motion'){
      if(moving){moving=false;tween=null;sync();update()}
-     else explode(move>=1?false:move<=0?true:!!target);
+     else travel(move>=1?0:move<=0||target===move?1:target);
      return
    }
    if(v==='angles'){
@@ -580,10 +589,10 @@ window.initViewer=function(){
  slider.addEventListener('input',()=>{
    moving=spinning=false;tween=null;
    if(wireView>=0)focusCables(-1,false);
-   detach=desired=1;
+   clock=0;
    const next=+slider.value/1000;
    const direction=next>move;
-   target=next===1?0:next===0?1:Number(direction);
+   target=next===0?1:Number(direction);
    move=next;mode=1;
    sync();update()
  });

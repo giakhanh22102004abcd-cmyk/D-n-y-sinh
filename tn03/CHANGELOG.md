@@ -2,6 +2,12 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 22/12/2026 · Tách từng nhóm dây và ráp nhanh
+
+- [Xem từ khi M1 còn nguyên khối](https://giakhanh22102004abcd-cmyk.github.io/tn03/?tach=1#cau-tao). Mô hình tách lớp trong khoảng 9,9 giây, sau đó tách lần lượt sáu nhóm dây từ trên xuống trong 5,4 giây. Thanh điều khiển hiển thị tên và thứ tự nhóm đang tách.
+- **Nối dây** mất khoảng 0,85 giây và giữ các cụm ở vị trí mở. **Ráp lại** đưa cả máy từ trạng thái tách hoàn toàn về trạng thái lắp trong khoảng 2,8 giây. Có thể tạm dừng, kéo thanh trượt hoặc đảo chiều. Nếu thiết bị bật chế độ giảm chuyển động, mô hình chuyển thẳng tới trạng thái đích.
+- Phần ghi công nêu rõ phạm vi hỗ trợ kỹ thuật về website cho nhóm học sinh TN03.
+
 ## 22/12/2026 · Thực hành trên nộm và chú thích 3D
 
 - [**Mô phỏng cách dùng M1 trên nộm**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=1#cau-tao) · Quan sát cách gá đế, đi cáp, trừ bì rồi ép và nhả trên nộm. Chọn “Nghe hướng dẫn” để bật lời đọc. Bấm tên một bước để phát lại từ đầu bước đó. Chuyển động bàn tay là minh họa. Các giá trị đỉnh R03 và R10 lấy từ Bảng 6, trang 11 của báo cáo tháng 12. Mô phỏng không ghi vào phiên USB.

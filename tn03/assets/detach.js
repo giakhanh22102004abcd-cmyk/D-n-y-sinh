@@ -82,7 +82,7 @@ window.M1CableRack=function(T,pieces,scene){
  const finish=[0x172333,0x53667e,0xf4b74c,0xd0deeb].map((color,j)=>new T.MeshStandardMaterial({color,metalness:j>=2?.56:.15,roughness:.4}));
  function cap(k,x,y,count,pitch,right=false){
    const sign=right?1:-1,socket=new T.Group(),total=pitch*count+1;
-   tips.add(socket);socket.position.set(x,y,0);
+   socket.userData.branch=k;tips.add(socket);socket.position.set(x,y,0);
    function block(off,v,z,w,h,d,c){
      const m=new T.Mesh(box,finish[c]);m.layers.enable(k+1);m.layers.enable(8);
      m.position.set(off*sign,v,z);m.scale.set(w,h,d);socket.add(m)
@@ -127,15 +127,26 @@ window.M1CableRack=function(T,pieces,scene){
    }
    tips.visible=false;used=false
  }
- function spread(f){
-  if(f<=0)return;
-  used=true;tips.visible=f>.96;
-  if(tips.visible)for(const tip of tips.children)tip.scale.setScalar(Math.min(1,(f-.96)/.04));
+ function spread(amount,rows){
+  if(amount<=0)return;
+  used=true;tips.visible=false;
+  for(const tip of tips.children){
+    const phase=rows?.[tip.userData.branch]??amount;
+    tip.visible=phase>.96;
+    if(tip.visible){
+      tips.visible=true;
+      tip.scale.setScalar(Math.min(1,(phase-.96)/.04));
+    }
+  }
   for(const {p,goal,initial,rot} of rigid){
+    const f=rows?.[p.branch]??amount;
+    if(!f)continue;
     p.m.position.lerp(goal,f);p.m.quaternion.copy(initial).slerp(rot,f);bounds(p)
   }
   for(const {p,geo,copy,bright,sections,n,r,rad} of wires){
-   const m=p.m,src=geo.attributes,attr=copy.attributes,stride=r+1;
+   const f=rows?.[p.branch]??amount;
+    if(!f)continue;
+    const m=p.m,src=geo.attributes,attr=copy.attributes,stride=r+1;
    m.geometry=copy;if(f>.25)m.material=bright;
    for(let j=0;j<=n;j++){
      const a=Math.max(0,j-1),b=Math.min(n,j+1);

@@ -1,0 +1,47 @@
+// One reversible path for both viewers. 0 = assembled, 0.8 = the housing
+// and sensor stack open, 1 = six cable groups on the display rack.
+window.M1Motion = (() => {
+  const joint = .8;
+  const stops = [1, .96, .928, .89, .78, .712, .65, .50, .38, .24, .115, 0];
+  const clamp = n => Math.max(0, Math.min(1, n));
+  const ease = n => (n = clamp(n), n * n * (3 - 2 * n));
+  // Changing direction changes only speed. Always derive the next frame
+  // from the displayed position, including after a pause or manual scrub.
+  function advance(value, target, seconds) {
+    if (value === target || !(seconds > 0)) return value;
+    const [body, leads] = target > value ? [9.9, 5.4] : [1.95, .85];
+    const stamp = p => body * Math.min(p, joint) / joint + leads * Math.max(0, p - joint) / (1 - joint);
+    const remaining = stamp(target) - stamp(value);
+    if (Math.abs(remaining) <= seconds + 1e-9) return target;
+    const now = stamp(value) + Math.sign(remaining) * seconds;
+    return now <= body ? now / body * joint : joint + (now - body) / leads * (1 - joint);
+  }
+  function pose(value) {
+    if (value >= joint) return 0;
+    const step = clamp(value / joint) * (stops.length - 1);
+    const i = Math.min(stops.length - 2, Math.floor(step));
+    return stops[i] + (stops[i+1] - stops[i]) * (step-i);
+  }
+  // First make room between the halves. Move one row at a time, from
+  // the FSR pair down to the short leads, then in reverse on reconnect.
+  const wireStep = p => clamp((p - joint) / (1 - joint)) * 6;
+  function cables(value) {
+    const stage = wireStep(value);
+    return Array.from({length:6}, (_,i) => ease((stage-i-.04)/.91));
+  }
+  const wireIndex = p => Math.min(5, Math.floor(wireStep(p)));
+  const clearance = p => ease(wireStep(p) / 1.65);
+  const parts = ['Tách hộp', 'Tách màn TFT', 'Nhấc bo mạch', 'Nhấc FSR', 'Tháo đai ốc',
+    'Nhấc vòng đệm', 'Nâng tấm ép', 'Rút mạch đọc', 'Nhấc gối đo', 'Nhấc ngàm', 'Rút bu lông'];
+  const partsEn = ['Housing', 'TFT display', 'Circuit board', 'FSR sensors', 'Nuts',
+    'Washers', 'Top plate', 'Readout board', 'Load cells', 'Supports', 'Bolts'];
+  const wires = ['FSR', 'Bo phụ', 'Gối đo', 'Cáp dẹt', 'Màn TFT', 'Dây bo'];
+  const wiresEn = ['FSR','IMU','Load cells','Ribbon','Display','Board'];
+  function caption(value, target, english=false) {
+    if (value > target) return value > joint ? (english?'Connecting leads':'Nối dây') : (english?'Assembling':'Ráp máy');
+    if (value < joint) return (english?partsEn:parts)[Math.min(10,Math.floor(value / joint * 11))];
+    const i = wireIndex(value);
+    return (i+1) + '/6 · ' + (english?wiresEn:wires)[i];
+  }
+  return {joint, advance, pose, clearance, cables, caption, wireIndex};
+})();
