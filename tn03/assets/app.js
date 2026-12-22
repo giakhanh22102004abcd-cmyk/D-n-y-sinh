@@ -234,6 +234,7 @@ function render(reset=true){
      viewer.toggle('reset');
      viewer.toggle(index===1&&!demo?'explode':'home');
      if(demo)viewer.toggle('open');
+     else if(index===1&&args.get('day')==='6')viewer.toggle('allWires');
      else if(index===1&&args.get('day')==='1')viewer.toggle('tray');
    }
  }

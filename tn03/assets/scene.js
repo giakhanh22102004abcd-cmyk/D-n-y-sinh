@@ -557,7 +557,7 @@ window.initViewer=function(){
  }
  function explode(on,quick=false){travel(Number(on),quick)}
  function change(v){
-   if(v==='tray'){if(move===1){focusCables(-1);sync();update()}return}
+   if(v==='tray'||v==='allWires'){if(move===1){focusCables(v==='allWires'?6:-1);sync();update()}return}
    if(v==='detach'){
      if(wireView>=0)focusCables(-1);
      const {connect}=pace.controls(move,target,moving);
