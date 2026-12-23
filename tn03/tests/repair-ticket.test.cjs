@@ -32,3 +32,44 @@ test('Một phiếu gồm nhiều lỗi luôn ưu tiên cảnh báo nguy hiểm 
 test('Nhật ký tiêu chuẩn không có VDD33 không bị gán sụt áp',()=>{
  const t=usb();assert.equal(t.voltage,null);assert.equal(T.analyze(t).guide.level,'watch');assert.equal(T.analyze(t).learn,false)
 });
+
+function stopped(steps){
+ let ms=0;
+ const d=w.M1Faults.create(()=>ms);
+ d.begin('usb');d.frame({t:0,f1:1,f2:2});
+ for(const step of steps){
+  if(typeof step==='number'){ms+=step;d.frame({t:ms,f1:1,f2:2})}
+  else d.line('#M1DIAG,1,'+step);
+ }
+ d.stop('lost');
+ const s=d.snapshot();
+ return T.make(s,null,false,id)
+}
+test('Phiếu giữ đúng giắc hoặc nguồn theo thứ tự cảnh báo trên trạm',()=>{
+ const t=stopped(['VDD_MV,2870',100,'OPEN,IDC_OUT']);
+ const a=T.analyze(t);
+ assert.equal(a.events[0].part,'IDC_OUT');assert.equal(a.location,'Cáp dẹt IDC');
+ assert.equal(a.guide.level,'tech');assert.equal(a.learn,false);
+ assert.equal(a.events[1].code,'LOW');
+ assert.equal(T.analyze(stopped(['OPEN,IDC_OUT',100,'VDD_MV,2870'])).events[0].code,'LOW');
+ const old={...t};delete old.focus;
+ assert.equal(T.analyze(old).events[0].code,'LOW');
+});
+test('Vùng mất USB hiện tại và cảnh báo kỹ thuật cũ được trình bày riêng',()=>{
+ for(const line of ['OPEN,IDC_IN','VDD_MV,2870']){
+  const t=stopped([line,1400,1400]),a=T.analyze(t);
+  assert.equal(a.events[0].code,'LINK');assert.equal(a.guide.level,'tech');
+  assert.equal(a.location,'Cổng USB-C');assert.equal(a.learn,false);
+  assert.match(a.caution,/kỹ thuật viên/);assert.match(T.note(t),/Còn cảnh báo/);
+ }
+});
+test('Chỉ cho đánh dấu sự kiện có trong phiếu và luôn ưu tiên dừng an toàn',()=>{
+ const t=stopped(['OPEN,F1',100,'OPEN,IDC_IN']);
+ for(const focus of ['voltage',0,'',null,'untrusted'])assert.throws(()=>T.analyze({...t,focus}));
+ const hot={code:'HOT',part:'ESP',zone:'esp'};
+ const cases=[{...t,events:[...t.events,hot]}, {...t,voltage:{mv:3650,stale:true}}];
+ for(const ticket of cases){
+  const a=T.analyze(ticket);assert.equal(a.guide.level,'stop');assert.equal(a.caution,'');
+  assert.ok(['HOT','HIGH'].includes(a.events[0].code));
+ }
+});

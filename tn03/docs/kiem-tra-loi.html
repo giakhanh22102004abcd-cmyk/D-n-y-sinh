@@ -110,7 +110,8 @@ details p{margin-block:11px}
 <details open>
  <summary>Hai giây chờ dữ liệu</summary>
  <p>Khi đã nhận mẫu rồi bị ngắt USB, trạm chuyển ngay đến vùng cần kiểm tra. Nếu cổng vẫn mở, trạm theo dõi khoảng trống giữa các mẫu, lỗi đọc dòng, mốc thời gian lặp và cờ mẫu lực. Bấm dừng có chủ đích hoặc phát lại tệp không tạo sự cố mất kết nối.</p>
- <p>Cảnh báo an toàn luôn được ưu tiên. Trạm tìm bản tin chưa được xóa gần nhất trong khoảng từ 2 giây trước mẫu cuối đến 2 giây sau khi phát hiện gián đoạn. Cảnh báo cũ vẫn có thể xem riêng. Mốc thời gian giúp chọn nơi kiểm tra trước, chưa chứng minh nguyên nhân hỏng.</p>
+ <p>Trạm ưu tiên cảnh báo an toàn và ghi thời điểm nhận cảnh báo, kể cả khi dữ liệu đã ngừng trước đó. Để khoanh vùng, trạm tìm cảnh báo còn hiệu lực từ 2 giây trước mẫu cuối đến 2 giây sau khi phát hiện gián đoạn. Nếu USB mất kết nối sau đó, trạm ưu tiên cảnh báo trong 2 giây ngay trước lúc mất kết nối.</p>
+ <p>Ví dụ, nếu bo từng báo điện áp thấp rồi nhiều giây sau mới mất liên lạc, hình 3D có thể chỉ đến cổng USB. Phiếu vẫn giữ cảnh báo nguồn và yêu cầu kỹ thuật viên kiểm tra nếu cảnh báo chưa được xóa. Vùng được đánh dấu là nơi cần kiểm tra trước, chưa đủ để kết luận linh kiện nào đã hỏng.</p>
  <p>Trạm xác định được đầu IDC cụ thể khi bo gửi mã phân biệt hai đầu. Khi chỉ mất liên lạc, hình 3D đánh dấu cả hai ổ USB-C. Cần đối chiếu nhãn cổng dữ liệu trên bo thực tế. <a href="../?kiemtra=dung#theo-doi">Xem tình huống minh họa</a>.</p>
  <p>Không có bản tin USB hợp lệ trong 2 giây là dấu hiệu cần kiểm tra đường truyền. Nếu vẫn có bản tin nhưng cờ <code>co_mau_moi</code> liên tục bằng 0 trong 2 giây, bo chưa báo mẫu HX711 mới. Một vài số 0 riêng lẻ có thể bình thường vì vòng ghi nhanh hơn bộ chuyển đổi.</p>
  <p>Không có cột này thì web không xét cờ mẫu mới. Mốc 2 giây không phải ngưỡng hỏng của nhà sản xuất.</p>

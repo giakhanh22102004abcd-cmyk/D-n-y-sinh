@@ -56,6 +56,7 @@ summary{font-weight:650;cursor:pointer;color:var(--teal)}details[open] summary{m
 </section>
 <section class="stack" id="result" hidden tabindex="-1">
 <div class="badge" id="source"></div>
+<div id="focus" hidden><h2 id="focusLabel"></h2><p id="focusText"></p></div>
 <div id="verdict"><h2 id="headline"></h2><ol id="steps"></ol></div>
 <div><h2 id="area"></h2><p id="why"></p><h3>Việc kỹ thuật viên cần kiểm tra</h3><p id="tech"></p><h3>Quyết định thay thế</h3><p id="part"></p></div>
 <p id="insight"></p>
@@ -137,10 +138,13 @@ $('submit').onclick=async()=>{
  if(!r.ok)throw Error();
  const {analysis:a,hint}=await r.json();if(seq!==sequence)return;
  $('source').textContent='Máy chủ · '+a.source+' · '+a.id.slice(0,8);
+ $('focus').hidden=!a.caution;
+ $('focusLabel').textContent=a.caution?'Vùng trên mô hình · '+a.location:'';
+ $('focusText').textContent=a.caution?a.events[0].summary+' '+a.caution:'';
  $('headline').textContent=a.guide.headline;
  $('verdict').className=a.guide.level;
  $('steps').replaceChildren(...a.guide.basic.map(s=>{const item=document.createElement('li');item.textContent=s;return item}));
- $('area').textContent=a.location;$('why').textContent=a.guide.reason;$('tech').textContent=a.guide.tech;$('part').textContent=a.guide.replace;
+ $('area').textContent=a.caution?'Vì sao cần kiểm tra thêm?':a.location;$('why').textContent=a.guide.reason;$('tech').textContent=a.guide.tech;$('part').textContent=a.guide.replace;
  $('insight').textContent=hint?(hint.cause?'Đối chiếu trước với “'+H.causes[hint.cause]+'”. Có '+hint.votes+' trên '+hint.count+' ca đã xác nhận cùng nguyên nhân. Cần đo lại trên máy này.':'Có '+hint.count+' ca tương tự. Chưa đủ bằng chứng để ưu tiên một nguyên nhân.'):'Không dùng trường hợp này để học. Hệ thống chỉ đối chiếu phiếu USB có một dấu hiệu phù hợp.';
  $('feedback').hidden=!a.learn||!historyOK;
  $('cause').value=historyRows().find(r=>r.id===a.id)?.cause||'';

@@ -50,17 +50,25 @@ window.M1Faults=(()=>{
    function record(event,t){
      if(!event)return;
      if(event.unknown){s.unknown++;return}
+     // Before a late repeat can overwrite the evidence near a pause, save
+     // one reference per active code and component. No UI polling required.
+     if(s.count&&t>(s.stall?.at??s.last+TIMEOUT)+TIMEOUT)s.atPause??=new Map(s.events);
      if(event.clear){
-       for(const [k,e] of s.events)if(e.part===event.clear)s.events.delete(k);
-       if(s.focus?.part===event.clear)s.focus=null;
+       for(const [k,e] of s.events)if(e.part===event.clear){
+         s.events.delete(k);s.atPause?.delete(k)
+       }
        return
      }
      const value={...event,at:t};
-     if(event.level==='danger'){latched=value;if(s.active)s.halted=true;probe=null;result=null}
+     if(event.level==='danger'){
+       latched=value;
+       if(s.active||s.link==='lost')s.halted=incidentAt(t);
+       probe=null;result=null
+     }
      if('mv' in event){
        s.voltage={mv:event.mv,at:t};
        s.events.delete('VDD');
-       if(event.code!=='LOW'&&s.focus?.code==='LOW')s.focus=null;
+       if(event.code!=='LOW')s.atPause?.delete('VDD');
        if(event.level==='check')s.events.set('VDD',value);
      }else if(event.level!=='danger'){
        const key=event.code+':'+(event.part||'');
@@ -98,7 +106,7 @@ window.M1Faults=(()=>{
      s.frozen=s.stuck!=null&&t-s.stuck>=TIMEOUT;
      s.noFresh=s.zero!=null&&t-s.zero>=TIMEOUT;
      if(s.frozen||s.noFresh)s.stall??=incidentAt(t);
-     else s.stall=s.focus=null;
+     else s.stall=s.atPause=null;
      for(const k of Object.keys(row))s.seen.add(k);
      if(!probe)return;
      const p=probe,keys=fields[p.key];
@@ -143,20 +151,23 @@ window.M1Faults=(()=>{
      const reason=latched?.code||(s.link==='lost'?'LINK':
        t-s.last>=TIMEOUT?(s.badSince!=null?'FORMAT':'GAP'):stalled);
      if(!reason)return null;
-     const incident=s.stall||incidentAt(Math.min(s.last+TIMEOUT,latched?.at??s.ended??t));
+     // Safety stops have their own timestamp and sample count, even when a
+     // clock stall or a sample gap was detected earlier in the same session.
+     if(s.halted)return {...s.halted,reason,event:latched};
+     const incident=s.stall||incidentAt(Math.min(s.last+TIMEOUT,s.ended??t));
      // Preserve every unresolved alert in the list, but only focus on board
      // evidence near the last sample or the initial detection, within 2 s.
      // Recency orders checks. It does not establish a cause.
      let report=null;
-     for(const e of s.events.values()){
-       if(e.at>=incident.last-TIMEOUT&&e.at<=incident.at+TIMEOUT&&(!report||e.at>=report.at))report=e
+     for(const [key,e] of s.atPause||s.events){
+       if(e.at>=incident.last-TIMEOUT&&e.at<=incident.at+TIMEOUT)report=s.events.get(key)
      }
-     // A repeated warning refreshes the active record. Don't discard its
-     // original proximity to the interruption when the next copy is later.
-     const continued=s.focus&&alerts.find(e=>e.code===s.focus.code&&e.part===s.focus.part);
-     const keep=continued&&(!report||report.at<s.focus.at);
-     if(!keep)s.focus=report;
-     const event=latched||(keep?continued:report)||alerts.find(e=>e.code===(stalled||reason));
+     // A physical disconnect can be much later than the initial sample
+     // timeout. Prefer a direct warning received just before that disconnect.
+     if(s.link==='lost')for(const e of s.events.values()){
+       if(e.at>=s.ended-TIMEOUT&&e.at<=s.ended)report=e
+     }
+     const event=report||alerts.find(e=>e.code===(stalled||reason));
      return {...incident,reason,event}
    }
    function snapshot(){

@@ -119,3 +119,47 @@ test('Giữ đúng đầu IDC khi bo lặp cảnh báo, bỏ khi có CLEAR',()=>
   line('CLEAR,IDC_OUT');focus('GAP','OPEN','IDC_IN');
   line('CLEAR,IDC_IN');focus('GAP')
 });
+
+test('Cảnh báo nguy hiểm dùng thời điểm và số mẫu khi ngừng đọc, kể cả sau lần dừng trước',()=>{
+  const {d,sample,wait,focus,line}=station();
+  sample({t:100});wait(6000);line('HOT,HX711');d.stop();wait(3000);
+  const hot=focus('HOT','HOT','HX711');
+  assert.deepEqual([hot.at,hot.last,hot.count,hot.deviceTime],[6000,0,1,100]);
+  d.acknowledge();d.begin('usb');
+  for(let i=0;i<6;i++){sample({t:42});wait(500)}
+  assert.equal(focus('CLOCK').count,5);
+  line('VDD_MV,3700');d.stop();wait(1500);
+  const high=focus('HIGH');
+  assert.deepEqual([high.at,high.last,high.count,high.deviceTime],[12000,11500,6,42]);
+});
+
+test('Không cần màn hình cập nhật để ghi nhớ đúng thứ tự cảnh báo trước khi mất mẫu',()=>{
+  const {sample,wait,focus,line}=station();
+  sample();line('OPEN,IDC_IN');wait(200);line('OPEN,IDC_OUT');
+  wait(6500);line('OPEN,IDC_OUT');line('OPEN,IDC_IN');
+  // First panel read occurs after both reports have been repeated.
+  focus('GAP','OPEN','IDC_OUT');
+  line('CLEAR,IDC_OUT');focus('GAP','OPEN','IDC_IN');
+  line('CLEAR,IDC_IN');line('OPEN,IDC_OUT');focus('GAP');
+  sample();focus();wait(2000);focus('GAP','OPEN','IDC_OUT');
+});
+
+test('Ghi nhận lại vị trí khi cổng thực sự ngắt sau thời gian dài không có mẫu',()=>{
+  for(const elapsed of [1999,2000,2001]){
+    const {d,sample,wait,focus,line}=station();
+    sample();line('OPEN,IDC_IN');wait(60000);
+    line('NO_ACK,MPU6050');wait(elapsed);
+    focus('GAP','OPEN','IDC_IN');
+    d.stop('lost');wait(3000);
+    if(elapsed<=2000)focus('LINK','NO_ACK','MPU6050');
+    else focus('LINK','OPEN','IDC_IN');
+  }
+});
+
+test('Khi điện áp hồi phục, bản tin thấp cũ không được dùng để khoanh vùng lại',()=>{
+  const {d,sample,wait,focus,line}=station();
+  sample();line('VDD_MV,2800');wait(6200);line('VDD_MV,2900');
+  focus('GAP','LOW');line('VDD_MV,3300');focus('GAP');
+  line('VDD_MV,2999');focus('GAP');
+  line('VDD_MV,3300');d.stop('lost');focus('LINK');
+});

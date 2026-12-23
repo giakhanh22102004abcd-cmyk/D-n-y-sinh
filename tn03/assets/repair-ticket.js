@@ -42,23 +42,41 @@ window.M1Ticket=(()=>{
    return F.inspectLine('#M1DIAG,1,'+code+','+part)
  }
  function analyze(ticket){
-   fields(ticket,['format','id','time','mode','samples','errors','unknown','voltage','events']);
-   const {format,id,time,mode,samples,errors,unknown,voltage,events}=ticket;
+   fields(ticket,['format','id','time','mode','samples','errors','unknown','voltage','events','focus']);
+   const {format,id,time,mode,samples,errors,unknown,voltage,events,focus}=ticket;
    ok(format==='M1/1'&&typeof id==='string'&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id));
    ok(typeof time==='string'&&Number.isFinite(Date.parse(time))&&new Date(time).toISOString()===time);
    ok(own(modes,mode)&&uint(samples,240000)&&uint(errors)&&uint(unknown)&&Array.isArray(events)&&events.length<=64);
    const list=events.map(o=>event(o,mode));
+   // The station sends its chosen event first, except that the VDD reading
+   // is stored separately. The report can refer only to an existing event.
+   const first=list[0];
+   let supply=null;
    ok(mode!=='observer'||list.some(e=>e.code==='OBSERVED'));
    if(voltage!==null){
      fields(voltage,['mv','stale']);ok(uint(voltage.mv,9999)&&typeof voltage.stale==='boolean');
      const v=F.inspectLine('#M1DIAG,1,VDD_MV,'+voltage.mv);
-     if(v.code!=='VDD')list.unshift({...v,summary:v.summary+(voltage.stale?' Số đo cũ.':'')})
+     if(v.code!=='VDD'){
+       supply={...v,summary:v.summary+(voltage.stale?' Số đo cũ.':'')};
+       list.unshift(supply)
+     }
    }
+   const focusEvent=focus==='event'?first:focus==='voltage'?supply:null;
+   if(focus!==undefined)ok(focusEvent&&list.length>1);
    if(!list.length)list.push({code:'NONE',zone:'all',summary:fixed.NONE[1]});
-   list.sort((a,b)=>levels[G.guide(b).level]-levels[G.guide(a).level]);
-   const main=list[0],guide=G.guide(main),signature=[main.code,main.zone,main.part||'',main.key||''].join('/');
+   const priority=e=>levels[G.guide(e).level];
+   list.sort((a,b)=>priority(b)-priority(a)||Number(b===focusEvent)-Number(a===focusEvent));
+   // A prior, unresolved warning can require a technician even when the
+   // current symptom only localizes to USB. Never downgrade safety advice.
+   const urgent=list[0],guide=G.guide(urgent);
+   if(focusEvent&&guide.level!=='stop'&&focusEvent!==urgent){
+     list.splice(list.indexOf(focusEvent),1);
+     list.unshift(focusEvent)
+   }
+   const main=list[0],signature=[main.code,main.zone,main.part||'',main.key||''].join('/');
+   const caution=main!==urgent?'Còn cảnh báo cần kỹ thuật viên kiểm tra. '+urgent.summary:'';
    const learn=mode==='usb'&&!['stop','watch'].includes(guide.level)&&main.code!=='SHORT'&&list.length===1&&!unknown&&!(main.code==='LOW'&&voltage?.stale);
-   return {id,mode,time,samples,errors,unknown,voltage,events:list,guide,signature,learn,location:zones[main.zone],source:modes[mode]}
+   return {id,mode,time,samples,errors,unknown,voltage,events:list,guide,signature,learn,location:zones[main.zone],source:modes[mode],caution}
  }
  const example={idc:'IDC_IN',imu:'MPU6050',fsr:'FSR_IN',alert:'BUZZER',pressure:'PRESSURE',esp:'ESP',tft:'TFT'};
  function make(s,selected,demo,id,time=new Date().toISOString()){
@@ -76,6 +94,9 @@ window.M1Ticket=(()=>{
    }
    const voltage=demo?(selected.code==='LOW'?{mv:2870,stale:false}:null):(s.voltage||null);
    const ticket={format:'M1/1',id,time,mode,samples:demo?0:s.count,errors:demo?0:s.bad,unknown:demo?0:s.unknown,voltage,events};
+   if(!demo&&s.interruption?.event&&!s.danger&&events.length+Number(voltage!=null&&voltage.mv<3000)>1){
+     ticket.focus=s.interruption.event.code==='LOW'?'voltage':'event'
+   }
    analyze(ticket);return ticket
  }
  function note(ticket){
@@ -84,6 +105,7 @@ window.M1Ticket=(()=>{
     a.mode==='demo'?'MINH HỌA · Không dùng để quyết định sửa máy.':a.samples+' mẫu · '+a.errors+' dòng lỗi · '+a.unknown+' mã chưa hỗ trợ',
     ...a.events.map(e=>e.code+' · '+zones[e.zone]+' · '+e.summary),
     a.voltage?'VDD33 '+F.mvText(a.voltage.mv)+(a.voltage.stale?' (số đo cũ)':''):'Chưa có số đo VDD33.',
+    ...(a.caution?[a.caution]:[]),
     '',a.guide.headline,...a.guide.basic,'','Dành cho kỹ thuật viên',a.guide.tech,a.guide.replace,
     'Ghi lại kết quả đo xác minh, cách khắc phục và lần thử lại trên nộm.'].join('\n')
  }
