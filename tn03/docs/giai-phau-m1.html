@@ -79,21 +79,200 @@ h2,h3,caption{break-after:avoid}
 .cue,li,p,table,.zones,.alert,.note{break-inside:avoid}
 a{color:inherit}
 }
+
+/* The native media controls remain visible when scripts are unavailable. */
+.viewer{padding:clamp(10px,2vw,20px);scroll-margin-top:0}
+#bioFilm{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0c2135;border-radius:13px}
+.study{color:var(--ink);margin-top:12px}
+.study [hidden],.study[hidden]{display:none}
+button,select,input{font:inherit;color:inherit;accent-color:var(--sea)}
+button,select{cursor:pointer}
+button{border:0;background:none;font-weight:650}
+button:disabled{cursor:default;opacity:.43}
+#bioFilm:fullscreen{width:100%;height:100%;max-height:none}
+button:focus-visible,input:focus-visible,select:focus-visible,video:focus-visible{outline:3px solid #145cc4;outline-offset:2px}
+.transport,.track,.tools,.frames,.settings,.landmark-head{display:flex;align-items:center;gap:.65rem}
+.transport{justify-content:space-between;flex-wrap:wrap}
+.frames{gap:.36rem;flex:none}
+.control,.speed,.picker{min-height:43px;padding:7px 12px;border:1px solid #c9dbe3;border-radius:10px;background:#fff;color:var(--ink);font-size:.9rem;font-weight:640}
+.control{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.control svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#playPause{background:var(--sea);border-color:var(--sea);color:white;min-width:46px}
+#playPause svg{fill:currentColor;stroke:none}
+.control[aria-pressed=true]{background:#dcf5ee;color:#005347;border-color:#339584}
+.control:not(:disabled):hover,.speed:hover,.picker:hover,#playPause:hover{box-shadow:inset 0 0 0 1px currentColor}
+.control:not(:disabled):active{translate:0 1px}
+.readout{font-weight:620;color:var(--ink);line-height:1.32;font-size:.9rem;font-variant-numeric:tabular-nums}
+.readout small{display:block;color:#466176;font-weight:500;font-size:.8rem}
+.settings{gap:.5rem;margin-left:auto}
+.settings label{font-size:.88rem}
+.track{gap:12px;font-size:.8rem;color:#47657a;font-variant-numeric:tabular-nums}
+.track input{flex:1;min-width:0;width:100%;height:34px;margin:0;cursor:pointer}
+.track time{white-space:nowrap}
+.track time:last-child{text-align:right}
+.landmark{border-radius:12px;background:#edf5f8;margin:3px 0 0;padding:14px 18px}
+.landmark-head{justify-content:space-between;flex-wrap:wrap;gap:.35rem .9rem}
+.landmark label{font-size:.92rem;font-weight:670;color:var(--sea)}
+.picker{max-width:100%;min-width:0;text-overflow:ellipsis;padding-right:.3rem;flex:1 1 280px}
+.landmark p{font-size:.94rem;line-height:1.5;margin-top:9px;min-height:3em}
+.choices{margin:18px 0 0}
+.choices h2{font-size:1.06rem;margin-bottom:.6rem;line-height:1.4}
+.choices h2 span{font-size:.89rem;color:#475f73;font-weight:480;letter-spacing:normal;margin-inline-start:.4rem}
+.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.stop{padding:11px 14px;display:grid;text-align:left;gap:3px;border:1px solid var(--line);border-radius:12px;line-height:1.45;align-content:start;color:var(--ink);background:#fff}
+.stop time{font-weight:650;font-size:.82rem;color:var(--sea);font-variant-numeric:tabular-nums}
+.stop time::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sample);margin-right:8px}
+.stop span{font-size:.9rem;font-weight:450;color:#456074}
+.stop:is(:hover,[aria-current=true]){border-color:var(--sea);background:#edfaf7;box-shadow:inset 0 0 0 1px var(--sea)}
+.shortcuts{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center;padding-top:.8rem}
+.shortcuts button,.jumpLink{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem 0;line-height:1.4;color:var(--sea);font-size:.9rem}
+.shortcuts button:hover,.jumpLink:hover{text-decoration:underline;text-underline-offset:4px}
+.shortcuts button::before,.jumpLink::before{content:"";width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.shortcuts button[aria-current=true]{color:#124a86}
+.info{font-size:.9rem;color:#40596e;line-height:1.5}
+.info:empty{display:none}
+@media(max-width:860px){
+ .settings label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .settings{gap:.35rem}
+ .control,.speed{padding:7px 10px}
+ .stops{gap:.5rem}
+ .stop{padding:10px}
+}
+@media(max-width:710px){
+ .settings{width:100%;justify-content:space-between}
+ .settings label{position:static;clip-path:none;width:auto;height:auto;overflow:visible}
+ .speed{margin-right:auto}
+ .landmark{padding:12px}
+ .landmark p{min-height:4.5em}
+ .landmark-head{display:grid;grid-template-columns:minmax(0,1fr)}
+ .picker{width:100%;font-size:.94rem}
+ .control{min-height:44px}
+ .stops{grid-template-columns:1fr}
+ .stop{grid-template-columns:4.7rem 1fr;align-items:center;gap:1px .32rem}
+ .stop span{grid-column:2}
+ .choices h2 span{display:block;margin:3px 0 0}
+ .shortcuts{gap:.3rem 1.25rem}
+}
+@media(max-width:460px){
+ .frames .control{font-size:.83rem;gap:4px;padding:7px}
+ .frames{gap:4px}
+ .readout{text-align:right;font-size:.82rem}
+ .readout small{font-size:.75rem}
+ .track{gap:8px;font-size:.78rem}
+ .transport{gap:7px}
+ .settings .control,.speed{font-size:.83rem}
+ .landmark p{min-height:4.5em}
+ #bioFilm{border-radius:9px}
+}
+@media(max-width:394px){
+ .frames .control:not(#playPause){padding:6px;font-size:.78rem}
+ .frames svg{width:15px}
+ .frames{gap:3px}
+ #playPause{min-width:42px}
+ .settings label{font-size:.8rem}
+
+}
+.jumpLink[hidden]{display:none}
+@media print{.viewer,.jumpLink::before{display:none}.jumpLink{font-size:.92rem;font-weight:700;padding:0;color:inherit}}
+
+#doi-chieu{scroll-margin-top:1rem}
+#doi-chieu[hidden]{display:none}
+.atlasIntro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px .75rem;margin-bottom:1.1rem}
+.atlasIntro h2{margin:0}
+.atlasIntro span{font-size:.84rem;color:#37586d}
+.poses{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:12px;padding:4px;background:#ebf1f6}
+.poses button{padding:11px 5px;text-align:center;line-height:1.35;border-radius:9px;font-size:.91rem;min-height:44px}
+.poses button[aria-pressed=true]{background:#11344d;color:white}
+.pair{display:grid;grid-template-columns:1.48fr 1fr;gap:22px;margin-top:1.1rem;align-items:start}
+.anatomy{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;aspect-ratio:13/14;background:#deedf3}
+.anatomy img{display:block;width:100%;height:100%}
+.anatomy button{width:40px;height:40px;position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;border-radius:50%}
+.anatomy span,.markList b{display:grid;place-items:center;font:700 .85rem/1 system-ui,sans-serif;width:26px;height:26px;color:#f1fffe;background:#0b2a42;flex-shrink:0;border-radius:50%}
+.anatomy span{border:1.5px solid white;box-shadow:0 1px 5px #02182777}
+.anatomy button[aria-pressed=true]{z-index:2}
+.anatomy button[aria-pressed=true] span{color:#09293e;background:#86ffe3;border-color:#0b3046;box-shadow:0 0 0 3px white,0 2px 8px #0007}
+.anatomy button:hover span{background:#047f72;color:white}
+.markList{display:grid;gap:3px;margin-block:7px 12px}
+.markList button{display:flex;align-items:center;gap:10px;border-radius:9px;padding:6px 9px;font-size:.95rem;min-height:38px;line-height:1.3;text-align:left}
+.markList button[aria-pressed=true],.markList button:hover{background:#e3f5f1;color:#005951}
+.markList button[aria-pressed=true] b{background:#00786d}
+.atlasNote h3{font-size:1.15rem}
+.atlasNote p{font-size:.95rem;line-height:1.52}
+.atlasNote .focusNote{padding:12px 14px;border-left:3px solid #087e75;background:#f1f7f7;border-radius:0 10px 10px 0;min-height:92px}
+.atlasNote .jumpLink{margin-top:.6rem;color:#005a54;font-weight:700;min-height:40px;text-decoration:underline}
+#hintAtlas{margin-top:.7rem;font-size:.88rem;color:#4d6577}
+@media(max-width:770px){
+ .pair{grid-template-columns:1fr;gap:15px}
+ .anatomy{max-width:460px;width:100%;margin:auto}
+ .markList{grid-template-columns:1fr 1fr}
+ .markList button{font-size:.88rem;padding:4px 5px;gap:6px}
+ .poses button{font-size:.85rem}
+ .anatomy span{width:23px;height:23px;font-size:.78rem}
+ .anatomy button{width:31px;height:31px}
+}
+@media(max-width:420px){.markList b{width:21px;height:21px;font-size:.74rem}.markList button{font-size:.8rem}.poses button{font-size:.8rem}}
+@media print{.poses,.atlasIntro span,.atlasNote .jumpLink{display:none}.pair{grid-template-columns:1fr 1fr}#doi-chieu{break-inside:avoid}.anatomy button span,.markList b{print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <main id="dau">
 <header>
-<div class="mark">TN03 &nbsp; / &nbsp; M1 &nbsp; · &nbsp; PHIM 3D TRÊN NỘM</div>
+<div class="mark">TN03 &nbsp; / &nbsp; M1 &nbsp; · &nbsp; GIẢI PHẪU 3D</div>
 <h1>Đường thở và đường nuốt</h1>
 <p>Không khí và thức ăn cùng đi qua một phần của họng. Khi ta nuốt, nhiều cấu trúc phối hợp để thức ăn đi vào thực quản và đường thở được bảo vệ.</p>
 </header>
-<div style="max-width:65rem;margin:1rem auto 0;padding:0 1.1rem">
-<video aria-label="Thở, nuốt và ho trên nộm M1" id="bioFilm" src="../media/giai-phau-m1.mp4" poster="../media/giai-phau-m1.jpg" controls playsinline preload="metadata" style="display:block;width:100%;border-radius:16px;aspect-ratio:16/9;object-fit:contain;background:#0c2135"><track kind="captions" label="Tiếng Việt" srclang="vi" src="../media/giai-phau-m1.vtt"></video>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin:.8rem 0">
-<button data-jump="5" style="background:#e1f5f1;color:#075652;border:0;padding:10px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer">Thở</button><button data-jump="14.2" style="background:#e1f5f1;color:#075652;border:0;padding:10px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer">Nuốt</button><button data-jump="24" style="background:#e1f5f1;color:#075652;border:0;padding:10px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer">Dây thanh</button><button data-jump="37" style="background:#e1f5f1;color:#075652;border:0;padding:10px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer">Hóc dị vật</button><button data-jump="46.15" style="background:#e1f5f1;color:#075652;border:0;padding:10px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer">Ho</button><button data-jump="58" style="background:#e1f5f1;color:#075652;border:0;padding:10px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer">Gắn M1 trên nộm</button><button data-jump="65.8" style="background:#e1f5f1;color:#075652;border:0;padding:10px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer">So sánh lực</button></div></div>
-<script>for(const btn of document.querySelectorAll('[data-jump]'))btn.onclick=()=>{const v=document.querySelector('#bioFilm');v.currentTime=+btn.dataset.jump;v.play().catch(()=>{});v.scrollIntoView({block:'center'})}</script>
-<nav aria-label="Nội dung"><a href="../#giai-phau-m1">Xem phim 01:16</a><a href="de-do-mach.html">Đế đỡ hai bo</a><a href="#phim">Theo từng cảnh</a><a href="#moc">Mốc giải phẫu</a><a href="#luc">Số đo M1</a><a href="#nguon">Nguồn đối chiếu</a></nav>
+<div class="viewer" id="xem-phim">
+<video aria-label="Cơ chế thở, nuốt và ho ở người lớn. M1 đo lực trên nộm." id="bioFilm" src="../media/giai-phau-m1.mp4?v=m1hau2" poster="../media/giai-phau-m1.jpg?v=m1hau2" controls playsinline preload="metadata"><track kind="captions" label="Tiếng Việt" srclang="vi" src="../media/giai-phau-m1.vtt"></video>
+<div id="study" class="study" hidden role="region" aria-label="Quan sát từng khung hình">
+<div class="transport">
+<div class="frames" role="group" aria-label="Dừng hình và di chuyển từng khung">
+<button type="button" class="control" id="prevFrame" aria-label="Lùi một khung hình" title="Lùi một khung hình (phím dấu phẩy)" aria-keyshortcuts=","><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg>Lùi 1</button>
+<button type="button" class="control" id="playPause" aria-label="Phát phim" title="Phát phim"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playShape" d="M6 3v18l15-9Z"/></svg></button>
+<button type="button" class="control" id="nextFrame" aria-label="Tiến một khung hình" title="Tiến một khung hình (phím dấu chấm)" aria-keyshortcuts=".">Tiến 1<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+</div>
+<div class="readout"><span id="clock">00:00,000</span><small id="counter">Khung 1 / 2.280</small></div>
+<div class="settings">
+<label for="speed">Tốc độ</label>
+<select id="speed" class="speed" aria-label="Tốc độ phát"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option></select>
+<button type="button" class="control" id="repeat" aria-pressed="false" title="Phát lại liên tục cảnh đang chọn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V9a4 4 0 0 1 4-4h12m-3-3 3 3-3 3M20 13v2a4 4 0 0 1-4 4H4m3 3-3-3 3-3"/></svg>Lặp cảnh</button>
+</div>
+</div>
+<div class="track">
+<time datetime="PT0S">00:00</time><input type="range" id="frame" min="0" max="2279" value="0" step="1" aria-label="Kéo để dừng trên một khung hình, dùng phím mũi tên để xem khung liền kề"><time datetime="PT76S">01:16</time>
+</div>
+<div class="landmark">
+<div class="landmark-head"><label for="scene">Chọn cảnh để dừng hình</label><select class="picker" id="scene"></select></div>
+<p id="observe"></p>
+</div>
+<div class="choices">
+<h2>Nuốt và hóc khác nhau ở đâu? <span>Chọn một mốc để xem ảnh dừng.</span></h2>
+<div class="stops">
+<button type="button" class="stop" data-still="30.8" style="--sample:#763eb7"><time datetime="PT30.8S">00:30,8</time>Nuốt bình thường<span>Thức ăn tím đi vào thực quản.</span></button>
+<button type="button" class="stop" data-still="43.4" style="--sample:#d66119"><time datetime="PT43.4S">00:43,4</time>Tắc hoàn toàn<span>Dị vật màu cam bít đường thở.</span></button>
+<button type="button" class="stop" data-still="48" style="--sample:#2383aa"><time datetime="PT48S">00:48</time>Tắc một phần<span>Khí vẫn qua khe cạnh dị vật.</span></button>
+</div>
+</div>
+<div class="shortcuts" role="group" aria-label="Phát phim từ chủ đề">
+<button type="button" data-jump="5">Thở</button><button type="button" data-jump="14.2">Nuốt</button><button type="button" data-jump="24">Dây thanh</button><button type="button" data-jump="37">Hóc dị vật</button><button type="button" data-jump="46.15">Ho</button><button type="button" data-jump="58">Gắn M1 trên nộm</button><button type="button" data-jump="65.8">So sánh lực</button>
+</div>
+<p class="info">Mỗi bước lùi hoặc tiến tương ứng 1/30 giây trong phim. Khi chọn một nút dưới phim, nhấn phím dấu phẩy để lùi hoặc dấu chấm để tiến.</p>
+</div>
+<p id="message" class="info" role="status"></p>
+</div>
+
+<nav aria-label="Nội dung"><a href="../#giai-phau-m1">Xem phim 01:16</a><a href="de-do-mach.html">Đế đỡ hai bo</a><a href="#doi-chieu">So sánh mặt cắt</a><a href="#phim">Theo từng cảnh</a><a href="#moc">Mốc giải phẫu</a><a href="#luc">Số đo M1</a><a href="#nguon">Nguồn đối chiếu</a></nav>
+
+<section id="doi-chieu" hidden aria-label="So sánh ba thời điểm trên cùng một mặt cắt">
+<div class="atlasIntro"><h2>Họng thay đổi thế nào khi nuốt?</h2><span>Chọn số trên hình hoặc tên bên cạnh.</span></div>
+<div class="poses" role="group" aria-label="Chọn thời điểm"><button type="button">Khi thở</button><button type="button">Khi nuốt</button><button type="button">Vào thực quản</button></div>
+<div class="pair">
+<div class="anatomy" role="group" aria-label="Vị trí giải phẫu trên hình"><img id="slice" width="1040" height="1120" alt="Họng nhìn từ bên trái"></div>
+<div class="atlasNote"><h3 id="phaseTitle"></h3><div class="markList" role="group" aria-label="Tên các bộ phận"></div>
+<p class="focusNote" id="focusNote" aria-live="polite"></p>
+<button type="button" class="jumpLink" id="toFrame">Xem trên phim</button></div>
+</div>
+<p id="hintAtlas">Mặt hướng sang trái. Ba hình giữ cùng góc nhìn và tỉ lệ. Số 3 đánh dấu nắp thanh quản ở cả ba hình. <sup><a href="#n2">[2]</a> <a href="#n3">[3]</a> <a href="#n5">[5]</a></sup></p>
+</section>
 
 <section id="phim">
 <h2>Điều gì diễn ra trong họng?</h2>
@@ -154,9 +333,241 @@ a{color:inherit}
 </ol>
 </section>
 <footer class="small">
-<p><strong>Phim tham khảo cho phần thở và nuốt</strong><br><cite lang="en">Normal Swallowing and Breathing Animation</cite> · Fauquier ENT · Christopher Chang, MD. Bản phim do người dùng cung cấp. <a href="https://www.fauquierent.net/swallow">Bài viết của tác giả về động tác nuốt</a>.</p>
+<p><strong>Phim tham khảo cho phần thở và nuốt</strong><br><cite lang="en">Normal Swallowing and Breathing Animation</cite> · Fauquier ENT · Christopher Chang, MD. <a href="https://www.fauquierent.net/swallow">Bài viết của tác giả về động tác nuốt</a>.</p>
 <p>Các liên kết đến nguồn bên ngoài cần kết nối mạng. <a href="#dau">Về đầu trang ↑</a></p>
 </footer>
 </main>
+<script>
+(()=>{
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const video=$('bioFilm'),study=$('study'),select=$('scene'),slider=$('frame'),repeat=$('repeat');
+ const fps=30,total=76*fps;
+ // A chapter timestamp can fall between two frames. Use the first complete frame in the chapter.
+ const chapters=[
+  [0,'Thở, nuốt và ho','Tìm khoang miệng và vùng họng ở phía sau. Từ đây, không khí và thức ăn đi theo hai đường khác nhau.'],
+  [5,'Hít vào','Theo mũi tên từ mũi hoặc miệng xuống họng. Không khí đi qua thanh quản rồi vào khí quản có các vòng sụn.'],
+  [10.6,'Thở ra','Lần theo mũi tên hướng lên. Khí từ phổi đi ngược lên khí quản và qua họng để ra ngoài.'],
+  [14.2,'Lưỡi và thức ăn','Tìm viên màu tím trên lưỡi, dưới phần cứng của vòm miệng. Quan sát lưỡi nâng lên và đẩy viên về phía họng.'],
+  [19.9,'Khẩu cái mềm','Nhìn phía sau vòm miệng. Khẩu cái mềm nâng lên để ngăn thức ăn đi vào vùng họng phía sau mũi.'],
+  [23.3,'Hai dây thanh khép lại','Ở hình nhìn từ trên, hai nếp trắng là dây thanh thật. Khoảng giữa chúng là khe thanh môn. Hãy xem khe này hẹp dần khi nuốt.'],
+  [25.8,'Thanh quản nâng lên','Tìm xương móng dưới gốc lưỡi. Khi nuốt, xương móng và thanh quản cùng đi lên và ra trước.'],
+  [27,'Nắp thanh quản gập xuống','Theo dõi mảnh sụn hình lá phía sau gốc lưỡi. Khi gập xuống, nắp này cùng các nếp thanh quản bảo vệ đường thở.'],
+  [28.65,'Cơ thắt thực quản trên','Nhìn vùng nối họng với thực quản, phía sau sụn nhẫn. Vùng cơ thắt mở để thức ăn đi qua.'],
+  [30.54,'Thức ăn vào thực quản','Viên tím đi xuống ống phía trước cột sống cổ. Đó là thực quản. Ống có vòng sụn nằm phía trước là khí quản.'],
+  [33.45,'Thở lại sau nuốt','Theo dõi khe thanh môn mở lại và mũi tên đi lên. Sau khi nuốt, ta thường thở ra trước.'],
+  [36.8,'Dị vật ở cửa thanh quản','Đây là một ví dụ khác. So với viên tím đi vào thực quản, dị vật cam mắc ở lối vào đường thở.'],
+  [42,'Tắc hoàn toàn','Dị vật bít kín đường thở. Người bị hóc có thể không nói, ho hoặc thở được. Đây là tình huống cấp cứu.'],
+  [46.1,'Tắc một phần','Trong ví dụ riêng này, còn một khe giữa dị vật và thành đường thở. Mũi tên cho thấy khí vẫn đi qua khe đó.'],
+  [49.7,'Tăng áp suất khi ho','Khác với dị vật bít kín đường thở, ở đây hai dây thanh chủ động khép trong chốc lát. Khi cơ thở ra co lại, áp suất bên dưới tăng lên.'],
+  [54.05,'Thanh môn mở khi ho','Xem khe giữa hai nếp trắng mở nhanh. Luồng khí có thể đẩy dị vật ra ngoài. Ho không phải lúc nào cũng đẩy được dị vật.'],
+  [58,'M1 trên nộm','Tìm tấm ép ở bụng nộm và hộp hiển thị trên bàn. M1 đo lực trên nộm, không phát hiện dị vật.'],
+  [62.3,'Hai gối đo','Dưới tấm ép có hai gối đo. Mỗi gối ghi phần lực tác dụng ở một bên.'],
+  [65.8,'R03 · Lệch phải','Trong nhịp R03, bên phải ghi 45,14 N trên tổng lực 64,62 N. So sánh với nhịp R10 tiếp theo.'],
+  [68.1,'R10 · Lệch trái','Trong nhịp R10, bên trái ghi 51,62 N trên tổng lực 69,56 N. Hai nhịp có tổng lực gần nhau nhưng lệch về hai bên khác nhau.'],
+  [70.67,'Giới hạn của M1','Số đo trên hai gối cho biết lực ép trên nộm. Không thể suy ra áp suất trong đường thở hay mức lực an toàn trên người.']
+ ];
+ const starts=chapters.map(([time])=>Math.ceil(time*fps-1e-6));
+ const pad=n=>String(n).padStart(2,'0');
+ function stamp(t,digits=3){
+  const ms=Math.round(t*1000);
+  const fraction=String(ms%1000).padStart(3,'0').slice(0,digits);
+  return pad(Math.floor(ms/60000))+':'+pad(Math.floor(ms/1000)%60)+(digits?','+fraction:'');
+ }
+ chapters.forEach(([t,name],i)=>{
+  const label=stamp(t,2).replace(/0$/,'').replace(/,0$/,'');
+  select.add(new Option(label+' · '+name,i));
+ });
+ const at=k=>{let i=0;while(starts[i+1]<=k)i++;return i};
+ const buttons=[...document.querySelectorAll('[data-jump]')],stills=[...study.querySelectorAll('[data-still]')];
+ const clamp=n=>Math.max(0,Math.min(total-1,n));
+ const fromTime=t=>clamp(Math.floor(t*fps+.0001));
+ let current=0,chosen=-1,loop=-1,pending=null,raf=0;
+ function draw(k){
+  current=clamp(k);
+  const i=at(current);
+  if(i!==chosen||+select.value!==i){
+   chosen=i;
+   select.value=String(i);
+   $('observe').textContent=chapters[i][2];
+  }
+  const text=stamp(current/fps);
+  $('clock').textContent=text;
+  $('counter').textContent='Khung '+(current+1).toLocaleString('vi-VN')+' / 2.280';
+  slider.value=current;
+  slider.setAttribute('aria-valuetext',text+' · '+chapters[i][1]);
+  $('prevFrame').disabled=current===0;
+  $('nextFrame').disabled=current===total-1;
+  stills.forEach(b=>b.setAttribute('aria-current',String(current===Math.round(b.dataset.still*fps))));
+  const topic=buttons.filter(b=>+b.dataset.jump<=current/fps).pop();
+  buttons.forEach(b=>b.setAttribute('aria-current',String(b===topic)));
+ }
+ function setLoop(i){
+  loop=i;
+  repeat.setAttribute('aria-pressed',String(i>=0));
+  repeat.title=i<0?'Phát lại liên tục cảnh đang chọn':'Tắt lặp cảnh “'+chapters[i][1]+'”';
+ }
+ function seek(k,play=false){
+  k=clamp(k);
+  if(!play)video.pause();
+  if(loop>=0&&loop!==at(k))setLoop(-1);
+  draw(k);
+  if(!video.readyState){
+   pending={k,play};video.preload='auto';
+   if(play)start();
+   return;
+  }
+  pending=null;
+  // Seek just inside the frame so media time rounding cannot select its predecessor.
+  video.currentTime=(k+.1)/fps;
+  if(play)start();
+ }
+ function start(){
+  video.play().catch(error=>{
+   if(error.name!=='AbortError')$('message').textContent='Chọn Phát ngay trên phim để tiếp tục.';
+  });
+ }
+ function tick(){
+  if(!video.seeking&&video.readyState&&!pending){
+   const k=fromTime(video.currentTime);
+   if(loop>=0&&!video.paused&&k>=(starts[loop+1]??total))seek(starts[loop],true);
+   else if(k!==current)draw(k);
+  }
+ }
+ function animate(){
+  tick();
+  if(!video.paused)raf=requestAnimationFrame(animate);
+ }
+ function showPlayback(){
+  const label=video.paused?'Phát phim':'Tạm dừng';
+  $('playPause').title=label;
+  $('playPause').setAttribute('aria-label',label);
+  $('playShape').setAttribute('d',video.paused?'M6 3v18l15-9Z':'M5 3h5v18H5zM14 3h5v18h-5z');
+  cancelAnimationFrame(raf);
+  if(video.paused)tick();else animate();
+ }
+ function reveal(){
+  const box=video.getBoundingClientRect();
+  if(box.top<0||box.bottom>innerHeight)video.scrollIntoView({block:'start'});
+ }
+ function jump(t,play){
+  seek(Math.ceil(t*fps-.00001),play);reveal();
+ }
+ function step(delta){seek(current+delta)}
+ function onError(){
+  $('message').textContent='Không tải được phim. Bạn vẫn có thể đọc nội dung theo từng cảnh bên dưới.';
+  study.hidden=true;
+  document.querySelectorAll('.jumpLink').forEach(b=>b.replaceWith(b.textContent));
+ }
+ video.addEventListener('loadedmetadata',()=>{if(pending)seek(pending.k,pending.play);else tick()});
+ video.addEventListener('error',onError);
+ video.addEventListener('play',()=>{$('message').textContent='';showPlayback()});
+ video.addEventListener('pause',showPlayback);
+ video.addEventListener('seeked',()=>{
+  const k=fromTime(video.currentTime);
+  if(loop>=0&&at(k)!==loop)setLoop(-1);
+  tick();
+ });
+ video.addEventListener('ended',()=>{if(loop===chapters.length-1)seek(starts[loop],true)});
+ video.addEventListener('ratechange',()=>{
+  const speed=$('speed'),rate=video.playbackRate;
+  if(![...speed.options].some(o=>+o.value===rate))speed.add(new Option(String(rate).replace('.',',')+'×',rate));
+  speed.selectedIndex=[...speed.options].findIndex(o=>+o.value===rate);
+ });
+ $('speed').onchange=e=>{video.playbackRate=+e.target.value};
+ $('playPause').onclick=()=>video.paused?start():video.pause();
+ $('prevFrame').onclick=()=>step(-1);
+ $('nextFrame').onclick=()=>step(1);
+ slider.oninput=()=>seek(+slider.value);
+ select.onchange=()=>jump(chapters[+select.value][0],false);
+ repeat.onclick=()=>{
+  if(loop>=0)return setLoop(-1);
+  setLoop(chosen);
+  seek(starts[loop],true);
+ };
+ study.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.target.tagName==='SELECT')return;
+  if(event.key===','||event.key==='.'){
+   event.preventDefault();step(event.key===','?-1:1);
+  }
+ });
+ stills.forEach(b=>b.onclick=()=>jump(+b.dataset.still,false));
+ buttons.forEach(b=>b.onclick=()=>jump(+b.dataset.jump,true));
+ document.querySelectorAll('#phim .cue dt').forEach((dt,i)=>{
+  const b=document.createElement('button');
+  b.className='jumpLink';b.type='button';
+  b.textContent=dt.textContent;
+  b.setAttribute('aria-label','Xem cảnh '+dt.textContent);
+  b.onclick=()=>jump([0,14.2,23.3,28.65,36.8,46.1][i],true);
+  dt.replaceChildren(b);
+ });
+ // Pixel positions are registered to the three corresponding rendered sagittal views.
+ const views=[
+ ['tho',8,'Đường thở đang mở',[
+ ['Khẩu cái mềm',271,169,'Phần mềm ở sau vòm miệng đang hạ xuống. Không khí từ mũi có thể đi vòng ra sau bờ này để xuống họng.'],
+ ['Gốc lưỡi',235,275,'Phía sau lưỡi là hầu miệng. Khi hít vào bằng miệng, không khí đi qua khoảng trống này.'],
+ ['Nắp thanh quản',268,302,'Nắp thanh quản ở tư thế dựng. Không khí đi qua cửa thanh quản rồi qua khe giữa hai dây thanh.'],
+ ['Hầu mũi',350,150,'Đoạn trên cùng của họng nằm sau hốc mũi và phía trên khẩu cái mềm.'],
+ ['Khí quản',309,445,'Trong hình, khí quản nằm phía trước, về bên trái thực quản. Các vòng sụn giúp giữ ống này mở.'],
+ ['Thực quản',366,445,'Ống dẫn thức ăn nằm sau khí quản và trước cột sống. Vùng cơ thắt trên thường đóng giữa các lần nuốt.']]],
+ ['nuot',848/30,'Đường thở được bảo vệ',[
+ ['Khẩu cái mềm',294,140,'Khẩu cái mềm nâng lên và áp vào thành sau họng. Lối từ họng lên hốc mũi tạm khép lại.'],
+ ['Gốc lưỡi',273,231,'Gốc lưỡi lùi về thành sau họng. Các cơ họng co phối hợp để đưa thức ăn xuống dưới.'],
+ ['Nắp thanh quản',269,292,'Nắp thanh quản gập ra sau và xuống dưới. Các nếp thanh âm cũng khép lại để bảo vệ đường thở.'],
+ ['Viên thức ăn',333,280,'Khối tím đang qua hạ họng. Hình nhìn nghiêng chiếu đường đi ở hai bên cửa thanh quản lên cùng một mặt phẳng.'],
+ ['Xương móng',195,297,'So với lúc thở, xương móng đã lên cao và ra trước. Thanh quản cũng dịch chuyển theo hướng này.'],
+ ['Nếp thanh âm',276,344,'Hai nếp thanh âm thật khép từ hai bên. Ô nhìn từ trên trong phim cho thấy khe thanh môn rõ hơn.']]],
+ ['xuong',30.8,'Thức ăn qua cơ thắt trên',[
+ ['Khẩu cái mềm',294,143,'Sau khi viên thức ăn qua họng, khẩu cái mềm dần hạ xuống để đường qua mũi mở lại.'],
+ ['Gốc lưỡi',256,231,'Lưỡi bắt đầu trở về tư thế nghỉ khi khối thức ăn rời họng.'],
+ ['Nắp thanh quản',269,293,'Nắp vẫn gập ở khung hình này. Quan sát tiếp trong phim để thấy nắp trở lại tư thế dựng và nhịp thở tiếp tục.'],
+ ['Viên thức ăn',365,436,'Khối tím thuôn dài khi đi qua đoạn hẹp ở đầu thực quản. Nó nằm phía sau đường dẫn khí.'],
+ ['Khí quản',299,439,'Ống phía trước dẫn không khí đến phổi. Viên thức ăn vẫn nằm bên ngoài ống này.'],
+ ['Cơ thắt trên',355,383,'Cơ thắt thực quản trên giãn và thanh quản được kéo ra trước, giúp mở lối cho thức ăn. Vùng này khép lại sau khi thức ăn đi qua.']]]
+ ];
+ const atlas=$('doi-chieu'),diagram=atlas.querySelector('.anatomy'),legend=atlas.querySelector('.markList');
+ const states=[...atlas.querySelectorAll('.poses button')];
+ let state=0,marker=2;
+ const pins=[],items=[];
+ for(let i=0;i<6;i++){
+  const pin=document.createElement('button'),item=document.createElement('button');
+  pin.type=item.type='button';
+  pin.innerHTML='<span>'+(i+1)+'</span>';
+  pin.onclick=item.onclick=()=>mark(i);
+  pins.push(pin);items.push(item);diagram.append(pin);legend.append(item);
+ }
+ function mark(i){
+  marker=i;
+  const row=views[state][3][i];
+  $('focusNote').textContent=row[3];
+  pins.forEach((p,k)=>[p,items[k]].forEach(b=>b.setAttribute('aria-pressed',String(k===i))));
+ }
+ function pose(i){
+  state=i;
+  const [image,time,title,rows]=views[i];
+  $('slice').src='../media/hau-'+image+'.webp';
+  $('slice').alt='Mặt cắt dọc vùng họng. '+title+'.';
+  $('phaseTitle').textContent=title;
+  $('toFrame').textContent='Dừng phim ở '+stamp(time,2)+' ↑';
+  $('toFrame').onclick=()=>{if(!video.error){seek(Math.round(time*fps));video.scrollIntoView({block:'start'})}};
+  states.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  rows.forEach(([name,x,y],k)=>{
+   const p=pins[k];
+   p.style.left=x/520*100+'%';p.style.top=y/560*100+'%';
+   p.setAttribute('aria-label',(k+1)+'. '+name);
+   items[k].innerHTML='<b>'+(k+1)+'</b>'+name;
+  });
+  mark(marker);
+ }
+ states.forEach((b,i)=>b.onclick=()=>pose(i));
+ atlas.hidden=false;pose(0);
+ if(location.hash==='#doi-chieu')requestAnimationFrame(()=>atlas.scrollIntoView({block:'start'}));
+
+ if(video.error)return onError();
+ study.hidden=false;
+ draw(fromTime(video.currentTime));showPlayback();
+})();
+</script>
 </body>
 </html>
+

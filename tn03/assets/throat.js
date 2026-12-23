@@ -24,8 +24,8 @@
    '<div class="neckChartLinks" hidden><a href="media/3d/mat-cat-co.svg" target="_blank" rel="noopener">Mở hình lớn ↗</a></div></section>'+
    '<aside><div class="eyebrow">MỐC GIẢI PHẪU</div><div class="neckList">'+points.map(([n],i)=>'<button data-region="'+i+'">'+n+'</button>').join('')+'</div>'+
    '<div class="neckInfo" aria-live="polite"><h3></h3><p></p></div>'+
-   '<button class="btn blue" data-use-m1="airway">'+icon('Play')+' Xem nút xốp trên nộm</button><button class="btn" data-nom-view="gan">Gắn M1 lên nộm</button>'+
-   '<p class="neckLimit">Hình minh họa. Viên xanh biểu thị dị vật, nút xốp cam dùng cho áo tập. M1 đo lực và ghi vùng chạm trên nộm.</p>'+
+   '<a class="btn blue" href="docs/giai-phau-m1.html#doi-chieu" style="color:white" target="_blank" rel="noopener">So sánh thở và nuốt ↗</a><button class="btn" data-use-m1="airway">'+icon('Play')+' Xem nút xốp trên nộm</button><button class="btn" data-nom-view="gan">Gắn M1 lên nộm</button>'+
+   '<p class="neckLimit">Trong hình này, viên xanh là dị vật. Nút xốp trên áo tập là chi tiết cơ khí. M1 đo lực và ghi vùng chạm trên nộm.</p>'+
    '<a href="docs/tai-lieu-tham-khao.html#duong-tho" target="_blank" rel="noopener">Nguồn giải phẫu và giới hạn ↗</a></aside></div>','wide neckView');
   const grid=dialog.querySelector('.neckGrid'),q=s=>grid.querySelector(s),cv=q('canvas'),img=q('.neckBox img'),tag=q('.neckPin');
   const ctrl=s=>q('[data-neck="'+s+'"]');

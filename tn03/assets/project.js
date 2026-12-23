@@ -22,8 +22,8 @@ const mediaM1=[
   source:'<button type="button" class="link" data-press>Thử ép với M1 3D</button><button type="button" class="link" data-use-m1="throat">Giải phẫu 3D</button><a href="docs/giai-phau-m1.html" target="_blank" rel="noopener">Đọc mặt cắt họng</a><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 ↗</a><a href="assets/photos/setup.webp" target="_blank" rel="noopener">Ảnh gá M1 ↗</a>',
   steps:[[0,'M1 trên nộm'],[3.5,'Vị trí hai tay'],[5.3,'Tấm ép'],[7.65,'Màn hình · Nhịp R03'],[11.4,'Nút xốp · Minh họa riêng'],[15,'Lời cảm ơn']]},
  {id:'giai-phau-m1',route:'#giai-phau-m1',title:'Thở, nuốt và ho',format:'Giải phẫu 3D',time:'01:16',
-  desc:'Xem mặt cắt họng khi nuốt và khi ho. Từ giây 58, hai gối đo trên nộm cho thấy lực phân bố thế nào. M1 không đo áp suất đường thở hay phát hiện dị vật.',
-  source:'<a href="docs/giai-phau-m1.html" target="_blank" rel="noopener">Giải thích và nguồn y khoa</a><a href="docs/de-do-mach.html" target="_blank" rel="noopener">Xem đế đỡ hai bo</a><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>',
+  desc:'Theo dõi viên thức ăn tím khi nuốt và dị vật cam khi hóc. Từ giây 58, hai gối đo trên nộm cho thấy lực phân bố thế nào. M1 không đo áp suất đường thở hay phát hiện dị vật.',
+  source:'<a href="docs/giai-phau-m1.html" target="_blank" rel="noopener">Xem chậm và chọn mốc giải phẫu</a><a href="docs/de-do-mach.html" target="_blank" rel="noopener">Xem đế đỡ hai bo</a><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>',
   steps:[[0, "Thở, nuốt và ho"], [5, "Đường khí đi vào"], [10.6, "Thở ra"], [14.2, "Lưỡi và viên thức ăn"], [19.9, "Khẩu cái mềm"], [23.3, "Khép dây thanh"], [25.8, "Thanh quản nâng lên"], [27, "Nắp thanh quản gập xuống"], [28.65, "Cơ thắt thực quản trên"], [30.54, "Đường vào thực quản"], [33.45, "Thở lại sau nuốt"], [36.8, "Dị vật chặn đường thở"], [42, "Tắc hoàn toàn"], [46.1, "Tắc một phần"], [49.7, "Tăng áp suất khi ho"], [54.05, "Ho đẩy dị vật ra"], [58, "M1 trên nộm"], [62.3, "Hai gối đo"], [65.8, "R03 · Lệch phải"], [68.1, "R10 · Lệch trái"], [70.67, "Giới hạn của M1"]]}
 ];
 const filmClock=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -142,7 +142,7 @@ function filmSound(video,voiceURL){
 function watchM1(id,start=0,playNow=false){
  const f=mediaM1[id];if(!f)return;
  document.querySelectorAll('.studyView video').forEach(v=>v.pause());
- const src='media/'+f.id, key='?v=tn03-bio76', voiceURL='media/thuyet-minh/'+f.id+'.mp3?v=m1audio1';
+ const src='media/'+f.id, key=f.id==='giai-phau-m1'?'?v=m1hau2':'?v=tn03-bio76', voiceURL='media/thuyet-minh/'+f.id+'.mp3?v=m1audio1';
  const previous=document.getElementById('filmPlayer');
  if(previous){previous.pause();previous.removeAttribute('src');previous.load()}
  const initial=Number.isFinite(start)?Math.max(0,start):0;
@@ -239,7 +239,7 @@ function manikinPanel(){
  '<p>Chọn ảnh để phóng to. Hai ảnh thao tác cho thấy phản hồi trên màn hình trong lần thử tháng 11. Bảng 17 nhịp ép dùng dữ liệu đo tháng 12.</p></section>'
 }
 function projectClips(){
- return '<div class="clipGrid">'+mediaM1.map((f,i)=>'<button class="clip" data-film="'+i+'"><div class="clipPic"><img src="media/'+f.id+'.jpg?v=tn03-bio76" alt=""><span>'+icon('Play')+'</span></div><div class="clipLabel"><small>'+f.format+' &nbsp; · &nbsp; '+f.time+'</small><h3>'+f.title+'</h3></div>'+icon('ArrowUpRight')+'</button>').join('')+'<a class="clip" href="docs/de-do-mach.html"><div class="clipPic"><img src="media/de-do/do-ngang.webp" alt=""></div><div class="clipLabel"><small>Cấu tạo · 8 góc nhìn</small><h3>Đế đỡ hai bo mạch</h3></div></a></div>'
+ return '<div class="clipGrid">'+mediaM1.map((f,i)=>'<button class="clip" data-film="'+i+'"><div class="clipPic"><img src="media/'+f.id+'.jpg?v=m1hau2" alt=""><span>'+icon('Play')+'</span></div><div class="clipLabel"><small>'+f.format+' &nbsp; · &nbsp; '+f.time+'</small><h3>'+f.title+'</h3></div>'+icon('ArrowUpRight')+'</button>').join('')+'<a class="clip" href="docs/de-do-mach.html"><div class="clipPic"><img src="media/de-do/do-ngang.webp" alt=""></div><div class="clipLabel"><small>Cấu tạo · 8 góc nhìn</small><h3>Đế đỡ hai bo mạch</h3></div></a></div>'
 }
 function fileLinks(){
  return '<div class="recordGrid">'+[['bc-tn03','Đề tài gốc','Tháng 11 · 13 trang'],['bao-cao','Báo cáo kết quả','IIIa · Tháng 12 · 15 trang'],['poster','Poster dự án','Tổng quan và số đo'],['poster-in','Poster in','Ba tấm'],['thuyet-trinh','Bài thuyết trình','14 trang trình chiếu']].map(([file,name,desc])=>'<a class="record" href="docs/'+file+'.pdf" target="_blank" rel="noopener">'+icon('FileText')+'<div><b>'+name+'</b><small>'+desc+' · PDF</small></div>'+icon('ArrowUpRight')+'</a>').join('')+'</div>';
