@@ -92,7 +92,6 @@ dialog.rxModal{width:min(1160px,96vw);max-height:96dvh;padding:18px 21px;overscr
 .pressData div{display:flex;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums;font-size:13px}
 .pressData span:first-child{color:#73f1d7}
 .pressData span:last-child{color:#a4caff}
-.pressFoam{position:absolute;left:12px;top:12px;border-radius:6px;background:#0b2d46e8;color:#fff;font-size:13px;font-weight:600;padding:5px 10px}
 .pressThanks{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;background:linear-gradient(120deg,#0b2037,#104961);padding:6%;color:white;line-height:1.4}
 .pressThanks small{color:#75e5d4;font-size:clamp(11px,1.4vw,15px);letter-spacing:.08em}
 .pressThanks strong{font-size:clamp(19px,3.1vw,37px);letter-spacing:-.02em}

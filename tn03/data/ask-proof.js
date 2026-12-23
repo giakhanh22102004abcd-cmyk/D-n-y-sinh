@@ -23,7 +23,7 @@ window.M1_PROOF = (() => {
     proof: item(['z04','setup'], 'Bảng kiểm tra ghi nhận M1 phân biệt được bên chịu lực lớn hơn. Sai số vị trí vẫn chờ đối chiếu với các vị trí chuẩn.', iii(7,'Bảng 1'), ['c18','m19','refs']),
     pairs: item(['z04','z07'], 'Từ 17 nhịp có 136 cặp khác nhau. Trong 26 cặp chênh tổng lực tối đa 5 N, có 8 cặp lệch về hai phía của tâm.', iii(12,'Mục 4.2'), ['m6','m4','sample']),
     mean: item(['z04','setup'], 'Lực đỉnh thấp nhất là 55,29 N ở R17 và cao nhất là 103,16 N ở R02. Hai giá trị cách nhau 47,87 N.', peaks, ['m7','m9','m20']),
-    learn: item(['z01','z07'], 'Trong bản tin, hai gối đo xuất hiện ở 00:20, dây ở 00:45 và ảnh lắp thử ở 01:09. Cảnh nút xốp bật ra ở 01:11 chỉ là minh họa. R03 lệch phải ở 01:16, R10 lệch trái ở 01:19.', ['Bản tin y sinh · 01:28','#ban-tin'], ['hardware','m4','u12']),
+    learn: item(['z01','z07'], 'Trong bản tin, hai gối đo xuất hiện ở 00:20, dây ở 00:45 và ảnh lắp thử ở 01:09. Từ 01:11, so sánh R03 và R10. R03 lệch phải ở 01:16, R10 lệch trái ở 01:19.', ['Bản tin y sinh · 01:40','#ban-tin'], ['hardware','m4','u12']),
     photos: item(['z01','z15'], 'Hình 3a đến 3e tập hợp 23 góc chụp phần cứng. Dùng ảnh để xem cách lắp và đường dây, không suy ra độ chính xác phép đo.', iii(5,'Hình 3a đến 3e'), ['c17','hardware','pt5']),
     sample: item(['setup','z07'], 'R01 đến R17 là 17 nhịp liên tiếp trên nộm trong cùng một lượt thử. Một nhịp có thể xuất hiện trong nhiều cặp so sánh.', iii(12,'Mục 4.2'), ['pairs','m19','m8']),
     sensors: item(['z04','z02'], 'Ngoài hai gối đo và năm vùng chạm, hồ sơ tháng 12 còn ghi cảm biến MPU-6050 theo dõi chuyển động của cụm ép.', structure, ['pt2','c8','c9']),

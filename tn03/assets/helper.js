@@ -205,7 +205,7 @@ window.makeRescuer=function makeRescuer(T,scene,hands,standing){
   last=time;
   // Rotate about the hips rather than the centre of the model. The upper
   // body leads the reach and rocks back with the pull. Let the head follow
-  // slightly later and turn towards the foam plug as it leaves the mouth.
+  // slightly later to follow the torso.
   body.rotation.set(-.057+.059*shift-.070*pull+.006*breath,
    .031-.058*shift+.022*pull+.012*balance,.037+.036*shift-.020*pull+.012*balance,'YXZ');
   body.position.copy(hip).sub(offset.copy(hip).applyQuaternion(body.quaternion));

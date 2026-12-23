@@ -103,7 +103,8 @@ test('Trang chính giữ menu TN03 và phòng video, kiểm tra máy mở ở th
  assert.equal(res.headers.get('Location'),'/tn03/?mach=hx');
  const dom=new JSDOM(await (await load('/tn03/')).text(),{url:home});
  const d=dom.window.document;
- assert.equal(d.querySelectorAll('#nav a').length,7);
+ assert.deepEqual([...d.querySelectorAll('#nav a')].map(a=>a.hash), ['#tong-quan','#phong-video','#cau-tao','#theo-doi','#du-lieu','#nhat-ky','#tai-lieu','#tien-do']);
+ assert.equal(d.querySelectorAll('#nav a:not(.mobileProgress)').length,7);
  assert.ok(d.querySelector('a[href="#phong-video"]'));
  const station=d.querySelector('.cloudStation');
  assert.equal(station.target,'_blank');
@@ -148,7 +149,7 @@ test('Âm thanh dự phòng theo cảnh, tốc độ và trạng thái tắt ti�
  proto.load=function(){};
  const js=await (await load('/tn03/assets/project.js')).text();
  new vm.Script(js).runInContext(dom.getInternalVMContext());
- for(const id of ['m1-bantin','chot','nguyen-mau','hoc-di-vat','giai-phau-m1']){
+ for(const id of ['m1-bantin','chot','nguyen-mau','quy-trinh','giai-phau-m1']){
   const url='media/thuyet-minh/'+id+'.mp3';
   const head=await load('/tn03/'+url,{method:'HEAD'});
   assert.equal(head.headers.get('content-type'),'audio/mpeg');

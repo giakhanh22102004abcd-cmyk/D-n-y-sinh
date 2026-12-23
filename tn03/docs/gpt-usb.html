@@ -43,7 +43,7 @@
 </ol>
 <p class="tip"><b>Dữ liệu gửi đi.</b> Khi GPT được bật, nội dung bạn gõ về hồ sơ và tối đa bốn lượt GPT trước đi qua máy chủ đến OpenAI. Với nút gửi nhịp, chỉ chuyển câu hỏi hiện tại và tóm tắt tối đa hai nhịp, gồm mã, mốc đỉnh, lực, độ lệch nếu tính được và cảnh báo. Không tự truyền cả luồng USB. Máy chủ gửi kèm tư liệu TN03 công khai và đặt <code>store: false</code>. Không nhập tên học sinh, thông tin sức khỏe hay mật khẩu. Xem <a href="https://platform.openai.com/docs/guides/your-data">chính sách dữ liệu API</a>.</p>
 <h2 id="tach-nhip">3. Cách tách nhịp và tính độ lệch</h2>
-<p>Đây là thông số lọc kỹ thuật ban đầu của website. Nhóm cần đối chiếu với bản ghi và nhịp đếm tay trên máy thật trước khi trình diễn. Chúng không xác định thao tác đạt, lực an toàn hay hiệu quả sơ cứu.</p>
+<p>Đây là thông số lọc kỹ thuật ban đầu của website. Cần đối chiếu với bản ghi và nhịp đếm tay trên máy thật trước khi trình diễn. Chúng không xác định thao tác đạt, lực an toàn hay hiệu quả sơ cứu.</p>
 <ul>
 <li>Ít nhất 4 mẫu không tải trong khoảng từ 150 ms trở lên. Tổng và từng kênh phải nằm trong khoảng ±2 N, độ lệch chuẩn nền tối đa 0,8 N.</li>
 <li>Nhận ứng viên khi lực tăng trên nền khoảng 4 N, yêu cầu ít nhất 3 mẫu có tải và khoảng ép ít nhất 30 ms. Ghi nhận sau khi trở về gần nền trong biên 1,5 N và ổn định ít nhất 60 ms. Dòng D5 có cờ mẫu mới bằng 0 được bỏ qua.</li>

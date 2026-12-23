@@ -8,11 +8,9 @@
   {id:'gan',title:'Gắn M1',icon:'Layers',at:0,start:0,end:9.4,
    photo:'assets/photos/a05.jpeg',movie:'media/gan-m1.mp4?v=tn03-bio76'},
   {id:'press',title:'Ép bụng',icon:'Hand',at:11.5,start:11.5,end:16.96,
-   photo:'media/3d/mo-phong-r03.webp',movie:'media/hoc-di-vat.mp4?v=hong15'},
+   photo:'media/3d/mo-phong-r03.webp',movie:'media/quy-trinh.mp4?v=m1atlas15#t=18,30'},
   {id:'lung',title:'Sau lưng',icon:'ScanLine',at:8.25,view:[Math.PI,.03,19,135,-215,285],
    photo:'media/3d/m1-lung.webp',hint:'Ba cảm biến chạm'},
-  {id:'air',title:'Nút xốp',icon:'Activity',at:30.46,start:28,end:34.88,
-   photo:'media/3d/m1-duong-tho.webp?v=hong15',movie:'media/nut-xop.mp4?v=hong15'},
   {id:'lcd',title:'Hộp hiển thị',icon:'Monitor',at:16.9,view:[.33,.79,132,-93,247,186],
    photo:'assets/photos/a03.jpeg',hint:'Đỉnh lực R03 · Bảng 6'}
  ];
@@ -60,7 +58,7 @@
    b.innerHTML=icon(glyph)+(b.querySelector('span')?'<span>'+name+'</span>':'')
   }
   function refresh(){
-   const mount=mode.id==='gan',press=mode.id==='press',air=mode.id==='air';
+   const mount=mode.id==='gan',press=mode.id==='press';
    const timed=mode.end&&!!model;
    const span=timed?mode.end-mode.start:1,elapsed=timed?at-mode.start:0;
    range.hidden=time.hidden=key('replay').hidden=!timed;
@@ -75,10 +73,9 @@
    rename(key('play'),label,playing?'Pause':end?'RotateCcw':'Play');
    key('play').hidden=mode.id==='lung'||mode.id==='lcd'||(!model&&!film.hidden);
    get('[data-mount]').hidden=mode.id!=='lung';
-   get('[data-use-m1]').hidden=!air;
+   get('[data-use-m1]').hidden=mode.id!=='all';
    const note=mount?(at<2.3?'Đặt đế lên bụng':at<3.3?'Luồn đai vai':at<5?'Cài đai bụng':at<8?'Nối cáp':'Trừ bì'):
-    press?(at<12.4?'Đặt tay':at<14.4?'Ép trên nộm':at<15.8?'Nhả tay':'Đỉnh lực R03'):
-    air?(at<29.45?'Ép trên nộm':at<30.63?'Nút xốp':at<31.7?'Qua họng':'Nút xốp bật ra'):mode.hint;
+    press?(at<12.4?'Đặt tay':at<14.4?'Ép trên nộm':at<15.8?'Nhả tay':'Đỉnh lực R03'):mode.hint;
    phase.textContent=!model&&(!mount||!film.hidden)?(film.hidden?'Ảnh đối chiếu':'Video minh họa'):note;
    if(!model&&mount&&film.hidden){
     const name=at<3.3?'a05.jpeg':at<5?'a07.jpeg':at<8?'z14.webp':'a01.jpeg';
@@ -98,8 +95,6 @@
     [190,146,102].forEach((y,i)=>{
      const q=window.bustPoint(y,Math.PI);add('Lưng '+['trên','giữa','dưới'][i],q[0],q[1],q[2]-4.5)
     })
-   }else if(mode.id==='air'&&models.foamPin){
-    points.push(['Nút xốp',models.foamPin.clone(),at>31.55?1:-1])
    }else if(mode.id==='lcd'){
     if(cam.position.z>215)add('Màn hình',168,-74,261)
    }else if(mode.id==='gan'&&at>=5){
@@ -187,7 +182,7 @@
     refresh();return
    }
    if(playing&&!restart){playing=false;refresh();return}
-   if(restart||at>=mode.end||(!started&&mode.id==='air')){at=mode.start;restore()}
+   if(restart||at>=mode.end){at=mode.start;restore()}
    else if(!custom)restore();
    started=playing=true;refresh();animate()
   }

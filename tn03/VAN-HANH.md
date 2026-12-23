@@ -16,21 +16,21 @@ Bản tra cứu TN03 ghi dự án cá nhân, lĩnh vực Vật lý kỹ thuật.
 
 Năm phim trong phòng video có thuyết minh tiếng Việt. Trong cảnh quay nguyên mẫu, lời đọc thay cho âm thanh hiện trường. Phần mô phỏng trên nộm và các phim về M1 dùng [giọng nam Anh Khôi, tổng hợp bằng VieNeu-TTS v3 Turbo](media/voice-credit.txt?v=m1nam).
 
-[Thở, nuốt và ho · 01:16 · 21 cảnh](https://giakhanh22102004abcd-cmyk.github.io/tn03/#giai-phau-m1) · [MP4](media/giai-phau-m1.mp4) · [Phụ đề](media/giai-phau-m1.vtt) · [Lời đọc](media/giai-phau-m1.txt)
+[Thở, nuốt và ho · 01:35 · 23 cảnh](https://giakhanh22102004abcd-cmyk.github.io/tn03/#giai-phau-m1) · [MP4](media/giai-phau-m1.mp4) · [Phụ đề](media/giai-phau-m1.vtt) · [Lời đọc](media/giai-phau-m1.txt)
 
-Mở [mặt cắt vùng họng](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=throat#cau-tao) và [so sánh sáu thời điểm](docs/giai-phau-m1.html#doi-chieu). Khối thức ăn màu tím đi vào thực quản. Dị vật màu cam có thể chặn đường thở. Từ **00:58**, phim chuyển sang lực đo trên nộm. M1 không xác định vị trí dị vật hay đo áp suất đường thở.
+Mở [mặt cắt vùng họng](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=throat#cau-tao) và [so sánh sáu thời điểm](docs/giai-phau-m1.html#doi-chieu). Khối thức ăn màu tím đi vào thực quản. Khối thức ăn màu tím có thể chặn đường thở. Từ **01:05**, phim chuyển sang lực đo trên nộm. M1 không xác định vị trí dị vật hay đo áp suất đường thở.
 
-[Bản tin y sinh · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [MP4](media/m1-bantin.mp4) · [Phụ đề](media/m1-bantin.vtt) · [Lời đọc](media/m1-bantin.txt)
+[Bản tin y sinh · 01:40](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [MP4](media/m1-bantin.mp4) · [Phụ đề](media/m1-bantin.vtt) · [Lời đọc](media/m1-bantin.txt)
 
 [Phim nguyên mẫu · 00:24](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-that) · [MP4](media/nguyen-mau.mp4?v=m1nam) · [Phụ đề](media/nguyen-mau.vtt?v=m1nam) · [Lời đọc](media/nguyen-mau.txt?v=m1nam)
 
 [Tháo và ráp chốt M5 · 00:19](https://giakhanh22102004abcd-cmyk.github.io/tn03/#chot-m5) · [MP4](media/chot.mp4?v=m1nam) · [Phụ đề](media/chot.vtt?v=m1nam) · [Lời đọc](media/chot.txt?v=m1nam)
 
-[M1 trên nộm tập sơ cứu · 00:19](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoc-di-vat) · [Xoay cảnh 3D](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=press#cau-tao) · [Nguồn và giới hạn](docs/tai-lieu-tham-khao.html?v=m1nam#mo-phong). Chọn cảnh “Màn hình” để xem R03. Cảnh nút xốp minh họa cơ chế của áo tập, độc lập với số đo.
+[Gắn máy, trừ bì và đo lực · 01:00](media/quy-trinh.mp4) · [So sánh hai nhịp đo](index.html?epnom=1#cau-tao)
 
-Ba đoạn đã được dựng lại theo mô phỏng mới, với chuyển động tay và hộp hiển thị đặt nghiêng trên giá. Bản tin 01:28 và phim thực hành 00:19 giữ nguyên lời đọc, phụ đề và mốc chọn cảnh. [Đoạn nút xốp 00:05](media/nut-xop.mp4) chỉ có hình. Bản tin và mô phỏng vẫn giữ cách xưng “nhóm” trong lời đọc cũ. Thông tin người dự thi cần đối chiếu với đăng ký của nhà trường.
+Phòng video có ba phim chính. Các đoạn cận cảnh chỉ dùng để xem thêm trong phần cấu tạo.
 
-Phim nguyên mẫu dài 24 giây. Từ 00:03 đến 00:20 là 17 giây quay máy thật ngày 02/12/2026 trước khi gá lên nộm. Dừng ở 00:10 để tìm cáp dẹt và 00:14 để xem tấm ép. Bảng sau ghi các mốc trong bản tin y sinh dài 88 giây.
+Phim nguyên mẫu dài 24 giây. Từ 00:03 đến 00:20 là 17 giây quay máy thật ngày 02/12/2026 trước khi gá lên nộm. Dừng ở 00:10 để tìm cáp dẹt và 00:14 để xem tấm ép. Bảng sau ghi các mốc trong bản tin y sinh dài 100 giây.
 
 | Nội dung | Mốc | Điều cần quan sát |
 | --- | :---: | --- |
@@ -39,10 +39,11 @@ Phim nguyên mẫu dài 24 giây. Từ 00:03 đến 00:20 là 17 giây quay máy
 | Ráp máy | 00:57 | Bu lông và ngàm vào trước hai gối đo, mạch đọc và tấm ép. |
 | Gá lên nộm | 01:04 | Đai giữ cụm ép sát bụng nộm. Hộp hiển thị đặt nghiêng trên bàn. |
 | Ảnh thử nghiệm | 01:09 | Đối chiếu [Hình 2 của Phụ lục IIIa](docs/bao-cao.pdf#page=4) với [hai ảnh thao tác tháng 11](docs/bc-tn03.pdf#page=11). |
-| Nút xốp bật ra | 01:11 | Cảnh 3D mô tả cơ chế của áo tập. M1 ghi lực và vùng chạm, không xác định dị vật có bật ra hay không. |
+| So sánh R03 và R10 | 01:11 | Đọc tổng lực và phần lực trên từng gối. |
 | So sánh hai nhịp | 01:16 | R03 lệch phải. Từ 01:19, R10 lệch trái. Kiểm tra hai dòng trong [Bảng 6](docs/bao-cao.pdf#page=11) của loạt đo tháng 12. |
 | Giới hạn phép đo | 01:20 | Hai kênh lực cần được hiệu chuẩn riêng. Phép thử trên nộm chưa xác lập ngưỡng an toàn cho người. |
-| Kết phim | 01:22,5 | Câu trả lời cho câu hỏi mở đầu và mã QR tới trang M1. |
+| Kết quả | 01:22,5 | Tóm tắt câu trả lời và mã QR tới trang M1. |
+| Lời cảm ơn | 01:28 | Tên dự án, đơn vị dự thi và các bên hỗ trợ. |
 
 1. Xem [cảnh quay nguyên mẫu](media/nguyen-mau.mp4?v=m1nam) để nhận ra cụm ép, cáp dẹt và hộp điều khiển trên máy thật. Sau mục ảnh trên nộm có ba thẻ **Cách làm**, **Lỗi đã gặp** và **Kết quả**. Mục **Đối chiếu với máy thật** cho phép chọn một trong bảy cụm, xoay 3D, xem ảnh, xem đoạn phim thực tế và tự kiểm tra.
 2. Trong mục **Cấu tạo**, bấm **Trên nộm 3D**. Lần lượt chọn **Toàn cảnh**, **Cụm ép**, **Đường dây** và **Màn hình**. Kéo mô hình để xoay, dùng nút + hoặc − để phóng to hoặc thu nhỏ. Chọn ảnh thật để phóng to rồi bấm lần nữa để trở về. Trong bản tin, ảnh gá máy xuất hiện ở 01:09. Muốn xem dữ liệu trực tiếp, hãy đóng khung 3D và vào **Theo dõi**.

@@ -1,5 +1,5 @@
 window.HISTORY_TN03 = [
-  {date:'10/03/2026',title:'Đặt câu hỏi về phân bố lực',text:'Khi nút dị vật bật ra, người tập vẫn khó biết lực dồn về đâu. Dự án chọn một mô-đun gắn ngoài, có thể tháo khỏi nộm mà không cần khoan cắt.'},
+  {date:'10/03/2026',title:'Đặt câu hỏi về phân bố lực',text:'Khi ép bụng nộm, làm sao người tập biết lực dồn về bên nào? Dự án chọn một mô-đun gắn ngoài, có thể tháo khỏi nộm mà không cần khoan cắt.'},
   {date:'25/03–14/04/2026',title:'Thử hai cách đo một kênh',text:'Cảm biến màng dễ bão hòa. Thanh trượt dễ kẹt khi chịu lực xiên. Thiết kế chuyển sang hai gối đo cách nhau 26 mm để nghiên cứu phân bố lực.'},
   {date:'12/05–15/06/2026',title:'Thiết kế khung và mô phỏng mạch',text:'Hai tấm mica, bốn ngàm dẫn hướng và bốn bu lông tạo thành khung nhận tải. Mô phỏng giúp kiểm tra cách xử lý khi tín hiệu chạm đạt giới hạn.'},
   {date:'18/07–18/10/2026',title:'Tách việc đo khỏi việc hiển thị',text:'Phần mềm đọc cảm biến riêng với tác vụ vẽ màn hình. Dự án bổ sung kiểm tra mất tín hiệu, chuẩn bị chỗ lưu hệ số và rà soát bản vẽ in 3D.'},

@@ -1,16 +1,10 @@
-// One clock controls hands, mounted M1, the LCD and the sagittal view.
+// One clock controls hands, mounted M1, the LCD and the force comparison.
 // Only the peaks are observations from Table 6. Never feed this clock into Live.
 (()=>{
  'use strict';
- const duration=7,pressTimes=[[0,28.35],[.75,29.12],[2.15,29.90],[3.45,30.48],[5.52,31.69],[7,33.26]];
- function clock(t){
-  const i=pressTimes.findIndex(k=>k[0]>=t);
-  if(i<=0)return pressTimes[i===0?0:pressTimes.length-1][1];
-  const [a,b]=pressTimes[i-1], [c,d]=pressTimes[i];
-  return b+(d-b)*(t-a)/(c-a)
- }
+ const duration=6;
  const eased=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
- const amount=t=>eased((clock(t)-29.12)/.78);
+ const amount=t=>eased((t-1.42)/1.20);
  const rows=['R03','R10'].map(id=>window.SAMPLE_TN03.rows.find(r=>r.id===id));
  const format=n=>n.toFixed(2).replace('.',',');
  function reading(index,t){
@@ -19,17 +13,12 @@
  }
  window.M1PressGuide=function M1PressGuide(T,models,selected=()=>0){
   const move=window.makeM1Lesson(T,models);
-  models.practiceCutaway(true);
   return time=>{
-   const at=clock(time);
-   models.pressReading=reading(selected(),time);
-   const state=move(at);
-   // Keep the plate visible throughout contact before following the plug.
-   const k=eased((at-29.86)/.58);
-   const approach=eased((at-28.35)/.85);
-   const near=[-.57-.27*approach,.19+.04*approach,18,134-128*approach,-42+90*approach,870-467*approach];
-   state.camera=state.camera.map((v,i)=>near[i]+(v-near[i])*k);
-   return state
+   const index=selected();
+   models.pressReading=reading(index,time);
+   // Match the two six-second segments of the narrated lesson frame for frame.
+   // At exactly six seconds keep the last frame of the selected cycle.
+   return move((index?17:11)+Math.min(time,duration-.001))
   }
  };
  const stage=document.getElementById('stage'),entry=stage?.querySelector('[data-epnom]');
@@ -58,8 +47,8 @@
     <div class="epLeft"><span>Trái</span><b></b><i><i></i></i></div>
     <div class="epRight"><span>Phải</span><b></b><i><i></i></i></div>
    </div>
-   <div class="epTransport"><button type="button" data-ep="go"></button><input type="range" min="0" max="7" step=".01" value="0" aria-label="Tua cảnh ép nộm"></div>
-   <p class="epFine">Số thay đổi là minh họa. Đỉnh từ <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>. Nút xốp minh họa dị vật. <a href="docs/giai-phau-m1.html#atlas15" target="_blank" rel="noopener">Xem 15 mốc</a></p>
+   <div class="epTransport"><button type="button" data-ep="go"></button><input type="range" min="0" max="${duration}" step=".01" value="0" aria-label="Tua cảnh ép nộm"></div>
+   <p class="epFine">Số thay đổi là minh họa. Đỉnh từ <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>. <a href="docs/giai-phau-m1.html#atlas15" target="_blank" rel="noopener">Xem 15 mốc</a></p>
   </div>`;
   stage.classList.add('epActive');
   stage.append(root);
@@ -74,7 +63,7 @@
    t=Math.max(0,Math.min(duration,time));
    slider.value=t;
    const r=reading(index,t);
-   const phase=t===0?'M1 trên nộm':t<.75?'Đặt tay':t<2.45?'Ép tấm M1':t<3.45?'Giải phẫu họng':t<5.52?'Nút xốp qua họng':'Nút xốp ra khỏi miệng';
+   const phase=t===0?'M1 trên nộm':t<1.42?'Đặt tay':t<2.62?'Ép tấm M1':t<3.39?'Đỉnh lực '+r.id:t<4.55?'Nhả tay':r.id+(r.e<0?' · Lệch trái':' · Lệch phải');
    tell('.epStatus',phase);
    tell('.epTotal span',r.peak?'Đỉnh '+r.id:'Tổng lực');
    tell('.epTotal strong',format(r.total)+' N');
@@ -114,7 +103,7 @@
    }
   }
   function loadFilm(){
-   const src='media/ep-nom'+(index?'-r10':'')+'.mp4?v=hong15';
+   const src='media/ep-nom'+(index?'-r10':'')+'.mp4?v=m1atlas15';
    if(film.getAttribute('src')===src)return;
    q('.epError a').href=src;q('.epError').hidden=true;
    film.muted=true;film.src=src;
@@ -170,7 +159,7 @@
   film.onerror=()=>{if(!disposed&&!v){q('.epError').hidden=false;pause()}};
   film.onended=()=>{if(!disposed&&!v&&playing){display(duration);pause()}};
   document.addEventListener('visibilitychange',pause);
-  // A software renderer struggles to keep a cutaway synced to a short press.
+  // A software renderer struggles to keep a short press synchronized with the readings.
   // Offer the same pre-rendered motion and keep free rotation available.
   let gl;
   try{gl=document.getElementById('webgl').getContext('webgl2')}catch{}

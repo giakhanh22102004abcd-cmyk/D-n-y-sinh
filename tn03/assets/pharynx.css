@@ -88,3 +88,5 @@
  .neckView .atlasPlay{margin-top:0}
  .neckView .atlasNote .markList{margin-block:9px}
 }
+.m1Atlas .anatomy button span,.m1Atlas .markList button b{background:var(--mc);color:white}
+.m1Atlas .anatomy button[aria-pressed=true] span{background:var(--mc);color:white;box-shadow:0 0 0 2px white,0 0 0 4px var(--mc)}

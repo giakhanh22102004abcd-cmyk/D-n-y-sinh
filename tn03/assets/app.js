@@ -146,7 +146,7 @@ function compare(){
 }
 function results(){
  let d=data,n=d.rows.length,s=d.stats;
- return sourceTag()+title('Dữ liệu thực nghiệm','Loạt đo trên nộm ngày '+d.pressDate+' · '+n+' nhịp được ghi',button('csv','Xuất CSV','Download'))+chartCards()+metrics()+
+ return sourceTag()+title('Dữ liệu thực nghiệm','Loạt đo trên nộm ngày '+d.pressDate+' · '+n+' nhịp được ghi','<div class="actions">'+button('import','Nhập Excel','Upload')+button('csv','Xuất CSV','Download')+'</div>')+chartCards()+metrics()+
  '<article class="panel explainer"><h3>So sánh hai nhịp tại đỉnh lực</h3><div id="compare"></div><p>Với '+n+' nhịp có '+s.pairs+' cặp khác nhau. Có '+s.near+' cặp chênh tổng lực không quá '+Number(d.x.limit).toLocaleString('vi-VN')+' N, trong đó '+s.opp+' cặp lệch trái dấu. Các cặp có thể dùng chung một nhịp. Đây là thống kê mô tả với ngưỡng chọn sau đo.</p></article>'+
  '<article class="panel explainer"><div class="row"><h3>Số đo từng nhịp</h3>'+caption()+'</div><div class="tablewrap"><table><thead><tr><th>Nhịp</th><th>F₁ trái (N)</th><th>F₂ phải (N)</th><th>Tổng (N)</th><th>eₓ (mm)</th><th>Hướng</th><th>Chạm bụng</th></tr></thead><tbody>'+
  d.rows.map(r=>'<tr '+(r.id===d.warn?.id?'class="flag"':'')+'><td>'+r.id+(r.id===d.warn?.id?' *':'')+'</td><td>'+fmt(r.f1)+'</td><td>'+fmt(r.f2)+'</td><td><b>'+fmt(r.total)+'</b></td><td>'+signed(r.e)+'</td><td>'+dir(r.e)+'</td><td>'+(r.contact?'Có':'Không')+'</td></tr>').join('')+'</tbody></table></div>'+
@@ -206,16 +206,18 @@ function progress(){
 // Reuse the same film index, player and chapters as the project and slide deck.
 function videoRoom(){
  return `<section class="videoRoom" aria-labelledby="videoTitle">
-   <a class="videoBack" href="#tong-quan">${icon('ArrowLeft')} Trang chủ TN03</a>
-   <div class="watchHeader"><h1 id="videoTitle">Phòng video</h1>
-     <button data-do="gallery">${icon('Images')} Ảnh thực tế</button></div>
-   <p>Chọn phim hoặc bấm tên cảnh để xem lại. Trong phim “Thở, nuốt và ho”, chọn “Mặt cắt” để xem từng bộ phận. <a href="docs/the-le.html#an-danh">Kiểm tra trước khi trình bày</a>.</p>
-   ${projectClips()}
-   <div class="videoPractice">
-     <div><h2>Thử trên nộm 3D</h2><p>Quan sát cách gắn thiết bị. Cảnh nút xốp bật ra trên nộm minh họa cơ cấu của áo tập.</p></div>
-     <div class="actions"><button class="btn blue" data-use-m1="plug">${icon('Orbit')} Nút xốp</button><a class="btn" href="?epnom=1#cau-tao">Ép nộm và xem lực</a><button class="btn" data-use-m1="throat">15 mốc giải phẫu</button><button class="btn" data-mount="lung">Ba điểm sau lưng</button>
-       <a class="videoBack" href="docs/giai-phau-m1.html">Giải thích từng cảnh</a><a class="videoBack" href="media/gan-m1.mp4?v=tn03-bio76">Gắn M1 · 10 giây</a><a class="videoBack" href="media/nut-xop.mp4?v=hong15" target="_blank" rel="noopener">${icon('Play')} Xem đoạn phim 5 giây</a></div>
-   </div>
+  <div class="flowHead"><h1 id="videoTitle">Phòng video</h1><button data-do="gallery">${icon('Images')} Ảnh thực tế</button></div>
+  <div class="filmFeature">
+    ${filmCover(0)}
+    <div class="keyTimes">
+      <h2>Quy trình từ đầu đến cuối</h2>
+      <p>Chọn một mốc để xem từ cảnh đó.</p>
+      ${[[0,'Ý tưởng và nguyên mẫu'],[10,'Bảy cụm thiết bị'],[45,'Nối dây và lắp ráp'],[64,'Gắn M1 lên nộm'],[76,'Số đo và kết luận'],[88,'Lời cảm ơn']].map(([t,label])=>'<button data-film="0" data-start="'+t+'"><span>'+filmClock(t)+'</span>'+label+icon('Play')+'</button>').join('')}
+    </div>
+  </div>
+  <div class="flowHead"><h2>Thực hành và giải phẫu</h2><button data-nom-view="studio">Nộm 3D ${icon('ArrowRight')}</button></div>
+  ${projectClips(guideFilms.slice(1))}
+  <div class="roomLinks"><button data-use-m1>${icon('Orbit')} Thực hành từng bước</button><button data-use-m1="throat">${icon('Layers')} 15 mốc giải phẫu</button><a href="docs/huong-dan.html#phan-6">Phụ đề và nguồn ${icon('ArrowUpRight')}</a></div>
  </section>`;
 }
 function docs(){
@@ -240,6 +242,7 @@ function docs(){
    }).join('')+'</details>';
  const menus=[
    group('FileText','Thể lệ và hồ sơ dự thi',
+     link('Tiến độ và bảng kiểm dự thi','Trên web','#tien-do')+
      link('Bảng kiểm hồ sơ cấp tỉnh','16 mục','docs/the-le.html#ho-so',false,'hạn nộp phụ lục 24/12 17 giờ')+
      link('Đối chiếu báo cáo và tóm tắt','IIIa · IIIb','docs/the-le.html#tom-tat',false,'17 người học P1 P2 P3')+
      link('Khai báo AI và hỗ trợ','Nhật ký · V · VI','docs/the-le.html#khai-bao',false,'trí tuệ nhân tạo công nghệ số')+
@@ -256,11 +259,10 @@ function docs(){
      link('Chi tiết chi phí','Excel','data/chi-phi.xlsx',true)),
    group('Images','Xem thiết bị và cách hoạt động',
      item('Ảnh thực tế của M1',photos.length+' ảnh','data-do="gallery"')+
-     link('Phòng video','Tất cả phim','#phong-video')+
+     link('Phòng video','3 phim','#phong-video')+
      link('Giải phẫu vùng họng','Theo cảnh','docs/giai-phau-m1.html',false,'dây thanh nuốt ho đường thở dị vật')+
      link('Đế đỡ hai bo mạch','8 góc nhìn','docs/de-do-mach.html',false,'ốc vít chân trụ đệm dây mạch đọc ESP32-S3')+
-     mediaM1.map((_,i)=>movie(i)).join('')+link('Ép nộm và xem lực','3D','?epnom=1#cau-tao',false,'hầu họng dị vật nút xốp')+item('Thực hành có lời đọc','3D','data-press')+
-     item('Nút xốp bật ra trên nộm','3D','data-use-m1="plug"')+
+     guideFilms.map(movie).join('')+link('Ép nộm và xem lực','3D','?epnom=1#cau-tao',false,'nhấn ép so sánh lực R03 R10')+item('Thực hành có lời đọc','3D','data-press')+
      '<p>Cảnh có bác sĩ là minh họa. M1 chỉ dùng để thử trên nộm.</p>'),
    group('ChartColumn','Kiểm tra '+original.length+' nhịp ép',
      link('Bảng 6 trong báo cáo','Tr. 11','docs/bao-cao.pdf#page=11')+
@@ -302,12 +304,8 @@ function docs(){
  const bars=[['Trái',r.f1],['Phải',r.f2]].map(([side,n])=>
    '<div class="libBar"><span>'+side+'</span><i aria-hidden="true"><i style="width:'+100*n/r.total+'%"></i></i><b>'+fmt(n)+' N</b></div>').join('');
  return '<section class="m1Library" aria-labelledby="libTitle">'+
-  '<div class="libStart"><div class="libIntro"><div class="libKicker">'+icon('BookOpen')+'Tài liệu dự án</div>'+
-  '<h1 id="libTitle">M1 đo gì trên nộm?</h1>'+
-  '<p>Khi tập sơ cứu hóc dị vật, người học ép vào bụng nộm. Hai cảm biến của M1 cho biết <strong>bên nào chịu lực nhiều hơn.</strong></p>'+
-  '<button class="libWatch" data-film="0">'+icon('Play')+'Xem phim giới thiệu <span>'+mediaM1[0].time+'</span></button></div>'+
-  '<button class="libImage" data-photo="0" aria-label="Phóng to ảnh M1 trên nộm và hộp hiển thị"><img src="assets/photos/setup.webp" alt="M1 đeo trên bụng nộm bằng dây đai"><span>'+icon('Expand')+' Ảnh thực tế</span></button></div>'+
-  '<div class="libRead"><div class="libMenu"><h2>Bạn muốn tìm gì?</h2>'+
+  '<div class="libraryHeading"><h1 id="libTitle">Tài liệu dự án</h1><a href="docs/huong-dan.html">'+icon('BookOpen')+' Hướng dẫn xem M1</a></div>'+
+  '<div class="libRead"><div class="libMenu"><h2>Tìm trong tài liệu</h2>'+
   '<div class="libSearch"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg>'+
   '<input data-doc-search type="search" aria-label="Tìm trong tài liệu" placeholder="Tìm báo cáo, phim, linh kiện…" autocomplete="off" spellcheck="false">'+
   '<button hidden data-doc-clear aria-label="Xóa tìm kiếm">'+icon('X')+'</button></div>'+
@@ -384,6 +382,7 @@ function render(reset=true){
  if(nov&&index!==1)pickVersion(false);
  document.body.classList.toggle('inspecting',index===1);
  document.body.classList.toggle('m1Start',index===0);
+ document.body.dataset.section=route;
  M1Inspect.rail();
  const hero=$('#hero');hero.hidden=index>1&&index!==6;
  if(index<2||index===6){
@@ -391,9 +390,9 @@ function render(reset=true){
    intro.innerHTML=index===0?`
      <div class="eyebrow"><span></span> TN03 &nbsp; / &nbsp; VẬT LÝ KỸ THUẬT</div>
      <h1>Đo lực ép bụng<br>trên nộm với <em>M1</em></h1>
-     <p>Khi luyện sơ cứu hóc dị vật, làm sao biết tay ép lệch bên nào? M1 dùng hai cảm biến để đo lực bên trái và bên phải trên bụng nộm.</p>
-     <div class="actions"><button class="btn blue" data-film="4">${icon('Play')} Thở, nuốt và ho · 1:16</button><button class="btn" data-epnom>${icon('Hand')} Thử ép trên nộm</button></div>
-     <div class="firstLinks"><button data-use-m1="throat">${icon('Layers')}Giải phẫu họng</button><a href="docs/huong-dan.html">Lần đầu xem M1? ${icon('ArrowRight')}</a><button data-live="usb">${icon('usb')}Kết nối USB</button><a href="${$('.cloudStation').href}" target="_blank" rel="noopener noreferrer" title="Mở trạm kiểm tra ở thẻ mới">${icon('Focus')}Kiểm tra máy</a></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
+     <p>Khi tập sơ cứu hóc dị vật, lực ép dồn về bên nào? Hai cảm biến dưới tấm ép đo riêng lực bên trái và bên phải.</p>
+     <div class="actions"><button class="btn blue" data-film="0">${icon('Play')} Xem tổng quan <span>1:40</span></button><button class="btn" data-epnom>${icon('Hand')} Ép nộm 3D</button></div>
+     <div class="firstLinks"><button data-use-m1="throat">${icon('Layers')} Giải phẫu họng</button><button data-fault>${icon('Focus')} Kiểm tra máy</button></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
    if(index===1){
      intro.querySelector('h1').innerHTML=nov?'Cụm ép và <em>SideDock 05</em>':'Cấu tạo mô-đun <em>M1</em>';
      intro.querySelector('.eyebrow').innerHTML=nov?'<span></span>BC-TN03 <b>/</b> MỤC 3.1':'<span></span>PHỤ LỤC IIIa <b>/</b> MỤC 2.2';
@@ -457,7 +456,7 @@ const cmds={
  csv:()=>download('TN03-'+data.pressDate.replaceAll('/','-')+'.csv','\uFEFF'+['Nhịp;Gối trái (N);Gối phải (N);Tổng lực (N);Độ lệch (mm);Chạm bụng;Lực phải khi nhả có cảnh báo (N)',...data.rows.map(r=>[r.id,...[r.f1,r.f2,r.total,r.e].map(n=>n.toFixed(2).replace('.',',')),r.contact,r.id===data.warn?.id?String(data.warn.v).replace('.',','):''].join(';'))].join('\r\n'),'text/csv;charset=utf-8'),
  export:()=>download('TN03-nhat-ky-tien-do.json',JSON.stringify(appState,null,2),'application/json'),
  restore:()=>$('#backup').click(),
- shortcuts:()=>modal('Phím tắt','<p><b>S</b> · Mở 14 slide. Dùng <b>← →</b> để chuyển slide và <b>N</b> để đọc lời nói.</p><p><b>P</b> · Trình chiếu khi đang ở trang Theo dõi. <b>R</b> · Xoay hoặc dừng mô hình 3D.</p><p><b>Alt + H</b> · Về trang chủ. <b>8</b> · Phòng video.</p><p><b>1 – 7</b> · Chuyển trang theo thứ tự trên thanh điều hướng.</p><p><b>E</b> · Nhập Excel. <b>G</b> · Xem bộ ảnh.</p><p><b>T</b> · Lắp ráp hoặc tách lớp. <b>F</b> · Mở rộng mô hình. <b>X</b> · Nhìn xuyên tấm ép.</p><p>Chọn vùng 3D rồi dùng phím mũi tên để xoay, <b>+</b> và <b>−</b> để thu phóng, <b>0</b> để đặt lại góc nhìn.</p><p>Dùng <b>← →</b> để chuyển ảnh, <b>Esc</b> để đóng. Nhấn <b>?</b> để xem lại danh sách này.</p>')
+ shortcuts:()=>modal('Phím tắt','<p><b>S</b> · Mở 14 slide. Dùng <b>← →</b> để chuyển slide và <b>N</b> để đọc lời nói.</p><p><b>P</b> · Trình chiếu khi đang ở trang Theo dõi. <b>R</b> · Xoay hoặc dừng mô hình 3D.</p><p><b>Alt + H</b> · Về trang chủ. <b>8</b> · Phòng video.</p><p><b>1 – 7</b> · Dự án, theo dõi, cấu tạo, thực nghiệm, hành trình, tiến độ và tài liệu.</p><p><b>Ctrl + K</b> · Tìm trên toàn trang.</p><p><b>E</b> · Nhập Excel. <b>G</b> · Xem bộ ảnh.</p><p><b>T</b> · Lắp ráp hoặc tách lớp. <b>F</b> · Mở rộng mô hình. <b>X</b> · Nhìn xuyên tấm ép.</p><p>Chọn vùng 3D rồi dùng phím mũi tên để xoay, <b>+</b> và <b>−</b> để thu phóng, <b>0</b> để đặt lại góc nhìn.</p><p>Dùng <b>← →</b> để chuyển ảnh, <b>Esc</b> để đóng. Nhấn <b>?</b> để xem lại danh sách này.</p>')
 };
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,a');if(!t)return;
@@ -525,7 +524,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){menu(false);if(stage.classList.contains('large'))full()}
  if(!$('#hero').hidden){if(k==='f')full();if(k==='t'&&isopart<0)viewer.toggle('open')}
  if(k==='g')cmds.gallery();if(k==='?')cmds.shortcuts();if(stage.classList.contains('large'))return;
- if(k==='e')cmds.import();if(/^[1-7]$/.test(k))location.hash=$$('#nav a')[+k-1].hash; if(k==='8')location.hash='phong-video'
+ if(k==='e')cmds.import();if(/^[1-8]$/.test(k))location.hash=['tong-quan','theo-doi','cau-tao','du-lieu','nhat-ky','tien-do','tai-lieu','phong-video'][+k-1]
 });
 window.addEventListener('hashchange',()=>{if(dialog.open&&dialog.classList.contains('cinema')&&mediaM1.some(f=>f.route===location.hash))return;if(dialog.open)dialog.close();if(stage.classList.contains('large'))full();render()});
 try{viewer=initViewer()}catch(error){

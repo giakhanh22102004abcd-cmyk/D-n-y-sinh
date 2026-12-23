@@ -114,7 +114,7 @@ export const sources = [
   },
   {
     id:'S29', title:'Thở, nuốt và ho · Hình minh họa và giới hạn của M1', link:'docs/giai-phau-m1.html',
-    text:'Phim giải phẫu 3D dài 76 giây, 21 cảnh. Khối thức ăn màu tím vào thực quản phía sau khí quản. Hai ví dụ độc lập minh họa dị vật màu cam gây tắc hoàn toàn (00:42) và tắc một phần (00:46) ở cửa vào thanh quản. Ho mạnh có thể đẩy dị vật ra khi còn luồng khí. Từ 00:58, phim chuyển sang so sánh R03 và R10 trên nộm (S8). M1 ghi lực và vùng chạm, không phát hiện dị vật hoặc đo áp suất đường thở. Trong phim thực hành, túi khí đẩy nút xốp của áo tập. Hình minh họa không phải kết quả thử nghiệm trên người.'
+    text:'Phim giải phẫu 3D dài 95 giây, 23 cảnh. Khối thức ăn màu tím vào thực quản phía sau khí quản. Hai ví dụ độc lập minh họa khối thức ăn màu tím gây tắc hoàn toàn (00:49) và tắc một phần (00:53,1) ở cửa vào thanh quản. Ho mạnh có thể đẩy dị vật ra khi còn luồng khí. Từ 01:05, phim chuyển sang M1 trên nộm. Có thể so sánh R03 và R10 (S8) ở 00:35 trong phim thực hành hoặc 01:11 trong phim tổng quan. M1 ghi lực và vùng chạm, không phát hiện dị vật hoặc đo áp suất đường thở. Hình minh họa không phải kết quả thử nghiệm trên người.'
   }
 ];
 

@@ -26,7 +26,7 @@ const sections = [
 ];
 const rubric = [
  ['Vấn đề nghiên cứu',[
-  ['Mục tiêu và đóng góp','Vì sao chỉ nhìn nút bật ra hoặc tổng lực là chưa đủ? Đối chiếu yêu cầu với người dạy sơ cứu.','bao-cao.pdf#page=3'],
+  ['Mục tiêu và đóng góp','Vì sao chỉ nhìn tổng lực là chưa đủ? Đối chiếu yêu cầu với người dạy sơ cứu.','bao-cao.pdf#page=3'],
   ['Ràng buộc kỹ thuật','Gá bên ngoài, không khoan nộm. Chỉ rõ giới hạn cơ khí và phạm vi sử dụng.','thiet-bi.html']
  ]],
  ['Thiết kế và phương pháp',[

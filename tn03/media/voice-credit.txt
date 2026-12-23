@@ -1,6 +1,6 @@
 TN03  •  Giọng đọc và âm nhạc
 
-Bản tin y sinh, Nguyên mẫu M1, Chốt giới hạn hành trình, M1 trên nộm tập sơ cứu, Thở, nuốt và ho và phần hướng dẫn Cách dùng M1 trên nộm đều dùng giọng nam Anh Khôi có sẵn trong VieNeu-TTS v3 Turbo. Lời thuyết minh được tổng hợp ngoại tuyến và căn theo từng cảnh. Đoạn phim tham khảo chỉ dùng để đối chiếu nhịp đọc và cách ngắt câu.
+Bản tin y sinh, Nguyên mẫu M1, Chốt giới hạn hành trình, Gắn máy, trừ bì và đo lực, Thở, nuốt và ho và phần hướng dẫn Cách dùng M1 trên nộm đều dùng giọng nam Anh Khôi có sẵn trong VieNeu-TTS v3 Turbo. Lời thuyết minh được tổng hợp ngoại tuyến và căn theo từng cảnh. Đoạn phim tham khảo chỉ dùng để đối chiếu nhịp đọc và cách ngắt câu.
 
 Mô hình VieNeu-TTS v3 Turbo
 https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo
@@ -13,4 +13,9 @@ https://www.apache.org/licenses/LICENSE-2.0
 
 Nhạc nền không lời và hiệu ứng âm thanh được tổng hợp riêng cho dự án TN03. Cảnh quay nguyên mẫu sử dụng lời thuyết minh và nhạc nền thay cho âm thanh hiện trường.
 
-Thở, nuốt và ho · Hình minh họa giải phẫu do nhóm dựng bằng mô hình 3D có hỗ trợ AI. Lời đọc dùng giọng Anh Khôi của VieNeu-TTS. Đối chiếu tài liệu y khoa tại docs/giai-phau-m1.html.
+Thở, nuốt và ho · Hình minh họa giải phẫu dựng bằng mô hình 3D có hỗ trợ AI. Lời đọc dùng giọng Anh Khôi của VieNeu-TTS. Đối chiếu tài liệu y khoa tại docs/giai-phau-m1.html.
+
+Dự án TN03 · M1
+Đơn vị dự thi — Trường THPT Chuyên Lê Khiết
+Hỗ trợ thực hành — Trường Cao đẳng Y tế Đặng Thùy Trâm
+Hỗ trợ kỹ thuật website — Đặng Gia Khánh (GK)

@@ -68,7 +68,7 @@ for(const [q,id] of [
   ['giám khảo chấm điểm thế nào?','grading'],['điều kiện dự thi','eligibility'],['AI trên máy','m18'],['Ai kiểm chứng?','proof'],
   ['R03 và R10','rows'],['An toàn trên người?','limits'],['D14','d14'],['100 điểm trên đồ thị','x6'],
 ])assert.equal(ctx.guide.resolve(q)?.id,id,q);
-for(const phrase of ['dị vật màu cam','phim giải phẫu','nút xốp','viên màu tím','M1 có phát hiện dị vật không']){
+for(const phrase of ['khối thức ăn màu tím','phim giải phẫu','đường đi của thức ăn','viên màu tím','M1 có phát hiện dị vật không']){
   const answer=ctx.complete(ctx.guide.resolve(phrase));
   assert.equal(answer.id,'throat',phrase);
   assert.match(answer.fact,/không phát hiện dị vật/);
@@ -76,6 +76,12 @@ for(const phrase of ['dị vật màu cam','phim giải phẫu','nút xốp','vi
     assert(answer.refs.some(r=>r[1]===link),link);
   }
 }
+const lesson=ctx.complete(ctx.guide.resolve('phim quy trình'));
+assert.equal(lesson.id,'learn');
+assert.match(lesson.why,/00:35/);
+assert.match(lesson.fact,/01:11/);
+for(const film of ['#quy-trinh','#giai-phau-m1','#ban-tin'])assert(lesson.refs.some(r=>r[1]===film),film);
+assert.match(sources.find(s=>s.id==='S29').text,/95 giây, 23 cảnh.*00:49.*00:53.*01:05/);
 assert.match(ctx.byid.author.answer,/cá nhân.*nhà trường/);
 assert.match(ctx.byid.schedule.answer,/trước 17 giờ ngày 24\/12\/2026.*08\/01 đến 10\/01\/2027/);
 assert.match(ctx.byid.declaration.fact,/trước 30\/09\/2026/);

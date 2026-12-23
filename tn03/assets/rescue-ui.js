@@ -5,14 +5,14 @@
   [0,0,'Toàn cảnh','Bối cảnh','Người bị hóc đưa tay về phía cổ. Bác sĩ đứng sau để hỗ trợ.'],
   [4.45,9.10,'Ép bụng','Ép bụng','Bác sĩ ép bụng trong tình huống giả định.'],
   [9.68,10.28,'Trong miệng','Dị vật','Góc quay chậm cho thấy mẩu thức ăn trong miệng.'],
-  [10.57,11.35,'Dị vật bật ra','Bật ra','Mẩu thức ăn màu cam bật ra khỏi miệng.'],
+  [10.57,11.35,'Dị vật bật ra','Bật ra','Mẩu thức ăn màu tím bật ra khỏi miệng.'],
   [12.55,14.17,'Sau hỗ trợ','Sau đó','Người được hỗ trợ quay lại và gật đầu với bác sĩ.']
  ];
  const limit=(v,min,max)=>Math.max(min,Math.min(max,v));
  const clock=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
  const defaults=()=>({full:false,yaw:0,pitch:0,zoom:1});
  const button=(action,key,title,label='')=>'<button type="button" data-rx="'+action+'" title="'+title+'" aria-label="'+title+'">'+icon(key)+label+'</button>';
- const film='<button type="button" class="rxFilm" data-film="3">'+icon('Play')+'Phim M1 trên nộm · 0:19</button>';
+ const film='<button type="button" class="rxFilm" data-film="5">'+icon('Play')+'Gắn máy, trừ bì và đo lực · 01:00</button>';
  function open(){
   const keys=frames.map(([,t,label,short],i)=>'<button type="button" data-pose="'+t+'" aria-label="Dừng ở cảnh '+label+'"><b>0'+(i+1)+'</b><span>'+label+'</span><span>'+short+'</span><small>'+clock(t)+'</small></button>').join('');
   const prev=document.getElementById('filmPlayer');

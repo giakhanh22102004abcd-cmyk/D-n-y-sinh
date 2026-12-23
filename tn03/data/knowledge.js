@@ -559,13 +559,13 @@ window.TN03_QA = [
    "M1 dùng để làm gì",
    "chức năng của M1",
    "vì sao cần hai gối đo",
-   "khác gì nộm bật dị vật",
+   "lực phân bố thế nào trên nộm",
    "lực dồn bên nào",
    "hai cảm biến lực",
    "điểm mới của thiết bị"
   ],
   "answer": "M1 cho biết bên nào của tấm ép chịu lực nhiều hơn và vùng nào trên nộm có tiếp xúc. Người hướng dẫn có thể xem lại từng nhịp cùng người tập.",
-  "why": "Ở nhịp R03, gối phải chịu 69,9% tổng lực. Ở R10, gối phải chỉ chịu 25,8% dù tổng lực hai nhịp chênh nhau 4,94 N. Chỉ nhìn nút mô phỏng dị vật bật ra sẽ khó nhận thấy sự khác biệt này.",
+  "why": "Ở nhịp R03, gối phải chịu 69,9% tổng lực. Ở R10, gối phải chỉ chịu 25,8% dù tổng lực hai nhịp chênh nhau 4,94 N. Cần xem riêng số đo hai gối để biết lực dồn về bên nào.",
   "refs": [
    [
     "Mục 1.1–1.2 · Phụ lục IIIa",

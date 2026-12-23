@@ -1,31 +1,37 @@
 # Lịch sử cập nhật TN03
 
+## Bản trình bày dự án TN03 · M1
+
+- [Ba phim chính](index.html#phong-video) có lời chào và 12 giây cảm ơn cuối mỗi phim. Đã đồng bộ phụ đề, giọng đọc và các điểm chọn cảnh.
+- [Mặt cắt 15 mốc](index.html?use=throat#cau-tao) dùng khối thức ăn tím. Các nhịp thực hành trên nộm thể hiện lực đo tại hai gối.
+- [Quy chuẩn nội dung](docs/quy-chuan-m1.md) ghi tên dự án, đơn vị và phạm vi kiểm chứng.
+
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
 ## 23/12/2026 · Từ giải phẫu vùng họng đến số đo M1
 
-- Phim [Thở, nuốt và ho](index.html#giai-phau-m1) dài 01:16, có giọng Anh Khôi, phụ đề, 21 cảnh và [chú giải](docs/giai-phau-m1.html).
-- [Mặt cắt vùng họng](index.html?use=throat#cau-tao) và [sáu thời điểm để đối chiếu](docs/giai-phau-m1.html#doi-chieu) giúp theo dõi thức ăn màu tím. Dị vật màu cam trong phim giải phẫu và nút xốp của áo tập minh họa hai cơ chế riêng.
+- Phim [Thở, nuốt và ho](index.html#giai-phau-m1) dài 01:35, có giọng Anh Khôi, phụ đề, 23 cảnh và [chú giải](docs/giai-phau-m1.html).
+- [Mặt cắt vùng họng](index.html?use=throat#cau-tao) và [sáu thời điểm để đối chiếu](docs/giai-phau-m1.html#doi-chieu) giúp theo dõi thức ăn màu tím.
 - Đồng bộ vị trí bo đọc bên phải và dây cáp trong mô hình gá trên nộm, phim và tệp GLB. [Tám góc nhìn](docs/de-do-mach.html) cho thấy các trụ minh họa bên dưới bo đọc và bo điều khiển.
 - Giữ nguyên ảnh lắp thực tế và số liệu gốc. M1 không đo áp suất đường thở, không phát hiện dị vật.
 
 ## 23/12/2026 · Vùng cổ và ba điểm chạm sau lưng
 
 - [Nộm 3D](index.html?nom=studio#cau-tao) có sáu góc quan sát, gồm [trình tự gắn M1](index.html?nom=gan#cau-tao) và [phim gắn máy 10 giây có chú thích](media/gan-m1.mp4).
-- [Mặt cắt dọc vùng cổ](index.html?use=throat#cau-tao) phân biệt đường thở với đường tiêu hóa. Mô phỏng và phim 19 giây, 88 giây có cảnh nút xốp của áo tập qua họng rồi ra khỏi miệng nộm. Hai phim giữ lời đọc và các mốc chuyển cảnh.
+- [Mặt cắt dọc vùng cổ](index.html?use=throat#cau-tao) phân biệt đường thở với đường tiêu hóa.
 - [Góc nhìn sau lưng](index.html?nom=lung#cau-tao) có ba cảm biến và ba đường dây lên vai. [Ảnh và số đo](docs/thiet-bi.html#lung) đối chiếu A06, A08 và Bảng 4 của R56. Hình học mặt lưng là minh họa theo ảnh.
 
 ## 23/12/2026 · Thể lệ và phim minh họa
 
 - [Bảng kiểm](docs/the-le.html) đối chiếu văn bản cấp tỉnh với Thông tư 84. Phần kiểm tra có thể lưu trên máy, lọc và tải CSV. Tách kế hoạch nội bộ khỏi lịch nộp, dữ liệu trên nộm khỏi thông tin P1–P3 đang chờ xác minh.
 - [Poster dự thảo](docs/poster-doi-chieu.pdf) ghi nguồn từng hình. Mục khai báo tập hợp công cụ, hỗ trợ kỹ thuật và phần việc cần xác nhận. Các tài liệu gốc vẫn được giữ để đối chiếu.
-- Bản tin 88 giây, thực hành 19 giây và đoạn nút xốp 5 giây dùng hình dựng mới. Hai phim có lời giữ nguyên âm thanh và mốc chọn cảnh. Đoạn 5 giây là hình thay thế trong mô phỏng.
+- Cập nhật phim tổng quan và thực hành theo hình dựng nộm, tay người hướng dẫn và hộp hiển thị.
 
 ## 23/12/2026 · Hồ sơ ngày 22/12 và mô phỏng trên nộm
 
 - [Báo cáo tiến độ](docs/tien-do-22-12.pdf) ghi nhận 17 nhịp ép qua USB. Cả 17 nhịp đều có cảnh báo cảm biến góc. Phần Tiến độ tách riêng các bước cần kiểm chứng trên máy và dự toán Gen2.
 - [Ảnh thiết bị và kích thước](docs/thiet-bi.html) có 15 ảnh chú thích và 26 mẫu thiết kế. [Chi phí](docs/chi-phi.html) cho phép tra 23 đơn và đối chiếu ảnh mua hàng. Số tiền 1.569.362 đồng gồm cả dụng cụ và vật tư mua theo gói.
-- [Mô phỏng trên nộm](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?use=1#cau-tao) có thêm giá nghiêng, nút kim loại và góc nhìn cận màn hình. Người hỗ trợ chuyển động theo từng nhịp. Cảnh nút xốp có đường thoát qua miệng nộm mới trên web và trong phim.
+- [Mô phỏng trên nộm](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?use=1#cau-tao) có thêm giá nghiêng, nút kim loại và góc nhìn cận màn hình. Người hỗ trợ chuyển động theo từng nhịp.
 
 ## 23/12/2026 · Trang dự án và phòng video
 
@@ -53,7 +59,7 @@ Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản
 
 ## 23/12/2026 · Thực hành với chính máy M1 trên nộm
 
-- [Phim 19 giây](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=m1demo#hoc-di-vat) đối chiếu ảnh gá thử với mô hình tấm ép, hai gối đo và màn hình của M1. Bảng 6, trang 11 ghi nhận nhịp R03 có tổng lực 64,62 N. Cảnh nút xốp được minh họa riêng.
+- [Phim thực hành](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=m1demo#quy-trinh) đối chiếu ảnh gá thử với mô hình tấm ép, hai gối đo và màn hình của M1. Bảng 6, trang 11 ghi nhận nhịp R03 có tổng lực 64,62 N.
 - [Thử ép với M1](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=press&v=m1demo#cau-tao) có năm điểm dừng để xoay thiết bị và xem lại kết quả. [Cảnh người lớn](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=adult&v=m1demo#cau-tao) được giữ riêng làm tài liệu tham khảo. M1 chỉ thử trên nộm.
 - Cả bốn phim và phần hướng dẫn 3D sử dụng giọng Ngọc Huyền tổng hợp, có phụ đề và lời đọc tương ứng.
 
@@ -68,19 +74,19 @@ Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản
 
 - [Bên trong M1 có gì?](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=canh3#phim-that) giữ cảnh quay thật, thêm ảnh đối chiếu từng bộ phận và mốc tua mới cho sáu chi tiết. Phim dài 24 giây.
 - [Chốt M5](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=canh3#chot-m5) dài 19 giây. Vòng sáng lần lượt chỉ bu lông và ống chặn trong bản thiết kế tháng 11.
-- [Hóc dị vật ở người lớn](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=canh3#hoc-di-vat) dài 19 giây. [Mô hình tương tác](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=adult&v=canh3#cau-tao) có năm góc dừng, gồm cả lúc mẩu thức ăn đi qua miệng và lúc người được hỗ trợ gật đầu cảm ơn.
+- [Mô phỏng thực hành trên nộm](index.html#quy-trinh) cho thấy lực dồn về bên nào khi ép.
 - Ba phim có nhạc nền, lời thuyết minh, phụ đề, câu mở đầu và lời cảm ơn Ban giám khảo. [Nguồn tham khảo](docs/tai-lieu-tham-khao.html#nguoi-lon) phân biệt tình huống giả định với 17 nhịp đo trên nộm.
 
 ## 23/12/2026 · Tư thế thực hành trên nộm người lớn
 
 - Nộm mặc áo xanh lam có đầu, cổ và hai tay đặt trên bàn. Người thao tác mặc áo xanh ngọc, hai tay đeo găng nối liền từ vai đến cổ tay. Có thể dừng và xoay cả hai hình khi quan sát thao tác.
-- Phim mở bằng lời chào Ban giám khảo và giới thiệu nhóm TN03. Cảnh gá máy, cảnh minh họa nút xốp và mô hình GLB dùng chung hình dáng nộm.
+- Phim mở bằng lời chào Ban giám khảo và giới thiệu nhóm TN03. Cảnh gá máy và mô hình GLB dùng chung hình dáng nộm.
 - [Nguồn đối chiếu](docs/tai-lieu-tham-khao.html#mo-phong) phân biệt ảnh gá máy, 17 đỉnh lực trên nộm và phần mô phỏng bổ sung. Số liệu nghiên cứu được giữ nguyên.
 
 ## 22/12/2026 · Từ thao tác ép đến kết quả trên nộm
 
-- [Bản tin 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=outro1#ban-tin) mở bằng câu hỏi về R03 và R10. Sau ảnh lắp thử và cảnh minh họa nút xốp, biểu đồ trả lời câu hỏi bằng số liệu [Bảng 6](data/bang-6.csv). Đoạn kết có mã QR đến trang M1 và ghi công nhóm học sinh TN03 cùng người hỗ trợ kỹ thuật.
-- [Mô phỏng 00:41](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=1&v=outro1#cau-tao) tách riêng cơ chế áo tập khỏi hai nhịp đo. Chuyển động nút xốp chỉ dùng để minh họa. Lời đọc, phụ đề và các mốc chuyển cảnh được đồng bộ.
+- [Bản tin 01:40](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=outro1#ban-tin) sau phần chào có câu hỏi về R03 và R10. Sau ảnh lắp thử, biểu đồ trả lời câu hỏi bằng số liệu [Bảng 6](data/bang-6.csv). Đoạn kết có mã QR đến trang M1 và ghi công nhóm học sinh TN03 cùng người hỗ trợ kỹ thuật.
+- [Mô phỏng 00:41](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=1&v=outro1#cau-tao) hiển thị hai nhịp đo.
 
 ## 22/12/2026 · Tách từng nhóm dây và ráp nhanh
 
@@ -99,7 +105,7 @@ Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản
 ## 22/12/2026 · Tách dây trên M1 và xem nguyên mẫu
 
 - Bấm **Tách dây** trong mục Cấu tạo hoặc mở [mô hình đã tách dây](https://giakhanh22102004abcd-cmyk.github.io/tn03/?day=1#cau-tao). Khi tách hết các lớp, dây cũng tách ra. Chọn **Nối dây** để nối lại cáp hoặc **Ráp lại** để đưa toàn bộ máy về vị trí lắp. Đường dây trên mô hình chỉ mang tính minh họa.
-- [Bản tin y sinh · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) có lời đọc tiếng Việt tổng hợp và phụ đề. Từ 00:45, người xem có thể lần theo bốn nhóm dây. Phần so sánh R03 với R10 bắt đầu ở 01:16.
+- [Bản tin y sinh · 01:40](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) có lời đọc tiếng Việt tổng hợp và phụ đề. Từ 00:45, người xem có thể lần theo bốn nhóm dây. Phần so sánh R03 với R10 bắt đầu ở 01:11.
 - [Cảnh quay nguyên mẫu · 00:17](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-that) ghi lại máy thật ngày 02/12/2026. Chọn mốc 00:07 để xem cáp và đai, 00:11 để xem tấm ép.
 - [Tháo và ráp chốt M5 · 00:12](https://giakhanh22102004abcd-cmyk.github.io/tn03/#chot-m5) minh họa cấu hình tháng 11. Cả ba video có lời thuyết minh tiếng Việt đồng bộ với hình ảnh. Lời đọc trong cảnh quay nguyên mẫu thay cho âm thanh hiện trường.
 

@@ -1,6 +1,8 @@
-TN03   /   M1     •     BẢN TIN KHOA HỌC     •     01:28
+TN03   /   M1     ·     Bộ đo lực ép bụng M1   ·   01:40
 
-[00:00:00.190 – 00:00:05.088]  Kính chào Ban giám khảo và các bạn! Nhóm TN03 xin giới thiệu bộ đo lực ép bụng M1.
+[00:00:00.160 – 00:00:02.130]  Kính chào Ban giám khảo và các bạn.
+
+[00:00:02.180 – 00:00:05.740]  Em xin giới thiệu dự án TN03, bộ đo lực ép bụng M1.
 
 [00:00:06.141 – 00:00:09.744]  Hai nhịp ép trên nộm có tổng lực gần nhau. Vì sao hướng lệch lại khác nhau?
 
@@ -34,10 +36,15 @@ TN03   /   M1     •     BẢN TIN KHOA HỌC     •     01:28
 
 [00:01:07.600 – 00:01:10.735]  Nối cáp với hộp điều khiển, rồi kết nối máy tính để lưu dữ liệu.
 
-[00:01:11.185 – 00:01:14.855]  Đây là cảnh minh họa nút xốp bật ra. M1 không đo việc đẩy dị vật.
+[00:01:11.130 – 00:01:14.790]  Hai lần ép có tổng lực gần nhau. Lực dồn về bên nào?
 
 [00:01:16.077 – 00:01:20.132]  Theo Bảng 6, trong 17 nhịp trên nộm, R03 lệch phải, còn R10 lệch trái.
 
 [00:01:20.390 – 00:01:22.081]  Hai kênh lực vẫn cần hiệu chuẩn.
 
 [00:01:23.315 – 00:01:26.239]  Mời bạn khám phá M1 và tự so sánh từng nhịp ép.
+
+[00:01:28.300 – 00:01:33.200]  Em xin cảm ơn Trường Cao đẳng Y tế Đặng Thùy Trâm đã hỗ trợ thực hành.
+
+[00:01:33.630 – 00:01:38.920]  Em xin trân trọng cảm ơn Ban giám khảo và các bạn đã dành thời gian theo dõi.
+

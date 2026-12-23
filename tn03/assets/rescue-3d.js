@@ -110,7 +110,7 @@ window.adultRescue=function adultRescue(T,canvas,opts){
  scene.add(light,light.target,fill,rim,new T.HemisphereLight(0xe4f1ff,0xb2a9a3,1.49));
  // Textured, irregular bite of food. Its world-space launch point and
  // velocity are fixed at release, independent of subsequent head motion.
- const crumb=mat(0xffa324,.62),foodGeo=new T.RoundedBoxGeometry(17.8,14.2,19.5,10,6.8);
+ const crumb=mat(0x7826e4,.62),foodGeo=new T.SphereGeometry(9,40,32).scale(1.1,.77,1.04);
  const points=foodGeo.attributes.position;
  for(let i=0;i<points.count;i++){
   const p=vec().fromBufferAttribute(points,i),r=1+.044*Math.sin(p.x*.74+p.y*.39)+.052*Math.cos(.61*p.z-.41*p.y)+.018*Math.sin(2*p.x+p.z);

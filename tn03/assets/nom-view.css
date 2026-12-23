@@ -83,8 +83,9 @@
  .nvRow input{width:100%;min-width:56px}
  .nv .nvMore{min-height:32px}
  .nvTime{font-size:11px}
- .nvModes{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
- .nvModes button{padding:5px 2px;min-height:32px}
+ .nvModes{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .nvModes button{grid-column:span 2;padding:5px 2px;min-height:32px}
+ .nvModes button:nth-child(n+4){grid-column:span 3}
  .nvFooter{font-size:12px;gap:3px;padding:7px 2px 0}
 }
 @media(max-width:374px){

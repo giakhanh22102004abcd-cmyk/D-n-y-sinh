@@ -1,7 +1,7 @@
 window.DECK=[
   {
     "title": "Lực ép dồn về bên nào?",
-    "notes": "Kính thưa Ban giám khảo, giả sử em ép bụng trên nộm hai lần và cả hai lần nút dị vật đều bật ra. Vậy làm sao em biết lần nào lực dồn sang trái, lần nào lực dồn sang phải? Đó là câu hỏi khiến em làm mô-đun cảm biến M1.",
+    "notes": "Kính thưa Ban giám khảo, khi hai lần ép bụng trên nộm có tổng lực gần bằng nhau, làm sao em biết lực dồn về bên trái hay bên phải? Để trả lời câu hỏi này, em đã làm mô-đun cảm biến M1.",
     "img": "01.webp"
   },
   {

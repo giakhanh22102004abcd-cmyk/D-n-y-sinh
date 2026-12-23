@@ -1,14 +1,9 @@
 // Keep the physical prototype at index 1 for the presentation's “Phim thật” button.
-const filmGroups = ['Đế và đai','Ngàm','Gối đo','Tấm ép','FSR','Mạch đọc','Hộp điều khiển'];
-const filmWires = ['Dây hai gối đo','Dây cảm biến chạm','Cáp dẹt và bo nối','Dây lên màn hình'];
-function m1Scenes(offset,span,startWire,wireSpan){
- return [...filmGroups.map((name,i)=>[offset+i*span,'0'+(i+1)+'  '+name]),...filmWires.map((name,i)=>[startWire+i*wireSpan,name])];
-}
 const mediaM1=[
- {id:'m1-bantin',route:'#ban-tin',title:'Lực dồn về bên nào?',format:'Bản tin y sinh',time:'01:28',
-  desc:'M1 ghi lực lên hai gối khi luyện tập sơ cứu hóc dị vật trên nộm. Vị trí hợp lực là giá trị ước tính từ hai kênh đo. Cảnh nút xốp bật ra là minh họa riêng. Thử nghiệm này chưa xác định mức lực an toàn trên người.',
+ {id:'m1-bantin',route:'#ban-tin',title:'Lực dồn về bên nào?',format:'Tổng quan',time:'01:40',
+  desc:'M1 ghi lực lên hai gối khi luyện tập sơ cứu hóc dị vật trên nộm. Vị trí hợp lực là giá trị ước tính từ hai kênh đo. Thử nghiệm này chưa xác định mức lực an toàn trên người.',
   source:'<a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 · 17 nhịp ↗</a>',
-  steps:[[0,'TN03 giới thiệu M1'],[6,'Câu hỏi nghiên cứu'],...m1Scenes(10,5,45,3),[57,'Ráp máy'],[64,'Gá lên nộm'],[69,'Ảnh lắp thử'],[71,'Nút xốp · Minh họa'],[76,'R03 · Lệch phải'],[79,'R10 · Lệch trái'],[80.25,'Hiệu chuẩn'],[82.5,'Khám phá M1']]},
+  steps:[[0.0, "Dự án TN03 · Bộ đo M1"], [6.0, "Câu hỏi nghiên cứu"], [10.0, "01  Đế và đai"], [15.0, "02  Ngàm"], [20.0, "03  Gối đo"], [25.0, "04  Tấm ép"], [30.0, "05  FSR"], [35.0, "06  Mạch đọc"], [40.0, "07  Hộp điều khiển"], [45.0, "Dây từ hai gối đo"], [48.0, "Dây cảm biến chạm"], [51.0, "Cáp dẹt qua bo nối"], [54.0, "Dây lên màn hình"], [57.0, "Lắp lại M1"], [64.0, "Gá M1 lên nộm"], [69.0, "Ảnh lắp thử"], [71.0, "So sánh R03 và R10"], [76.0, "Nhịp R03 · Lệch phải"], [79.0, "Nhịp R10 · Lệch trái"], [80.25, "Giới hạn phép đo"], [82.5, "Khám phá M1"], [88, "Lời cảm ơn"]]},
  {id:'nguyen-mau',route:'#phim-that',title:'Nhìn gần nguyên mẫu M1',format:'Quay thực tế',time:'00:24',
   desc:'Cảnh quay ngày 02/12/2026 cho thấy hộp điều khiển, cáp dẹt và cụm ép trước khi gá lên nộm. Lời thuyết minh tiếng Việt được bổ sung sau khi quay.',
   source:'<a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Đối chiếu ảnh thật ↗</a>',
@@ -17,15 +12,18 @@ const mediaM1=[
   desc:'Mô hình minh họa một trong bốn chốt của bản tháng 11/2026. Khoảng cách khi tách được phóng đại để thấy bu lông M5 × 35 mm và ống chặn PETG dài 14,5 mm.',
   source:'<a href="docs/bc-tn03.pdf#page=6" target="_blank" rel="noopener">Hình 4a · BC-TN03 ↗</a>',
   steps:[[0, "Điều gì giữ tấm ép?"], [3, "Cấu tạo chốt"], [6.16, "Bu lông M5"], [9.27, "Ống chặn PETG"], [12.11, "Giới hạn hành trình"], [15, "Tổng kết và cảm ơn"]]},
- {id:'hoc-di-vat',route:'#hoc-di-vat',title:'M1 trên nộm tập sơ cứu',format:'Thực hành 3D',time:'00:19',
-  desc:'Nhịp R03 trên nộm có tổng lực 64,62 N. Gối phải chịu 45,14 N, gối trái chịu 19,48 N. Màn hình 3D dựng lại số liệu Bảng 6. Màu xanh chỉ đường thở. Đường đi của nút xốp màu cam là minh họa riêng.',
-  source:'<button type="button" class="link" data-press>Thử ép với M1 3D</button><button type="button" class="link" data-use-m1="throat">Giải phẫu 3D</button><a href="docs/giai-phau-m1.html" target="_blank" rel="noopener">Đọc mặt cắt họng</a><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 ↗</a><a href="assets/photos/setup.webp" target="_blank" rel="noopener">Ảnh gá M1 ↗</a>',
-  steps:[[0,'M1 trên nộm'],[3.5,'Vị trí hai tay'],[5.3,'Tấm ép'],[7.65,'Màn hình · Nhịp R03'],[11.4,'Nút xốp · Minh họa riêng'],[15,'Lời cảm ơn']]},
- {id:'giai-phau-m1',route:'#giai-phau-m1',title:'Thở, nuốt và ho',format:'Giải phẫu 3D',time:'01:16',
-  desc:'Theo dõi viên thức ăn tím khi nuốt và dị vật cam khi hóc. Từ giây 58, hai gối đo trên nộm cho thấy lực phân bố thế nào. M1 không đo áp suất đường thở hay phát hiện dị vật.',
+ {route:'#hoc-di-vat',redirect:5},
+ {id:'giai-phau-m1',route:'#giai-phau-m1',title:'Thở, nuốt và ho',format:'Giải phẫu 3D',time:'01:35',
+  desc:'Theo dõi khối thức ăn màu tím khi nuốt và khi hóc. Từ 01:05, hai gối đo trên nộm cho thấy lực phân bố thế nào. M1 không đo áp suất đường thở hay phát hiện dị vật.',
   source:'<a href="?epnom=1#cau-tao">Ép nộm và xem lực</a><button type="button" class="link" data-use-m1="throat">15 mốc giải phẫu</button><a href="docs/giai-phau-m1.html" target="_blank" rel="noopener">Xem chậm từng khung hình</a><a href="docs/de-do-mach.html" target="_blank" rel="noopener">Xem đế đỡ hai bo</a><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>',
-  steps:[[0, "Thở, nuốt và ho"], [5, "Đường khí đi vào"], [10.6, "Thở ra"], [14.2, "Lưỡi và viên thức ăn"], [19.9, "Khẩu cái mềm"], [23.3, "Khép dây thanh"], [25.8, "Thanh quản nâng lên"], [27, "Nắp thanh môn gập xuống"], [28.65, "Cơ thắt thực quản trên"], [30.54, "Đường vào thực quản"], [33.45, "Thở lại sau nuốt"], [36.8, "Dị vật chặn đường thở"], [42, "Tắc hoàn toàn"], [46.1, "Tắc một phần"], [49.7, "Tăng áp suất khi ho"], [54.05, "Ho đẩy dị vật ra"], [58, "M1 trên nộm"], [62.3, "Hai gối đo"], [65.8, "R03 · Lệch phải"], [68.1, "R10 · Lệch trái"], [70.67, "Giới hạn của M1"]]}
+  steps:[[0, "Lời chào"], [7.0, "Thở, nuốt và ho"], [12.0, "Đường khí đi vào"], [17.6, "Thở ra"], [21.2, "Lưỡi và viên thức ăn"], [26.9, "Khẩu cái mềm"], [30.3, "Đường thở tạm khép"], [32.8, "Thanh quản nâng lên"], [34.0, "Nắp thanh môn gập xuống"], [35.65, "Qua hầu thanh quản"], [37.54, "Đường vào thực quản"], [40.45, "Thở lại sau nuốt"], [43.8, "Dị vật chặn đường thở"], [49.0, "Tắc hoàn toàn"], [53.1, "Tắc một phần"], [56.7, "Tăng áp suất khi ho"], [61.05, "Đường thở mở khi ho"], [65.0, "M1 trên nộm"], [69.3, "Hai gối đo"], [72.8, "R03 · Lệch phải"], [75.1, "R10 · Lệch trái"], [77.67, "Giới hạn của M1"], [83, "Lời cảm ơn"]]},
+ {id:'quy-trinh',route:'#quy-trinh',title:'Gắn máy, trừ bì và đo lực',format:'Thực hành 3D',time:'01:00',
+  desc:'Bảy bước thực hành trên nộm. Lực tại đỉnh của R03 và R10 lấy từ Bảng 6. Chuyển động và thời gian chỉ để minh họa.',
+  source:'<button class="link" data-use-m1>Thực hành từng bước</button><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 ↗</a>',
+  steps:[[0, "Lời chào"], [7.0, "Gá máy"], [12.0, "Kết nối và trừ bì"], [18.0, "Nhịp R03"], [24.0, "Nhịp R10"], [30.0, "Kết quả"], [35.0, "So sánh R03 và R10"], [42.0, "Kết luận"], [48, "Lời cảm ơn"]]}
 ];
+// Legacy film indices and permalinks remain valid in the study and presentation tools.
+const guideFilms=[0,5,4];
 const filmClock=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
 // The MP4 is the default. A second encoding of the same soundtrack can be
 // selected without reloading the picture, losing the chapter or playing twice.
@@ -140,18 +138,20 @@ function filmSound(video,voiceURL){
  return {silent,dispose,speed}
 }
 function watchM1(id,start=0,playNow=false){
+ id=mediaM1[id]?.redirect??id;
  const f=mediaM1[id];if(!f)return;
  document.querySelectorAll('.studyView video').forEach(v=>v.pause());
- const src='media/'+f.id, key='?v=hong15', voiceURL='media/thuyet-minh/'+f.id+'.mp3?v=m1audio1';
+ const src='media/'+f.id, key='?v=m1atlas15', voiceURL='media/thuyet-minh/'+f.id+'.mp3?v=m1atlas15';
  const previous=document.getElementById('filmPlayer');
  if(previous){previous.pause();previous.removeAttribute('src');previous.load()}
  const initial=Number.isFinite(start)?Math.max(0,start):0;
- const tabs=mediaM1.map((item,t)=>'<button data-film="'+t+'" aria-pressed="'+(t===id)+'"><b>'+item.format+'</b> '+item.time+'</button>').join('');
+ const tabs=(guideFilms.includes(id)?guideFilms:[id]).map(t=>'<button data-film="'+t+'" aria-pressed="'+(t===id)+'"><b>'+mediaM1[t].format+'</b> '+mediaM1[t].time+'</button>').join('');
  const chapters=f.steps.map(([s,t])=>'<button data-seek="'+s+'"><small>'+filmClock(s)+'</small><span>'+t+'</span></button>').join('');
- const resources=(f.source||'')+'<a data-voice-link href="'+voiceURL+'" target="_blank" rel="noopener">Nghe riêng MP3 ↗</a>'+'<a href="'+src+'.txt'+key+'" download>Lời đọc</a><a href="'+src+'.vtt'+key+'" download>Phụ đề VTT</a><a href="media/voice-credit.txt?v=m1nam" target="_blank" rel="noopener">Thông tin giọng đọc</a>';
+ const captionsBase=src;
+ const resources=(f.source||'')+'<a data-voice-link href="'+voiceURL+'" target="_blank" rel="noopener">Nghe riêng MP3 ↗</a>'+'<a href="'+captionsBase+'.txt'+key+'" download>Lời đọc</a><a href="'+captionsBase+'.vtt'+key+'" download>Phụ đề VTT</a><a href="media/voice-credit.txt?v=m1atlas15" target="_blank" rel="noopener">Thông tin giọng đọc</a>';
  modal(f.title,'<div class="filmTabs" role="group" aria-label="Chọn phim">'+tabs+'</div>'+
  '<div class="filmTheater"><div class="filmStage"><div class="filmViewport"><video id="filmPlayer" aria-label="'+f.title+'" src="'+src+'.mp4'+key+'" poster="'+src+'.jpg'+key+'" preload="metadata" playsinline controls>'+filmTrack(f.id,true)+'</video>'+
- '<div class="filmContinue" hidden><span>DỰ ÁN TN03</span><strong>'+(id===0?'Tổng lực gần nhau.<br>Hướng lệch khác nhau.':'Cảm ơn bạn đã theo dõi!')+'</strong><div><button type="button" '+(id===3?'data-press>Thử ép với M1 3D':'data-use-m1>Thử trên nộm 3D')+'</button><button type="button" data-replay>Phát lại phim</button></div></div>'+'</div>'+
+ '<div class="filmContinue" hidden><span>DỰ ÁN TN03 · M1</span><strong>Trân trọng cảm ơn Ban giám khảo<br>và các bạn!</strong><div><button type="button" '+(id===3?'data-press>Thử ép với M1 3D':'data-use-m1>Thử trên nộm 3D')+'</button><button type="button" data-replay>Phát lại phim</button></div></div>'+'</div>'+
  '<div class="filmUnder"><b id="filmScene"></b><button type="button" id="filmRecover" aria-pressed="false">Khôi phục tiếng</button><button type="button" class="filmMute" aria-pressed="false">Tắt tiếng</button><label>Tốc độ <select id="filmRate" aria-label="Tốc độ phát"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option selected value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label></div><audio hidden id="filmVoice" preload="none"></audio><p hidden id="filmSoundStatus" role="status"></p><div class="spokenLine '+(id?'shortSpeech':'')+'" aria-label="Lời thuyết minh"></div></div>'+
  '<section class="filmIndex"><h4>Chọn cảnh '+(id===4?'<button type="button" class="filmAtlas" data-use-m1="throat">Mặt cắt</button>':'')+'<small>'+f.steps.length+' cảnh</small></h4><div class="chapters" aria-label="Các cảnh phim">'+chapters+'</div></section></div>'+
  '<p class="filmCaption">'+f.desc+' <a href="docs/the-le.html#khai-bao">Nguồn dựng phim và hỗ trợ ↗</a></p><div class="row filmFoot"><small>'+resources+'</small><a href="'+src+'.mp4'+key+'" download class="link">'+icon('Download')+' Tải MP4</a></div>','wide cinema');
@@ -231,28 +231,38 @@ function manikinPanel(){
  return '<section id="nomM1" class="panel nomPanel" aria-labelledby="nomTitle">'+
  '<div class="nomHead"><div><div class="eyebrow">ẢNH THỰC NGHIỆM</div><h2 id="nomTitle">M1 trên nộm</h2></div><button class="btn blue" data-nom-view="studio">'+icon('Orbit')+'Nộm 3D</button><button class="btn" data-nom-view="gan">'+icon('Layers')+'Gắn M1</button><button class="btn" data-mount>'+icon('Box')+'Đối chiếu ảnh</button><button class="btn" data-film="0" data-start="69">'+icon('Play')+'Ảnh thật · 01:09</button><button class="btn" data-use-m1>Học cách dùng M1</button></div>'+
  '<div class="nomExplore"><button data-mount="lung"><img loading="lazy" src="media/3d/m1-lung.webp" alt=""><span><b>Ba điểm chạm sau lưng</b><small>Ảnh A08 và tín hiệu từng vùng</small></span>'+icon('ArrowRight')+'</button>'+
- '<button data-use-m1="throat"><img loading="lazy" src="media/3d/m1-giai-phau.webp?v=hong15" alt=""><span><b>Giải phẫu vùng họng</b><small>15 mốc giải phẫu và 6 cảnh phim</small></span>'+icon('ArrowRight')+'</button></div>'+
+ '<button data-use-m1="throat"><img loading="lazy" src="media/3d/m1-giai-phau.webp?v=m1atlas15" alt=""><span><b>Giải phẫu vùng họng</b><small>15 mốc giải phẫu và 6 cảnh phim</small></span>'+icon('ArrowRight')+'</button></div>'+
  '<div class="nomGrid"><div>'+photo('setup','Gá cụm ép bằng dây đai và nối hộp hiển thị')+
  '<a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Phụ lục IIIa · Hình 2 ↗</a></div>'+
  '<div><div class="nomPair">'+photo('hinh-8a','8a · Dải xanh')+photo('hinh-8b','8b · Dải đỏ')+'</div>'+
  '<a href="docs/bc-tn03.pdf#page=11" target="_blank" rel="noopener">BC-TN03 · Hình 8a và 8b · 26/11/2026 ↗</a></div></div>'+
  '<p>Chọn ảnh để phóng to. Hai ảnh thao tác cho thấy phản hồi trên màn hình trong lần thử tháng 11. Bảng 17 nhịp ép dùng dữ liệu đo tháng 12.</p></section>'
 }
-function projectClips(){
- return '<div class="clipGrid">'+mediaM1.map((f,i)=>'<button class="clip" data-film="'+i+'"><div class="clipPic"><img src="media/'+f.id+'.jpg?v=hong15" alt=""><span>'+icon('Play')+'</span></div><div class="clipLabel"><small>'+f.format+' &nbsp; · &nbsp; '+f.time+'</small><h3>'+f.title+'</h3></div>'+icon('ArrowUpRight')+'</button>').join('')+'<a class="clip" href="docs/de-do-mach.html"><div class="clipPic"><img src="media/de-do/do-ngang.webp" alt=""></div><div class="clipLabel"><small>Cấu tạo · 8 góc nhìn</small><h3>Đế đỡ hai bo mạch</h3></div></a></div>'
+function filmCover(id){
+ const f=mediaM1[id];
+ const [still,title]={
+   0:['assets/whole-dec.webp','Từ cấu tạo đến kết quả đo'],
+   5:['media/3d/gan-va-do.webp','Gắn máy, trừ bì và đo lực'],
+   4:['media/hau-mieng.webp','Thở, nuốt và ho']
+ }[id];
+ return `<button class="flowCover movie${id}" data-film="${id}" aria-label="Phát ${title} · ${f.time}">
+   <span class="coverArt"><img src="${still}?v=m1atlas15" alt=""><span class="goMovie">${icon('Play')}</span><time>${f.time}</time></span>
+   <span class="coverCopy"><small>${f.format}</small><strong>${title}</strong></span>
+ </button>`;
+}
+function projectClips(ids=guideFilms){
+ return '<div class="overviewFilms">'+ids.map(filmCover).join('')+'</div>'
 }
 function fileLinks(){
  return '<div class="recordGrid">'+[['bc-tn03','Đề tài gốc','Tháng 11 · 13 trang'],['bao-cao','Báo cáo kết quả','IIIa · Tháng 12 · 15 trang'],['poster','Poster dự án','Tổng quan và số đo'],['poster-in','Poster in','Ba tấm'],['thuyet-trinh','Bài thuyết trình','14 trang trình chiếu']].map(([file,name,desc])=>'<a class="record" href="docs/'+file+'.pdf" target="_blank" rel="noopener">'+icon('FileText')+'<div><b>'+name+'</b><small>'+desc+' · PDF</small></div>'+icon('ArrowUpRight')+'</a>').join('')+'</div>';
 }
 function project(){
  const D=SAMPLE_TN03;
- return `<section class="tour" aria-label="Ba bước tìm hiểu dự án">
-   <a href="docs/cap-nhat.html"><img src="assets/photos/z01.webp" alt=""><span><small>01 &nbsp; Ý tưởng</small><b>Vì sao cần M1?</b></span>${icon('ArrowRight')}</a>
-   <button data-use-m1><img src="assets/photos/setup.webp" alt=""><span><small>02 &nbsp; Thử nghiệm</small><b>Gắn máy lên nộm</b></span>${icon('ArrowRight')}</button>
-   <a href="?luc=1#cau-tao"><img src="assets/photos/z04.webp" alt=""><span><small>03 &nbsp; Kết quả</small><b>So sánh lực hai bên</b></span>${icon('ArrowRight')}</a>
- </section>
- <div class="watchHeader"><h2><a href="#phong-video">Phòng video ${icon('ArrowRight')}</a></h2><button data-do="gallery">${icon('Images')} Ảnh thực tế</button></div>`+
- projectClips()+researchPath()+
+ return `<section class="flowShelf" aria-label="Video dự án"><div class="flowHead"><h2>Video dự án</h2><a href="#phong-video">Chọn cảnh ${icon('ArrowRight')}</a></div>${projectClips()}</section>`+
+ '<div class="guideLinks"><a href="docs/huong-dan.html">'+icon('BookOpen')+' Hướng dẫn</a><button data-nom-view="studio">'+icon('Orbit')+' Nộm 3D</button><button data-do="gallery">'+icon('Images')+' Ảnh thực tế</button><a href="docs/the-le.html">'+icon('FileText')+' Hồ sơ dự thi</a></div>'+
+  '<section class="projectResults"><div><div class="eyebrow">THỰC NGHIỆM &nbsp; / &nbsp; 21.12.2026</div><h2>Hai nhịp ép, hai hướng lệch</h2><p>Nhịp R03 dồn lực sang phải, nhịp R10 dồn lực sang trái. Tổng lực chênh 4,94 N, còn hai vị trí hợp lực ước tính cách nhau <b>11,45 mm</b>.</p><button class="link forceJump" data-load-link>Xem lực trên 3D</button><a class="link" href="#du-lieu">Đối chiếu 17 nhịp '+icon('ArrowRight')+'</a></div><div class="peakCompare">'+
+ [D.rows[2],D.rows[9]].map(r=>'<div><div class="row"><b>'+r.id+' &nbsp; '+fmt(r.total)+' N</b><strong>'+signed(r.e)+' mm</strong></div><div class="ratio"><i style="width:'+100*(1-r.share)+'%"></i></div><div class="row"><span>Trái '+fmt(r.f1)+' N</span><span>Phải '+fmt(r.f2)+' N</span></div></div>').join('')+'</div></section>'+
+ '<p class="readScope"><a href="docs/bao-cao.pdf#page=11">Bảng 6 · Trang 11, Phụ lục IIIa ↗</a> Dữ liệu đo trên nộm. Hai cảm biến còn cần hiệu chuẩn. Số liệu này chưa xác định được mức lực an toàn cho người.</p>'+
  '<details class="beginMore"><summary>Minh chứng và hồ sơ dự thi</summary><section class="method"><h3>Từ số đo đến báo cáo</h3><p>Đọc <a href="docs/bao-cao.pdf#page=11">Bảng 6</a> để kiểm tra 17 nhịp trên nộm. Xem <a href="docs/minh-chung.html">nguồn số liệu</a> và <a href="docs/poster-doi-chieu.pdf">poster dự thảo 4 trang</a> để đối chiếu hình ảnh, kết quả và giới hạn đo.</p><div class="actions"><a class="small blue" href="docs/the-le.html">Thể lệ và hồ sơ</a><a class="small" href="docs/the-le.html#tieu-chi">20 tiêu chí chấm</a><a class="small" href="docs/the-le.html#khai-bao">Khai báo AI và hỗ trợ</a></div></section></details>'+
  '<details class="beginMore"><summary>Ảnh lắp trên nộm và từng bộ phận</summary>'+manikinPanel()+studyEntry()+'</details>'+
  '<details class="beginMore"><summary>Hai gối đo hoạt động thế nào?</summary>'+
@@ -263,9 +273,8 @@ function project(){
  ['z18','Đọc kết quả','Tại thời điểm tổng lực đạt đỉnh, lấy đồng thời lực trái F₁ và lực phải F₂. So sánh hai giá trị này để xác định phía chịu tải lớn hơn.']
  ].map(([img,name,desc],i)=>'<article><button data-photo="'+ph(img)+'"><img loading="lazy" src="assets/photos/'+img+'.webp" alt="'+name+'">'+icon('Expand')+'</button><h3><em>0'+(i+1)+'</em> '+name+'</h3><p>'+desc+'</p></article>').join('')+'</div>'+
  '<div class="mechanics"><b>F = F₁ + F₂</b><b>eₓ = 13 × (F₂ − F₁) / F</b><span>Với tấm gần cân bằng, eₓ tính bằng mm. Dấu âm chỉ phía trái, dấu dương chỉ phía phải.</span><a class="link" href="docs/phuong-phap.html">Phương pháp '+icon('ArrowUpRight')+'</a></div></section>'+
- '</details><section class="projectResults"><div><div class="eyebrow">THỰC NGHIỆM &nbsp; / &nbsp; 21.12.2026</div><h2>Hai nhịp ép, hai hướng lệch</h2><p>Ở nhịp thứ 3, lực dồn sang phải. Đến nhịp thứ 10, lực dồn sang trái. Tổng lực chỉ chênh 4,94 N. Vị trí hợp lực quy đổi của chúng cách nhau <b>11,45 mm</b>. Chỉ nhìn tổng lực sẽ bỏ qua sự khác biệt này.</p><button class="link forceJump" data-load-link>Xem lực trên 3D</button><a class="link" href="#du-lieu">Đối chiếu 17 nhịp '+icon('ArrowRight')+'</a></div><div class="peakCompare">'+
- [D.rows[2],D.rows[9]].map(r=>'<div><div class="row"><b>'+r.id+' &nbsp; '+fmt(r.total)+' N</b><strong>'+signed(r.e)+' mm</strong></div><div class="ratio"><i style="width:'+100*(1-r.share)+'%"></i></div><div class="row"><span>Trái '+fmt(r.f1)+' N</span><span>Phải '+fmt(r.f2)+' N</span></div></div>').join('')+'</div></section>'+
- '<p class="readScope"><a href="docs/bao-cao.pdf#page=11">Bảng 6 · Trang 11, Phụ lục IIIa ↗</a> Dữ liệu đo trên nộm. Hai cảm biến còn cần hiệu chuẩn. Số liệu này chưa xác định được mức lực an toàn cho người.</p>'+
+ '</details>' +
+ '<details class="beginMore"><summary>Cách đo, lỗi đã gặp và cách sửa</summary>'+researchPath()+'</details>'+
  '<details class="beginMore"><summary>Cách đọc số đo và giới hạn của kết quả</summary>'+medicalReading()+'<section class="projectLimits"><h3>Điều đã kiểm tra và việc còn phải làm</h3><p>Trong hai pha liên tiếp, mỗi pha 5 giây, kênh phải có 48 lần sụt dưới −0,9 N khi bật Wi-Fi và 0 lần khi tắt lại. Cần lặp phép đối chứng, hiệu chuẩn riêng hai kênh bằng tải chuẩn và ổn định đầu nối cảm biến quán tính.</p><p>Đã thử thời gian xử lý một cây quyết định trên bo. Chưa có bộ nhãn độc lập để xác nhận độ chính xác phân loại AI hoặc hiệu quả học tập. Thử nghiệm chỉ áp dụng cho nộm.</p><div class="actions"><a class="link" href="#tai-lieu">Đọc tài liệu và nguồn '+icon('ArrowRight')+'</a><button class="link" data-do="gallery">'+icon('Images')+'Xem '+photos.length+' ảnh thực tế</button></div></section></details><details class="beginMore"><summary>Chi phí, hướng phát triển và hồ sơ gốc</summary>'+nextSteps()+fileLinks()+'</details>';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-film]');if(b)watchM1(+b.dataset.film,Number(b.dataset.start)||0,e.isTrusted)});
@@ -304,7 +313,7 @@ function nextSteps(){
 }
 
 function medicalReading(){
- return '<section class="readM1" aria-label="Cách đọc số đo trên nộm"><div class="readIntro"><div class="eyebrow">THỰC HÀNH SƠ CỨU</div><h2>Hai nhịp ép gần bằng lực, vì sao lại lệch khác bên?</h2><p>Khi luyện tập xử trí hóc dị vật trên nộm, người học có thể thấy dị vật mô phỏng bật ra. Để biết bên nào chịu lực nhiều hơn, M1 đọc hai gối cùng lúc khi tổng lực đạt đỉnh.</p><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Xem 17 nhịp ở Bảng 6 ↗</a></div>'+
+ return '<section class="readM1" aria-label="Cách đọc số đo trên nộm"><div class="readIntro"><div class="eyebrow">THỰC HÀNH SƠ CỨU</div><h2>Hai nhịp ép gần bằng lực, vì sao lại lệch khác bên?</h2><p>M1 ghi số đo ở cả hai gối tại thời điểm tổng lực đạt đỉnh. So sánh số đo bên trái và bên phải để biết bên nào chịu lực nhiều hơn.</p><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Xem 17 nhịp ở Bảng 6 ↗</a></div>'+
  '<div class="readMarks"><h3>Vị trí hợp lực ước tính</h3><div class="readAxis"><span>Trái</span><span>Tâm</span><span>Phải</span></div>'+
  [['R03','64,62 N','Phải','5,16',5.16,76],['R10','69,56 N','Trái','6,29',-6.29,79]].map(([r,v,side,d,x,ts])=>'<button data-film="0" data-start="'+ts+'" aria-label="Xem nhịp '+r+' trong bản tin"><b>'+icon('Play')+r+' · '+v+'</b><span>'+side+' '+d+' mm</span><i style="--pos:'+(50+x*50/13)+'%"></i></button>').join('')+'</div>'+
  '<p class="readLimit"><b>Giới hạn phép thử</b> M1 đo lực cơ học trên tấm ép của nộm. Hai kênh cần được hiệu chuẩn riêng. Dữ liệu này chưa cho biết áp suất trong đường thở hay mức lực an toàn cho người.</p></section>';

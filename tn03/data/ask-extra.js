@@ -1,13 +1,13 @@
 window.M1_EXTRA = [
   {
     id:'throat',q:'Trong phim 3D, nuốt và hóc khác nhau ở đâu?',
-    keys:['hầu họng','giải phẫu vùng họng','mặt cắt vùng cổ','phim giải phẫu','phim 3d','phim thở nuốt và ho','thở nuốt và ho','đường thở và đường nuốt','dị vật màu cam','viên màu tím','nút xốp','dị vật bật ra','M1 có phát hiện dị vật không','tắc một phần','tắc hoàn toàn','cửa vào thanh quản','thức ăn đi đâu'],
-    answer:'Khi nuốt, thức ăn màu tím đi vào thực quản, phía sau khí quản. Khi hóc, dị vật màu cam có thể chặn cửa vào thanh quản. Trong phim 01:16, hãy so sánh cảnh tắc hoàn toàn ở 00:42 với ví dụ tắc một phần ở 00:46.',
+    keys:['hầu họng','giải phẫu vùng họng','mặt cắt vùng cổ','phim giải phẫu','phim 3d','phim thở nuốt và ho','thở nuốt và ho','đường thở và đường nuốt','khối thức ăn màu tím','viên màu tím','đường đi của thức ăn','ho đẩy dị vật','M1 có phát hiện dị vật không','tắc một phần','tắc hoàn toàn','cửa vào thanh quản','thức ăn đi đâu'],
+    answer:'Khi nuốt, thức ăn màu tím đi vào thực quản, phía sau khí quản. Khi hóc, khối thức ăn màu tím có thể chặn cửa vào thanh quản. Trong phim 01:35, hãy so sánh cảnh tắc hoàn toàn ở 00:49 với ví dụ tắc một phần ở 00:53,1.',
     simple:'Ống phía trước dẫn khí. Ống phía sau dẫn thức ăn. Dị vật có thể chặn lối vào đường thở.',
-    why:'Trong cảnh tắc một phần, không khí vẫn đi qua khe cạnh dị vật. Ho mạnh có thể đẩy dị vật ra ngoài. Ở áo tập trên nộm, túi khí đẩy nút xốp. Hai cảnh minh họa hai cơ chế khác nhau.',
-    fact:'Từ 00:58, phim chuyển sang M1. Máy đo lực ép trên nộm, không phát hiện dị vật hoặc đo áp suất đường thở.',
+    why:'Trong cảnh tắc một phần, không khí vẫn đi qua khe cạnh dị vật. Ho mạnh có thể đẩy dị vật ra ngoài.',
+    fact:'Từ 01:05, phim chuyển sang M1. Máy đo lực ép trên nộm, không phát hiện dị vật hoặc đo áp suất đường thở.',
     source:['So sánh mặt cắt vùng họng','docs/giai-phau-m1.html#doi-chieu'],
-    refs:[['Thở, nuốt và ho · 21 cảnh','#giai-phau-m1'],['15 mốc giải phẫu','?use=throat#cau-tao'],['Liên hệ giữa các cấu trúc','docs/giai-phau-m1.html#moc'],['Nút xốp của áo tập','docs/tai-lieu-tham-khao.html#duong-tho'],['Bảng 6 · IIIa','docs/bao-cao.pdf#page=11']],
+    refs:[['Thở, nuốt và ho · 23 cảnh','#giai-phau-m1'],['15 mốc giải phẫu','?use=throat#cau-tao'],['Liên hệ giữa các cấu trúc','docs/giai-phau-m1.html#moc'],['Bảng 6 · IIIa','docs/bao-cao.pdf#page=11']],
     next:['learn','pair','limits']
   },
   {

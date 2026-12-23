@@ -1,11 +1,184 @@
 // Vietnamese VTT cues for the mobile player and local file playback.
 const filmSpeech = {
- "giai-phau-m1": [[0.48, 3.96, "Khi ta thở và khi ta nuốt, điều gì xảy ra bên trong họng?"], [5.05, 10.24, "Khi hít vào, không khí qua mũi hoặc miệng, đi xuống họng, rồi qua thanh quản vào khí quản."], [10.93, 13.64, "Khi thở ra, luồng khí đi theo chiều ngược lại."], [14.52, 17.76, "Bây giờ, hãy quan sát viên thức ăn màu tím trên lưỡi."], [18.0, 23.0, "Lưỡi đẩy thức ăn về phía họng. Khẩu cái mềm nâng lên, ngăn thức ăn đi vào mũi."], [23.4, 28.4, "Nhịp thở tạm dừng. Dây thanh khép lại, thanh quản nâng lên, nắp thanh quản gập xuống."], [28.65, 33.38, "Cơ thắt thực quản trên mở ra. Thức ăn đi vào thực quản, phía sau khí quản."], [33.55, 36.25, "Đường thở mở lại. Ta thường thở ra trước."], [36.95, 41.52, "Nếu dị vật mắc ở cửa vào thanh quản, nó có thể chặn luồng khí xuống phổi."], [42.15, 45.75, "Khi đường thở bị bít kín, người bị hóc có thể không ho được."], [46.15, 49.34, "Ở ví dụ tiếp theo, vẫn còn khe cho không khí đi qua."], [49.72, 53.92, "Khi ho, thanh môn khép lại trong thoáng chốc. Các cơ thở ra co lại, làm tăng áp suất."], [54.05, 57.86, "Thanh môn mở nhanh. Luồng khí có thể đẩy dị vật ra ngoài qua miệng."], [58.24, 63.12, "Đây là hình minh họa. Trên nộm, M1 đo lực ép, không phát hiện dị vật."], [64.48, 67.65, "Hai gối đo ghi lực ở từng bên."], [68.08, 72.35, "Trong hai lần thử này, tổng lực gần nhau, nhưng lực dồn về hai phía khác nhau."], [72.65, 75.62, "Số đo này không cho biết áp suất trong đường thở."]],
+ "quy-trinh": [
+  [
+   0.6299999999999999,
+   2.5999999999999996,
+   "Kính chào Ban giám khảo và các bạn."
+  ],
+  [
+   2.65,
+   5.620000000000001,
+   "Em xin trình bày cách dùng M1 trên nộm."
+  ],
+  [
+   7.61,
+   10.34,
+   "Đầu tiên, em cố định M1 vào bụng nộm."
+  ],
+  [
+   12.17,
+   17.061,
+   "Nối cáp dẹt với hộp điều khiển, rồi kết nối máy tính. Nhấc tay khỏi tấm ép và trừ bì để đặt mốc 0."
+  ],
+  [
+   18.17,
+   23.429,
+   "Ở nhịp R03, khi tay ép xuống, lực dồn nhiều hơn về bên phải. Khi nhả tay, số đo tại đỉnh vẫn hiện trên bảng."
+  ],
+  [
+   24.17,
+   29.061,
+   "Bây giờ, hãy xem nhịp R10. Cũng một lần ép rồi nhả, nhưng lần này, gối bên trái nhận phần lực lớn hơn."
+  ],
+  [
+   30.17,
+   34.325,
+   "Các số đo tại đỉnh lấy từ lần thử trên nộm. Chuyển động và thời gian chỉ để minh họa."
+  ],
+  [
+   35.33,
+   37.86,
+   "Lần đầu lệch phải, lần sau lệch trái."
+  ],
+  [
+   39.255,
+   41.148,
+   "M1 chỉ ghi lực và vùng chạm."
+  ],
+  [
+   42.815,
+   45.657,
+   "Cùng xem lại hai nhịp ép, để thấy lực dồn về bên nào."
+  ],
+  [
+   48.3,
+   53.2,
+   "Em xin cảm ơn Trường Cao đẳng Y tế Đặng Thùy Trâm đã hỗ trợ thực hành."
+  ],
+  [
+   53.63,
+   58.92,
+   "Em xin trân trọng cảm ơn Ban giám khảo và các bạn đã dành thời gian theo dõi."
+  ]
+ ],
+ "giai-phau-m1": [
+  [
+   0.6299999999999999,
+   2.5999999999999996,
+   "Kính chào Ban giám khảo và các bạn."
+  ],
+  [
+   2.65,
+   5.380000000000001,
+   "Em xin giới thiệu cách thở, nuốt và ho."
+  ],
+  [
+   7.48,
+   10.96,
+   "Khi ta thở và khi ta nuốt, điều gì xảy ra bên trong họng?"
+  ],
+  [
+   12.05,
+   17.24,
+   "Khi hít vào bằng miệng, không khí qua họng, đi vào thanh quản rồi xuống khí quản."
+  ],
+  [
+   17.93,
+   20.64,
+   "Khi thở ra, luồng khí đi theo chiều ngược lại."
+  ],
+  [
+   21.52,
+   24.76,
+   "Bây giờ, hãy quan sát viên thức ăn màu tím trên lưỡi."
+  ],
+  [
+   25.0,
+   30.0,
+   "Lưỡi đẩy thức ăn về phía họng. Khẩu cái mềm nâng lên, áp vào thành sau họng."
+  ],
+  [
+   30.4,
+   35.4,
+   "Nhịp thở tạm dừng. Thanh quản nâng lên, nắp thanh môn gập xuống để bảo vệ đường thở."
+  ],
+  [
+   35.65,
+   40.38,
+   "Thức ăn qua hầu thanh quản rồi vào thực quản, ngay phía sau khí quản."
+  ],
+  [
+   40.55,
+   43.25,
+   "Đường thở mở lại. Ta thường thở ra trước."
+  ],
+  [
+   43.95,
+   48.52,
+   "Nếu dị vật mắc ở cửa vào thanh quản, nó có thể chặn luồng khí xuống phổi."
+  ],
+  [
+   49.15,
+   52.75,
+   "Khi đường thở bị bít kín, người bị hóc có thể không ho được."
+  ],
+  [
+   53.15,
+   56.34,
+   "Ở ví dụ tiếp theo, vẫn còn khe cho không khí đi qua."
+  ],
+  [
+   56.72,
+   60.92,
+   "Khi ho, đường thở tạm khép lại. Áp suất không khí ở bên dưới tăng lên."
+  ],
+  [
+   61.05,
+   64.86,
+   "Đường thở mở nhanh. Luồng khí có thể đẩy dị vật ra ngoài qua miệng."
+  ],
+  [
+   65.24,
+   70.12,
+   "Đây là hình minh họa. Trên nộm, M1 đo lực ép, không phát hiện dị vật."
+  ],
+  [
+   71.48,
+   74.65,
+   "Hai gối đo ghi lực ở từng bên."
+  ],
+  [
+   75.08,
+   79.35,
+   "Trong hai lần thử này, tổng lực gần nhau, nhưng lực dồn về hai phía khác nhau."
+  ],
+  [
+   79.65,
+   82.62,
+   "Số đo này không cho biết áp suất trong đường thở."
+  ],
+  [
+   83.3,
+   88.2,
+   "Em xin cảm ơn Trường Cao đẳng Y tế Đặng Thùy Trâm đã hỗ trợ thực hành."
+  ],
+  [
+   88.63,
+   93.92,
+   "Em xin trân trọng cảm ơn Ban giám khảo và các bạn đã dành thời gian theo dõi."
+  ]
+ ],
  "m1-bantin": [
   [
-   0.19,
-   5.088,
-   "Kính chào Ban giám khảo và các bạn! Nhóm TN03 xin giới thiệu bộ đo lực ép bụng M1."
+   0.16,
+   2.13,
+   "Kính chào Ban giám khảo và các bạn."
+  ],
+  [
+   2.18,
+   5.74,
+   "Em xin giới thiệu dự án TN03, bộ đo lực ép bụng M1."
   ],
   [
    6.141,
@@ -88,9 +261,9 @@ const filmSpeech = {
    "Nối cáp với hộp điều khiển, rồi kết nối máy tính để lưu dữ liệu."
   ],
   [
-   71.185,
-   74.855,
-   "Đây là cảnh minh họa nút xốp bật ra. M1 không đo việc đẩy dị vật."
+   71.13,
+   74.79,
+   "Hai lần ép có tổng lực gần nhau. Lực dồn về bên nào?"
   ],
   [
    76.077,
@@ -106,6 +279,16 @@ const filmSpeech = {
    83.315,
    86.239,
    "Mời bạn khám phá M1 và tự so sánh từng nhịp ép."
+  ],
+  [
+   88.3,
+   93.2,
+   "Em xin cảm ơn Trường Cao đẳng Y tế Đặng Thùy Trâm đã hỗ trợ thực hành."
+  ],
+  [
+   93.63,
+   98.92,
+   "Em xin trân trọng cảm ơn Ban giám khảo và các bạn đã dành thời gian theo dõi."
   ]
  ],
  "nguyen-mau": [
@@ -174,33 +357,6 @@ const filmSpeech = {
   [
    15.525,
    18.253,
-   "Xin cảm ơn Ban giám khảo và các bạn đã theo dõi."
-  ]
- ],
- "hoc-di-vat": [
-  [
-   0.075,
-   3.48,
-   "Khi tập xử lý hóc dị vật trên nộm, làm sao biết lực ép dồn về bên nào?"
-  ],
-  [
-   3.624,
-   7.495,
-   "Khi người tập ấn vào tấm ép của M1, hai cảm biến bên dưới cùng ghi nhận lực."
-  ],
-  [
-   7.83,
-   10.781,
-   "Ở nhịp thứ ba, bên phải chịu lực nhiều hơn gấp đôi bên trái."
-  ],
-  [
-   11.56,
-   14.795,
-   "Nút xốp bật ra chỉ là minh họa. M1 đo lực và vùng chạm."
-  ],
-  [
-   15.435,
-   18.163,
    "Xin cảm ơn Ban giám khảo và các bạn đã theo dõi."
   ]
  ]

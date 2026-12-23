@@ -8,11 +8,11 @@
 
 ## Quan sát cơ chế thở, nuốt và ho
 
-[Phim 3D 01:16 · 21 cảnh](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/#giai-phau-m1) · [So sánh sáu mặt cắt](docs/giai-phau-m1.html#doi-chieu) · [Nguồn y khoa](docs/giai-phau-m1.html#nguon) · [Đế đỡ hai bo mạch](docs/de-do-mach.html)
+[Phim 3D 01:35 · 23 cảnh](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/#giai-phau-m1) · [So sánh sáu mặt cắt](docs/giai-phau-m1.html#doi-chieu) · [Nguồn y khoa](docs/giai-phau-m1.html#nguon) · [Đế đỡ hai bo mạch](docs/de-do-mach.html)
 
-Từ **00:14**, theo dõi khối thức ăn màu tím đi vào thực quản. Ở **00:42** và **00:46**, so sánh hai ví dụ dị vật màu cam gây tắc hoàn toàn và tắc một phần. Từ **00:58**, phim chuyển sang hai nhịp ép R03 và R10 trên nộm.
+Từ **00:21**, theo dõi khối thức ăn tím đi vào thực quản. So sánh hai ví dụ tắc hoàn toàn ở **00:49** và tắc một phần ở **00:53**. Từ **01:05**, phim chuyển sang hai nhịp ép R03 và R10 trên nộm.
 
-[**Ép nộm 3D**](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?epnom=1#cau-tao) · Chọn R03 hoặc R10 rồi bấm **Nhấn ép**. Mô phỏng dùng số đo tại đỉnh trong [Bảng 6](docs/bao-cao.pdf#page=11) và nội suy các giá trị ở giữa. Cảnh nút xốp bật ra không xác lập ngưỡng lực.
+[**Ép nộm 3D**](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?epnom=1#cau-tao) · Chọn R03 hoặc R10 rồi bấm **Nhấn ép**. Mô phỏng dùng số đo tại đỉnh trong [Bảng 6](docs/bao-cao.pdf#page=11).
 
 ## Kiểm tra thiết bị
 
@@ -22,42 +22,31 @@ Phiếu kiểm tra tách rõ việc người dùng có thể làm ở cáp ngoà
 
 ## Video · Lực dồn về bên nào?
 
-[![M1 · Lực dồn về bên nào? Hai nhịp ép R03 và R10 trên nộm. Video có thuyết minh tiếng Việt, dài 1 phút 28 giây.](media/m1-bantin.jpg)](media/m1-bantin.mp4)
+[![M1 · Lực dồn về bên nào? Hai nhịp ép R03 và R10 trên nộm. Video có thuyết minh tiếng Việt, dài 1 phút 40 giây.](media/m1-bantin.jpg)](media/m1-bantin.mp4)
 
-[**▶ Xem video 01:28**](media/m1-bantin.mp4) · [Phụ đề tiếng Việt](media/m1-bantin.vtt) · [Lời thuyết minh](media/m1-bantin.txt)
+[**▶ Xem video 01:40**](media/m1-bantin.mp4) · [Phụ đề tiếng Việt](media/m1-bantin.vtt) · [Lời thuyết minh](media/m1-bantin.txt)
 
-Bản tin đi từ **bảy cụm của M1** và đường tín hiệu đến cảnh lắp thử trên nộm. Ảnh gá máy ở **01:09** và cảnh 3D nút xốp bật ra ở **01:11** được tách riêng. M1 đo lực và vùng chạm. Số liệu R03, R10 không cho biết nút có bật ra ở hai nhịp đó hay không.
+Bản tin đi từ bảy cụm của M1 đến lắp máy trên nộm. Xem ảnh lắp thử ở **01:09** và so sánh lực hai bên ở **01:11**.
 
 [Từ ý tưởng đến 17 nhịp ép](docs/cap-nhat.html) · [Tách lớp và xem chú thích dây, ốc](index.html?day=1&v=m1nam#cau-tao) · [So sánh lực hai bên](index.html?luc=1&v=m1nam#cau-tao)
 
-### Ba phim ngắn có thuyết minh
+### Gắn máy, trừ bì và đo lực
 
-| [Nguyên mẫu M1 · 00:24](media/nguyen-mau.mp4) | [Chốt M5 · 00:19](media/chot.mp4) | [M1 trên nộm tập sơ cứu · 00:19](media/hoc-di-vat.mp4) |
-| :---: | :---: | :---: |
-| [![Hộp điều khiển và cụm đo](media/nguyen-mau.jpg)](media/nguyen-mau.mp4) | [![Bu lông xuyên qua hai tấm mica](media/chot.jpg)](media/chot.mp4) | [![Người tập đặt tay lên tấm ép của M1 gắn trên bụng nộm](media/hoc-di-vat.jpg)](media/hoc-di-vat.mp4) |
+[Xem phim 01:00](media/quy-trinh.mp4) · [Thực hành từng bước](index.html?use=1#cau-tao) · [Phụ đề](media/quy-trinh.vtt) · [Quy chuẩn nội dung](docs/quy-chuan-m1.md)
 
-[**Ép với M1 trên nộm 3D**](index.html?use=press&v=m1nam#cau-tao) · [Ảnh lắp thử và nguồn số liệu](docs/tai-lieu-tham-khao.html#mo-phong)
-
-Phim thực hành minh họa nhịp R03 trong Bảng 6. Gối phải chịu 45,14 N và gối trái chịu 19,48 N. Cảnh nút xốp bật ra là minh họa riêng.
-
-**Mô phỏng ép trên nộm người lớn**  
-Ba đoạn đã được dựng lại theo mô phỏng mới, với chuyển động tay và hộp hiển thị đặt nghiêng trên giá. Bản tin 01:28 và phim thực hành 00:19 giữ nguyên lời đọc, phụ đề và mốc chọn cảnh. [Đối chiếu hình 3D với hồ sơ TN03 và tài liệu tham khảo](docs/tai-lieu-tham-khao.html).
-
-[![Nút xốp ở cửa vào thanh quản, qua miệng nộm rồi ra ngoài.](media/3d/m1-nut-xop.jpg)](index.html?use=plug&v=m1nam#cau-tao)
-
-[**Thử ép trên nộm 3D**](index.html?use=plug&v=m1nam#cau-tao) · [Minh họa 00:05 · không tiếng](media/nut-xop.mp4) · [Ảnh gá máy thực tế](assets/photos/setup.webp)
+Xem R03 ở 00:18 và R10 ở 00:24. Hai nhịp đo trên nộm có tổng lực chênh nhau 4,94 N. Phân bố lực trái và phải thay đổi theo từng nhịp.
 
 ## Quan sát nộm từ hai phía
 
 [**Xoay nộm 3D**](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?nom=studio#cau-tao) · [Gắn cụm ép, cài đai và nối cáp](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?nom=gan#cau-tao) · [Phim gắn M1 có chú thích · 00:10](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/media/gan-m1.mp4)
 
-| [**Ba điểm chạm sau lưng**](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?nom=lung#cau-tao) | [**Đường thở trên nộm**](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?use=airway#cau-tao) |
+| [**Ba điểm chạm sau lưng**](index.html?nom=lung#cau-tao) | [**15 mốc giải phẫu**](index.html?use=throat#cau-tao) |
 | :---: | :---: |
-| [![Ba miếng FSR dọc lưng, mỗi miếng có dây riêng đi lên vai](media/3d/m1-lung.webp)](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?nom=lung#cau-tao) | [![Nút xốp màu cam ở cửa vào thanh quản](media/3d/m1-duong-tho.webp)](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?use=airway#cau-tao) |
+| [![Ba miếng FSR dọc lưng](media/3d/m1-lung.webp)](index.html?nom=lung#cau-tao) | [![Miệng, hầu và thanh quản](media/3d/mat-cat-co.svg)](index.html?use=throat#cau-tao) |
 
 [Ảnh A08](docs/anh-thiet-bi.pdf#page=9) cho thấy vị trí ba cảm biến. Trong [Bảng 4](docs/bao-cao.pdf#page=9), khi lưng giữa đạt 2.593 mã ADC, lưng dưới cũng ghi 267. Một lần chạm có thể làm hai vùng cùng báo. Kích thước và khoảng cách giữa các miếng dán cần được đo lại.
 
-Ở [mặt cắt dọc](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?use=throat#cau-tao), dị vật màu cam nằm gần cửa vào thanh quản. Trong phim thực hành, nút xốp của áo tập cũng có màu cam và bật ra nhờ túi khí. M1 ghi lực và vùng tiếp xúc trên nộm. Máy không theo dõi dị vật hay đo áp suất đường thở.
+Ở [mặt cắt dọc](index.html?use=throat#cau-tao), chọn một trong 15 mốc để xem chi tiết. Hình mô phỏng sinh lý được tách khỏi số liệu đo trên nộm.
 
 ## M1 dưới bốn góc nhìn
 
