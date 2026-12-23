@@ -9,7 +9,7 @@ window.initViewer=function(){
  let target=0,moving=false,clock=0,angle=0,tween=null,drag;
  function setStatus(){
    stage.classList.toggle('inPart',isolated>=0);
-   key('whole').setAttribute('aria-pressed',String(isWhole&&!mode&&!loadMode));
+   key('whole').setAttribute('aria-pressed',String(!stage.classList.contains('epActive')&&isWhole&&!mode&&!loadMode));
    key('closed').setAttribute('aria-pressed',String(!isWhole&&!mode&&!loadMode));
    key('open').setAttribute('aria-pressed',String(!!mode));
    key('open').querySelector('span').textContent=mode&&(move>0||moving)?'Ráp lại':'Tách lớp';

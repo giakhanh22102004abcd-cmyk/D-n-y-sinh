@@ -16,12 +16,13 @@
 <meta name="theme-color" content="#225fed">
 <link rel="preload" href="assets/fonts/400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/live.css?v=usb3"><link rel="stylesheet" href="assets/rtc.css"><link rel="stylesheet" href="assets/studio.css"><link rel="stylesheet" href="assets/talk.css?v=m1nam"><link rel="stylesheet" href="assets/inspection.css?v=tn03-bio76"><link rel="stylesheet" href="assets/path.css?v=m1nam"><link rel="stylesheet" href="assets/ask.css?v=guide2"><link rel="stylesheet" href="assets/m1-chat.css?v=1"><link rel="stylesheet" href="assets/cinema.css?v=tn03-bio76"><link rel="stylesheet" href="assets/detach.css?v=m1nam"><link rel="stylesheet" href="assets/use-m1.css?v=tn03-bio76"><link rel="stylesheet" href="assets/clarity.css?v=mach10"><link rel="stylesheet" href="assets/rescue-ui.css?v=m1nam"><link rel="stylesheet" href="assets/library.css?v=m1nam">
+<link rel="stylesheet" href="assets/live.css?v=usb3"><link rel="stylesheet" href="assets/rtc.css"><link rel="stylesheet" href="assets/studio.css"><link rel="stylesheet" href="assets/talk.css?v=epnom23"><link rel="stylesheet" href="assets/inspection.css?v=tn03-bio76"><link rel="stylesheet" href="assets/path.css?v=m1nam"><link rel="stylesheet" href="assets/ask.css?v=epnom23"><link rel="stylesheet" href="assets/m1-chat.css?v=1"><link rel="stylesheet" href="assets/cinema.css?v=tn03-bio76"><link rel="stylesheet" href="assets/detach.css?v=m1nam"><link rel="stylesheet" href="assets/use-m1.css?v=epnom23"><link rel="stylesheet" href="assets/clarity.css?v=mach10"><link rel="stylesheet" href="assets/rescue-ui.css?v=m1nam"><link rel="stylesheet" href="assets/library.css?v=m1nam">
 <link rel="stylesheet" href="assets/directory.css?v=m1nam">
 <script defer src="assets/directory.js?v=m1nam"></script>
-<link rel="stylesheet" href="assets/start.css?v=m1video1">
+<link rel="stylesheet" href="assets/start.css?v=epnom23">
 <link rel="stylesheet" href="assets/fault-ui.css?v=m1signal3">
-<link rel="stylesheet" href="assets/throat.css?v=tn03-bio76"><link rel="stylesheet" href="assets/nom-view.css?v=tn03-bio76">
+<link rel="stylesheet" href="assets/pharynx.css?v=epnom23"><link rel="stylesheet" href="assets/throat.css?v=epnom23"><link rel="stylesheet" href="assets/nom-view.css?v=epnom23">
+<link rel="stylesheet" href="assets/ep-nom.css?v=epnom23">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -64,7 +65,7 @@
 <div id="live3D" data-state="idle" data-count="0" hidden><span id="liveOrigin"></span><div id="liveForces"><b></b><b></b></div></div>
 <div id="loadPanel" hidden><div class="measureMode"><b>Bảng 6</b><button data-r="2">R03</button><button data-r="9">R10</button><select id="peakId" aria-label="Nhịp trong Bảng 6"></select><span id="shiftTotal"></span></div><div class="forceLegend"><b id="forceA"></b><b id="forceB"></b></div></div>
 <div class="tools"><button data-do="ghost" aria-label="Nhìn xuyên tấm ép" title="Nhìn xuyên tấm ép" aria-pressed="false" data-i="ScanLine"></button><button data-do="reset" title="Đặt lại góc nhìn" aria-label="Đặt lại góc nhìn" data-i="RotateCcw"></button><button data-do="plus" aria-label="Phóng to" title="Phóng to" data-i="ZoomIn"></button><button data-do="minus" aria-label="Thu nhỏ" title="Thu nhỏ" data-i="ZoomOut"></button><button data-do="full" title="Mở rộng" aria-label="Mở rộng mô hình" data-i="Expand"></button></div>
-<div class="isopart" hidden></div><div class="modes"><button data-do="whole" aria-pressed="false"><i data-i="Boxes"></i>Toàn bộ</button><button data-do="closed" aria-pressed="true"><i data-i="Box"></i>Cụm ép</button><button data-do="open" aria-pressed="false"><i data-i="Layers"></i><span>Tách lớp</span></button><button data-do="detach" aria-pressed="false"><i data-i="Layers"></i><span>Tách dây</span></button><button data-do="loads" aria-pressed="false" title="So sánh 17 đỉnh đo trên hai gối"><i data-i="Activity"></i>Lực 3D</button></div>
+<div class="isopart" hidden></div><div class="modes"><button data-do="whole" aria-pressed="false"><i data-i="Boxes"></i>Toàn bộ</button><button data-do="closed" aria-pressed="true"><i data-i="Box"></i>Cụm ép</button><button data-do="open" aria-pressed="false"><i data-i="Layers"></i><span>Tách lớp</span></button><button data-do="detach" aria-pressed="false"><i data-i="Layers"></i><span>Tách dây</span></button><button data-do="loads" aria-pressed="false" title="So sánh 17 đỉnh đo trên hai gối"><i data-i="Activity"></i>Lực 3D</button><button type="button" data-epnom aria-pressed="false"><i data-i="Hand"></i>Ép nộm</button></div>
 </div></section>
 <div id="view"></div>
 </main>
@@ -80,6 +81,7 @@
    <details open><summary>Khám phá M1</summary>
     <a href="#tong-quan">Giới thiệu dự án</a>
     <a href="#phong-video">Phòng video</a>
+    <button type="button" data-film="4">Thở, nuốt và ho · 1:16</button>
     <button type="button" data-film="0">Bản tin 1 phút 28 giây</button>
     <button type="button" data-do="gallery">Ảnh thực tế</button>
     <a href="#nhat-ky">Nhật ký nghiên cứu</a>
@@ -90,10 +92,11 @@
     <a href="?day=6#cau-tao">Xem các nhóm dây</a>
     <button type="button" data-nom-view="studio">Nộm 3D</button>
     <button type="button" data-nom-view="gan">Gắn M1 lên nộm</button>
-    <button type="button" data-use-m1="throat">Giải phẫu vùng họng</button>
-    <button type="button" data-press>Thử ép với M1</button>
+    <button type="button" data-use-m1="throat">Sáu mặt cắt họng</button>
+    <a href="?epnom=1#cau-tao">Ép nộm và xem lực</a>
+    <button type="button" data-press>Thực hành có lời đọc</button>
     <button type="button" data-mount="lung">Ba điểm chạm sau lưng</button>
-    <button type="button" data-use-m1="airway">Họng và đường thở</button>
+    <button type="button" data-use-m1="airway">Đường dẫn nút xốp</button>
     <button type="button" data-use-m1="plug">Nút xốp bật ra</button>
    </details>
    <details open><summary>Đo và phân tích</summary>
@@ -140,10 +143,12 @@
 <input id="excel" type="file" accept=".xlsx" hidden><input id="backup" type="file" accept=".json" hidden>
 <script src="data/sample.js"></script><script src="data/history.js?v=tn03-film24"></script><script src="data/gallery.js?v=tn03-bio76"></script><script src="data/refs.js"></script>
 <script src="assets/icons.js"></script><script src="assets/workbook.js"></script><script src="assets/vendor/three.min.js"></script>
-<script src="assets/protocol.js"></script><script src="assets/rtc.js"></script><script src="assets/mounts.js?v=tn03-bio76"></script><script src="assets/box.js?v=tn03-bio76"></script><script src="assets/beats.js?v=1"></script><script src="assets/faults.js?v=m1signal4"></script><script src="assets/repair-guide.js?v=phieu2"></script><script src="assets/repair-ticket.js?v=m1signal4"></script><script src="assets/live.js?v=m1signal3"></script><script src="assets/model.js?v=tn03-bio76"></script><script src="assets/fasteners.js?v=wires5"></script><script src="assets/assembly.js?v=m1nam"></script><script src="assets/harness.js?v=m1nam"></script><script src="assets/motion.js?v=m1nam"></script><script src="assets/detach.js?v=m1full7"></script><script src="assets/callouts.js?v=m1full7"></script><script src="assets/scene.js?v=tn03-bio76"></script><script src="assets/path.js?v=tn03-bio76"></script><script src="data/film-text.js?v=tn03-bio76"></script><script src="assets/project.js?v=m1hau2"></script><script src="data/parts.js?v=tn03-film24"></script><script src="data/details.js?v=tn03-bio76"></script><script src="assets/circuits.js?v=tn03-bio76"></script><script src="assets/details.js?v=tn03-2312"></script><script src="assets/inspection.js?v=tn03-film24"></script><script src="assets/fault-view.js?v=m1signal3"></script><script src="assets/app.js?v=tn03-bio76"></script><script src="assets/fault-ui.js?v=tn03-film24"></script>
+<script src="assets/pharynx.js?v=epnom23"></script>
+<script src="assets/protocol.js"></script><script src="assets/rtc.js"></script><script src="assets/mounts.js?v=tn03-bio76"></script><script src="assets/box.js?v=tn03-bio76"></script><script src="assets/beats.js?v=1"></script><script src="assets/faults.js?v=m1signal4"></script><script src="assets/repair-guide.js?v=phieu2"></script><script src="assets/repair-ticket.js?v=m1signal4"></script><script src="assets/live.js?v=m1signal3"></script><script src="assets/model.js?v=tn03-bio76"></script><script src="assets/fasteners.js?v=wires5"></script><script src="assets/assembly.js?v=m1nam"></script><script src="assets/harness.js?v=m1nam"></script><script src="assets/motion.js?v=m1nam"></script><script src="assets/detach.js?v=m1full7"></script><script src="assets/callouts.js?v=m1full7"></script><script src="assets/scene.js?v=epnom23"></script><script src="assets/path.js?v=tn03-bio76"></script><script src="data/film-text.js?v=tn03-bio76"></script><script src="assets/project.js?v=epnom23"></script><script src="data/parts.js?v=tn03-film24"></script><script src="data/details.js?v=tn03-bio76"></script><script src="assets/circuits.js?v=tn03-bio76"></script><script src="assets/details.js?v=tn03-2312"></script><script src="assets/inspection.js?v=tn03-film24"></script><script src="assets/fault-view.js?v=m1signal3"></script><script src="assets/app.js?v=epnom23"></script><script src="assets/fault-ui.js?v=tn03-film24"></script>
 <dialog id="slides" aria-label="Bài thuyết trình TN03"></dialog>
 <button id="resumeDeck" hidden data-talk="start"></button>
-<script src="slides/deck.js"></script><script src="assets/mic.js"></script><script src="assets/talk.js?v=m1nam"></script>
-<script src="data/knowledge.js?v=tn03-film24"></script><script src="data/ask-extra.js?v=tn03-film24"></script><script src="data/ask-proof.js?v=tn03-bio76"></script><script src="assets/ask-engine.js?v=tn03-film24"></script><script src="assets/m1-chat.js?v=tn03-film24"></script><script src="assets/ask.js?v=tn03-film24"></script><script src="assets/head.js?v=m1nam"></script><script src="assets/limbs.js?v=m1nam"></script><script src="assets/helper.js?v=tn03-2312"></script><script src="assets/torso.js?v=tn03-bio76"></script><script src="assets/straps.js?v=tn03-bio76"></script><script src="assets/mounted.js?v=tn03-bio76"></script>
-<script src="assets/foam-demo.js?v=tn03-bio76"></script><script src="assets/use-m1.js?v=tn03-bio76"></script><script src="assets/feedback.js?v=tn03-film24"></script><script src="assets/patient-face.js?v=m1nam"></script><script src="assets/patient-arms.js?v=m1nam"></script><script src="assets/standing.js?v=m1nam"></script><script src="assets/rescue-3d.js?v=m1nam"></script><script src="assets/rescue-ui.js?v=m1nam"></script><script src="assets/press-demo.js?v=tn03-bio76"></script><script src="assets/throat.js?v=m1hau2"></script><script src="assets/nom-view.js?v=tn03-bio76"></script>
+<script src="slides/deck.js"></script><script src="assets/mic.js"></script><script src="assets/talk.js?v=epnom23"></script>
+<script src="data/knowledge.js?v=epnom23"></script><script src="data/ask-extra.js?v=epnom23"></script><script src="data/ask-proof.js?v=tn03-bio76"></script><script src="assets/ask-engine.js?v=tn03-film24"></script><script src="assets/m1-chat.js?v=tn03-film24"></script><script src="assets/ask.js?v=epnom23"></script><script src="assets/head.js?v=m1nam"></script><script src="assets/limbs.js?v=m1nam"></script><script src="assets/helper.js?v=tn03-2312"></script><script src="assets/torso.js?v=tn03-bio76"></script><script src="assets/straps.js?v=tn03-bio76"></script><script src="assets/mounted.js?v=tn03-bio76"></script>
+<script src="assets/foam-demo.js?v=epnom23"></script><script src="assets/use-m1.js?v=epnom23"></script><script src="assets/feedback.js?v=tn03-film24"></script><script src="assets/patient-face.js?v=m1nam"></script><script src="assets/patient-arms.js?v=m1nam"></script><script src="assets/standing.js?v=m1nam"></script><script src="assets/rescue-3d.js?v=m1nam"></script><script src="assets/rescue-ui.js?v=m1nam"></script><script src="assets/press-demo.js?v=tn03-bio76"></script><script src="assets/throat.js?v=epnom23"></script><script src="assets/nom-view.js?v=epnom23"></script>
+<script src="assets/ep-nom.js?v=epnom23"></script>
 </body></html>

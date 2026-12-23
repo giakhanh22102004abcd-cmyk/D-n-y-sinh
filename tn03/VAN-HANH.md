@@ -16,6 +16,10 @@ Bản tra cứu TN03 ghi dự án cá nhân, lĩnh vực Vật lý kỹ thuật.
 
 Năm phim trong phòng video có thuyết minh tiếng Việt. Trong cảnh quay nguyên mẫu, lời đọc thay cho âm thanh hiện trường. Phần mô phỏng trên nộm và các phim về M1 dùng [giọng nam Anh Khôi, tổng hợp bằng VieNeu-TTS v3 Turbo](media/voice-credit.txt?v=m1nam).
 
+[Thở, nuốt và ho · 01:16 · 21 cảnh](https://giakhanh22102004abcd-cmyk.github.io/tn03/#giai-phau-m1) · [MP4](media/giai-phau-m1.mp4) · [Phụ đề](media/giai-phau-m1.vtt) · [Lời đọc](media/giai-phau-m1.txt)
+
+Mở [mặt cắt vùng họng](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=throat#cau-tao) và [so sánh sáu thời điểm](docs/giai-phau-m1.html#doi-chieu). Khối thức ăn màu tím đi vào thực quản. Dị vật màu cam có thể chặn đường thở. Từ **00:58**, phim chuyển sang lực đo trên nộm. M1 không xác định vị trí dị vật hay đo áp suất đường thở.
+
 [Bản tin y sinh · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [MP4](media/m1-bantin.mp4) · [Phụ đề](media/m1-bantin.vtt) · [Lời đọc](media/m1-bantin.txt)
 
 [Phim nguyên mẫu · 00:24](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-that) · [MP4](media/nguyen-mau.mp4?v=m1nam) · [Phụ đề](media/nguyen-mau.vtt?v=m1nam) · [Lời đọc](media/nguyen-mau.txt?v=m1nam)

@@ -81,3 +81,7 @@
  .videoPractice .actions .btn,.videoPractice .actions a{font-size:13px}
  .videoPractice .actions{gap:10px 14px}
 }
+
+.m1Start .firstLinks:has([data-use-m1="throat"]){display:grid;grid-template-columns:max-content max-content;gap:10px 22px}
+.m1Start .firstLinks :is(button,a){justify-content:start}
+@media (max-width:390px){.m1Start .firstLinks:has([data-use-m1="throat"]){column-gap:12px}}

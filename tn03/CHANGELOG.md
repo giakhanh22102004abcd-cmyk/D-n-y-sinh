@@ -5,6 +5,7 @@ Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản
 ## 23/12/2026 · Từ giải phẫu vùng họng đến số đo M1
 
 - Phim [Thở, nuốt và ho](index.html#giai-phau-m1) dài 01:16, có giọng Anh Khôi, phụ đề, 21 cảnh và [chú giải](docs/giai-phau-m1.html).
+- [Mặt cắt vùng họng](index.html?use=throat#cau-tao) và [sáu thời điểm để đối chiếu](docs/giai-phau-m1.html#doi-chieu) giúp theo dõi thức ăn màu tím. Dị vật màu cam trong phim giải phẫu và nút xốp của áo tập minh họa hai cơ chế riêng.
 - Đồng bộ vị trí bo đọc bên phải và dây cáp trong mô hình gá trên nộm, phim và tệp GLB. [Tám góc nhìn](docs/de-do-mach.html) cho thấy các trụ minh họa bên dưới bo đọc và bo điều khiển.
 - Giữ nguyên ảnh lắp thực tế và số liệu gốc. M1 không đo áp suất đường thở, không phát hiện dị vật.
 

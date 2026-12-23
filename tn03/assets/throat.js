@@ -3,7 +3,7 @@
 (()=>{
  'use strict';
  const points=[
-  ['Dị vật',[0,298,-88],'Viên xanh nằm gần cửa vào thanh quản, ngay sau nắp thanh quản. Nếu lối này bị bít, không khí khó đi xuống khí quản.'],
+  ['Dị vật',[0,298,-88],'Khối màu cam nằm gần cửa vào thanh quản, ngay sau nắp thanh quản. Nếu lối này bị bít, không khí khó đi xuống khí quản.'],
   ['Hầu mũi',[0,375,-89],'Phần trên của hầu nằm sau hốc mũi và phía trên khẩu cái mềm. Không khí từ mũi đi qua đây.'],
   ['Khẩu cái mềm',[0,356,-77],'Phần sau di động của vòm miệng. Khi nuốt, phần này nâng lên để ngăn thức ăn đi vào hầu mũi.'],
   ['Gốc lưỡi',[0,319,-63],'Phần sau của lưỡi hướng vào hầu miệng. Nắp thanh quản nằm ngay phía sau gốc lưỡi.'],
@@ -14,21 +14,26 @@
  function open(){
   if(dialog.open&&dialog.classList.contains('neckView'))return;
   if(typeof viewer!=='undefined')viewer?.spin?.(false);
-  const transport=dialog.querySelector('video');transport?.pause();
+  const transport=dialog.querySelector('video');
+  const at=transport?.src.includes('/giai-phau-m1.mp4')?transport.currentTime:0;
+  transport?.pause();
+  if(mediaM1.some(f=>f.route===location.hash))history.replaceState(history.state,'','#tong-quan');
   modal('Giải phẫu vùng họng',
-   '<div class="neckGrid"><section><div class="neckTabs" role="group" aria-label="Kiểu hình"><button data-neck="three">Nộm 3D</button><button data-neck="chart">Mặt cắt dọc</button></div>'+
+   '<div class="neckTabs" role="group" aria-label="Kiểu hình"><button data-neck="study">Theo phim</button><button data-neck="three">Nộm 3D</button><button data-neck="chart">Sơ đồ</button></div><div id="neckStudy"></div><div class="neckGrid" hidden><section>'+
    '<div class="neckBox"><canvas tabindex="0" aria-label="Kéo hoặc dùng các phím mũi tên để xoay đầu nộm. Phím cộng và trừ để phóng to, thu nhỏ."></canvas>'+
-   '<div class="neckPin" hidden><i></i><b></b></div><img hidden src="media/3d/mat-cat-co.svg" alt="Mặt cắt dọc. Dị vật màu xanh ở cửa vào thanh quản. Khí quản ở trước thực quản.">'+
+   '<div class="neckPin" hidden><i></i><b></b></div><img hidden src="media/3d/mat-cat-co.svg?v=m1syn22" alt="Mặt cắt dọc. Dị vật màu cam ở cửa vào thanh quản. Khí quản ở trước thực quản.">'+
    '<div class="neckTools"><button data-neck="left" aria-label="Mặt hướng trái">'+icon('ChevronLeft')+'</button><button data-neck="reset">Đặt lại</button><button data-neck="right" aria-label="Mặt hướng phải">'+icon('ChevronRight')+'</button><button data-neck="minus" aria-label="Thu nhỏ">−</button><button data-neck="plus" aria-label="Phóng to">+</button></div></div>'+
    '<div class="neckSwitch"><label><input type="checkbox" checked data-neck="object">Dị vật</label><label><input type="checkbox" checked data-neck="bone">Cột sống cổ</label><label><input type="checkbox" checked data-neck="label">Chú thích</label></div>'+
-   '<div class="neckChartLinks" hidden><a href="media/3d/mat-cat-co.svg" target="_blank" rel="noopener">Mở hình lớn ↗</a></div></section>'+
+   '<div class="neckChartLinks" hidden><a href="media/3d/mat-cat-co.svg?v=m1syn22" target="_blank" rel="noopener">Mở hình lớn ↗</a></div></section>'+
    '<aside><div class="eyebrow">MỐC GIẢI PHẪU</div><div class="neckList">'+points.map(([n],i)=>'<button data-region="'+i+'">'+n+'</button>').join('')+'</div>'+
    '<div class="neckInfo" aria-live="polite"><h3></h3><p></p></div>'+
-   '<a class="btn blue" href="docs/giai-phau-m1.html#doi-chieu" style="color:white" target="_blank" rel="noopener">So sánh thở và nuốt ↗</a><button class="btn" data-use-m1="airway">'+icon('Play')+' Xem nút xốp trên nộm</button><button class="btn" data-nom-view="gan">Gắn M1 lên nộm</button>'+
-   '<p class="neckLimit">Trong hình này, viên xanh là dị vật. Nút xốp trên áo tập là chi tiết cơ khí. M1 đo lực và ghi vùng chạm trên nộm.</p>'+
+   '<a class="btn blue" href="docs/giai-phau-m1.html#doi-chieu" style="color:white" target="_blank" rel="noopener">Xem chậm từng cảnh ↗</a><button class="btn" data-use-m1="airway">'+icon('Play')+' Xem nút xốp trên nộm</button><button class="btn" data-nom-view="gan">Gắn M1 lên nộm</button>'+
+   '<p class="neckLimit">Trong hình này, khối màu cam là dị vật. Nút xốp trên áo tập là chi tiết cơ khí. M1 đo lực và ghi vùng chạm trên nộm.</p>'+
    '<a href="docs/tai-lieu-tham-khao.html#duong-tho" target="_blank" rel="noopener">Nguồn giải phẫu và giới hạn ↗</a></aside></div>','wide neckView');
   const grid=dialog.querySelector('.neckGrid'),q=s=>grid.querySelector(s),cv=q('canvas'),img=q('.neckBox img'),tag=q('.neckPin');
-  const ctrl=s=>q('[data-neck="'+s+'"]');
+  const study=dialog.querySelector('#neckStudy');
+  window.M1Atlas.mount(study,{media:'media/',at,onTime:t=>watchM1(4,t,true)});
+  const ctrl=s=>dialog.querySelector('[data-neck="'+s+'"]');
   let stage,region=0,chart=false,cam=null,closed=false;
   const view=side=>[side*1.55,.008,0,region===5?285:316,-70,region===5?236:216];
   function project(c){
@@ -48,12 +53,14 @@
    b.style.transform='translate('+(dir*reach-(dir<0?b.offsetWidth:0))+'px,'+(dy-b.offsetHeight/2)+'px)'
   }
   function display(type){
-   chart=type==='chart';
+   grid.hidden=type==='study';study.hidden=!grid.hidden;
+   chart=type!=='three';
+   if(!chart&&!stage&&!q('.neckStill'))boot();
    grid.classList.toggle('neckFlat',chart);
-   cv.hidden=chart;tag.hidden=true;img.hidden=!chart;
-   q('.neckSwitch').hidden=q('.neckTools').hidden=chart;
+   cv.hidden=chart||!stage;tag.hidden=true;img.hidden=!chart;
+   q('.neckSwitch').hidden=q('.neckTools').hidden=chart||!stage;
    q('.neckChartLinks').hidden=!chart;
-   for(const key of ['three','chart'])ctrl(key).setAttribute('aria-pressed',String(type===key));
+   for(const key of ['study','three','chart'])ctrl(key).setAttribute('aria-pressed',String(type===key));
    if(!chart&&cam)project(cam)
   }
   function select(n){
@@ -65,25 +72,25 @@
    if(cam)project(cam)
   }
   function update(){stage?.clinical(true,ctrl('bone').checked,ctrl('object').checked);if(cam)project(cam)}
-  try{
+  function boot(){try{
    stage=window.makeM1UsageViewer(cv,window.makeM1Lesson,project);
    stage.pose(30.46,true);update();stage.view(view(1),true);
-   display('three')
+
   }catch(e){
    stage?.close();stage=null;console.warn('WebGL',e);
    ctrl('three').textContent='Ảnh nộm 3D';cv.hidden=true;
-   const still=document.createElement('img');still.className='neckStill';still.src='media/3d/m1-giai-phau.webp';still.alt='Hình 3D tĩnh khi thiết bị chưa hỗ trợ WebGL';
-   cv.after(still);display('chart')
-  }
-  select(0);
+   const still=document.createElement('img');still.className='neckStill';still.src='media/3d/m1-giai-phau.webp?v=m1syn22';still.alt='Hình 3D tĩnh khi thiết bị chưa hỗ trợ WebGL';
+   cv.after(still)
+  }}
+  select(0);display('study');
+  dialog.querySelector('.neckTabs').addEventListener('click',event=>{
+   const type=event.target.closest('button')?.dataset.neck;
+   if(type)display(type)
+  });
   grid.addEventListener('change',update);
   grid.addEventListener('click',e=>{
    const hit=e.target.closest('button');if(!hit)return;
    const k=hit.dataset.neck;
-   if(k==='three'||k==='chart'){
-    display(k);
-    if(!stage){cv.hidden=q('.neckSwitch').hidden=q('.neckTools').hidden=true}
-   }
    if(hit.dataset.region!=null){
     const prev=region;select(+hit.dataset.region);
     if(!chart)stage?.view(view(Math.sin(stage.angle())>=0?1:-1),prev!==5&&region!==5)

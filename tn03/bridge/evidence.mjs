@@ -111,6 +111,10 @@ export const sources = [
   {
     id:'S28', title:'Quy định 3195 · Điều 15 và 16 · Tiêu chí chấm', link:'docs/the-le.html#tieu-chi',
     text:'Ít nhất ba giám khảo đánh giá độc lập qua báo cáo và phỏng vấn tại poster. Theo Phụ lục 2 Quy chế kèm Thông tư 84, dự án kỹ thuật có 20 tiêu chí, mỗi tiêu chí tối đa 5 điểm. Tự đánh giá không phải kết quả chấm. Chỉ dự án giải Nhất cấp tỉnh vào vòng chọn dự thi quốc gia.'
+  },
+  {
+    id:'S29', title:'Thở, nuốt và ho · Hình minh họa và giới hạn của M1', link:'docs/giai-phau-m1.html',
+    text:'Phim giải phẫu 3D dài 76 giây, 21 cảnh. Khối thức ăn màu tím vào thực quản phía sau khí quản. Hai ví dụ độc lập minh họa dị vật màu cam gây tắc hoàn toàn (00:42) và tắc một phần (00:46) ở cửa vào thanh quản. Ho mạnh có thể đẩy dị vật ra khi còn luồng khí. Từ 00:58, phim chuyển sang so sánh R03 và R10 trên nộm (S8). M1 ghi lực và vùng chạm, không phát hiện dị vật hoặc đo áp suất đường thở. Trong phim thực hành, túi khí đẩy nút xốp của áo tập. Hình minh họa không phải kết quả thử nghiệm trên người.'
   }
 ];
 

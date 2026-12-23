@@ -13,8 +13,8 @@
  ['proof','Có ai xác nhận độc lập kết quả không?','ai xác minh|ai xác nhận|kiểm chứng độc lập|bệnh viện|giấy xác nhận|đã nghiệm thu|công nhận|độ tin cậy|chuyên gia|nghiệm thu|ai chứng minh','Nguồn trực tiếp là báo cáo TN03. Tài liệu công khai hiện có chưa đủ để kết luận một đơn vị độc lập đã xác nhận độ chính xác của máy.','Bạn có thể tính lại từ 17 dòng ở Bảng 6. Muốn xác nhận độ chính xác còn cần tải chuẩn, phép thử độc lập và biên bản có kết quả. Danh mục biểu mẫu trong mục Tiến độ chỉ giúp theo dõi công việc.','11,13',['origin','limits','result']],
  ['pairs','Vì sao so sánh 136 cặp lại còn 8 cặp?','136|26 cặp|8 cặp|mốc 5 n|lọc cặp|tiêu chí chọn cặp|chọn hai nhịp|chọn cặp|chọn ví dụ','Từ 17 nhịp, ghép hai nhịp khác nhau được 17 × 16 / 2 = 136 cặp. Có 26 cặp chênh tổng lực tối đa 5 N. Trong số đó, 8 cặp có độ lệch trái dấu.','Mốc 5 N do TN03 chọn sau khi đo để so sánh. Một nhịp có thể thuộc nhiều cặp. Vì vậy 8/26 chỉ mô tả loạt đo này và chưa cho biết xác suất ở người học khác.','11,12',['pair','origin','limits']],
  ['mean','Nhịp nào mạnh nhất, yếu nhất và trung bình bao nhiêu?','mạnh nhất|cao nhất|yếu nhất|lớn nhất|nhỏ nhất|thấp nhất|bao nhiêu niutơn|trung bình|80,12|thống kê|trung vị|độ lệch chuẩn lực','Tổng lực cao nhất là 103,16 N ở R02, thấp nhất là 55,29 N ở R17. Trung bình 17 giá trị là 80,12 N.','Bảng 7 giữ cả R09. Trung vị là 79,95 N. Độ lệch chuẩn của tổng lực là 12,25 N khi chia cho 17. Độ phân tán giữa các lần ép khác nhau chưa cho biết máy lặp lại chính xác đến đâu ở cùng một tải.','11,12',['origin','units','limits']],
- ['learn','Học theo thứ tự nào để hiểu đề tài?','tự học|hướng dẫn học|học thế nào|lộ trình học|học trên web|đọc ở đâu|thuyết minh|xem phim|xem video|bản tin khoa học|bản tin y sinh|phim ngắn|tài liệu tham khảo|phản biện','Xem bản tin y sinh dài 88 giây. Từ 00:20, tìm hai gối đo và thử đoán bên nào chịu lực nhiều hơn ở R03 và R10. Đến 01:16, đối chiếu với Bảng 6.','Trong phim nguyên mẫu dài 24 giây, dừng ở 00:10 để tìm cáp dẹt và dây đai. Mở phim chốt M5 dài 19 giây để xem cách tháo, ráp chốt của bản tháng 11. Trong phim M1 trên nộm tập sơ cứu, dừng ở giây thứ 9 để xem số đo nhịp R03. Cảnh nút xốp bật ra là minh họa riêng.','5,11',['start','method','pair']]
- ].map(([id,q,k,answer,why,p,next])=>({id,q,keys:k.split('|'),answer,why,next,refs:p.split(',').map(n=>pdf(n,'IIIa')).concat(id==='learn'?[['Bản tin y sinh · 01:28','#ban-tin'],['Nguyên mẫu · 00:24','#phim-that'],['Chốt M5 · 00:19','#chot-m5'],['M1 trên nộm tập sơ cứu · 00:19','#hoc-di-vat'],['Luyện phản biện','luyen-tap.html']]:id==='origin'?[archive]:['start','method'].includes(id)?[model]:[demo])}));
+ ['learn','Học theo thứ tự nào để hiểu đề tài?','tự học|hướng dẫn học|học thế nào|lộ trình học|học trên web|đọc ở đâu|thuyết minh|xem phim|xem video|bản tin khoa học|bản tin y sinh|phim ngắn|tài liệu tham khảo|phản biện','Để hiểu đường thở, xem phim “Thở, nuốt và ho” dài 76 giây. Sau đó, mở bản tin y sinh dài 88 giây. Từ 00:20 của bản tin, tìm hai gối đo và thử đoán bên nào chịu lực nhiều hơn ở R03 và R10. Đến 01:16, đối chiếu với Bảng 6.','Trong phim nguyên mẫu dài 24 giây, dừng ở 00:10 để tìm cáp dẹt và dây đai. Mở phim chốt M5 dài 19 giây để xem cách tháo, ráp chốt của bản tháng 11. Trong phim M1 trên nộm tập sơ cứu, dừng ở giây thứ 9 để xem số đo nhịp R03. Cảnh nút xốp bật ra là minh họa riêng.','5,11',['start','method','pair']]
+ ].map(([id,q,k,answer,why,p,next])=>({id,q,keys:k.split('|'),answer,why,next,refs:p.split(',').map(n=>pdf(n,'IIIa')).concat(id==='learn'?[['Thở, nuốt và ho · 01:16','#giai-phau-m1'],['Bản tin y sinh · 01:28','#ban-tin'],['Nguyên mẫu · 00:24','#phim-that'],['Chốt M5 · 00:19','#chot-m5'],['M1 trên nộm tập sơ cứu · 00:19','#hoc-di-vat'],['Luyện phản biện','luyen-tap.html']]:id==='origin'?[archive]:['start','method'].includes(id)?[model]:[demo])}));
  const orig=SAMPLE_TN03.rows,dec=(n,d=2)=>fmt(n,d);
  const row=id=>orig[Number(id)-1];
  const loc=a=>a.e>0?'phải':a.e<0?'trái':'tâm';
@@ -57,6 +57,8 @@
    return {...item,...proof}
  });
  const byid=Object.fromEntries(all.map(x=>[x.id,x]));
+ byid.c1.why='R03 dồn lực sang phải, R10 dồn lực sang trái. Tổng lực chênh 4,94 N. Túi khí của áo tập đẩy nút xốp ra. M1 ghi lực và vùng chạm, không phát hiện dị vật.';
+ byid.c1.refs=[...byid.c1.refs,['Ép nộm và xem lực','?epnom=1#cau-tao'],['Nút xốp của áo tập · Bảng 1','docs/bc-tn03.pdf#page=3'],['Thở, nuốt và ho · 01:16','#giai-phau-m1']];
  byid.u10.refs=[['Ghép từ trạm đo','#theo-doi'],['Hướng dẫn sử dụng','docs/van-hanh.html']];
  byid.u8.answer='Ở chế độ tổng lực, một mũi tên thể hiện lực chung. Nếu có hai kênh, mỗi gối có mũi tên theo lực của nó. Gối có số đọc bằng 0 sẽ không hiện mũi tên.';
  byid.u8.why+=' Cần nhìn tên chế độ để biết máy đang gửi một hay hai kênh.';
@@ -73,7 +75,7 @@
    proof:'Có thể kiểm tra phép tính trong báo cáo. Muốn biết máy đo có đúng không, còn phải thử bằng lực và vị trí đã biết trước.',
    pairs:'Ghép các nhịp thành từng đôi. Giữ các đôi ép gần mạnh như nhau, rồi đếm xem có bao nhiêu đôi dồn lực về hai phía ngược nhau.',
    mean:'Lấy tổng lực ở lúc mạnh nhất của từng lần ép, cộng cả 17 số rồi chia cho 17. Kết quả chỉ mô tả lượt thử trên nộm.',
-   learn:'Xem phim trước, tìm hai gối đỡ trong ảnh, rồi so hai lần ép R03 và R10. Thử đoán bên nào chịu lực nhiều hơn.',
+   learn:'Xem phim “Thở, nuốt và ho”. Từ 00:58, tìm hai gối đo rồi so hai lần ép R03 và R10. Thử đoán bên nào chịu lực nhiều hơn.',
    photos:'Bấm vào một ảnh để phóng to. Hai mũi tên cho phép đổi góc chụp. Mở cảnh quay để xem từng bộ phận trước khi gá lên nộm.',
    sample:'17 nhịp nghĩa là 17 lần ép và nhả. Một người có thể thực hiện nhiều lần nên chưa biết có bao nhiêu người tập.',
    sensors:'Hai gối đo lực như hai chiếc cân. Các miếng chạm cho biết nơi có tiếp xúc. Còn một cảm biến theo dõi chuyển động.',
@@ -194,7 +196,7 @@
    return next
  }
  const topics=[
-  ['Bắt đầu',['start','terms','c1','method','result','origin','photos','photoSet','learn','refs','units','limits']],
+  ['Bắt đầu',['start','terms','throat','c1','method','result','origin','photos','photoSet','learn','refs','units','limits']],
   ['Cấu tạo',['hardware','sensors','x1','pt0','pt1','pt2','pt3','pt4','pt5','pt6',...Array.from({length:12},(_,i)=>'c'+(i+2)),'c17']],
   ['Đọc số liệu',['pair','calc','m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11','m12','m13','m14','mean','pairs','x2','x3','x4','x5','x6','x7','x12','x13','x14']],
   ['Kiểm chứng',['origin','sample','proof','c18','m15','m16','m17','m18','m19','m20','gen','x8','x9','x10','x11']],

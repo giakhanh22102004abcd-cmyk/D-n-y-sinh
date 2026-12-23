@@ -47,3 +47,18 @@ dialog.neckView{width:min(1180px,96vw);max-height:96dvh;padding:20px 24px}
  .neckGrid aside .eyebrow{display:none}
  .neckInfo p{font-size:14px}
 }
+
+.neckView [hidden]{display:none!important}
+.neckView .neckTabs{margin:0 auto 14px;display:flex;gap:4px}
+.neckView .neckTabs button{padding:8px 16px;border-radius:10px;font-size:15px;min-height:40px;font-weight:650;background:#edf3f8;color:#203f5c;justify-content:center}
+.neckView .neckTabs button[aria-pressed=true]{background:#00766d;color:white}
+@media(min-width:851px){
+ .neckView .neckTabs{position:absolute;right:85px;top:19px}
+ .neckView .modalbar{min-height:40px}
+}
+@media(max-width:850px){
+ .neckView .neckTabs button{padding:6px 8px;font-size:13px;flex:1 0 auto;min-height:36px}
+ .neckView .neckTabs,.neckView .modalbar{margin-bottom:10px}
+}
+.cinema .filmAtlas{padding:6px 10px;background:#e0f4f0;color:#00675f;border-radius:8px;min-height:32px;font-weight:700;font-size:14px}
+.cinema .filmAtlas:hover{background:#00675f;color:white}

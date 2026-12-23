@@ -33,7 +33,7 @@ for(const [i,row] of table.entries()){
  const [id,f1,f2,total,e,a,b]=csv[i].split(',');
  assert.deepEqual(row,{id,f1:+f1,f2:+f2,total:+total,e:+e,adc1:+a,adc2:+b});
 }
-assert.deepEqual(sources.map(s=>s.id),Array.from({length:28},(_,i)=>'S'+(i+1)));
+assert.deepEqual(sources.map(s=>s.id),Array.from({length:29},(_,i)=>'S'+(i+1)));
 const script=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const exercise=JSON.parse(script('luyen-tap.html').match(/id="bank">(.+?)<\/script>/)[1]);
 assert.equal(exercise.qa.length,36);
@@ -68,6 +68,14 @@ for(const [q,id] of [
   ['giám khảo chấm điểm thế nào?','grading'],['điều kiện dự thi','eligibility'],['AI trên máy','m18'],['Ai kiểm chứng?','proof'],
   ['R03 và R10','rows'],['An toàn trên người?','limits'],['D14','d14'],['100 điểm trên đồ thị','x6'],
 ])assert.equal(ctx.guide.resolve(q)?.id,id,q);
+for(const phrase of ['dị vật màu cam','phim giải phẫu','nút xốp','viên màu tím','M1 có phát hiện dị vật không']){
+  const answer=ctx.complete(ctx.guide.resolve(phrase));
+  assert.equal(answer.id,'throat',phrase);
+  assert.match(answer.fact,/không phát hiện dị vật/);
+  for(const link of ['#giai-phau-m1','?use=throat#cau-tao','docs/giai-phau-m1.html#doi-chieu']){
+    assert(answer.refs.some(r=>r[1]===link),link);
+  }
+}
 assert.match(ctx.byid.author.answer,/cá nhân.*nhà trường/);
 assert.match(ctx.byid.schedule.answer,/trước 17 giờ ngày 24\/12\/2026.*08\/01 đến 10\/01\/2027/);
 assert.match(ctx.byid.declaration.fact,/trước 30\/09\/2026/);

@@ -135,14 +135,16 @@
   display.material.map=tex;display.name='Minh họa màn hình M1';
   let drawn=-2;
   function lcd(code){
-   if(code===drawn)return;
-   drawn=code;
-   const row=rows[code];
+   const read=models.pressReading;
+   const signature=read?read.id+'/'+num(read.total):code;
+   if(signature===drawn)return;
+   drawn=signature;
+   const row=read||rows[code];
    function print(s,x,y,size,color='#fff'){
     ctx.font='bold '+size+'px sans-serif';ctx.fillStyle=color;ctx.fillText(s,x,y)
    }
    ctx.fillStyle='#071b33';ctx.fillRect(0,0,640,408);
-   if(code!==-1){
+   if(read||code!==-1){
     print('M1   /   '+(row?row.id:'TRỪ BÌ'),28,62,44,'#71ebda');
     print(row?peak(row):'Mốc 0',28,179,101);
     if(row){
@@ -150,7 +152,7 @@
      ctx.fillStyle='#51e1c7';ctx.fillRect(28,209,584*row.f1/(row.f1+row.f2),19);
      print('Trái  '+num(row.f1),28,294,44,'#71ebda');
      print('Phải  '+num(row.f2),327,294,44,'#aaccff');
-     print('Lệch '+side(row)+' '+num(Math.abs(row.e))+' mm',28,375,43)
+     print(read&&!read.peak?'MÔ PHỎNG':'Lệch '+side(row)+' '+num(Math.abs(row.e))+' mm',28,375,43)
     }else print('KHÔNG TẢI',30,312,48,'#71ebda')
    }
    tex.needsUpdate=true
@@ -367,8 +369,8 @@
    if(id==='4')return gauge(rows[0],0)+gauge(rows[1],1)+'<p class="muDiff">Chênh <b>'+num(Math.abs(rows[0].total-rows[1].total))+' N</b> về tổng lực. Hai vị trí hợp lực cách nhau <b>'+num(Math.abs(rows[0].e-rows[1].e))+' mm</b>. <a href="docs/phuong-phap.html" target="_blank" rel="noopener">Cách làm tròn ở R10 ↗</a></p>';
    if(id==='5')return '<div class="muShots" role="group" aria-label="Dừng hình theo thao tác"><button data-pose="28.45">Tay ép</button><button data-pose="30.46">Ở cổ</button><button data-pose="31.32">Qua miệng</button><button data-pose="32.80">Ra ngoài</button></div>'+
      '<button class="muAction" data-op="again">'+icon('Play')+' Xem trọn cảnh</button><button class="muAction secondary" data-press>'+icon('Orbit')+' Xem nhịp ép với M1</button>'+
-     '<div class="muTip">'+icon('Info')+'<span>Lưỡi và vòm miệng màu hồng. Khí quản màu xanh ngọc nằm trước thực quản. M1 chỉ ghi lực và vùng chạm. Đường đi của nút là minh họa riêng.</span></div>'+
-     '<div class="muRefs"><button class="muSource" data-use-m1="throat">Giải phẫu 3D</button><a class="muSource" href="docs/tai-lieu-tham-khao.html?v=tn03-bio76#duong-tho" target="_blank" rel="noopener">Cơ chế và nguồn ↗</a></div>';
+     '<div class="muTip">'+icon('Info')+'<span>Nút xốp thuộc áo tập. M1 ghi lực và vùng chạm trên nộm. Chọn “Thở, nuốt và ho” để so sánh với cơ chế ho ở người.</span></div>'+
+     '<div class="muRefs"><button class="muSource" data-use-m1="throat">Thở, nuốt và ho</button><a class="muSource" href="docs/giai-phau-m1.html#nguon" target="_blank" rel="noopener">Cơ chế và nguồn ↗</a></div>';
    if(id==='6')return '<button class="muAction" data-op="reset">'+icon('RotateCcw')+' Xem lại từ đầu</button><a class="muAction secondary" href="#ban-tin">'+icon('Play')+' Xem bản tin M1</a>';
    if(id.length===1)return '<div class="muTip">'+icon('Hand')+'<span>Quan sát mũi tên khi ép và nhả. Số liệu sẽ hiện khi tay ép tới đỉnh.</span></div>';
    return gauge(rows[Number(id[0])-2],Number(id[0])-2)+'<p class="muDiff">Đỉnh lực trong Bảng 6. Độ lệch chỉ là ước tính, chưa xác định vị trí bàn tay.</p>'

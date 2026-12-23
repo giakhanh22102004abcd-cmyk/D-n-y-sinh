@@ -11,7 +11,7 @@
    photo:'media/3d/mo-phong-r03.webp',movie:'media/hoc-di-vat.mp4?v=tn03-bio76'},
   {id:'lung',title:'Sau lưng',icon:'ScanLine',at:8.25,view:[Math.PI,.03,19,135,-215,285],
    photo:'media/3d/m1-lung.webp',hint:'Ba cảm biến chạm'},
-  {id:'air',title:'Đường thở',icon:'Activity',at:30.46,start:28,end:34.88,
+  {id:'air',title:'Nút xốp',icon:'Activity',at:30.46,start:28,end:34.88,
    photo:'media/3d/m1-duong-tho.webp',movie:'media/nut-xop.mp4?v=tn03-bio76'},
   {id:'lcd',title:'Hộp hiển thị',icon:'Monitor',at:16.9,view:[.33,.79,132,-93,247,186],
    photo:'assets/photos/a03.jpeg',hint:'Đỉnh lực R03 · Bảng 6'}
@@ -36,7 +36,7 @@
    '<span class="nvPhase"></span><input type="range" aria-label="Tua thao tác" min="0" max="1000" step="1" value="0"><span class="nvTime"></span>'+
    action('replay','RotateCcw','Phát lại từ đầu')+
    '<button type="button" class="nvMore" '+backLink+'>Xem số đo '+icon('ArrowUpRight')+'</button>'+
-   '<button type="button" class="nvMore" '+throatLink+'>Hình cắt họng '+icon('ArrowUpRight')+'</button></div>'+
+   '<button type="button" class="nvMore" '+throatLink+'>Mặt cắt họng '+icon('ArrowUpRight')+'</button></div>'+
    '<div class="nvModes" role="group" aria-label="Chọn cảnh">'+modes.map(button).join('')+'</div>'+
    '</div></div>'+
    '<div class="nvFooter"><span>Minh họa 3D trên nộm · M1 ghi lực và vùng chạm.</span><a href="media/gan-m1.mp4?v=tn03-bio76" target="_blank" rel="noopener">Phim gắn M1 · 00:10 ↗</a><a href="docs/thiet-bi.html" target="_blank" rel="noopener">Ảnh nguyên mẫu ↗</a><a href="docs/de-do-mach.html" target="_blank" rel="noopener">Xem đế đỡ</a><a href="docs/giai-phau-m1.html" target="_blank" rel="noopener">Thở, nuốt và ho</a></div>'

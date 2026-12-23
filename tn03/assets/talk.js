@@ -7,7 +7,7 @@
  const highlight=v=>text(v).replace(new RegExp('('+keywords.join('|')+')','gi'),'<strong>$1</strong>');
  const notesExtra=['Đặt câu hỏi, rồi dừng một nhịp.','Tách lớp để chỉ hai gối dưới tấm ép.','Chỉ chiều dương về phía gối phải.','Nếu không có máy, nói “Em xin dùng ảnh để chỉ vị trí đo” rồi mở phim thật.','Mở Lực 3D, chọn lần lượt R03 và R10.','17 nhịp liên tiếp thuộc cùng một loạt.','Phân biệt số lần sụt tín hiệu với số nhịp ép.','Tốc độ xử lý chưa đánh giá được độ chính xác.','Nêu phép thử tiếp theo cho từng câu hỏi.','Dừng đồng hồ. Bốn slide tiếp theo dành cho phản biện.'];
  let now=0,cues=false,spent=0,start=null,interval=null,fullscreenHere=false,down;
- const instruments=[['news','Play','Bản tin'],['actual','Camera','Phim thật'],['split','Layers','Tách lớp'],['bolt','Focus','Bu lông M5'],['force','Activity','Lực 3D'],['usb','Monitor','Trạm đo USB']];
+ const instruments=[['news','Play','Bản tin'],['bio','Activity','Giải phẫu'],['actual','Camera','Phim thật'],['split','Layers','Tách lớp'],['bolt','Focus','Bu lông M5'],['force','Activity','Lực 3D'],['usb','Monitor','Trạm đo USB']];
  const mic='<svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>';
  deck.innerHTML='<div class="podium"><div class="talkHead"><b class="mark">TN03</b><select id="choosePage" aria-label="Chọn slide">'+slides.map((s,i)=>'<option value="'+i+'">'+pad(i+1)+' · '+text(s.title)+'</option>').join('')+'</select>'+
  '<div id="talkTimer"><button data-talk="time" title="Bấm giờ cho bài 5 phút" aria-label="Bắt đầu tính giờ">'+icon('Play')+'<b id="talkElapsed">00:00</b></button>'+act('clear','RotateCcw','','Đặt lại đồng hồ')+'</div>'+
@@ -88,8 +88,8 @@
  function demo(id,playNow){
    TalkMic.stop();deck.close();
    back.innerHTML=icon('ArrowLeft')+'Slide '+pad(now+1);back.hidden=false;
-   if(id==='actual'||id==='news'){
-     watchM1(id==='actual'?1:0,0,playNow);dialog.addEventListener('close',()=>{if(!back.hidden)show()},{once:true});return
+   if(id==='actual'||id==='news'||id==='bio'){
+     watchM1(id==='bio'?4:id==='actual'?1:0,0,playNow);dialog.addEventListener('close',()=>{if(!back.hidden)show()},{once:true});return
    }
    if(id==='bolt')return openBolt();
    if(id==='usb'){goTo('theo-doi');Live.present();return}
