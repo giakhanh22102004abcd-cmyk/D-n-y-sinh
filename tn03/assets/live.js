@@ -149,7 +149,16 @@ window.Live=(()=>{
  }
  async function connect(baudRate,mode){
    if(running())return;busy=true;
-   let device,opened=false,stream,session=false;
+   let device,opened=false,stream,session=false,detached=false;
+   // A serial disconnect can arrive before a pending read settles. Never
+   // interrupt the active device when an unrelated USB port disappears.
+   const unplug=e=>{
+     if(e.target!==device||!session||!active||reader!==stream||detached)return;
+     detached=true;
+     health?.stop('lost');
+     notice='Mất kết nối với M1 trong khi đang đo.';
+     end();window.M1FaultPanel?.tick()
+   };
    try{
      device=await navigator.serial.requestPort();
      if(health?.locked())return;
@@ -160,6 +169,7 @@ window.Live=(()=>{
      stream=device.readable.getReader();
      const parser=streamParser(mode),dec=new TextDecoder();
      reader=stream;port=device;connected=true;newSession('usb',mode==='single');session=true;busy=false;
+     navigator.serial.addEventListener?.('disconnect',unplug);
      let rest='',skip=false;
      function take(s){
        if(skip){skip=false;return}
@@ -188,14 +198,16 @@ window.Live=(()=>{
        for(const entry of lines){if(!active)break;take(entry)}
        if(rest.length>8192){skip=true;rest='';errors++;reason='Bản tin quá dài. Kiểm tra baud và dấu xuống dòng.';beats?.invalid();health?.invalid()}
      }
-     if(active)notice='Thiết bị đã dừng truyền. Hãy kiểm tra cáp và kết nối lại.';
+     if(active)notice='Thiết bị đã dừng truyền. Xem vùng cần kiểm tra trên mô hình M1.';
    }catch(e){
      const msg=e.name==='NotFoundError'?'Đã hủy chọn cổng.':'Không đọc được cổng USB. Đóng ứng dụng khác đang dùng cổng, kiểm tra cáp và tốc độ baud.';
      if(!session&&e.name!=='NotFoundError')health?.failed('failed');
-     if(session)notice=msg;else notify(msg)
+     if(session){if(active)notice='Phiên đọc USB bị ngắt. Xem vùng cần kiểm tra trên mô hình M1.'}else notify(msg)
    }finally{
+      navigator.serial.removeEventListener?.('disconnect',unplug);
       if(session){if(active)health?.stop('lost');finishing=true;active=false;connected=false;reader=null;port=null;beats?.stop();
-       if(peer.role==='host')window.M1Peer?.stop()}
+       if(peer.role==='host')window.M1Peer?.stop();
+       window.M1FaultPanel?.tick()}
       try{stream?.releaseLock()}catch{}
       if(opened)try{await device.close()}catch{}
       busy=false;finishing=false;needPlot=true;refresh()

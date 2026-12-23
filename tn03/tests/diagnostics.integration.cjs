@@ -19,7 +19,15 @@ function fixture(){
       if(!this.readable.locked)stats.closes++;
     }
   };
-  const serial={async requestPort(){stats.requests++;return port}};
+  // Web Serial bubbles the disconnect event to navigator.serial while
+  // preserving event.target as the individual SerialPort.
+  const listeners=new Set(),updates=[];
+  const serial={
+    async requestPort(){stats.requests++;return port},
+    addEventListener(type,fn){if(type==='disconnect')listeners.add(fn)},
+    removeEventListener(type,fn){if(type==='disconnect')listeners.delete(fn)},
+    disconnect(target=port){for(const fn of listeners)fn({target,currentTarget:this})}
+  };
   const env={
     console,TextDecoder,performance:{now:()=>clock},setInterval(){},clearTimeout,
     setTimeout(...args){return setTimeout(...args).unref()},
@@ -41,6 +49,7 @@ function fixture(){
   const {Live,M1Parser,M1Beats}=env,health=Live.health;
   assert.ok(health,'Live.health is required for diagnostic monitoring');
   const read=()=>health.snapshot();
+  env.M1FaultPanel={open(){},tick(){updates.push(read())}};
   const codes=()=>Array.from(read().alerts,a=>a.code);
   async function connect(mode='auto'){
     Live.openUSB();
@@ -59,9 +68,10 @@ function fixture(){
     assert.equal(M1Beats.snapshot().active,false);
     assert.equal(stats.opens,stats.closes);
     assert.equal(stats.writes,0);
+    assert.equal(listeners.size,0,'No stale USB disconnect handlers after close');
   }
   return {
-    Live,health,read,codes,connect,send,closed,stats,port,serial,header:M1Parser.columns.join(','),
+    Live,health,read,codes,connect,send,closed,stats,port,serial,listeners,updates,header:M1Parser.columns.join(','),
     beats:M1Beats.snapshot,advance(ms){clock+=ms},
     async lost(error){if(error)wire.error(error);else wire.close();await flush()},
     async stop(){Live.end();await flush()}
@@ -132,6 +142,49 @@ test('USB · cổng im lặng, dòng sai, phục hồi và mất kết nối ngo
   await u.connect();await u.stop();u.closed();
   assert.deepEqual(u.codes(),[]);
   assert.equal(u.stats.cancels,1);
+});
+
+test('USB · chỉ rút đúng M1 mới ngắt lượt đọc và khoanh vùng giắc vừa báo lỗi',async()=>{
+  const u=fixture();
+  await u.connect('csv3');
+  assert.equal(u.listeners.size,1);
+  await u.send(['0,1,2']);
+  u.serial.disconnect({});await flush();
+  assert.equal(u.read().active,true);
+  assert.equal(u.stats.cancels,0);
+  assert.equal(u.read().interruption,null);
+  u.advance(80);
+  await u.send(['80,2,3','#M1DIAG,1,OPEN,IDC_OUT']);
+  u.serial.disconnect();
+  // No pending read has resolved yet. The panel must already know the zone.
+  const i=u.updates.at(-1).interruption;
+  assert.deepEqual([i.reason,i.event.code,i.event.part,i.deviceTime,i.count],['LINK','OPEN','IDC_OUT',80,2]);
+  u.serial.disconnect();await flush();
+  u.closed();
+  assert.deepEqual(u.codes(),['OPEN','LINK']);
+  assert.equal(u.stats.cancels,1);
+  assert.equal(u.read().interruption.event.part,'IDC_OUT');
+  await u.connect();assert.equal(u.listeners.size,1);
+  assert.equal(u.read().interruption,null);
+  await u.send(['20,2,1']);
+  u.Live.end();u.serial.disconnect();await flush();
+  u.closed();
+  assert.equal(u.read().interruption,null);
+  assert.equal(u.read().link,'stop');
+  assert.deepEqual(u.codes(),[]);
+});
+
+test('USB · mất luồng hoặc lỗi đọc sau sụt áp vẫn giữ dấu hiệu nguồn cho trạm',async()=>{
+  for(const error of [undefined,new Error('USB read failure')]){
+    const u=fixture();
+    await u.connect();
+    await u.send(['50,4,3','Brownout detector was triggered']);
+    await u.lost(error);u.closed();
+    const i=u.updates.at(-1).interruption;
+    assert.deepEqual([i.reason,i.event.code,i.event.zone],['LINK','BROWN','power']);
+    assert.equal(u.stats.cancels,0);
+    u.serial.disconnect();assert.deepEqual(u.codes(),['BROWN','LINK']);
+  }
 });
 
 test('USB · hủy bộ chọn cổng khác với lỗi mở cổng',async()=>{

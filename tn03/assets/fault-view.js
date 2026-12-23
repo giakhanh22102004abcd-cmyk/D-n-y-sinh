@@ -11,7 +11,7 @@ window.M1FaultView=function(host){
  }catch{return null}
  const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,1800);
  const v=(...args)=>new T.Vector3(...args),clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
- let env,observer,frame=0,dead=false,w=0,h=0,pixelRatio;
+ let env,observer,frame=0,dead=false,w=0,h=0,pixelRatio,labelsOn=true;
  let zone='all',mode='view',part='',yaw,pitch,scale,factor,points=[],marks=[],parts,november;
  const pivot=v(),listeners=new AbortController();
  function destroy(){
@@ -74,7 +74,7 @@ window.M1FaultView=function(host){
    return circuits.visible(key,p);
  }
  const angles={
-   all:[.38,.64],usb:[-.41,.46],esp:[.35,1.18],hx:[1.45,1.09],load:[.37,.59],
+   all:[.18,.53],usb:[-.47,.48],esp:[.35,1.18],hx:[1.45,1.09],load:[.37,.59],
    imu:[.38,.96],fsr:[1.29,1.02],idc:[1.31,.83],tft:[3.20,1.10],alert:[1.22,.9],pressure:[1.26,1.1]
  };
  function show(request='all',kind='view',component=''){
@@ -103,18 +103,27 @@ window.M1FaultView=function(host){
    };
    const a=plugs?.a,b=plugs?.b,chip=spot('Vỏ chắn nhiễu ESP32-S3'),reader=spot('IC đọc tín hiệu');
    const usb=spot('Ổ USB');
+   // Keep leader ends on real part edges, away from lettering and pins.
+   const surface=(name,offsets)=>selected.filter(p=>p.m.name===name).flatMap(({m})=>
+     offsets.map(xyz=>v(...xyz).applyMatrix4(m.matrixWorld)));
+   const ports=surface('Ổ USB',[[0,0,0]]);
+   const shield=surface('Vỏ chắn nhiễu ESP32-S3',[[-9,1.5,0],[9,1.5,0],[0,1.5,-8],[0,1.5,8]]);
+   const moduleTag=['ESP32-S3',chip,shield];
+   const connector=['Hai cổng USB-C',usb,ports,'pair'];
    marks={
-     all:[['Cụm đo',v(0,38,6)],['Hộp điều khiển',v(158,35,-40)]],
-     usb:[[zone==='power'?'Nguồn USB-C':'Cổng USB-C',usb],['Bo điều khiển',chip]],
-     esp:[['ESP32-S3',chip],['Giắc cáp',spot('Giắc cáp dẹt')]],
-     hx:[['HX711',reader],['Giắc tín hiệu',v(53,18,23)]],
+     all:[['Cụm đo',v(0,38,6),[v(-36,33,-59),v(-58,33,0),v(35,33,-59),v(-30,33,59)]],
+       ['Hộp điều khiển',spot('Nắp màn hình'),surface('Nắp màn hình',[[0,33,0],[53,10,0],[-53,10,0]]).concat(surface('Đáy hộp',[[40,0,32],[-35,0,32]]))]],
+     usb:zone==='power'?[moduleTag,connector]:[connector,moduleTag],
+     esp:[moduleTag,['Giắc cáp',spot('Giắc cáp dẹt'),surface('Giắc cáp dẹt',[[0,2.25,3],[0,2.25,-3]])]],
+     hx:[['HX711',reader,surface('IC đọc tín hiệu',[[0,.8,-6],[0,.8,6],[4,.8,0],[-4,.8,0]])],['Giắc tín hiệu',v(53,18,23)]],
      left:[['Gối đo F₁',a],['Giắc mạch đọc',b]],
      right:[['Gối đo F₂',a],['Giắc mạch đọc',b]],
      load:[['Gối đo F₁',v(-13,19,32)],['Gối đo F₂',v(13,19,32)]],
      imu:[['MPU-6050',a],['Mạch đọc',b]],
      fsr:[['Màng FSR',v(0,37,6.2)],['Đầu dây FSR',v(44,17,4)]],
      idc:loose.visible?[['Giắc IDC',v(84.5,7,-39)],['Đầu cáp rời',v(84.5,13,-28)]]:
-       [['Từ mạch đọc',v(84.5,8,-62)],['Sang hộp',v(84.5,8,-42)]],
+       [['Phía mạch đọc',v(84.5,9,-62),[v(76,9,-62),v(93,9,-62)]],
+        ['Phía hộp điều khiển',v(84.5,9,-42),[v(76,9,-42),v(93,9,-42)]]],
      tft:[['Mặt sau TFT',b],['Bo điều khiển',a]],
      pressure:[['Bo áp suất',a],['Bo điều khiển',b]],
      alert:[['Còi minh họa',spot('Mặt còi')],['Bo đọc',reader]]
@@ -129,7 +138,7 @@ window.M1FaultView=function(host){
      if(part==='FSR_IN')marks=[['Đuôi FSR trong',v(0,35.57,56.38)],['Mạch đọc',v(44,18.36,8.98)]];
      if(part==='FSR_UP')marks=[['Đuôi FSR lên',v(0,35.57,-56.38)],['Mạch đọc',v(44,18.36,-1.24)]];
    }
-   if(kind==='heat'&&['esp','hx','alert','pressure','imu','left','right'].includes(key))marks=marks.slice(0,1);
+   if((kind==='heat'||part)&&['esp','hx','alert','pressure','imu','left','right','usb','fsr'].includes(key))marks=marks.slice(0,1);
    canvas.setAttribute('aria-label',marks.map(([name])=>name).join(' · ')+'. Dùng phím mũi tên để xoay, dấu cộng và trừ để thu phóng, Home để đặt lại.');
    const mid=loose.visible?-44:-52;
    // Fit a detail window on the junction. Other views fit every selected mesh.
@@ -155,7 +164,7 @@ window.M1FaultView=function(host){
    }
    rect.getCenter(pivot).applyMatrix4(camera.matrixWorld);
    const size=rect.getSize(v());
-   scale=Math.max(.01,Math.min((w-26)/size.x,(h-(w<420?64:78))/size.y));
+   scale=Math.max(.01,Math.min((w-(w<420?22:54))/size.x,(h-(w<420?76:98))/size.y));
    schedule();
  }
  function resize(){
@@ -185,47 +194,68 @@ window.M1FaultView=function(host){
    camera.updateProjectionMatrix();renderer.render(scene,camera);
    paint();
  }
+ function setLabels(on){
+   labelsOn=!!on;
+   schedule();
+ }
  function paint(){
    ctx.clearRect(0,0,w,h);
-   const compact=w<420;
-   const accent=mode==='heat'?'#ff6963':mode==='view'?'#56f5e9':'#ffbf57';
-   const radius=(compact?10:14)*(mode==='heat'?1.9:1);
-   const targets=marks.map(([name,pos])=>{
+   // Keep the label shelves free even if a zoomed model fills the viewport.
+   const compact=w<420,band=compact?31:40;
+   canvas.style.clipPath=labelsOn?'inset('+band+'px 0)':'';
+   if(!labelsOn)return;
+   const project=pos=>{
      const pt=pos.clone().project(camera);
-     return {name,x:w*(1+pt.x)/2,y:h*(1-pt.y)/2};
-   }).filter(p=>p.x>0&&p.x<w&&p.y>0&&p.y<h).sort((a,b)=>a.y-b.y);
+     return {x:w*(1+pt.x)/2,y:h*(1-pt.y)/2};
+   };
+   const inside=p=>p.x>6&&p.x<w-6&&p.y>band+6&&p.y<h-band-6;
+   const targets=marks.map(([name,pos,ends,type],index)=>{
+     const point=project(pos);
+     return {name,index,...point,edgeOnly:!!ends?.length,ends:(ends||[]).map(project).filter(inside),type};
+   }).filter(p=>p.edgeOnly?p.ends.length:inside(p)).sort((a,b)=>a.y-b.y);
    ctx.font='600 '+(compact?12:14)+'px "Be Vietnam Pro", system-ui, sans-serif';
-   ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
-   function ring(x,y,r){
-     ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
-   }
-   targets.forEach(({name,x,y},i)=>{
-     const width=ctx.measureText(name).width+24,height=compact?25:30;
-     const upper=targets.length>1?i===0:y>=h/2;
-     const side=x<w/2?-1:1;
-     const ly=upper?height/2+9:h-height/2-9;
-     const limit=width/2+9;
-     const preferred=clamp(x+side*(width*.58+20),limit,w-limit);
-     const lx=[preferred,limit,w-limit,w/2].find(cx=>targets.every(t=>
-       Math.abs(t.x-cx)>width/2+radius+3||Math.abs(t.y-ly)>height/2+radius+3))??preferred;
-     const r=targets.length>1?Math.min(radius,.39*Math.hypot(x-targets[1-i].x,y-targets[1-i].y)):radius;
-     ctx.save();
-     const theta=Math.atan2(ly-y,lx-x);
-     ctx.beginPath();
-     ctx.moveTo(x+r*Math.cos(theta),y+r*Math.sin(theta));
-     ctx.lineTo(lx,ly);
-     ctx.lineWidth=3.4;ctx.strokeStyle='#031323bb';ctx.stroke();
-     ctx.lineWidth=1.4;ctx.strokeStyle=accent;ctx.stroke();
-     ring(x,y,r);
-     ctx.strokeStyle='#021220bb';ctx.lineWidth=4.2;ctx.stroke();
-     ctx.fillStyle=accent+'25';ctx.fill();
-     ctx.strokeStyle=accent;ctx.lineWidth=2;ctx.stroke();
-     ring(x,y,Math.max(2.8,Math.min(4,r*.3)));
-     ctx.fillStyle=accent;ctx.fill();ctx.strokeStyle='#041627';ctx.lineWidth=1.2;ctx.stroke();
+   ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineCap='round';
+   const line=(path,color,size=1.45)=>{
+     ctx.beginPath();path.forEach(({x,y},j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));
+     ctx.lineWidth=size+2;ctx.strokeStyle='#06192aac';ctx.stroke();
+     ctx.lineWidth=size;ctx.strokeStyle=color;ctx.stroke();
+   };
+   targets.forEach((p,i)=>{
+     const top=targets.length>1?i===0:p.y<h/2;
+     const dir=top?-1:1;
+     const primary=!p.index&&mode!=='view';
+     const accent=primary?(mode==='heat'?'#ff887c':'#ffc35d'):'#82e8e4';
+     const width=Math.min(w-14,Math.ceil(ctx.measureText(p.name).width)+(compact?20:26));
+     const height=compact?24:29,ly=top?band/2:h-band/2,limit=width/2+7;
+     let point=p;
+     if(p.ends.length)point=p.ends.reduce((a,b)=>dir*(a.y-b.y)>0?a:b);
+     // The photos don't identify which socket carries data. A single
+     // dimension line spans both openings instead of guessing a port.
+     const pair=p.type==='pair'&&p.ends.length===2;
+     if(pair){
+       const [a,b]=p.ends,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+       if(d>12){
+         const sign=dx*dir<0?-1:1;
+         const offset=Math.max(7,d*.24);
+         const edge=(q,k)=>({x:q.x+(dx*k-dy*sign*offset)/d,y:q.y+(dy*k+dx*sign*offset)/d});
+         const l=edge(a,-d*.35),r=edge(b,d*.35);
+         if(inside(l)&&inside(r)){
+           point={x:(l.x+r.x)/2,y:(l.y+r.y)/2};
+           line([l,r],accent,1.8);
+           for(const q of [l,r])line([q,{x:q.x+dy*sign*4/d,y:q.y-dx*sign*4/d}],accent,1.8)
+         }
+       }
+     }
+     const {x,y}=point;
+     const lx=clamp(x,limit,w-limit);
+     const foot=clamp(x,lx-width/2+10,lx+width/2-10);
+     line([{x,y},{x:foot,y:ly-dir*height/2}],accent);
+     ctx.beginPath();ctx.arc(x,y,primary?4.2:3.4,0,Math.PI*2);
+     ctx.fillStyle=accent;ctx.fill();ctx.strokeStyle='#071c30';ctx.lineWidth=1.6;ctx.stroke();
      ctx.beginPath();ctx.roundRect(lx-width/2,ly-height/2,width,height,7);
-     ctx.fillStyle='#081e31f7';ctx.fill();
-     ctx.strokeStyle=accent+'aa';ctx.lineWidth=1;ctx.stroke();
-     ctx.fillStyle=accent;ctx.fillText(name,lx,ly+.5);ctx.restore();
+     ctx.fillStyle=primary?(mode==='heat'?'#48262d':'#392f21'):'#0c293d';ctx.fill();
+     ctx.lineWidth=1;ctx.strokeStyle=accent+'93';ctx.stroke();
+     ctx.fillStyle=primary?accent:'#c8f4f1';ctx.fillText(p.name,lx,ly+.5,width-10);
    });
  }
  const pointers=new Map();
@@ -283,6 +313,6 @@ window.M1FaultView=function(host){
    });
    on('webglcontextrestored',schedule);
    observer=new ResizeObserver(resize);observer.observe(host);resize();show();
-   return {show,reset,zoom,destroy};
+   return {show,reset,zoom,setLabels,destroy};
  }catch(error){destroy();console.warn('M1 3D',error);return null}
 };

@@ -63,7 +63,9 @@ window.M1Ticket=(()=>{
  const example={idc:'IDC_IN',imu:'MPU6050',fsr:'FSR_IN',alert:'BUZZER',pressure:'PRESSURE',esp:'ESP',tft:'TFT'};
  function make(s,selected,demo,id,time=new Date().toISOString()){
    const mode=demo?'demo':s.danger?.code==='OBSERVED'?'observer':'usb';
-   const all=demo?[selected]:[s.danger,...s.alerts,s.result];
+   // Preserve the live selection among equally urgent signals. A user's
+   // subsequent inspection of another tab must not rewrite the incident.
+   const all=demo?[selected]:[s.danger,s.interruption?.event,...s.alerts,s.result];
    const events=[];
    for(const e of new Set(all)){
      if(!e||['LOW','HIGH','VDD','TEST'].includes(e.code))continue;

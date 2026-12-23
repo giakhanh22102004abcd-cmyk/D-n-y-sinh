@@ -35,7 +35,8 @@ window.M1FaultPanel=(()=>{
   tft:['Màn hình tối','SCREEN','tft','Máy vẫn gửi số đo nhưng màn hình tối.'],
   usb:['Mất kết nối','LINK','usb','Máy đột ngột ngừng truyền dữ liệu USB.'],
   alert:['Còi im','OPEN','alert','Đường dây của còi bị hở.'],
-  pressure:['Mất dữ liệu áp suất','NO_ACK','pressure','Bo áp suất của bản tháng 11 không phản hồi.']
+  pressure:['Mất dữ liệu áp suất','NO_ACK','pressure','Bo áp suất của bản tháng 11 không phản hồi.'],
+  dung:['Đang đo rồi mất kết nối']
  };
  const caution='Dừng sử dụng. Không chạm vào bo hoặc mở hộp. Chỉ ngắt nguồn nếu an toàn. Có khói hoặc lửa, hãy rời nơi nguy hiểm và gọi 114 tại Việt Nam.';
  const powerCause='Nguồn không ổn định, sụt áp trên cáp hoặc giắc, tải tăng hay bộ ổn áp có vấn đề.';
@@ -72,6 +73,27 @@ window.M1FaultPanel=(()=>{
  const key=e=>[e.code,e.part,e.key].join('/');
  const tag={observer:'Bạn ghi nhận',usb:'Dữ liệu USB',probe:'Thử trên nộm',esp:'Nhật ký ESP32-S3',firmware:'Bản tin từ bo',demo:'Tình huống minh họa'};
  let viewer3d=null,demo='',selected='',focus='',last='',whole=false,channel='',activeCase='',returnTo,visible=false;
+ let incidentId='',incidentFocus='',recovered=0;
+ let example=null;
+ // Use a separate clock and detector for the demonstration. Nothing enters
+ // Live, the USB buffer, a real repair ticket or a training record.
+ function newExample(){
+   const start=performance.now();
+   let ms=0;
+   const d=F.create(()=>ms);
+   d.begin('usb');
+   return ()=>{
+     const elapsed=performance.now()-start;
+     while(ms<=elapsed&&ms<2000){
+       d.frame({t:ms,f1:11,f2:12});ms+=100
+     }
+     if(elapsed>=2000&&d.snapshot().active){
+       d.line('#M1DIAG,1,OPEN,IDC_OUT');d.stop('lost')
+     }
+     return d.snapshot().interruption
+   }
+ }
+ const trying=()=>demo==='dung'&&!example?.result;
  function layout(){
   desk.innerHTML=`
    <div class="fdRow fdTop"><div><button type="button" data-fd="close">${icon('ArrowLeft')} Trạm đo</button><h1 tabindex="-1">Kiểm tra lỗi M1</h1></div>
@@ -85,12 +107,13 @@ window.M1FaultPanel=(()=>{
     <select aria-label="Chọn tình huống mô phỏng" id="fd-examples"><option value="" disabled>Tình huống khác</option>${options(Object.fromEntries(Object.entries(cases).slice(3)))}</select></div>
     <strong>Minh họa · Không phải kết quả USB</strong>
    </div>
+   <div id="fd-break" role="alert" aria-atomic="true" hidden></div>
    <div id="fd-events" aria-label="Danh sách dấu hiệu"></div>
    <div class="fdGrid">
     <div class="fdScene">
      <div class="fdRow fdTitle"><h2 id="fd-title"></h2>${btn('whole','Toàn máy','Boxes')}</div>
      <div id="fd-canvas"></div>
-     <div class="fdRow fdTools"><span id="fd-hint">${icon('Orbit')} Kéo để xoay</span><div>${btn('out','','ZoomOut','aria-label="Thu nhỏ"')}${btn('in','','ZoomIn','aria-label="Phóng to"')}${btn('reset','','RotateCcw','aria-label="Đặt lại góc nhìn"')}</div></div>
+     <div class="fdRow fdTools"><span id="fd-hint">${icon('Orbit')} Kéo để xoay</span><div>${btn('labels','Nhãn','Eye','aria-label="Chú thích 3D" title="Ẩn hoặc hiện chú thích" aria-pressed="true"')}${btn('out','','ZoomOut','aria-label="Thu nhỏ"')}${btn('in','','ZoomIn','aria-label="Phóng to"')}${btn('reset','','RotateCcw','aria-label="Đặt lại góc nhìn"')}</div></div>
     </div>
     <article id="fd-info" aria-live="polite"></article>
    </div>
@@ -126,15 +149,73 @@ window.M1FaultPanel=(()=>{
  }
  function selectedEvent(s){
    if(s.danger)return s.danger;
+   if(demo==='dung'){
+     if(trying())return null;
+     return {...example.result.event,source:'demo'}
+   }
    if(demo){const [,code,zone,summary]=cases[demo];return {summary,code,zone,source:'demo',level:demo==='heat'?'danger':'check'}}
    if(s.probe&&!s.alerts.length)return {zone:F.targets[s.probe.key],code:'TEST',level:'info',source:'probe',summary:F.names[s.probe.key]+' · Đang lấy mẫu'};
    const events=entries(s);
-   return events.find(e=>key(e)===selected)||events[0]
+   return events.find(e=>key(e)===selected)||s.interruption?.event||events[0]
  }
  function entries(s){
    const list=s.result&&!s.alerts.includes(s.result)?[...s.alerts,s.result]:s.alerts.slice();
    const rank={stop:3,tech:2,basic:1,watch:0};
-   return list.sort((a,b)=>rank[M1Repair.guide(b).level]-rank[M1Repair.guide(a).level])
+   return list.sort((a,b)=>rank[M1Repair.guide(b).level]-rank[M1Repair.guide(a).level]||
+    Number(b===s.interruption?.event)-Number(a===s.interruption?.event))
+ }
+ // A new interruption takes precedence over an older tab, demo or manual
+ // camera angle. Once focused, leave the controls to the user.
+ function followSignal(s){
+   const p=s.interruption,id=p?[s.session,p.at,p.count].join('/'):'';
+   if(!p){
+    if(incidentId){selected='';recovered=s.active&&incidentId.startsWith(s.session+'/')?s.session:0}
+    incidentId=incidentFocus='';
+    return false
+   }
+   const target=key(p.event)+'/'+p.reason;
+   if(id===incidentId&&target===incidentFocus)return false;
+   incidentId=id;incidentFocus=target;whole=false;selected=focus=last='';recovered=0;
+   if(!visible){open();return true}
+   if(demo){
+     demo='';example=null;
+     const url=new URL(location.href);url.searchParams.set('kiemtra','1');history.replaceState(history.state,'',url)
+   }
+   if(viewer3d){
+    viewer3d.setLabels?.(true);
+    desk.querySelector('[data-fd="labels"]').setAttribute('aria-pressed','true')
+   }
+   return true
+ }
+ const breaks={LINK:'Mất kết nối USB',GAP:'Đã 2 giây chưa có số đo mới',FORMAT:'Không đọc được số đo mới',CLOCK:'Mốc thời gian trên M1 đứng yên',FRESH:'M1 ngừng cập nhật lực'};
+ const when=p=>new Date(Date.now()-(performance.now()-p.at));
+ function interruptionPanel(s){
+   const p=s.interruption,box=el('break');
+   if(demo==='dung'){
+     box.hidden=false;box.classList.remove('stop');
+     box.innerHTML=trying()?icon('Activity')+'<strong>Mô phỏng · M1 đang truyền số đo…</strong>':
+       icon('TriangleAlert')+'<div><strong>Mô phỏng · Mất kết nối USB</strong><span>Sau '+example.result.count+' mẫu thử</span></div>'+btn('case-dung','Xem lại','RotateCcw');
+     return
+   }
+   box.hidden=!!demo||!p;
+   if(box.hidden){box.replaceChildren();return}
+   const e=p.event;
+   const title=areas[e.zone][0];
+   const name=e.target||title[0].toLocaleLowerCase('vi')+title.slice(1);
+   const label=s.danger?'Đã dừng đọc để bảo đảm an toàn':breaks[p.reason];
+   const t=when(p).toLocaleTimeString('vi-VN',{hour12:false});
+   box.classList.toggle('stop',!!s.danger);
+   box.innerHTML=icon('TriangleAlert')+'<div><strong>'+text(label)+'</strong><span>'+text(t)+' · Mẫu thứ '+p.count.toLocaleString('vi-VN')+'</span></div>'+
+     (s.danger?'':btn('locate','Xem '+text(name),'Focus','title="Quay lại vùng trạm đề xuất"'))
+ }
+ function evidenceText(e){
+   if(e.code==='LINK'||e.code==='GAP')return 'Kiểm tra cáp và cổng USB trước. Chưa có tín hiệu xác định ổ cắm nào bị lỗi hoặc máy có bị mất nguồn hay không.';
+   if(e.code==='FRESH')return 'Các bản tin gần nhất báo chưa có mẫu lực mới. Cần kiểm tra đường đọc lực trước khi kết luận gối đo hỏng.';
+   if(e.code==='FORMAT')return 'Trạm nhận được dữ liệu nhưng không giải mã được số đo. Kiểm tra tốc độ truyền và định dạng trước khi kiểm tra bo.';
+   if(e.code==='CLOCK')return 'Nhiều bản tin lặp cùng một mốc thời gian. Cần kiểm tra chương trình gửi dữ liệu trên bo.';
+   if(e.code==='BROWN'||e.code==='LOW')return 'Bo báo sụt áp gần lúc gián đoạn. Cần đo lại nguồn trên bo để tìm nguyên nhân.';
+   if(e.code==='OPEN'||e.code==='NO_ACK')return 'Bo gửi cảnh báo này gần lúc tín hiệu dừng. '+notes[e.code];
+   return ''
  }
  function meter(s,e){
    if(e.code!=='LOW'&&e.code!=='HIGH')return '';
@@ -149,13 +230,14 @@ window.M1FaultPanel=(()=>{
     '<a href="docs/kiem-tra-loi.html#nguon-dien" target="_blank" rel="noopener">Dải VDD33 của WROOM-1 '+icon('ArrowUpRight')+'</a></figure>'
  }
  function detail(s,e,z){
+   if(trying())return '<span class="fdTag">'+icon('Play')+' Mô phỏng</span><h2>M1 đang đo lực</h2><p>Quan sát mô hình khi tín hiệu dừng. Trạm sẽ tìm cảnh báo gần nhất và chỉ vào vị trí cần kiểm tra.</p>';
    if(!e){
      const title=s.active?s.waiting?'Đang chờ mẫu đầu tiên':'Đang theo dõi tín hiệu':s.link==='stop'?'Đã dừng đọc USB':Live.running()?'Chưa quét phiên này':'Chưa kết nối M1';
      return '<span class="fdTag">'+icon('ScanLine')+' Quét trực tiếp</span><h2>'+title+'</h2>'+
-      (!s.active&&Live.running()?'<p>Web chỉ quét trên máy tính nối trực tiếp với M1. Dừng phát lại hoặc kết thúc ghép nối trước khi đọc cổng USB.</p>':s.active?'<p>Web kiểm tra bản tin mới, mốc thời gian và cảnh báo từ bo. Dùng phép thử bên dưới để xem từng kênh có phản hồi hay không.</p>':
-        '<p>Dùng Chrome hoặc Edge trên máy tính. Kết nối cáp dữ liệu, chọn đúng cổng M1 và tốc độ baud. Web tự kiểm tra khi nhận dữ liệu.</p>')+
-       '<div class="fdNote"><b>Máy có đủ điện không?</b><p>USB thông thường chưa gửi số đo điện áp. Web chỉ báo sụt áp khi nhận cảnh báo từ ESP32-S3 hoặc bản tin đo VDD33.</p></div>'+
-       btn('case-usb','Thử tình huống mất kết nối','usb','class="fdNext"')
+      (!s.active&&Live.running()?'<p>Trạm chỉ quét trên máy tính nối trực tiếp với M1. Dừng phát lại hoặc kết thúc ghép nối trước khi đọc cổng USB.</p>':s.active?'<p>Trạm đang kiểm tra mốc thời gian, mẫu lực mới và các cảnh báo từ bo.</p>':
+        '<p>Dùng Chrome hoặc Edge trên máy tính. Cắm cáp truyền dữ liệu rồi chọn <b>Kết nối USB</b>, đúng cổng M1 và tốc độ truyền.</p>')+
+       '<div class="fdNote"><b>Nếu M1 đang chạy rồi dừng</b><p>Trạm tự khoanh vùng khi mất kết nối hoặc sau 2 giây thiếu số đo mới. Cảnh báo từ bo giúp xác định đúng đầu dây hoặc mạch cần kiểm tra.</p></div>'+
+       btn('case-dung','Xem thử M1 đang đo rồi dừng','Play','class="fdNext"')
    }
    let evidence=e.summary;
    if(e.code==='TEST')evidence+=' · '+s.probe.left+' giây';
@@ -170,23 +252,31 @@ window.M1FaultPanel=(()=>{
    const strong=!demo&&entries(s)[0],first=strong&&M1Repair.guide(strong);
    const blocked=first&&first.level==='tech'&&g.level==='basic';
    const steps=blocked?['Tạm dừng. Còn cảnh báo cần kỹ thuật viên kiểm tra. Xem phiếu đầy đủ trước khi tiếp tục.']:g.basic;
+   const why=demo==='dung'?'Đó là cảnh báo cuối cùng trước khi mất USB. Kỹ thuật viên cần kiểm tra giắc, lõi dây và mối hàn.':
+     (s.interruption?.event===e||demo==='usb')&&!hot(e)?evidenceText(e):'';
    return '<span class="fdTag '+(hot(e)?'fdRed':g.level==='watch'?'':'fdAmber')+'">'+icon(hot(e)?'TriangleAlert':'Focus')+' '+tag[e.source]+'</span>'+
     '<h2>'+text(evidence)+'</h2>'+meter(s,e)+
+    (why?'<p>'+text(why)+'</p>':'')+
     '<div class="fdAction '+g.level+'"><h3>'+text(blocked?'Cần kiểm tra thêm':g.headline)+'</h3><ol>'+steps.map(t=>'<li>'+text(t)+'</li>').join('')+'</ol></div>'+
-    '<details class="fdMore"><summary>Nguyên nhân và phần cần kiểm tra</summary><p>'+text(cause)+'</p><h3>Dành cho kỹ thuật viên</h3><p>'+text(g.tech)+'</p><p>'+text(inspect)+'</p><p>'+text(g.replace)+'</p></details>'+references(z)
+    '<details class="fdMore"><summary>'+(why?'Chi tiết cho kỹ thuật viên':'Nguyên nhân và phần cần kiểm tra')+'</summary>'+(why?'':'<p>'+text(cause)+'</p><h3>Dành cho kỹ thuật viên</h3>')+'<p>'+text(g.tech)+'</p><p>'+text(inspect)+'</p><p>'+text(g.replace)+'</p></details>'+references(z)
  }
  function reportTicket(s,e){
    if(!demo&&s.kind!=='usb'&&!s.danger)return null;
-   if(!demo&&s.probe)return null;
-   const incident=demo?'demo/'+demo:'session/'+s.session;
+   if((!demo&&s.probe)||trying())return null;
+   const incident=demo?'demo/'+demo:'session/'+s.session+(s.interruption?'/'+s.interruption.at:'');
    if(!tickets.has(incident))tickets.set(incident,makeId());
-   return M1Ticket.make(s,e,!!demo,tickets.get(incident))
+   const ticket=M1Ticket.make(s,e,!!demo,tickets.get(incident),!demo&&s.interruption?when(s.interruption).toISOString():undefined);
+   if(demo==='dung'){
+    ticket.samples=example.result.count;
+    ticket.events.push({code:'LINK',zone:'usb'})
+   }
+   return ticket
  }
  function handoff(s,e){
-   const possible=!!(demo||s.kind==='usb'||s.danger)&&!s.probe;
+   const possible=!!(demo||s.kind==='usb'||s.danger)&&!s.probe&&!trying();
    for(const k of ['note','ticket'])desk.querySelector('[data-fd="'+k+'"]').hidden=!possible;
    el('label').textContent=demo?'Phiếu mẫu · Không dùng để sửa máy':'Phiếu cho kỹ thuật viên';
-   el('explain').textContent=possible?'Có mã dấu hiệu, thời gian và số đo nguồn nếu có. Bạn tự chọn người nhận.':'Kết nối USB hoặc mở mô phỏng để tạo phiếu. Không tự gửi dữ liệu.';
+   el('explain').textContent=trying()?'Đang chạy thử…':possible?'Có mã dấu hiệu, thời gian và số đo nguồn nếu có. Bạn tự chọn người nhận.':'Kết nối USB hoặc mở mô phỏng để tạo phiếu. Không tự gửi dữ liệu.';
  }
  function handleTicket(s,action){
    const t=reportTicket(s,selectedEvent(s));
@@ -208,7 +298,7 @@ window.M1FaultPanel=(()=>{
    const d=s.danger;
    if(d&&safety.hidden){
     safety.innerHTML='<div class="wrap"><div><b>'+text(d.summary)+'</b> Đã dừng đọc USB. Máy có thể còn điện. '+caution+'</div><button data-fault>Kiểm tra an toàn '+icon('ArrowRight')+'</button></div>';
-    safety.hidden=false;demo='';last='';whole=false;
+    safety.hidden=false;demo='';example=null;last='';whole=false;
     if(visible){
       const u=new URL(location.href);u.searchParams.set('kiemtra','1');history.replaceState(history.state,'',u)
     }
@@ -230,7 +320,10 @@ window.M1FaultPanel=(()=>{
  function tick(){
   let s=health.snapshot();
   if(s.probe&&s.alerts.length){health.cancel();s=health.snapshot()}
-  syncSafety(s);if(!visible)return;
+  syncSafety(s);
+  const follow=followSignal(s);
+  if(!visible)return;
+  if(trying())example.result=example.sample();
   const sample=['file','sample','viewer'].includes(s.kind)&&Live.running();
   if(!demo){
     el('data').textContent=[s.kind==='usb'?s.count.toLocaleString('vi-VN')+' mẫu':'',
@@ -242,7 +335,7 @@ window.M1FaultPanel=(()=>{
   if(id!==activeCase){activeCase=id;whole=false}
   aim(z,mode,e?.part);
   const events=entries(s);
-  const stamp=JSON.stringify([id,s.session,s.kind,s.active,s.waiting,s.link,s.mono,sample,s.probe?.left,!demo&&s.voltage?.stale,e?.summary,e?.count,events.map(key)]);
+  const stamp=JSON.stringify([id,s.session,s.kind,s.active,s.waiting,s.link,s.mono,sample,s.probe?.left,!demo&&s.voltage?.stale,e?.summary,e?.count,events.map(key),incidentId,s.interruption?.reason]);
   if(stamp===last)return;last=stamp;
   const button=name=>desk.querySelector('[data-fd="'+name+'"]');
   el('demo').hidden=!demo;el('scan').hidden=!!demo;
@@ -253,6 +346,8 @@ window.M1FaultPanel=(()=>{
   desk.querySelectorAll('#fd-demo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fd==='case-'+demo));
   el('examples').value=Object.keys(cases).slice(3).includes(demo)?demo:'';
   el('state').textContent=s.danger?'Đã khóa kết nối USB':s.active?(s.alerts.length?s.alerts.length+' dấu hiệu cần kiểm tra':s.waiting?'Đang chờ dữ liệu':'Đang quét · '+(s.mono?'Tổng lực':'Hai kênh')):sample?'Phiên hiện tại không phải USB':s.link==='stop'?'Phiên đã dừng':s.link?'USB gián đoạn':'USB chưa kết nối';
+  if(s.active&&recovered===s.session&&!s.alerts.length)el('state').textContent='Đã nhận lại dữ liệu · Đang quét';
+  interruptionPanel(s);
   button('end').hidden=!s.active;button('connect').hidden=!!(sample||s.active||s.danger);
   button('rescan').hidden=!s.active||!!s.probe;button('stopOther').hidden=!sample||s.kind==='viewer';
   button('hazard').hidden=!!s.danger;
@@ -261,11 +356,16 @@ window.M1FaultPanel=(()=>{
   el('info').innerHTML=detail(s,e,z);
   el('emergency').hidden=!s.danger;
   if(s.danger)el('emergency').innerHTML='<b>Không cấp điện thử lại. Chỉ mở khóa khi người có chuyên môn đã xác nhận an toàn.</b>'+btn('ack','Xác nhận kiểm tra an toàn','CircleCheck');
-  handoff(s,e);probePanel(s)
+  handoff(s,e);probePanel(s);
+  if(follow&&!dialog.open){
+   const box=s.danger?safety:el('break'),bounds=box.getBoundingClientRect();
+   if(bounds.top<64||bounds.bottom>window.innerHeight)box.scrollIntoView({block:'start'})
+  }
  }
  function setDemo(k){
    if(k&&(health.locked()||health.snapshot().probe))k='';
    demo=Object.hasOwn(cases,k)?k:'';
+   example=demo==='dung'?{sample:newExample(),result:null}:null;
    const url=new URL(location.href);url.searchParams.set('kiemtra',demo||'1');history.replaceState(history.state,'',url);
    last='';selected='';tick()
  }
@@ -284,7 +384,7 @@ window.M1FaultPanel=(()=>{
    viewer3d?.destroy();viewer3d=null;visible=false;
    desk.hidden=true;desk.replaceChildren();document.body.classList.remove('faultOpen');
    const url=new URL(location.href);url.searchParams.delete('kiemtra');history.replaceState(history.state,'',url);
-   focus=activeCase=demo=last=selected='';whole=false;
+   focus=activeCase=demo=last=selected='';whole=false;example=null;
    if(restore){viewer?.resize?.();window.scrollTo(0,0);if(returnTo?.isConnected)returnTo.focus?.({preventScroll:true})}
  }
  function report(){
@@ -310,6 +410,14 @@ window.M1FaultPanel=(()=>{
    case 'in':viewer3d?.zoom(1.25);return;
    case 'out':viewer3d?.zoom(.8);return;
    case 'reset':viewer3d?.reset();return;
+   case 'labels':{
+     const on=a.getAttribute('aria-pressed')!=='true';
+     a.setAttribute('aria-pressed',on);viewer3d?.setLabels?.(on);return
+   }
+   case 'locate':
+     selected=focus='';whole=false;
+     desk.querySelector('[data-fd="labels"]').setAttribute('aria-pressed','true');
+     viewer3d?.setLabels?.(true);break;
    case 'whole':whole=!whole;break;
    case 'hazard':report();return;
    case 'flag':{

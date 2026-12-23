@@ -26,6 +26,10 @@ window.makeController = function makeController(T,nov=false) {
   // These centres are shared by plated pads, pin metalwork and wire paths.
   // They illustrate the mechanical seating only, not the firmware pinout.
   const header=i=>-32.14+2.54*i,tftPin=i=>16.49+2.54*i;
+  // Photos z15, z19 and z23: the IDC lies along the long side of the S3,
+  // perpendicular to the USB sockets. Keep the complete route on this axis.
+  const idcX=-5.5,idcZ=18.9,core=i=>idcX+(i-4.5)*1.5;
+  const usbZ=4.95,usbY=12.3,usbFace=-38.28;
   const parts = new Map(), both = [-1,1], half = Math.PI/2;
   function geo(key,fn) {
     const k=key.join('/');
@@ -66,21 +70,26 @@ window.makeController = function makeController(T,nov=false) {
     const geom=new T.ExtrudeGeometry(outer,{depth,bevelEnabled:false,curveSegments:6});
     if(at===base) geom.rotateX(-half);
     if(name==='Thành hộp'){
-      // Open the straight section of the left wall. Keep both radiused
-      // corners and top/bottom flanges, then fill around the slot below.
+      // Keep the radiused corners and make two unobstructed passages:
+      // USB on the short side, ribbon on the long side.
       const xs=geom.attributes.position,keep=[];
       for(let j=0;j<xs.count;j+=3){
-        const x=xs.getX(j);
+        const x=xs.getX(j),z=xs.getZ(j);
         if((Math.abs(x+w/2)<.001||Math.abs(x+w/2-t)<.001)&&
           Math.abs(xs.getX(j+1)-x)<.001&&Math.abs(xs.getX(j+2)-x)<.001)continue;
+        if((Math.abs(z-h/2)<.001||Math.abs(z-h/2+t)<.001)&&
+          Math.abs(xs.getZ(j+1)-z)<.001&&Math.abs(xs.getZ(j+2)-z)<.001)continue;
         keep.push(j,j+1,j+2);
       }
       geom.clearGroups();geom.setIndex(keep);
-      const end=h/2-r;
-      for(const [a,b,lo,hi] of [[-end,-13,y,y+depth],[7,end,y,y+depth],
-          [-13,7,y,5.8],[-13,7,12,y+depth]]){
-        box(base,mat,-w/2+t/2,(lo+hi)/2,(a+b)/2,t,hi-lo,b-a,0,'Vách khe IDC');
+      function around(end,left,right,bottom,top,panel){
+        for(const [a,b,lo,hi] of [[-end,left,y,y+depth],[right,end,y,y+depth],
+          [left,right,y,bottom],[left,right,top,y+depth]])panel((a+b)/2,(lo+hi)/2,b-a,hi-lo);
       }
+      around(h/2-r,-11.8,11.8,usbY-3,usbY+3,(z,Y,l,H)=>
+        box(base,mat,-w/2+t/2,Y,z,t,H,l,0,'Thành hộp'));
+      around(w/2-r,idcX-10,idcX+10,5.8,12,(x,Y,l,H)=>
+        box(base,mat,x,Y,h/2-t/2,l,H,t,0,'Vách khe IDC'));
     }
     return mesh(at,geom,mat,0,y,z,name);
   }
@@ -136,7 +145,7 @@ window.makeController = function makeController(T,nov=false) {
   const mask=m1Artwork(T,g,base,'Trạm hàn và ký hiệu trên bo điều khiển');
   for(let j=-9;j<=9;j++)for(let i=-13;i<=13;i++){
     const x=-10+i*2.54,z=j*2.54;
-    if((Math.abs(z)<13&&x>-38&&x<20)||(Math.abs(z+3)<10&&x<-38))continue;
+    if((Math.abs(z)<13&&x>-38&&x<20)||(Math.abs(x-idcX)<10.5&&Math.abs(z-idcZ)<4))continue;
     if(Math.abs(Math.abs(x+10)-32)<3&&Math.abs(Math.abs(z)-21)<3)continue;
     mask.via(x,z,6.55,.78,(i+j)%4===0?0xcba972:0xa3b7ad);
   }
@@ -153,27 +162,27 @@ window.makeController = function makeController(T,nov=false) {
   for(let j=-9;j<=9;j++)for(let i=-13;i<=13;i++){
     const x=-10+i*2.54,z=j*2.54;
     if(Math.abs(Math.abs(x+10)-32)<3.6&&Math.abs(Math.abs(z)-21)<3.6)continue;
-    if((Math.abs(Math.abs(z)-10.6)<1.94&&x>-34&&x<18)||(x<-38&&Math.abs(z+3)<9.3))continue;
+    if((Math.abs(Math.abs(z)-10.6)<1.94&&x>-34&&x<18)||
+      (Math.abs(x-idcX)<7&&Math.abs(z-idcZ)<3.1))continue;
     under.via(x,-z,.048,.79,(i+j)%5?0xb9c8be:0xd6b578);
   }
   for(const a of both){
     for(const b of both)mask.drive(-10+32*a,21*b,7.475,2);
     for(let i=0;i<20;i++)under.solder(header(i),10.6*a,.90);
-    for(let j=-2;j<=2;j++)under.solder(-42.3+a*1.27,3+j*2.54,.95);
+    for(let j=-2;j<=2;j++)under.solder(idcX+j*2.54,-idcZ+a*1.27,.95);
   }
   under.finish().userData.rig='pcb';
   const sockets=m1Artwork(T,g,base,'Cổ tiếp điểm ESP32-S3 và giắc cáp dẹt');
   for(let k=0;k<5;k++){
-    const x=header(2*k), z=-9.75+(9-2*k)*1.5;
+    const x=header(2*k),to=core(2*k),dx=to-x,level=4-k;
     const paint=signal[[0,2,1,3,4][k]];
     sockets.collar(x,10.6,11.34,.61,paint);
-    sockets.collar(-42.3,z,11.16,.61,paint);
-    // Outside runs pass progressively higher and further to the left so
-    // every IDC tooth remains directly reachable from its own header.
+    sockets.collar(to,idcZ,11.16,.61,paint);
+    // Stagger the loops above the board in the same order at both ends.
     lead(paint,[base(x,12.52,10.6),base(x,14.4,10.6),
-      base(x-2,16.7+k*1.1,13.9),base(-34,16.8+k*1.34,14.6+k*1.6),
-      base(-42.3-k*1.76,16.2+k*1.34,10+k*.23),base(-42.3-k*1.7,14.8+k*1.01,z+2),
-      base(-42.3,14.22,z),base(-42.3,12.36,z)],.61,'Dây nhảy đến giắc cáp',44);
+      base(x+.27*dx,16.3+level*1.1,12.3+level*.87),
+      base(x+.72*dx,16.4+level*1.1,15.36+level*.88),
+      base(to,14.22,idcZ),base(to,12.36,idcZ)],.61,'Dây nhảy đến giắc cáp',44);
   }
   // Perfboard traces, parallel pin headers and the S3 radio shield.
   for(const a of both) {
@@ -207,37 +216,45 @@ window.makeController = function makeController(T,nov=false) {
   mask.dot(-17.35,-1.68,12.59,.46,0xb8c5c6);
   mask.text('USB',-16.66,.3,12.59,.23,0xacb5bc);
   box(base,black,-15.1,11.72,.7,7,1.65,7,.4,'IC');
+  // Draw a rounded metal sleeve around a recessed tongue. A solid rounded
+  // box placed behind a black decal obscures the opening at shallow angles.
+  const sleeve=outline(new T.Shape(),8.48,2.9,1.38);
+  sleeve.holes.push(outline(new T.Path(),7.84,2.26,1.07));
+  const shellUSB=new T.ExtrudeGeometry(sleeve,{depth:6.1,bevelEnabled:false,curveSegments:8}).rotateY(half).center();
+  // Keep the inspection anchor on the opening, not at the rear of the sleeve.
+  const liner=new T.ExtrudeGeometry(outline(new T.Shape(),7.87,2.29,1.08),
+    {depth:5.47,bevelEnabled:false,curveSegments:8}).rotateY(half).translate(.63,0,0);
   for(const a of both) {
     box(base,steel,-27.4,11.55,a*6.6,4.4,1.4,3.9,.3,'Nút nhấn');
     pin(base,black,-27.4,12.7,a*6.6,1.43,1.13,'Nút nhấn');
-    box(base,silver,-35.17,12.3,a*4,6.1,2.83,6.15,.75,'Cổng USB');
-    box(base,black,-38.28,12.3,a*4,.2,1.58,4.78,0,'Ổ USB');
+    mesh(base,shellUSB,silver,usbFace+3.05,usbY,a*usbZ,'Cổng USB');
+    mesh(base,liner,black,usbFace,usbY,a*usbZ,'Ổ USB');
     for(let i=0;i<4;i++)box(base,silver,-18+i*3.15,11.37,a*6.9,1.4,.9,1.93,0,'Linh kiện');
   }
   mask.text('BOOT',-29.47,3.06,10.94,.27);mask.text('RST',-28.8,-3.68,10.94,.27);
   mask.finish();
   for(const a of both){
-    box(base,rim,-38.44,12.3,a*4,.21,.36,4.28,.1,'Lưỡi cổng USB-C');
-    for(let i=-3;i<=3;i++)box(base,brass,-38.52,12.42,a*4+i*.52,.11,.19,.26,0,'Tiếp điểm USB-C');
+    box(base,rim,usbFace+.42,usbY,a*usbZ,.62,.56,6.1,.13,'Lưỡi cổng USB-C');
+    for(let i=0;i<12;i++)box(base,brass,usbFace+.29,usbY+.24,a*usbZ+(i-5.5)*.48,.44,.14,.24,0,'Tiếp điểm USB-C');
   }
   box(base,ice,-22,11.5,0,2.9,1.28,2.9,.18,'LED trên bo');
-  box(base,black,-42.3,8.8,-3,6,4.65,19,.58,'Giắc cáp dẹt');
+  box(base,black,idcX,8.8,idcZ,19,4.65,6,.58,'Giắc cáp dẹt');
   // The cable traverses a genuine opening, not a dark patch in a solid wall.
-  function slot(mat,x,width,height,border,thickness,label){
+  function slot(mat,thickness,width,height,border,label){
     const outline2D=outline(new T.Shape(),width,height,1.12);
     outline2D.holes.push(outline(new T.Path(),width-2*border,height-2*border,.55));
     const geometry=new T.ExtrudeGeometry(outline2D,{depth:thickness,bevelEnabled:false,curveSegments:4});
-    mesh(base,geometry.rotateY(half),mat,x,8.9,-3,label).userData.rig='case';
+    mesh(base,geometry,mat,idcX,8.9,depth/2-1.3-thickness/2,label).userData.rig='case';
   }
-  slot(rim,-56.18,20,6.2,1.29,4.5,'Khe cáp');
-  slot(black,-56.54,17.52,3.69,.52,5.12,'Miệng khe cáp');
+  slot(rim,4.5,20,6.2,1.29,'Khe cáp');
+  slot(black,5.12,17.52,3.69,.52,'Miệng khe cáp');
+  const inlet=depth/2+1.26;
   for(let i=0;i<10;i++){
-    const z=-9.75+i*1.5;
-    lead(i?cable:stripe,[base(-56,8.9,z),base(-52,8.9,z),base(-48,8.9,z),base(-45,8.9,z)],.74,'Cáp dẹt trong hộp',24);
+    const x=core(i);
+    lead(i?cable:stripe,[base(x,8.9,inlet),base(x,8.9,30),base(x,8.9,25),base(x,8.9,idcZ+2.7)],.74,'Cáp dẹt trong hộp',24);
+    box(base,i?silver:stripe,x,11.22,idcZ,.67,.35,2.6,0,'Răng ép IDC');
   }
-
-  for(let i=0;i<10;i++)box(base,i?silver:stripe,-42,11.22,-9.75+i*1.5,2.6,.35,.67,0,'Răng ép IDC');
-  for(const a of both)box(base,rim,-42.5,11.54,-3+a*8.47,5.1,1.13,1.35,.28,'Lẫy giữ cáp');
+  for(const a of both)box(base,rim,idcX+a*8.47,11.54,idcZ,1.35,1.13,5.1,.28,'Lẫy giữ cáp');
   // The detached lid is propped behind the case. Its rear includes the red TFT PCB.
   box(lid,shell,0,34,0,w,depth,7.2,3.3,'Nắp màn hình');
   box(lid,red,0,34,-4.32,91,56,1.6,.69,'Mạch TFT');
@@ -337,6 +354,10 @@ window.makeController = function makeController(T,nov=false) {
     const paths=Array.from({length:10},()=>[]);
     for(let k=0;k<=n;k++){
       const t=k/n,p=curve.getPointAt(t),v=curve.getTangentAt(t);
+      // Use the actual connector axes at the terminals. A finite-difference
+      // tangent introduces a small gap where the cable passes through the wall.
+      if(k===0)v.subVectors(curve.points[1],curve.points[0]);
+      if(k===n)v.subVectors(curve.points.at(-1),curve.points.at(-2));
       const len=Math.hypot(v.x,v.z)||1;
       paths.forEach((a,i)=>{
         const off=(i-4.5)*1.5/len;
@@ -351,7 +372,9 @@ window.makeController = function makeController(T,nov=false) {
     box(world,black,84.5,7,-52+j*10,19,4.5,5,.6,'Đầu nối IDC');
     for(let i=0;i<8;i++)pin(world,brass,75.61+2.54*i,5.56,-52+j*3,.64,.15,'Điểm hàn',8);
   }
-  ribbon([[84.5,7,-42],[84.5,6.4,-29],[85.45,7.84,-16.5],[90.5,8.9,-7.98],base(-63.8,8.9,-3),base(-56,8.9,-3)],32);
+  ribbon([[84.5,7,-42],[84.5,6.4,-29],base(-72,4.2,-9),base(-73,2.3,13),
+    base(-72,1.8,32),base(-67,1.6,45),base(-55,1.8,53),base(-37,2,56),
+    base(-21,3.7,56),base(-10,6.4,52),base(idcX,8.9,44),base(idcX,8.9,inlet)],32);
   const junction=m1Artwork(T,g,world,'Đảo hàn mạ thiếc trên mạch nối cáp');
   for(let i=0;i<8;i++)for(let j=-2;j<=2;j++){
     if(j!==-1&&j!==1)junction.via(75.61+2.54*i,-52+j*2.54,5.61,.78,0xb7cac4);

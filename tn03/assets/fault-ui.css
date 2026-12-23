@@ -16,6 +16,11 @@
 #fd-demo strong{font-size:13px;color:#895214}
 #fd-demo button[aria-pressed=true],#fd-events button[aria-pressed=true]{background:#ddf6f1;color:#005e55;box-shadow:inset 0 0 0 1px #70c8ba}
 #fd-events{display:flex;flex-wrap:wrap;gap:8px}
+#fd-break{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:13px 18px;border:1px solid #efd2a1;border-radius:15px;color:#774608;background:#fff6e6;scroll-margin-top:84px}
+#fd-break div{flex:1;display:flex;align-items:baseline;gap:4px 15px;flex-wrap:wrap}
+#fd-break span{font-size:13px;font-variant-numeric:tabular-nums}
+#fd-break button{min-height:36px;padding:6px 12px;color:inherit;background:#fffdf8;border:1px solid #e6c48a;border-radius:9px}
+#fd-break.stop{border-color:#ffc4b3;color:#852913;background:#fff0ec}
 #faultDesk button.fdPrimary,#fd-probe button[data-fd=cancel]{background:var(--green);color:white}
 #faultDesk button:hover,#faultDesk a:hover{color:#225fed}
 #faultDesk button.fdPrimary:hover,#fd-probe button[data-fd=cancel]:hover{background:#004944;color:white}
@@ -33,6 +38,10 @@
 #faultDesk .fdScene button:hover{color:white;background:#ffffff15}
 .fdTools{font-size:13px;color:#c3d6e4}
 .fdTools span{display:flex;gap:8px;align-items:center}
+.fdTools button[data-fd=labels]{padding:4px 9px;margin-right:6px}
+.fdTools button[data-fd=labels][aria-pressed=true]{background:#143f51;color:#a8fff0;border-color:#41898c}
+.fdTools button[data-fd=labels][aria-pressed=false]{color:#beccda}
+.fdScene button:focus-visible{outline:2px solid #92efe8;outline-offset:3px}
 #fd-canvas{width:100%;height:clamp(305px,27vw,400px);flex:1 0 auto;position:relative;overflow:hidden;background-image:radial-gradient(#b9eafa1c .85px,transparent .95px);background-size:20px 20px}
 .fdMap{position:absolute;width:100%;top:50%;transform:translateY(-50%)}
 .fdMap img{display:block;width:100%}
@@ -74,6 +83,12 @@
  .fdBottom>div{align-items:start;flex-direction:column;gap:4px}
 }
 @media(max-width:600px){
+ #fd-break{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:8px;padding:12px}
+ #fd-break .icon{margin-top:2px}
+ #fd-break button{grid-column:2;justify-self:start;text-align:left}
+ .fdTools,.fdTools>div{gap:6px}
+ .fdTools button[data-fd=labels]{margin-right:1px;padding:4px 6px}
+ .fdTools span .icon{display:none}
  #faultDesk{padding-top:14px}
  #faultDesk button,#faultDesk a,#faultDesk select{font-size:13px}
  .fdModes{display:grid;grid-template-columns:1fr 1fr;width:100%}
@@ -91,6 +106,11 @@
  #fd-info{gap:13px}
  #faultSafety .wrap{font-size:12px}
 }
+@media(max-width:390px){
+ .fdTools span{font-size:12px}
+ .fdTools button[data-fd=labels] .icon{display:none}
+}
+@media(max-width:328px){.fdTools>div{width:100%;justify-content:space-between}}
 .fdMeter{background:#f5f8fb;border-radius:12px;font-size:13px;padding:12px 15px}
 .fdMeter figcaption{color:#6a4a21}
 .fdMeter div{position:relative;border-radius:6px;height:8px;margin:13px 0 7px;background:linear-gradient(to right,#ffc26b 25%,#17ab97 25% 75%,#ef8b7b 75%)}

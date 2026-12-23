@@ -52,16 +52,20 @@ window.M1Faults=(()=>{
      if(event.unknown){s.unknown++;return}
      if(event.clear){
        for(const [k,e] of s.events)if(e.part===event.clear)s.events.delete(k);
+       if(s.focus?.part===event.clear)s.focus=null;
        return
      }
      const value={...event,at:t};
-     if(event.level==='danger'){latched=value;probe=null;result=null}
+     if(event.level==='danger'){latched=value;if(s.active)s.halted=true;probe=null;result=null}
      if('mv' in event){
        s.voltage={mv:event.mv,at:t};
        s.events.delete('VDD');
+       if(event.code!=='LOW'&&s.focus?.code==='LOW')s.focus=null;
        if(event.level==='check')s.events.set('VDD',value);
      }else if(event.level!=='danger'){
-       s.events.set(event.code+':'+(event.part||''),value);
+       const key=event.code+':'+(event.part||'');
+       // Multiple lines can share a timestamp in one USB read.
+       s.events.delete(key);s.events.set(key,value);
        if(event.code==='BROWN'&&probe)probe.broken=true
      }
    }
@@ -75,17 +79,26 @@ window.M1Faults=(()=>{
      if(!s.active)return;
      s.bad++;s.badSince??=now()
    }
+   function incidentAt(at){
+     return {at,last:s.last,count:s.count,deviceTime:s.deviceTime}
+   }
    function frame(row){
      if(!s.active)return;
      const t=now();
      if(probe&&t-probe.start>5000)finish(t);
-     if(s.last!=null&&t-s.last>TIMEOUT){s.zero=s.stuck=null;if(probe)probe.broken=true}
+     const resumed=s.last!=null&&t-s.last>=TIMEOUT;
+     if(resumed){s.zero=s.stuck=null;if(probe)probe.broken=true}
      if(s.deviceTime!=null&&row.t<s.deviceTime){s.reset=true;s.zero=null;if(probe)probe.broken=true}
-     if(s.deviceTime===row.t)s.stuck??=s.last;
+     if(!resumed&&s.deviceTime===row.t)s.stuck??=s.last;
      else s.stuck=null;
      s.deviceTime=row.t;
      s.count++;s.last=t;s.badSince=null;
      if(row.co_mau_moi===0)s.zero??=t;else s.zero=null;
+     // Capture a stall even if the USB reader closes before the next UI tick.
+     s.frozen=s.stuck!=null&&t-s.stuck>=TIMEOUT;
+     s.noFresh=s.zero!=null&&t-s.zero>=TIMEOUT;
+     if(s.frozen||s.noFresh)s.stall??=incidentAt(t);
+     else s.stall=s.focus=null;
      for(const k of Object.keys(row))s.seen.add(k);
      if(!probe)return;
      const p=probe,keys=fields[p.key];
@@ -114,13 +127,37 @@ window.M1Faults=(()=>{
    }
    function stop(reason='stop'){
      if(!s.active)return;
-     finish(now(),true);
+     s.ended=now();
+     finish(s.ended,true);
      if(!latched)s.stopped=snapshot().alerts.filter(a=>a.source==='usb'&&!(reason==='lost'&&['GAP','EMPTY'].includes(a.code)));
      s.active=false;s.link=reason;
    }
    function failed(reason){
      if(s.active)return;
      begin();s.kind='usb';s.link=reason;
+   }
+   function interruption(alerts,t){
+     // Never infer a failed device from initial silence, replay or a user stop.
+     if(!s.count||s.kind!=='usb'||(!s.active&&s.link!=='lost'&&!s.halted))return null;
+     const stalled=s.frozen?'CLOCK':s.noFresh?'FRESH':null;
+     const reason=latched?.code||(s.link==='lost'?'LINK':
+       t-s.last>=TIMEOUT?(s.badSince!=null?'FORMAT':'GAP'):stalled);
+     if(!reason)return null;
+     const incident=s.stall||incidentAt(Math.min(s.last+TIMEOUT,latched?.at??s.ended??t));
+     // Preserve every unresolved alert in the list, but only focus on board
+     // evidence near the last sample or the initial detection, within 2 s.
+     // Recency orders checks. It does not establish a cause.
+     let report=null;
+     for(const e of s.events.values()){
+       if(e.at>=incident.last-TIMEOUT&&e.at<=incident.at+TIMEOUT&&(!report||e.at>=report.at))report=e
+     }
+     // A repeated warning refreshes the active record. Don't discard its
+     // original proximity to the interruption when the next copy is later.
+     const continued=s.focus&&alerts.find(e=>e.code===s.focus.code&&e.part===s.focus.part);
+     const keep=continued&&(!report||report.at<s.focus.at);
+     if(!keep)s.focus=report;
+     const event=latched||(keep?continued:report)||alerts.find(e=>e.code===(stalled||reason));
+     return {...incident,reason,event}
    }
    function snapshot(){
      const t=now();finish(t);
@@ -134,14 +171,14 @@ window.M1Faults=(()=>{
          const lost=t-(s.last??s.started)>=TIMEOUT;
          if(s.badSince!=null)alerts.push(issue('FORMAT','esp','Chưa đọc được dòng dữ liệu mới nhất.'));
          if(lost&&s.badSince==null)alerts.push(issue(s.count?'GAP':'EMPTY','usb',s.count?'Đã quá 2 giây không có số đo mới.':'Cổng đã mở nhưng chưa nhận được số đo.'));
-         if(!lost&&s.zero!=null&&s.last-s.zero>=TIMEOUT)alerts.push(issue('FRESH','hx','Không có cờ mẫu lực mới trong 2 giây.'));
-         if(!lost&&s.stuck!=null&&s.last-s.stuck>=TIMEOUT)alerts.push(issue('CLOCK','esp','Mốc thời gian không đổi trong 2 giây.'));
+         if(s.noFresh)alerts.push(issue('FRESH','hx','Không có cờ mẫu lực mới trong 2 giây.'));
+         if(s.frozen)alerts.push(issue('CLOCK','esp','Mốc thời gian không đổi trong 2 giây.'));
          if(s.reset&&!s.events.has('BROWN:'))alerts.push(issue('RESET','esp','Mốc thời gian của máy đã lùi.'));
        }
        if(result?.level==='check')alerts.push(result);
      }
      return {session:s.session,kind:s.kind,active:s.active,mono:s.mono,count:s.count,bad:s.bad,unknown:s.unknown,link:s.link,
-       alerts,result,seen:[...s.seen],voltage:s.voltage&&{mv:s.voltage.mv,stale:!s.active||t-s.voltage.at>=TIMEOUT},
+       alerts,interruption:interruption(alerts,t),result,seen:[...s.seen],voltage:s.voltage&&{mv:s.voltage.mv,stale:!s.active||t-s.voltage.at>=TIMEOUT},
        probe:probe&&{key:probe.key,count:probe.count,left:Math.max(0,5-Math.floor((t-probe.start)/1000))},
        danger:latched,waiting:s.active&&s.last==null}
    }
