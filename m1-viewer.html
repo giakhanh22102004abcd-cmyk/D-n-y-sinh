@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="./assets/gk.svg" type="image/svg+xml">
+<title>M1 · Mô hình tương tác</title>
+<style>
+@font-face{font-family:Inter;src:url(./assets/Inter_400Regular.woff);font-display:swap}
+@font-face{font-family:Inter;font-weight:700;src:url(./assets/Inter_700Bold.woff);font-display:swap}
+:root{color-scheme:dark;font:13px/1.24 Inter,Arial,sans-serif;color:#edf8fe;--mint:#68f5cf;--edge:clamp(9px,2.6vw,22px);background:#06111b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{width:100%;height:100%;overflow:hidden;margin:0}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(ellipse 63% 66% at 47% 49%,#20455b 0%,#112a3c 47%,#081824 82%,#06111b 100%);user-select:none;-webkit-user-select:none}
+header,nav,label,button,small{display:flex;align-items:center}
+header{justify-content:space-between;gap:8px;margin:8px var(--edge) 0;min-height:28px;color:#c0d6e0;font-size:12px}
+small{gap:7px;font-size:inherit}
+small svg{color:var(--mint)}
+label{gap:8px}
+input{margin:0;height:28px;width:clamp(64px,12vw,112px);cursor:pointer;accent-color:var(--mint)}
+output{font-size:12px;min-width:3.3em;text-align:right;font-variant-numeric:tabular-nums}
+main{position:relative;overflow:hidden}
+canvas,img{display:block;width:100%;height:100%;outline-offset:-3px;touch-action:none;cursor:grab}
+img{object-fit:contain;pointer-events:none}
+canvas:active{cursor:grabbing}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+nav{justify-content:center;gap:6px;padding:4px 7px clamp(8px,3vh,19px)}
+button{height:40px;justify-content:center;gap:7px;font:inherit;font-weight:700;font-size:12px;white-space:nowrap;padding:0 clamp(10px,2vw,16px);border:1px solid #354f5f;background:#0c202e;border-radius:11px;color:#f0f6fc;cursor:pointer;touch-action:manipulation;transition:background .16s,color .16s}
+button svg{color:var(--mint)}
+button[aria-pressed=true]{color:#04251e;background:var(--mint);border-color:var(--mint)}
+button[aria-pressed=true] svg{color:inherit}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+canvas:focus-visible{outline-offset:-3px}
+@media(hover:hover){button:hover{border-color:var(--mint)}button[aria-pressed=false]:hover,#reset:hover{background:#183644}}
+@media(max-width:505px),(max-height:285px){
+ header{margin-top:2px;font-size:11px;min-height:25px}
+ nav{padding:2px 4px 6px;gap:4px}
+ button{height:35px;font-size:11px;gap:4px;padding:0 8px;border-radius:9px}
+ svg{width:16px;height:16px}
+ #reset span{display:none}
+}
+@media(max-width:369px){
+ button{padding:0 7px}
+ #split svg,#wire svg{display:none}
+ small,#zoom{gap:4px}
+ header{margin-inline:9px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+:root,body{background:transparent}body{background:radial-gradient(ellipse at 53% 47%,#21485766,transparent 72%)}
+</style>
+<script defer src="./tn03/assets/vendor/three.min.js"></script>
+<script defer src="./tn03/assets/model.js?v=m1nam"></script>
+<script defer src="./tn03/assets/mounts.js?v=m1nam"></script>
+<script defer src="./tn03/assets/box.js?v=m1nam"></script>
+<script defer src="./tn03/assets/assembly.js?v=m1nam"></script>
+<script defer src="./tn03/assets/harness.js?v=m1nam"></script>
+<script defer src="./tn03/assets/motion.js?v=m1nam"></script>
+<script defer src="./tn03/assets/detach.js?v=m1nam"></script>
+<script defer src="./m1-viewer.js?v=m1nam"></script>
+</head>
+<body>
+<header>
+ <small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6c-3 1-5 3-5 5 0 3 4.5 5 10 5s10-2 10-5c0-2-2-4-5-5m-8 7 3 3-3 3"/><path d="M12 3v7m0 10v1"/></svg><span id="hint">Kéo để xoay</span></small>
+ <label id="zoom" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6m-14-11h6m-3-3v6"/></svg><input type="range" min="70" max="280" value="100" step="1" id="scale" aria-label="Thu phóng"><output for="scale">100%</output></label>
+</header>
+<main>
+ <img id="photo" src="./tn03/assets/whole-dec.webp" alt="Cụm đo và hộp điều khiển M1">
+ <canvas tabindex="0" hidden aria-label="Mô hình M1. Dùng phím mũi tên để xoay, cộng và trừ để thu phóng, 0 để đặt lại."></canvas>
+</main>
+<nav aria-label="Điều khiển mô hình" hidden>
+ <button id="spin" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8.5 8.5 0 1 0-1 7m1-13v6h-6"/></svg><span>360°</span></button>
+ <button id="split" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg><span>Tách cụm</span></button>
+ <button id="wire" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v4m4-4v4M5 7h8v3a4 4 0 0 1-8 0Zm4 7v3a4 4 0 0 0 8 0v-3m-2 0h4v-4h-4z"/></svg><span>Tách dây</span></button>
+ <button id="reset" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4"/><circle cx="12" cy="12" r="4"/></svg><span>Đặt lại</span></button>
+</nav>
+</body>
+</html>
