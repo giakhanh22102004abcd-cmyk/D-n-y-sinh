@@ -23,6 +23,9 @@ window.makeController = function makeController(T,nov=false) {
   const glass=pbr(0x041527,.12,.21,.11);
   glass.envMapIntensity=.13;
   const ice=pbr(0xc9eeff,.02,.39,.66), mint=pbr(0x25ded1,.02,.45,.66);
+  // These centres are shared by plated pads, pin metalwork and wire paths.
+  // They illustrate the mechanical seating only, not the firmware pinout.
+  const header=i=>-32.14+2.54*i,tftPin=i=>16.49+2.54*i;
   const parts = new Map(), both = [-1,1], half = Math.PI/2;
   function geo(key,fn) {
     const k=key.join('/');
@@ -62,6 +65,23 @@ window.makeController = function makeController(T,nov=false) {
     outer.holes.push(outline(new T.Path(),w-2*t,h-2*t,Math.max(.6,r-t)));
     const geom=new T.ExtrudeGeometry(outer,{depth,bevelEnabled:false,curveSegments:6});
     if(at===base) geom.rotateX(-half);
+    if(name==='Thành hộp'){
+      // Open the straight section of the left wall. Keep both radiused
+      // corners and top/bottom flanges, then fill around the slot below.
+      const xs=geom.attributes.position,keep=[];
+      for(let j=0;j<xs.count;j+=3){
+        const x=xs.getX(j);
+        if((Math.abs(x+w/2)<.001||Math.abs(x+w/2-t)<.001)&&
+          Math.abs(xs.getX(j+1)-x)<.001&&Math.abs(xs.getX(j+2)-x)<.001)continue;
+        keep.push(j,j+1,j+2);
+      }
+      geom.clearGroups();geom.setIndex(keep);
+      const end=h/2-r;
+      for(const [a,b,lo,hi] of [[-end,-13,y,y+depth],[7,end,y,y+depth],
+          [-13,7,y,5.8],[-13,7,12,y+depth]]){
+        box(base,mat,-w/2+t/2,(lo+hi)/2,(a+b)/2,t,hi-lo,b-a,0,'Vách khe IDC');
+      }
+    }
     return mesh(at,geom,mat,0,y,z,name);
   }
   // Small, texture-free lettering stays visible in the exported GLB.
@@ -138,26 +158,33 @@ window.makeController = function makeController(T,nov=false) {
   }
   for(const a of both){
     for(const b of both)mask.drive(-10+32*a,21*b,7.475,2);
-    for(let i=0;i<20;i++)under.solder(-32.14+2.54*i,10.6*a,.90);
+    for(let i=0;i<20;i++)under.solder(header(i),10.6*a,.90);
     for(let j=-2;j<=2;j++)under.solder(-42.3+a*1.27,3+j*2.54,.95);
   }
   under.finish().userData.rig='pcb';
-  // Actual soldered jumper loops lead to the edge connector, away from the RF shield.
+  const sockets=m1Artwork(T,g,base,'Cổ tiếp điểm ESP32-S3 và giắc cáp dẹt');
   for(let k=0;k<5;k++){
-    const x=-31+5.08*k,z=12+k*2.53;
-    lead(signal[[0,2,1,3,4][k]],[base(x,11,10.6),base(x-2,16+k*.84,13),base(x-10,17+k*.68,16+k*.8),
-      base(-37-k*.95,14+k*.8,z),base(-43+k*.82,13,9),base(-42,10,4-k*2.54)],.61,'Dây nhảy đến giắc cáp',21);
+    const x=header(2*k), z=-9.75+(9-2*k)*1.5;
+    const paint=signal[[0,2,1,3,4][k]];
+    sockets.collar(x,10.6,11.34,.61,paint);
+    sockets.collar(-42.3,z,11.16,.61,paint);
+    // Outside runs pass progressively higher and further to the left so
+    // every IDC tooth remains directly reachable from its own header.
+    lead(paint,[base(x,12.52,10.6),base(x,14.4,10.6),
+      base(x-2,16.7+k*1.1,13.9),base(-34,16.8+k*1.34,14.6+k*1.6),
+      base(-42.3-k*1.76,16.2+k*1.34,10+k*.23),base(-42.3-k*1.7,14.8+k*1.01,z+2),
+      base(-42.3,14.22,z),base(-42.3,12.36,z)],.61,'Dây nhảy đến giắc cáp',44);
   }
   // Perfboard traces, parallel pin headers and the S3 radio shield.
   for(const a of both) {
     box(base,black,-8,7.95,a*10.6,51,2.9,2.5,.4,'Hàng chân cắm');
     for(let j=0;j<20;j++){
-      const x=-32.14+2.54*j;
+      const x=header(j);
       mask.dot(x,10.6*a,10.928,.9,0xccb483);
       mask.line(x,11.9*a,x+1.2,11.9*a,10.95,.17,0xe4e7de);
       if(j<11)mask.line(x-.44,8.68*a,x+.44,8.68*a,10.92,.28,0xc4c7bf);
     }
-    for(let j=0;j<20;j++)pin(base,brass,-32.14+2.54*j,11.45,a*10.6,.68,1.8,'Chân ESP32-S3',8);
+    for(let j=0;j<20;j++)pin(base,brass,header(j),11.45,a*10.6,.68,1.8,'Chân ESP32-S3',8);
   }
   box(base,dark,-9,10.12,0,56,1.5,25,.7,'ESP32-S3');
   box(base,silver,3.7,12.37,0,19,3,16.5,.52,'Vỏ chắn nhiễu ESP32-S3');
@@ -195,11 +222,18 @@ window.makeController = function makeController(T,nov=false) {
   }
   box(base,ice,-22,11.5,0,2.9,1.28,2.9,.18,'LED trên bo');
   box(base,black,-42.3,8.8,-3,6,4.65,19,.58,'Giắc cáp dẹt');
-  box(base,rim,-54.65,8.9,-3,3.3,6.2,20,1,'Khe cáp');
-  box(base,black,-56.4,8.9,-3,.4,3.37,16.8,0,'Miệng khe cáp');
+  // The cable traverses a genuine opening, not a dark patch in a solid wall.
+  function slot(mat,x,width,height,border,thickness,label){
+    const outline2D=outline(new T.Shape(),width,height,1.12);
+    outline2D.holes.push(outline(new T.Path(),width-2*border,height-2*border,.55));
+    const geometry=new T.ExtrudeGeometry(outline2D,{depth:thickness,bevelEnabled:false,curveSegments:4});
+    mesh(base,geometry.rotateY(half),mat,x,8.9,-3,label).userData.rig='case';
+  }
+  slot(rim,-56.18,20,6.2,1.29,4.5,'Khe cáp');
+  slot(black,-56.54,17.52,3.69,.52,5.12,'Miệng khe cáp');
   for(let i=0;i<10;i++){
     const z=-9.75+i*1.5;
-    lead(i?cable:stripe,[base(-55,8.9,z),base(-52,8.9,z),base(-48,8.9,z),base(-42.3,8.9,z)],.75,'Cáp dẹt trong hộp',24);
+    lead(i?cable:stripe,[base(-56,8.9,z),base(-52,8.9,z),base(-48,8.9,z),base(-45,8.9,z)],.74,'Cáp dẹt trong hộp',24);
   }
 
   for(let i=0;i<10;i++)box(base,i?silver:stripe,-42,11.22,-9.75+i*1.5,2.6,.35,.67,0,'Răng ép IDC');
@@ -209,7 +243,7 @@ window.makeController = function makeController(T,nov=false) {
   box(lid,red,0,34,-4.32,91,56,1.6,.69,'Mạch TFT');
   box(lid,steel,14,24,-6,16,14,2,.46,'Khe thẻ sau TFT');
   box(lid,black,-40.2,33,-6.1,4.2,36,2.27,.37,'Chân màn hình');
-  for(let i=0;i<14;i++)box(lid,brass,-40,16.49+i*2.54,-8.1,1.1,.77,2.2,0,'Chân TFT');
+  for(let i=0;i<14;i++)box(lid,brass,-40,tftPin(i),-8.1,1.1,.77,2.2,0,'Chân TFT');
   for(const a of both)for(const b of both){
     const x=49.5*a,y=34+28.5*b;
     pin(lid,rim,x,y,3.66,2.75,.36,'Vị trí vít nắp');
@@ -262,14 +296,39 @@ window.makeController = function makeController(T,nov=false) {
     bezel.line(a*17,-21.8,a*30,-21.8,4.58,.36,0x4b879e);
   }
   bezel.finish();
-  // Coloured jumpers collect into a black loom before reaching the back of the lid.
+  // Seven independent conductors at either mouth of the display loom.
+  // The centre and the six outer cores lie inside both strain reliefs.
+  const rear=m1Artwork(T,g,(x,h,z)=>lid(x,z,-h),'Cổ tiếp điểm sau màn hình TFT');
+  const pack=i=>[[2.02,0],[1.01,-1.74],[1.01,1.74],[0,0],[-1.01,-1.74],[-1.01,1.74],[-2.02,0]][i];
   for(let i=0;i<7;i++) {
-    const x=-28+i*5.35;
-    lead(signal[i],[base(x,11.5,-10.6),base(x,17,-11.9),base(x+6,21+i*.46,-14),
-      base(13+i*.72,20+i*.6,-14.5),base(29+i*1.1,14,-19)],.69,'Dây TFT',19);
-    lead(signal[6-i],[lid(-40,17+i*2.54,-8.7),lid(-34,17+i*2.06,-12.5),lid(-26,13+i*.8,-11)],.64,'Dây phía sau TFT',12);
+    const x=header(2+2*i),y=tftPin(i),paint=signal[i],reverse=signal[6-i];
+    sockets.collar(x,-10.6,11.34,.68,paint);
+    rear.collar(-40,y,8.12,.64,reverse);
+    const [h,d]=pack(i);
+    lead(paint,[base(x,12.55,-10.6),base(x,14.52,-10.6),
+      base(x+3,19.9+(6-i)*1.14,-12.4-(6-i)*1.33),
+      base(13,17.46+(6-i)*1.92,-13.6-(6-i)*.77),
+      base(19,16.94+(6-i)*1.96,-16.5),base(25.5,20.4+(3-i)*1.13+h*.86,-16.5+d),
+      base(30,16+h,-16.5+d),base(32.7,16+h,-16.5+d)],.68,'Dây TFT',44);
+    const [v,w]=pack(6-i);
+    lead(reverse,[lid(-40,y,-9.35),lid(-40,y,-11.08),
+      lid(-37,y,-13.9),lid(-32,21+(i-3)*2.18,-14+.34*w),lid(-28,21+(i-3)*1.06+v*.8,-14+w),lid(-24.8,21+v,-14+w),
+      lid(-21.8,21+v,-14+w)],.64,'Dây phía sau TFT',28);
   }
-  lead(black,[base(32.3,14,-18.8),base(49,23,-19),base(58.7,24,-23),base(63,24,-35),base(55,27,-48),lid(34,13,-12),lid(6,15,-10),lid(-26,15.4,-11)],3.7,'Bó dây bọc đen');
+  sockets.finish().userData.rig='pcb';
+  rear.finish().userData.rig='lid';
+  // Vertical bore (+Y) in the artwork is mapped onto the local sheath axis.
+  for (const [at,x,y,z,rig] of [[base,32.1,16,-16.5,'pcb'],[lid,-22.35,21,-14,'lid']]) {
+    const neck=m1Artwork(T,g,(a,b,c)=>at(x+b,y-a,z+c),'Cổ chống gập bó TFT');
+    neck.turn(0,0,0,[[2.75,0,0x0a1220],[3.9,0,0x34445b],[4.1,.25,0x53677c],
+      [4.1,.64,0x43596f],[4.22,.7,0xdce5ee],[4.22,1.37,0x91a0b3],[4.1,1.45,0x172538],
+      [4.02,2.51,0x283d55],[3.63,2.82,0x132336]],24);
+    const part=neck.finish();
+    part.userData.rig=rig;part.userData.sleeve=true;
+  }
+  lead(black,[base(32.5,16,-16.5),base(38.2,16,-16.5),base(47,22+lift,-16.5),
+    base(57,25+lift,-18),base(64,26+lift,-32),base(56,28+lift,-48),
+    lid(36,21,-14),lid(3,21,-14),lid(-16.7,21,-14),lid(-22,21,-14)],3.68,'Bó dây bọc đen',66);
 
   // Continue the original M1 ribbon at x = 30 + 1.5 i, y = 6, z = −76.
   // Offset each strand along the planar normal so the conductors turn as one ribbon.
@@ -284,7 +343,7 @@ window.makeController = function makeController(T,nov=false) {
         a.push([p.x-off*v.z,p.y,p.z+off*v.x]);
       });
     }
-    paths.forEach((a,i)=>lead(i?cable:stripe,a,.76,'Cáp dẹt',n));
+    paths.forEach((a,i)=>lead(i?cable:stripe,a,.72,'Cáp dẹt',n));
   }
   ribbon([[36.75,6,-76],[36.75,3,-84],[45,2.6,-95],[62,4.5,-98],[77,8,-91],[84.5,9,-77],[84.5,7,-62]],42);
   box(world,green,84.5,4.72,-52,21,1.62,27,.77,'Mạch nối cáp');
@@ -292,10 +351,19 @@ window.makeController = function makeController(T,nov=false) {
     box(world,black,84.5,7,-52+j*10,19,4.5,5,.6,'Đầu nối IDC');
     for(let i=0;i<8;i++)pin(world,brass,75.61+2.54*i,5.56,-52+j*3,.64,.15,'Điểm hàn',8);
   }
-  ribbon([[84.5,7,-42],[84.5,6,-32],[86,6.6,-19],[91,8,-11],base(-61,8.9,-3),base(-56,8.9,-3)],32);
+  ribbon([[84.5,7,-42],[84.5,6.4,-29],[85.45,7.84,-16.5],[90.5,8.9,-7.98],base(-63.8,8.9,-3),base(-56,8.9,-3)],32);
   const junction=m1Artwork(T,g,world,'Đảo hàn mạ thiếc trên mạch nối cáp');
   for(let i=0;i<8;i++)for(let j=-2;j<=2;j++){
     if(j!==-1&&j!==1)junction.via(75.61+2.54*i,-52+j*2.54,5.61,.78,0xb7cac4);
+  }
+  // Red edge follows the first conductor at both IDC plugs. The short
+  // parallel contact fingers are on the outboard face where cable enters.
+  for(const j of both){
+    for(let i=0;i<10;i++){
+      const x=91.25-i*1.5;
+      junction.line(x,-52+j*11.85,x,-52+j*12.91,9.28,.91,i?0xc1ced2:0xee364c);
+    }
+    junction.line(91.25,-52+j*8.17,91.25,-52+j*11.91,9.677,.88,0xee364c);
   }
   junction.finish();
   const jointBack=m1Artwork(T,g,(x,y,z)=>[x,3.91-y,-z],'Mặt hàn dưới hai giắc IDC');
@@ -307,7 +375,7 @@ window.makeController = function makeController(T,nov=false) {
   for(const j of both){
     box(world,rim,84.5,9.19,-52+j*10,18.44,.86,2.83,.31,'Thanh ép cáp IDC');
     for(const a of both)box(world,black,84.5+a*9,8.87,-52+j*10,1.49,2.4,4.4,.36,'Tai khóa IDC');
-    for(let i=0;i<10;i++)box(world,i?silver:stripe,77.75+i*1.5,8.66,-52+j*7.44,.59,.47,1,0,'Răng tiếp xúc');
+    for(let i=0;i<10;i++)box(world,i?silver:stripe,91.25-i*1.5,8.66,-52+j*7.44,.59,.47,1,0,'Răng tiếp xúc');
   }
   if(nov){
     // Red MPS20N0040D / HX710B module, shown loose as in the photographs.
@@ -332,11 +400,18 @@ window.makeController = function makeController(T,nov=false) {
     pin(base,black,13,11,60.55,2.38,4.6,'Cổng dẫn áp suất');
     pin(base,rim,13,13.4,60.55,1.39,.24,'Lòng cổng');
     box(base,black,13,5.05,45.5,11.2,2.95,4,.58,'Giắc bốn chân');
+    const port=m1Artwork(T,g,base,'Cổ tiếp điểm mô-đun áp suất');
+    const src=m1Artwork(T,g,base,'Cổ tiếp điểm áp suất trên ESP32-S3');
     for(let i=0;i<4;i++){
-      const x=9.19+i*2.54;
+      const x=9.19+i*2.54,sx=header(12+i),colour=signal[i+3];
+      port.collar(x,46,6.56,.72,colour);
+      src.collar(sx,10.6,11.34,.72,colour);
       pin(base,silver,x,6.62,46,.7,.25,'Chân tín hiệu');
-      lead(signal[i+3],[base(x-10,11,10.4),base(x-9,21,18),base(x-4,25+1.12*i,27),base(x,24+i*.86,36),base(x,5.1,44)],.72,'Dây mô-đun áp suất');
+      lead(colour,[base(sx,12.54,10.6),base(sx,15,10.6),base(sx+1.9,22,18),
+        base(x-4,27.6,27),base(x,28,36),base(x,24.8,42),base(x,15.1,46),base(x,7.81,46)],.72,'Dây mô-đun áp suất',36);
     }
+    port.finish().userData.rig='case';
+    src.finish().userData.rig='pcb';
   }
   return g;
 };
@@ -389,6 +464,15 @@ function m1Artwork(T,group,at,name) {
       [r*.47,.42*r,0xd3dde0],[r*.29,.68*r,0xe0e7ee],[r*.26,.86*r,0x9da8ac]]);
     dot(x,z,y+.86*r,.26*r,0xd5dee1,10);
   }
+  // A brass crimp, polymer boot and colour tracer in a single batched mesh.
+  // Section ends are solid at the seat. Removing a wire exposes its socket.
+  function collar(x,z,y,r,material){
+    const ink=material.color.getHex(),a=r+.31,b=r+.19;
+    turn(x,z,y,[[a,-.04,0x926523],[a,.36,0xf4c35d],[b,.45,0xffdd95],
+      [b,.48,0x172538],[b,.97,0x182839],[b,1.0,ink],[b,1.23,ink],
+      [b,1.29,0xb2c3d0],[b,1.47,0xe1e6ed],[r,1.47,0x546574],[r,1.07,0x132032]],12);
+    dot(x,z,y+1.08,r,0x141c2a,12);
+  }
   function drive(x,z,y,r){
     turn(x,z,y,[[r,-.065,0x828993],[r*.89,.14,0xe4eaf0],[r*.76,.23,0xc6d3dc]],20);
     dot(x,z,y+.23,r*.76,0xc6d3dc,20);
@@ -425,7 +509,7 @@ function m1Artwork(T,group,at,name) {
     const m=new T.Mesh(geometry,new T.MeshStandardMaterial({vertexColors:true,metalness:.27,roughness:.5,side:T.DoubleSide}));
     m.name=name;m.receiveShadow=true;group.add(m);return m;
   }
-  return {line,route,dot,via,text,turn,drive,solder,finish};
+  return {collar,line,route,dot,via,text,turn,drive,solder,finish};
 }
 
 // z06, z08–10 and z14. Details here illustrate the build, not a pinout.
@@ -483,14 +567,15 @@ window.enrichM1=function enrichM1(T,model,nov=false){
       const x=55+k*1.45,z=2+10*a;
       box(x,17.31,z,.89,.48,1.13,(k+4)%3?core:ceramic,'Linh kiện dán');
     }
-    if(a>0)for(let k=0;k<6;k++){
-      const x=50+k*1.45;
-      pin(x,19.41,23.64,.9,.81,solder,'Mối hàn dây tín hiệu',.48,8);
-    }
+
     box(53,19.77,2+21*a,16.71,1.12,2.4,rim,'Nẹp khóa giắc',.28);
     for(const b of both)box(53+b*8.54,19.04,2+21*a,1.09,2.69,4.1,polymer,'Gài đầu IDC',.24);
-    for(let k=0;k<10;k++)box(46+k*1.5,18.92,2+23.59*a,.66,.67,.86,tin,'Lưỡi tiếp xúc');
+    if(a<0)for(let k=0;k<10;k++)box(47.15+k*1.3,18.93,-21.59,.64,.67,.86,tin,'Lưỡi tiếp xúc');
   }
+  const cells=m1Artwork(T,g,(x,h,z)=>top(x,-z,h),'Mối hàn dây tín hiệu');
+  const tones=[0xf6f2e5,0xf43b54,0x203969,0xea2720,0x169aeb,0xffd018];
+  for(let i=0;i<6;i++)cells.collar(48.5+1.8*(5-i),-17.33,25.47,.63,mat(tones[i]));
+  cells.finish();
   art.dot(52.27,-2.93,18.69,.53,0x687280);
   art.text('HX711',51.77,1.11,18.71,.34,0xadb6b3);
   art.text('24',54,3.9,18.71,.27,0x859692);
@@ -511,23 +596,29 @@ window.enrichM1=function enrichM1(T,model,nov=false){
       for(let i=-2;i<=2;i++)bottom.solder(53+i*2.54,-2+a*21+b*1.27,.90);
       const x=53+9*a,z=-2+26*b;
       bottom.turn(x,z,0,[[2,-.02,0x778384],[1.9,.12,0xc8cea9],[1.5,.12,0x787f81]],16);
-      bottom.drive(x,z,0,1.55);
+      if(!window.M1Mounts || model.children.length<7)bottom.drive(x,z,0,1.55);
     }
   }
   bottom.finish();
   // Small black sounder and a few visible jumper loops on the carrier.
-  pin(42.21,17.69,-7.21,3.67,5.42,polymer,'Còi báo',3.67,26);
-  pin(42.21,20.38,-7.21,3.58,.36,rim,'Mặt còi',3.45,26);
-  pin(42.21,20.62,-7.21,.89,.15,polymer,'Lỗ thoát âm');
-  const wires=[0xffd018,0xea2720,0x1b7cd6].map(c=>mat(c,.025,.56));
+  pin(42.21,17.69,-9.71,3.67,5.42,polymer,'Còi báo',3.67,26);
+  pin(42.21,20.38,-9.71,3.58,.36,rim,'Mặt còi',3.45,26);
+  pin(42.21,20.62,-9.71,.89,.15,polymer,'Lỗ thoát âm');
+  const wires=[0xffd018,0xea2720,0x259aff].map(c=>mat(c,.025,.56));
+  const contacts=m1Artwork(T,g,top,'Cổ hàn dây HX711, FSR và IMU');
   for(let i=0;i<3;i++){
-    const x=62.38,z=-3.08+i*2.54;
-    wire([[x,17.43,z],[x+1,20.11,z-3],[65.3+i,22+i,1],[65.1+i,22+i,14],[59+i,21.5+i,17.45],[57.26+i*1.7,18.21,14.7]].map(p=>top(...p)),.56,wires[i],'Dây nối bo HX711');
-    pin(x,17.89,z,.87,.7,tin,'Thiếc hàn',.55,8);
+    const x=62.4,z=-3.08+i*2.54,end=14.7-i*2.54;
+    for(const p of [z,end])contacts.collar(x,p,17.48,.56,wires[i]);
+    wire([[x,18.66,z],[x,19.75,z],[63.6,21.28,z+.1],[67.9-i*1.9,21.4,1.7+i*1.44],
+      [67.9-i*1.9,21.4,10.3-i*1.44],[63.6,21.28,end-.1],[x,19.75,end],[x,18.66,end]].map(p=>top(...p)),.56,wires[i],'Dây nối bo HX711');
   }
-  // Amber insulation over exposed joins. A narrow overlap catches the light.
-  box(44.1,17.51,9,5.35,2.22,7.3,tape,'Băng cách điện tại chân FSR',.64).rotation.y=.16;
-  box(44.17,18.75,9.78,5.45,.27,1.43,tape,'Nếp băng',.08).rotation.y=.16;
+  // The two input pairs sit on separate headers beside the HX711, away
+  // from the sounder. Both blocks remain attached when the wires unplug.
+  for(const z of [-1.24,8.98]){
+    box(44,15.98,z,4.8,2.12,3.07,polymer,'Ổ nối FSR',.28);
+    box(44,16.92,z,4.78,.58,2.93,tape,'Băng cách điện tại chân FSR',.13);
+    for(let j=0;j<2;j++)contacts.collar(43.03+j*1.94,z,17.17,.51,mat(tones[j]));
+  }
   for(const p of g.children.slice(firstDetail))p.userData.rig='reader';
   const gyro=m1Artwork(T,g,imu,'Mối hàn bo quán tính');
   for(let i=0;i<8;i++)gyro.via(-7.35+i*2.1,58.7,.89,.73,0xc1c2b9);
@@ -537,18 +628,22 @@ window.enrichM1=function enrichM1(T,model,nov=false){
   }
   gyro.text('MPU',-1.24,54.6,1.63,.204);
   gyro.text('6050',-1.73,50.22,.93,.25);
-  gyro.finish();
+  const imuColours=[0xf6f2e5,0xea2720,0x16a963,0x254682].map(c=>mat(c));
   // The cable route is illustrative. Follow the front edge, clear of the fasteners.
   // Stagger the last bends to clear the FSR leads and enter the four
   // reader contacts vertically while preserving their original positions.
   for(let i=0;i<4;i++){
-    const x=1.05+i*2.1,a=imu(x,1.19,58.7);
-    part(imu,x,1.15,58.7,tin,'Mối hàn bo quán tính','imuSolder',()=>new T.CylinderGeometry(.53,.74,.62,16));
-    wire([a,[a[0],a[1]+.45,60],[a[0]+.84,a[1]+.96,64.85-i],
-      [a[0]+5,a[1]+.91,71.2-i*1.4],[9,a[1]-.6,72.2-i*1.4],[20+i*1.06,nov?20+i*.95:26+i*.86,72.5-i*1.48],
-      top(32.3+i*1.47,19.42+i*1.09,57.2+i*.35),top(39+i*1.07,21.24+i*.66,41),
-      top(41.9+i*1.41,20.61+i*.81,27-i*1.2),top(45.9+i*.55,20.38+i*.80,15.2-i*2.54),
-      top(47.6,19.2,14.7-i*2.54),top(47.6,17.71,14.7-i*2.54)],.41,
-      mat([0xf6f2e5,0xea2720,0x16a963,0x14203b][i]),'Dây tín hiệu bo quán tính');
+    const x=1.05+i*2.1,a=imu(x,2.23,58.7);
+    gyro.collar(x,58.7,.90,.41,imuColours[i]);
+    contacts.collar(47.6,14.7-i*2.54,17.48,.41,imuColours[i]);
+    wire([a,[a[0],a[1]+.52,59.05],[a[0]+.84,a[1]+.84,64.85-i],
+      [a[0]+5,a[1]+.9,71.2-i*1.4],[9,a[1]-.6,72.2-i*1.4],[20+i*1.06,nov?20+i*.95:26+i*.86,72.5-i*1.48],
+      top(32.3+i*1.47,20.42+i*.85,57.2+i*.35),top(37.94+i*.91,21.32+i*.72,41),
+      top(38.24+i*.93,21.73+i*.64,27),top(42+i*.84,20.73+i*.73,16.2-i*2.54),
+      top(47.6,20,14.7-i*2.54),top(47.6,18.7,14.7-i*2.54)],.43,
+      imuColours[i],'Dây tín hiệu bo quán tính');
   }
+  gyro.finish().userData.rig='imu';
+  contacts.finish().userData.rig='reader';
+  window.M1Mounts?.(T,model,nov);
 };

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const api=globalThis;
 function load(file){return fs.readFileSync(path.join(__dirname,'..',file+'.js'),'utf8')}
 const T=Function('window',load('assets/vendor/three.min')+';return THREE')(api);
-for(const file of ['assets/model','assets/box','data/gallery','data/details']) Function('window',load(file))(api);
+for(const file of ['assets/model','assets/mounts','assets/box','data/gallery','data/details']) Function('window',load(file))(api);
 for(const nov of [false,true])test('Chạm đúng chi tiết · '+(nov?'11':'12')+'/2026',()=>{
  const scene=api.makeM1(T,nov);
  scene.add(api.makeController(T,nov));api.enrichM1(T,scene,nov);

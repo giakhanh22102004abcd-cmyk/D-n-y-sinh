@@ -7,6 +7,7 @@ window.M1Detail=(()=>{
  function panel(i){
    return '<div class="detailBox" data-assembly="'+i+'"><div class="detailTitle"><button data-do="backfull" class="miniBack" aria-label="Về mô hình">'+icon('ArrowLeft')+'</button><b>Phân tích từng chi tiết</b><button data-parts-index>7 cụm '+icon('Layers')+'</button></div>'+
     '<div class="detailPicks"><button data-piece="-1" aria-pressed="true">Cả cụm</button>'+detailButtons(i,'data-piece')+'</div>'+
+    (i>=2?'<button class="traceFromPart" data-circuit="'+M1Circuits.keyFor(i,-1)+'">Soi mạch và thông số '+icon('ChevronRight')+'</button>':'')+
     '<div class="detailText" aria-live="polite">'+intro(i)+'</div></div>'
  }
  function intro(i){
@@ -23,6 +24,8 @@ window.M1Detail=(()=>{
    if(!dst||i!==Number(dst.dataset.assembly)||i!==isopart)return;
    const item=list[i][j],f=facts(i),body=dst.querySelector('.detailText');
    const present=viewer.detail(j,alone);
+   const trace=dst.querySelector('[data-circuit]');
+   if(trace)trace.dataset.circuit=M1Circuits.keyFor(i,j);
    const edition=nov?'11/2026':'12/2026',source=nov?'docs/bc-tn03.pdf#page='+[5,5,6,5,6,6,6][i]:'docs/bao-cao.pdf#page='+[4,5,5,6,9,5,5][i];
    dst.querySelectorAll('[data-piece]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.piece===j)));
    if(!item)body.innerHTML=intro(i);
@@ -31,6 +34,7 @@ window.M1Detail=(()=>{
      const act=present?'<button data-piece="'+j+'" data-alone="'+(alone?0:1)+'">'+icon(alone?'Layers':'Focus')+(alone?'Đặt lại trong cụm':'Chỉ xem phần này')+'</button>':'<span>Đối chiếu bằng ảnh</span>';
      body.innerHTML='<div class="detailLine"><strong>'+text(item.label)+'</strong>'+act+'</div>'+
       '<div>'+text(item.role)+'</div>'+
+      (i===6&&j===0?M1Circuits.summary():'')+
       '<div class="detailSpec"><b>'+edition+'</b> '+text(item[nov?'nov':'dec'])+'</div>'+
       '<div class="detailCompare"><button data-photo="'+k+'" aria-label="Mở ảnh '+text(photo.title)+'"><img alt="'+text(photo.title)+'" src="assets/photos/'+photo.file+'"><span>'+icon('Expand')+' Ảnh gốc</span></button>'+
       '<div><b>Điểm cần chú ý</b>'+text(item.check)+'</div></div>'+
@@ -73,5 +77,10 @@ window.M1Detail=(()=>{
    }else return;
    const u=new URL(location.href);u.searchParams.delete('ct');history.replaceState(history.state,'',u)
  }
- return {panel,open,pick,index,linked}
+ function pickPart(i,name){
+   const entry=group(i).find(({o})=>new RegExp(o.match,'i').test(name));
+   if(!entry)return false;
+   open(i,entry.j);return true
+ }
+ return {panel,open,pick,pickPart,index,linked}
 })();

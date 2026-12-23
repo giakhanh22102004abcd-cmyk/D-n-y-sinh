@@ -112,9 +112,9 @@ window.PART_FACTS = {
       fn: 'Nhận số đo, báo lỗi tín hiệu và chuyển dữ liệu qua USB để xem lại trên máy tính.',
       build: 'Hộp rời chứa bo ESP32-S3 và màn hình. Nhóm tắt Wi-Fi trên bo khi đo sau khi quan sát các lần sụt âm của kênh phải.',
       material: 'Vỏ đen, bo mạch điện tử và màn hình TFT. Ảnh chưa cho biết loại nhựa của vỏ.',
-      spec: 'Mặt sau màn hình ghi 3,5 inch, 480 × 320 điểm ảnh, giao tiếp SPI. Bản tháng 12 chưa xác nhận kích thước hộp hoặc tốc độ cổng nối tiếp.',
+      spec: 'ESP32-S3-N16R8 có 16 MB Flash và 8 MB PSRAM. Màn hình TFT 3,5 inch có độ phân giải 480 × 320 điểm ảnh, giao tiếp SPI. Bản tháng 12 chưa xác nhận kích thước hộp hoặc tốc độ cổng nối tiếp.',
       price: 'Chưa có giá thực mua cho hộp, bo và màn hình tháng 12.',
-      source: 'Phụ lục IIIa, Hình 3e, tr. 3, Hình 7a–7b, tr. 6, mục 3.1, Hình 8, tr. 7. Ảnh chi tiết z18.'
+      source: 'Phụ lục IIIa, Hình 3e, tr. 3, Hình 7a–7b, tr. 6, mục 3.1, Hình 8, tr. 7. Ảnh chi tiết z18 và z23. Tài liệu ESP32-S3-WROOM-1 của Espressif, bảng biến thể N16R8.'
     }
   ],
   costs: [

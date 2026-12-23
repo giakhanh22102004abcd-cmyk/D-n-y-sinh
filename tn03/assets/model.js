@@ -370,7 +370,7 @@ window.makeM1 = function makeM1(T,nov=false) {
   const deck=rounded(new T.Shape(),61.4,48.4,2);
   for(const a of both){
     // Board and sensor leads stay on the centre line between the two shoulders.
-    bore(deck,13*a,-21.4,2.66);
+    bore(deck,13*a,-21.4,3.22);
     for(const b of both)bore(deck,28*a,21*b,1.9);
   }
   add(plate,extrude(deck,3.04,7,.3).rotateX(-half),housing,0,33,0,'Bệ cảm biến');
@@ -487,10 +487,17 @@ window.makeM1 = function makeM1(T,nov=false) {
     for(const o of board.children.slice(imuStart)){o.position.x-=17;o.position.z-=1}
   }
   const imuEnd=board.children.length;
-  const cable=[0xf6f2e5,0xf43b54,0x14203b,0xea2720,0x169aeb,0xffd018].map(col=>pbr(col,.04,.58));
+  const cable=[0xf6f2e5,0xf43b54,0x203969,0xea2720,0x169aeb,0xffd018].map(col=>pbr(col,.04,.58));
   for(let i=0;i<6;i++){
-    const x=(i<3?-13:13)+(i%3-1)*1.5,z=43+i*1.45;
-    wire(board,cable[i],[[x,16,36.6],[x,14+i*.55,z],[23,12+i*.7,z+3],[36,14+i*.73,39],[42+i*1.25,18+i*.7,35],[50+i*1.45,19,24]],.63,'Dây tín hiệu');
+    const x=(i<3?-13:13)+(i%3-1)*1.5,tx=48.5+(5-i)*1.8;
+    // The left bundle makes a wider turn around the right beam, using
+    // a different level to keep its conductors clear of the other triplet.
+    const z=i<3?53.9-1.55*i:46.6-1.55*(i-3),y=i<3?13.55:16.28;
+    wire(board,cable[i],[[x,16,37.4],[x,16,39.1],[x+.5,y,z-2],
+      [x+6,y,z],[21,y,z],[30,y,z],[37.30+(2-i%3)*1.36,y,z-2.2],
+      [37.30+(2-i%3)*1.36,y,38.5],[37.68+(2-i%3)*1.52,y,35.93-(i%3)*1.29],
+      [43.9,y,34.21-(i%3)*1.61],[tx-2.16,i<3?14.46:17.02,34.21-(i%3)*1.61],
+      [tx,17.33,31.55-(i%3)*1.40],[tx,17.33,26.64]],.63,'Dây tín hiệu',46);
   }
   // Fan the two FSR returns round opposite edges of the board. The rear
   // pair stays inside the bend of the flat cable, the front pair above the load leads.
@@ -499,9 +506,11 @@ window.makeM1 = function makeM1(T,nov=false) {
     wire(board,cable[i],[[x,35.57,side*56.38],[x,35.57,side*57.2],
       [x+.55,35.68,side*(59+d)],[x+1.9,35.75,bend],[5,35.75,bend],
       [8,35.75,bend],[12,35.75,bend],[16,35.5,side*(61+d*1.22)],[19,34,side*(63+d*1.3)],
-      [22.7+i*1.6,29,side*(64+d)],[26+i*1.66,22.25,side*56],
-      [side>0?36+i*1.4:29+i*1.77,20.7,side*37],[side>0?41+i*1.68:35+i*1.87,18.45,side*22],
-      [42+i*1.61,17.2,side*13],[43.89+i*1.22,17,side*6]],.51,'Dây nối FSR',76);
+      [22.7+i*1.6,29,side*(64+d)],[26+i*1.66,21.77,side*56],
+      [38+i*1.46,19.9,side*37],[38.7+i*1.33,19.9,side*22],
+      [39+i*1.25,side>0?19.9:22.38,side*13],
+      [41+i*1.68,(side>0?20.42:22.23)+i*.98,side>0?9.64+i*.64:-4.32],[43.03+i*1.94,19.84,side>0?8.98:-1.24],
+      [43.03+i*1.94,18.36,side>0?8.98:-1.24]],.51,'Dây nối FSR',89);
   }
   // Short foil wraps at the exposed splices, with an uneven edge and small creases.
   function wrap(p,q,r) {
@@ -518,13 +527,24 @@ window.makeM1 = function makeM1(T,nov=false) {
     const obj=add(board,tape,foil,mid.x,mid.y,mid.z,'Băng cách điện màu hổ phách');
     obj.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize());
   }
-  wrap([25.5,14,48],[34,15.3,41],3.15);wrap([41,18,36],[46,19,30],3.22);
+  wrap([20,13.55,52.35],[26.5,13.55,52.49],2.36);wrap([27,16.28,45.22],[32.5,16.28,44.87],2.38);
   for(const sign of both)wrap([5,35.75,sign*59.7],[11.5,35.75,sign*59.7],1.34);
   const pvc=pbr(0xc0c9d3,.14,.58),stripe=pbr(0xf23854,.1,.53);
-  for(let i=0;i<10;i++){
-    const x=46+i*1.5;
-    wire(board,i===0?stripe:pvc,[[x,18,-19],[x,21,-33],[x-9,21,-40],[x-17,18,-49],[x-16,8,-72],[x-16,6,-76]],.75,'Cáp dẹt',27);
+  // Sweep a flat ten-way ribbon around the outside of the right stop.
+  // Its edge with the stripe stays on pin one all the way to the IDC.
+  const spine=new T.CatmullRomCurve3([[53,17.65,-21.25],[53,18,-27.38],[61.48,18.93,-35.95],
+    [64.8,17.5,-46],[61.6,15,-59.35],[49.75,12,-63.6],[39.82,8,-67.77],[36.75,6,-76]].map(p=>new T.Vector3(...p)));
+  const ribbon=Array.from({length:10},()=>[]);
+  for(let j=0;j<=42;j++){
+    const t=j/42,p=spine.getPointAt(t),v=spine.getTangentAt(t);
+    const pitch=1.3+.2*Math.max(0,(t-.55)/.45);
+    const a=j===0||j===42?0:Math.atan2(v.x,-v.z);
+    for(let i=0;i<10;i++){
+      const offset=(i-4.5)*pitch;
+      ribbon[i].push([p.x+Math.cos(a)*offset,p.y,p.z+Math.sin(a)*offset]);
+    }
   }
+  ribbon.forEach((pts,i)=>wire(board,i===0?stripe:pvc,pts,.635,'Cáp dẹt',27));
   if(nov){
     for(const layer of [plate,fsr])for(const o of layer.children)o.position.y-=lower;
     // Lower the carrier by the same amount as the beam axes. Keep the ribbon

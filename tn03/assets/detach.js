@@ -10,6 +10,9 @@ window.M1CableRack=function(T,pieces,scene){
   ['Màn hình','Bó dây màn hình','Các dây màu ở hai đầu nối bo điều khiển với màn hình TFT.'],
   ['Dây bo','Dây ngắn trên bo','Dây nối bộ đọc HX711 và dây trên bo điều khiển.']
  ];
+ // The assembled loom has two seated boots. As it pulls free the moving
+ // connector collars take their place, so no empty ring hangs in mid-air.
+ const boots=pieces.filter(p=>p.m.userData.sleeve);
  const wires=[],rigid=[],counts={};
  const rowOffset=window.M1Motion?.rowOffset || (()=>0);
  const origin=V(84.5,6.5,-52),joint=V(211,89,0);
@@ -113,7 +116,7 @@ window.M1CableRack=function(T,pieces,scene){
    if(k===0&&!right)pull.set(0,0,y===234?-1:1);
    if((k===1&&!right)||k===2)pull.set(0,.22,1);
    if(k===3)pull=x===312?V(-.925,0,.38):V(0,0,x===232?1:-1);
-   if(k===4&&right)pull.set(.925,0,-.38);
+   if(k===4&&right)pull.set(-.347,-.408,-.845);
    pull.addScaledVector(axis,-axis.dot(pull)).normalize();
    const normal=pull.clone().multiplyScalar(-sign);
    const orient=q0.clone().setFromUnitVectors(X,normal);
@@ -217,6 +220,7 @@ window.M1CableRack=function(T,pieces,scene){
    for(const {p,initial,corners} of rigid){
      p.m.quaternion.copy(initial);p.corners.forEach((v,i)=>v.copy(corners[i]))
    }
+   for(const p of boots)p.m.visible=true;
    tips.visible=false;used=false
  }
  // Keep the final part of each return stroke for alignment and seating.
@@ -294,6 +298,7 @@ window.M1CableRack=function(T,pieces,scene){
  function spread(amount,rows){
   if(amount<=0)return;
   used=true;tips.visible=false;
+  for(const p of boots)p.m.visible=(rows?.[4]??amount)<.08;
   for(const {p,goal,initial,rot} of rigid){
     const f=rows?.[p.branch]??amount;
     if(!f)continue;

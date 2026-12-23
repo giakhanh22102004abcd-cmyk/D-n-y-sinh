@@ -46,15 +46,102 @@
 #stage.sliced.bottomTools .tools{top:var(--tool-top);right:auto;left:50%;transform:translateX(-50%);flex-direction:row;width:max-content;max-height:none}
 #stage.sliced.bottomTools .tools button{width:34px;height:31px}
 
-/* Wide technical plate, with a second size for the hardware and a distinct
-   centre column. The SVG leaders do not intercept drag/zoom gestures. */
-#stage .partKeys .rackKey{font-size:clamp(12px,1vw,17px)}
-#stage .partKeys .rackKey.left{color:#ffe4aa}
-#stage .partKeys .rackKey.minor{color:#ffefcf;font-weight:550;font-size:clamp(11px,.89vw,15px)}
-#stage .partKeys .wireKey{color:#9ff4df;font-size:var(--rack-font);font-weight:650;padding:1px 4px}
-#stage .partKeys .jumpKey{font-size:clamp(10px,2.8vw,13px);color:#befff1;background:#10334b;border:1px solid #8cd5ed55;border-radius:9px;padding:7px 8px}
+
+/* Keep the position of the camera and playback controls stable from
+   the start of assembly through the last cable being unplugged. */
+#stage.sliced:not(.solo) .partRail{display:none!important}
+#stage.sliced:not(.solo):not(.wireFocus) .layersIndex{display:inline-flex!important}
+#stage.sliced:not(.solo) .scene{left:0!important;top:55px!important}
+#stage.sliced:not(.solo) :is(.modes,.scrub){left:50%!important}
+#stage.wireFocus.sliced:not(.solo) .scene{top:112px!important}
+#stage.groupFocus #wirePick{display:none!important}
+#stage .partKeys button[hidden]{display:none}
 #stage .partKeys .idcKey{font-size:clamp(12px,1.1vw,18px)}
-.threadMark{pointer-events:none;position:absolute;border:1.8px solid #ffd287;border-right-color:transparent;border-radius:50%;height:23px;width:23px;transform:translate(-50%,-50%) rotate(var(--turn));filter:drop-shadow(0 1px 2px #00233d)}
-.threadMark::after{position:absolute;content:"";background:#fff4c4;width:5px;height:5px;border-radius:50%;right:1px;top:0}
-#stage.boltMode .threadMark{width:clamp(30px,5vw,84px);height:clamp(30px,5vw,84px)}
-#stage.boltMode .threadMark::after{right:10%;top:10%}
+#stage .partKeys .overviewKey{--accent:#b7f3ff;font:600 clamp(13px,1vw,17px)/1.2 Be,sans-serif;color:var(--accent);border-radius:11px;border:1px solid #a6ecff44;background:#0c2238db;text-shadow:none;padding:9px 14px;display:inline-flex;align-items:center;gap:13px}
+#stage .partKeys .overviewKey::after{content:'';width:.42em;height:.42em;transform:rotate(-45deg);border:solid currentColor;border-width:0 1.6px 1.6px 0;opacity:.9}
+#stage .partKeys .shelf7{--accent:#ffe3a3}
+#stage .partKeys .shelf6{--accent:#89f6df}
+#stage .partKeys .overviewKey:is(:hover,:focus-visible){background:var(--accent);color:#081e32;box-shadow:none}
+#stage .partKeys .partLabel{font-size:clamp(12px,1.14vw,18px);font-weight:600;padding-block:5px}
+#stage .rackNote:has([data-circuit]){grid-template-columns:auto 1fr auto}
+#stage .rackNote [data-circuit]{grid-column:3;grid-row:1/3;background:#92f2e6;color:#0a313e;font-weight:700}
+@media(max-width:740px){
+ #stage.sliced:not(.solo) .scene{top:48px!important}
+ #stage .rackNote span{display:none}
+ #stage .rackNote{left:3%;width:94%;max-width:94%}
+ #stage.wireFocus .rackNote b{font-size:12px}
+ #stage.wireFocus.sliced:not(.solo) .scene{top:95px!important}
+ #stage .partKeys .overviewKey{font-size:clamp(10px,2.85vw,13px);border-radius:9px;padding:8px 9px;gap:6px}
+ #stage .partKeys .partLabel{font-size:clamp(10px,2.7vw,12px)}
+}
+#stage .traceFromPart{display:flex;width:100%;justify-content:space-between;font:600 13px Be,sans-serif;color:#a2fff3;border:1px solid #6ae5ce52;background:#153e4c;padding:10px 12px;border-radius:9px;margin:0 0 12px}
+#stage .traceFromPart svg{width:16px;height:16px}
+#stage.sliced.bottomTools .tools{max-height:unset}
+@media(min-width:960px){.inspecting #stage.sliced:not(.large){height:clamp(615px,calc(100dvh - 244px),880px)}}
+/* Circuit mode pairs just two leaders with a single active connection. */
+.tracePoints{position:absolute;inset:0;pointer-events:none;isolation:isolate}
+#stage .tracePoints button{position:absolute;transform:translate(-50%,-50%);font-size:clamp(11px,1.12vw,17px);color:#adffed;font-weight:600;pointer-events:auto;white-space:nowrap}
+#stage .tracePoints button:nth-child(2){color:#ffdf9c}
+#stage .tracePoints button::before{content:'';position:absolute;width:var(--length);height:1px;top:50%;left:50%;transform-origin:0 50%;transform:rotate(var(--angle));background:linear-gradient(to right,transparent 13px,currentColor 18px);pointer-events:none;opacity:.72}
+#stage .tracePoints button::after{position:absolute;content:'';width:9px;height:9px;border-radius:50%;background:currentColor;top:50%;left:50%;box-shadow:0 0 0 2px #0b213b;transform:translate(-50%,-50%) rotate(var(--angle)) translateX(var(--length));pointer-events:none}
+#stage.tracing .tools [data-do=ghost]{display:none}
+#stage.tracing .isopart{padding:0;overscroll-behavior:contain;max-height:94dvh}
+.traceSheet{font-size:14px;line-height:1.55;--link:#89ffeb;--fade:#bedaef;--rim:#b8f4ff36}
+#stage .traceTop{display:flex;gap:12px;align-items:center;justify-content:space-between;color:#eef9ff;position:sticky;top:0;z-index:1;background:#10253c;padding:13px 20px;border-bottom:1px solid var(--rim)}
+#stage .traceTop button{display:flex;gap:7px;align-items:center;font-size:13px;font-weight:600;color:var(--link)}
+#stage .traceTop .icon{width:16px}
+.netContent,.netSelect{padding:15px 20px 20px}
+.netSelect{display:block;font-size:12px;color:var(--fade);padding-bottom:0}
+.netSelect select{margin-top:6px;width:100%;font-size:16px;font-weight:650;line-height:1.4;color:#fff;background:#1c3b58;border:1px solid var(--rim);border-radius:10px;padding:10px;cursor:pointer}
+.traceSheet p{font:400 14px/1.58 Be,sans-serif;margin:13px 0;color:inherit}
+.netEnds,.coreBar{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#stage .netEnds button,#stage .coreBar button{border-radius:8px;color:#dcf4ff;background:#1b3751;font-size:12px;line-height:1.25;font-weight:600;min-height:34px;padding:6px 9px}
+#stage .netEnds button{flex:1 1 27%}
+#stage .netEnds button[aria-pressed=true],#stage .netEnds button:hover,#stage .coreBar button[aria-pressed=true]{background:var(--link);color:#0d2632}
+#stage .coreBar{margin-top:13px;gap:6px;font-size:12px;color:var(--fade)}
+#stage .coreBar button:not(:first-of-type){min-width:26px;padding:4px;display:inline-grid;place-items:center;gap:3px}
+#stage .coreBar button:not(:first-of-type)::before{content:'';display:block;width:16px;height:5px;background:var(--lead);border-radius:3px;box-shadow:0 0 0 1px #0004}
+#stage .coreBar button:hover{outline:1px solid var(--link)}
+.netSpecs{margin:14px 0;padding:0;font-size:13px;line-height:1.48;font-variant-numeric:tabular-nums}
+.netSpecs>div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid #b8f4ff27}
+.netSpecs dt{color:#c0d9ed}
+.netSpecs dd{margin:0;text-align:right;font-weight:600;color:#dcfffb}
+.pinout{font-size:13px;color:#e6f3ff;background:#17334d;border-radius:12px;padding:13px}
+.pinout b{display:block;color:var(--link);margin-bottom:4px}
+.netProof{display:flex;align-items:center;gap:13px;font-size:13px;margin-block:15px}
+.netProof button{width:32%;flex-shrink:0;border-radius:9px;overflow:hidden;background:#1d3d5a;color:white;display:block;font-size:12px}
+.netProof img{display:block;width:100%;height:100px;object-fit:cover}
+.netProof button span{display:block;padding:5px}
+.netSources{display:flex;gap:6px 13px;flex-wrap:wrap;font-size:12px;color:var(--link)}
+.netSources a:hover{text-decoration:underline;color:white}
+.traceSheet .netFoot{font-size:12px;color:var(--fade);margin-bottom:0}
+.netFlat .traceSheet{--fade:#36536a;--link:#0a6966}
+.netFlat .netEnds,.netFlat .coreBar,.netFlat .traceTop{display:none}
+.netFlat .netSpecs :is(dt,dd){color:#0a2532}
+.netFlat .pinout b{color:#adffed}
+@media(min-width:960px){
+ #stage.large.solo.tracing .scene{right:min(42vw,535px)}
+ #stage.large.solo.tracing .tools{right:min(42vw,535px)}
+ #stage.large.solo.tracing .isopart{width:min(38vw,480px)}
+}
+@media(max-width:745px) and (min-height:491px){
+ #stage.large.solo.tracing .isopart{max-height:53dvh;height:53dvh}
+ #stage.large.solo.tracing .scene{inset:46px 0 53dvh}
+ #stage .traceTop{padding:9px 15px}
+ .netContent,.netSelect{padding:10px 14px 14px}
+ .netSelect{padding-bottom:0;font-size:0}
+ .netSelect select{margin:0;padding:9px}
+ .netSpecs{margin-block:9px}
+ .netSpecs>div{padding:6px 0}
+}
+.netRows{display:flex;gap:8px;margin-block:0 13px;border-bottom:1px solid var(--rim)}
+#stage .netRows button{flex:1 1 auto;min-height:34px;font-size:13px;color:var(--fade);font-weight:600;border-bottom:2px solid transparent}
+#stage .netRows button[aria-pressed=true]{color:var(--link);border-bottom-color:currentColor}
+#stage .netRows button:hover{color:#fff}
+.netHint{display:block;margin-top:7px;line-height:1.5;font-size:12px;color:var(--fade)}
+#stage .tracePoints button{background:#071e31eb;text-shadow:0 1px 3px #061124;border-radius:6px;padding:5px 9px}
+#stage .tracePoints button::before{background:linear-gradient(to right,transparent 15px,currentColor 16px);box-shadow:0 1px 1px #12233752}
+#stage .tracePoints button:is(:hover,:focus-visible){background:#1e445d;outline:1px solid currentColor}
+@media(max-width:450px){#stage .netRows button{font-size:12px}}
+.fastenerView{position:absolute;outline:1px solid #b3e9ff59;pointer-events:none}
+.fastenerView::after{content:attr(data-title);position:absolute;top:100%;left:-1px;right:-1px;padding:7px 0;border-radius:0 0 9px 9px;background:#10263d;color:#ffe4aa;font-size:13px;line-height:1.4;font-weight:600;text-align:center;border:1px solid #b3e9ff59}

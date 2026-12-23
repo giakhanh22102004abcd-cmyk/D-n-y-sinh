@@ -83,7 +83,7 @@ window.linkM1Wires=function(T,parts){
              // The front pair passes inside the IMU bundle on its way
              // down. Keep the mounted harness in its own resting route.
              const inner=centers[0].z>0?smooth(a[1]/5)*(1-smooth((b[0]-78)/60)):0;
-             dx=flare*(32-42*inner);
+             dx=flare*(centers[0].z<0?-3:32-42*inner);
              dz=Math.sign(centers[0].z)*flare*(20-15*inner);
            }
            if(kind==='cell'){dx=bulge*8;dz=bulge*10;dy=-bulge*5}

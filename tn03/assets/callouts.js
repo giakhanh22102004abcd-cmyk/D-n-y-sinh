@@ -20,8 +20,8 @@ window.M1Callouts=function(T,axis,onBranch){
    ['Mạch đọc','IC đọc tín hiệu','Dây tín hiệu','Dây nối FSR','Bo quán tính','Cáp dẹt','Băng cách','Mặt còi'],
    ['Vỏ chắn nhiễu','Thành hộp','Cổng USB','Màn hình TFT','Bó dây bọc đen','Mạch nối cáp','Giắc cáp','Cổng dẫn áp suất']
  ];
- const wires=['Dây FSR','Bo phụ','Gối đo','Cáp dẹt','Màn TFT','Dây bo'];
- const pairs=[['FSR 1','FSR 2'],['Bo phụ','Đầu nối'],['Gối đo 1','Gối đo 2'],['Cáp dẹt','Bo nối','Cáp dẹt'],['Đầu nối','Vỏ bọc','Đầu nối'],['HX711','Giắc cáp','Áp suất']];
+ const wires=['Dây FSR','Bo quán tính','Dây gối đo','Cáp dẹt · IDC','Dây màn TFT','Dây nối bo'];
+ const pairs=[['FSR 1','FSR 2'],['Bo phụ','Đầu nối'],['Gối đo 1','Gối đo 2'],['Cáp dẹt','Bo nối','Cáp dẹt'],['ESP32-S3','Vỏ bọc','Mặt sau TFT'],['HX711','Giắc cáp','Áp suất']];
  const svgNS='http://www.w3.org/2000/svg',wrap=document.createElement('div');
  const paths=document.createElementNS(svgNS,'svg');
  paths.setAttribute('aria-hidden','true');wrap.className='partKeys';wrap.append(paths);axis.append(wrap);
@@ -35,100 +35,29 @@ window.M1Callouts=function(T,axis,onBranch){
    return pool[i]={b,line,dot}
  }
  function clear(){wrap.hidden=true}
- // Use the same projected anchors as the parts, and reserve the middle
- // column for the six cable captions. There is no text over a plug or thread.
- function tray(w,h,camera,pieces,project,nov){
-   let n=0;
-   const at=(x,y,z=0)=>{
-     point.set(x,y,z).project(camera);
-     return {x:(1+point.x)*w/2,y:(1-point.y)*h/2};
-   };
-   const scale=Math.abs(at(0,1).y-at(0,0).y);
+ // The three titles replace the dense overlay. Further labels only
+ // appear when their shelf is selected, even when the user rotates.
+ function tray(w,h,camera,front){
+   if(w<260||h<140){clear();return true}
+   const cols=[['Cụm ép',0,7],['Dây mạch',211,6],[w<520?'Hộp máy':'Hộp điều khiển',437,8]];
+   const wide=w>590,guard=w<540?0:66;
+   const centers=cols.map(([,x])=>{
+     point.set(x,100,0).project(camera);
+     return (point.x+1)*w/2
+   });
+   const distribute=!front||Math.min(centers[1]-centers[0],centers[2]-centers[1])<(wide?153:102);
    wrap.hidden=false;
-   function tag(label,kind,go){
-     const s=slot(n++),{b,line,dot}=s;
-     b.className=kind;b.hidden=false;b.textContent=label;b.disabled=!go;s.action=go;
-     b.style.color='';line.style.display=dot.style.display='none';
-     return s;
+   for(let i=0;i<pool.length||i<3;i++){
+     const s=slot(i),{b,line,dot}=s;
+     line.style.display=dot.style.display='none';b.hidden=i>=3;
+     if(i>=3)continue;
+     const [name,,key]=cols[i],x=distribute?(i+.5)*(w-guard)/3:centers[i];
+     b.className='overviewKey shelf'+key;b.disabled=false;b.style.color='';b.textContent=name;
+     s.action=()=>onBranch(key);
+     b.style.left=Math.max(2,Math.min(w-guard-b.offsetWidth-2,x-b.offsetWidth/2))+'px';
+     b.style.top=Math.min(22,h*.09)+'px';
    }
-   const mid=(s,x,y)=>{
-     const b=s.b;b.style.left=Math.max(1,Math.min(w-b.offsetWidth-1,x-b.offsetWidth/2))+'px';b.style.top=y+'px';
-   };
-   const rule=({line,dot},p,d,color)=>{
-     line.style.display=dot.style.display='';line.style.stroke=dot.style.fill=color;
-     dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);
-     line.setAttribute('d',d+' L'+p.x+','+p.y);
-   };
-   function end(){
-     for(let i=n;i<pool.length;i++){const s=pool[i];s.b.hidden=true;s.line.style.display=s.dot.style.display='none'}
-     return true
-   }
-   const part=(i,j=-1)=>()=>window.M1Detail.open(i,j);
-   if(w<655||scale<.70){
-     if(w<262||h<180)return false;
-     const top=at(0,279).y-9;
-     const targets=[['Cụm ép',0,260,part(1)],['Dây mạch',211,261,()=>onBranch(6)],['Hộp máy',437,235,part(6)]];
-     for(const [title,x,y,go] of targets){
-       const p=at(x,y),s=tag(title,'overviewKey',go);
-       mid(s,p.x,top);rule(s,p,'M'+p.x+','+(top+10),'#b5f9ff')
-     }
-     const bottom=at(0,-72).y+18;
-     if(bottom<h-(w<540?55:21)&&w>=286){
-       const row=[['Ốc và vít',part(1,5)],['Cáp dẹt · IDC',()=>onBranch(3)],['Dây TFT',()=>onBranch(4)]];
-       row.forEach(([t,go],i)=>mid(tag(t,'jumpKey',go),(w-(w>=540?44:0))*(i+.5)/3,bottom))
-     }
-     return end()
-   }
-   const items=[];
-   function target(label,rig,match,action,side='left',small=false){
-     const hits=pieces.filter(p=>p.m.visible&&p.rig===rig&&p.branch===undefined&&(!match||match.test(p.m.name))).map(project);
-     if(!hits.length)return;
-     const west=side==='left',anchor=hits.reduce((a,b)=>(west?a.x<b.x:a.x>b.x)?a:b);
-     const s=tag(label,'rackKey '+side+(small?' minor':''),action);
-     items.push({s,anchor,west})
-   }
-   target('FSR','fsr',/^Màng FSR/,part(4));
-   target('Đai ốc','nut',/^Đai ốc/,part(1,5),'left',true);
-   target('Vòng đệm','washer',/^Vòng đệm/,part(1,4),'left',true);
-   target('Tấm ép','plate',/^Tấm ép/,part(3));
-   target('Vít giữ dầm','upperScrew',/^Vít giữ dầm/,part(2,2),'left',true);
-   target('Gối đo','beams',/^Cảm biến lực F/,part(2));
-   target('Ngàm','guides',/^Ngàm|^Vai ngàm|^Lá uốn/,part(1));
-   target('Ống chặn','guides',/^Ống chặn/,part(1,3),'left',true);
-   target('Đế và đai','base',/^Đế mica/,part(0));
-   target('Bu lông'+(nov?' M5':''),'stud',/^Đầu bu lông/,part(1,2),'left',true);
-   for(const [rig,name,i,j] of [['reader','Mạch đọc',5,-1],['lid','Màn TFT',6,3],['pcb','Bo điều khiển',6,0],['case','Vỏ hộp',6,1]]){
-     target(name,rig,null,part(i,j),'right')
-   }
-   for(const west of [true,false]){
-     const column=items.filter(p=>p.west===west).sort((a,b)=>a.anchor.y-b.anchor.y);
-     const gap=Math.min(33,Math.max(19,scale*18.5)),pad=15;
-     const edge=west?at(-80,0).x:at(528,0).x+12;
-     let last=pad-gap;
-     for(const [j,{s,anchor:p}] of column.entries()){
-       const b=s.b,bw=b.offsetWidth;
-       const left=west?Math.max(4,edge-bw):Math.min(w-55-bw,edge);
-       const ty=Math.max(last+gap,Math.min(h-pad-gap*(column.length-1-j),p.y));
-       last=ty;b.style.left=left+'px';b.style.top=ty+'px';
-       const x=west?left+bw+2:left-3;
-       // End the line at the visible rim of wide plates.
-       if(west&&/^(Tấm ép|Đế và đai)$/.test(b.textContent))p.x=at(-64,0,0).x;
-       const elbow=x+(p.x-x)*.42;
-       rule(s,p,'M'+x+','+ty+' H'+elbow,west?'#ffe2a6':'#adf3ff');
-     }
-   }
-   const names=['Dây FSR','Dây bo quán tính','Dây gối đo','Cáp dẹt · Giắc IDC · Bo nối','Bó dây màn hình TFT','Dây nối bo'];
-   const levels=[287,231,182,101,44,-10];
-   for(let j=0;j<names.length;j++){
-     const s=tag(names[j],'wireKey',()=>onBranch(j)),p=at(211,levels[j]);
-     s.b.style.setProperty('--rack-font',Math.min(16,Math.max(10,12.5*scale))+'px');
-     mid(s,p.x,p.y);
-     if(j===3){
-       const dst=at(211,81);
-       rule(s,dst,'M'+p.x+','+(p.y+s.b.offsetHeight/2),'#85f8dc')
-     }
-   }
-   return end()
+   return true
  }
  function idc(w,h,camera){
    let n=0;
@@ -139,7 +68,7 @@ window.M1Callouts=function(T,axis,onBranch){
      const px=(point.x+1)*w/2,py=(1-point.y)*h/2;
      if(px<0||px>w)continue;
      const s=slot(n++),{b,line,dot}=s;
-     s.action=null;b.disabled=true;b.className='idcKey';b.hidden=false;b.textContent=label;
+     s.action=()=>window.M1Circuits.open('idc');b.disabled=false;b.className='idcKey';b.hidden=false;b.textContent=label;
      const cx=(w-(w<540?42:65))*f,cy=py+Math.min(h*.33,Math.max(56,w*.11))*d;
      b.style.color=d>0?'#ffe2a6':'#b5f9ff';b.style.top=cy+'px';b.style.left=(cx-b.offsetWidth/2)+'px';
      dot.setAttribute('cx',px);dot.setAttribute('cy',py);
@@ -164,8 +93,11 @@ window.M1Callouts=function(T,axis,onBranch){
      return {x:(point.x+1)*w/2,y:(1-point.y)*h/2,z:point.z}
    };
    if(wire===3&&front&&zoom<1.18)return idc(w,h,camera);
-   if(wire<0&&isolated<0&&ready&&front&&zoom<=1.05)return tray(w,h,camera,pieces,project,nov);
-   const compact=w<520,side=compact?75:Math.min(135,w*.21);
+   if(wire<0&&isolated<0&&ready)return tray(w,h,camera,front);
+   const compact=w<520;
+   const half=(wire===6?111:85)*w/(camera.right-camera.left);
+   const safe=axis.closest('.bottomTools')?0:compact?44:66;
+   const side=wire>=6?Math.max(compact?70:Math.min(w*.235,144),(w-safe)*.5-half-Math.min(58,w*.064)):compact?75:Math.min(135,w*.21);
    const button=(label,p,j,action,west)=>points.push({label,...p,j,action,west:west??(p.x<w*.5)});
    const overview=split&&w<810&&wire<0&&isolated<0;
    if(overview){
@@ -182,14 +114,43 @@ window.M1Callouts=function(T,axis,onBranch){
        point.set(x,y+window.M1Motion.rowOffset(wire===6?j:wire),0).project(camera);
        button(label,{x:(1+point.x)*w/2,y:(1-point.y)*h/2},j,go,west)
      };
-     if(wire===6){
+     if(wire>=7){
+       const target=(label,rig,match,i,j,west)=>{
+         const hits=pieces.filter(p=>p.m.visible&&p.rig===rig&&p.branch===undefined&&match.test(p.m.name)).map(project);
+         if(!hits.length)return;
+         const p=hits.reduce((a,b)=>(west?a.x<b.x:a.x>b.x)?a:b);
+         const net=({imu:'imu',reader:'hx',pcb:'esp',lid:'tft'})[rig]||(j===7?'pressure':null);
+         button(label,p,j,()=>net?window.M1Circuits.open(net):window.M1Detail.open(i,j),west)
+       };
+       if(wire===7){
+         target('FSR','fsr',/^Màng FSR/,4,0,true);
+         target('Đai ốc','nut',/^Đai ốc/,1,5,false);
+         target('Vòng đệm','washer',/^Vòng đệm/,1,4,true);
+         target('Bo quán tính','imu',/^Bo quán tính/,5,4,false);
+         target('Tấm ép','plate',/^Tấm ép/,3,0,true);
+         target('Vít giữ dầm','upperScrew',/^Vít giữ dầm/,2,2,false);
+         target('Gối đo','beams',/^Cảm biến lực F/,2,-1,false);
+         target('Vòng chặn','stopWasher',/^Vòng đệm/,1,4,true);
+         target('Ngàm','guides',/^Ngàm|^Vai ngàm|^Lá uốn/,1,0,true);
+         target('Ống chặn','guides',/^Ống chặn/,1,3,false);
+         target('Đế và đai','base',/^Đế mica/,0,-1,true);
+         target('Bu lông'+(nov?' M5':''),'stud',/^Đầu bu lông/,1,2,false);
+       }else{
+         target('Mạch đọc','reader',/^Mạch đọc$/,5,0,true);
+         target('Màn TFT','lid',/^Màn hình TFT/,6,3,false);
+         target('ESP32-S3','pcb',/^Vỏ chắn nhiễu/,6,0,true);
+         target('Vỏ hộp','case',/^Thành hộp/,6,1,false);
+         if(nov)target('Áp suất','case',/^MPS20/,6,7,true);
+       }
+     }else if(wire===6){
        const rows=[[115,243],[294,193],[115,143],[314,89],[112,35],[305,-19]];
        rows.forEach(([x,y],i)=>add(wires[i],x,y,i,i%2===0,()=>onBranch(i)));
      }else{
        const coords=[[[117,252],[302,234]],[[130,193],[292,193]],[[117,153],[302,133]],[[109,89],[211,89],[312,89]],[[114,35],[210,26],[308,35]],[[120,-19],[303,-19],[211,-51]]];
        coords[wire].forEach(([x,y],i)=>{
          if(wire===5&&i===2&&!nov)return;
-         add(pairs[wire][i],x,y,i,x<=210,null)
+         const net=wire===5?['hx','esp','pressure'][i]:['fsr','imu','load','idc','tft'][wire];
+         add(pairs[wire][i],x,y,i,x<=210,()=>window.M1Circuits.open(net))
        })
      }
    }else if(isolated>=0){
@@ -220,9 +181,9 @@ window.M1Callouts=function(T,axis,onBranch){
    }
    wrap.hidden=false;
    let n=0;
-   const right=w-(compact?44:58),lim=wire>=0&&wire<6;
+   const right=w-safe,lim=wire>=0&&wire<6;
    const edge=split&&!overview&&wire<0?Math.min(right-1,Math.max(...points.map(p=>p.x))+24):0;
-   const step=Math.min(compact?28:36,(h-20)/Math.max(2,points.length-1));
+   const step=Math.min(compact?28:38,(h-32)/Math.max(2,...[true,false].map(side=>points.filter(p=>p.west===side).length-1)));
    const pad=compact?13:18;
    // When a small component has all its anchors on one side, balance the
    // columns by moving the most central points to the other margin.
@@ -236,8 +197,8 @@ window.M1Callouts=function(T,axis,onBranch){
      for(const [ix,p] of column.entries()){
        if(p.y<-2||p.y>h+2||p.x<0||p.x>w)continue;
        const s=slot(n++),{b,line,dot}=s;
-       b.className='';b.hidden=false;b.textContent=p.label;s.action=p.action;b.disabled=!p.action;
-       const color=west?'#ffe6af':'#b8f5ff';
+       b.className=wire>=6?'partLabel':'';b.hidden=false;b.textContent=p.label;s.action=p.action;b.disabled=!p.action;
+       const color=wire===6?'#b8fff0':west?'#ffe6af':'#b8f5ff';
        b.style.color=color;line.style.stroke=dot.style.fill=color;
        dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);
        line.style.display=dot.style.display='';

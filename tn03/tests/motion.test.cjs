@@ -7,6 +7,7 @@ const api = {};
 const js = file => fs.readFileSync(path.join(__dirname, '../assets', file), 'utf8');
 Function('window', js('motion.js'))(api);
 const motion = api.M1Motion;
+const T = Function('window', js('vendor/three.min.js') + ';return THREE')(api);
 const near = (a, b, tol = 1e-8) => assert.ok(Math.abs(a - b) <= tol, a + ' ≠ ' + b);
 const values = x => Array.from(motion.cables(x));
 const same = (a, b) => {
@@ -33,8 +34,8 @@ function travel(from, to, hz, observe) {
 
 for (const hz of [24, 60, 120]) test('M1 · thời gian tách và ráp ở ' + hz + ' Hz', () => {
   for (const [from, to, seconds] of [
-    [0, .8, 9.9], [.8, 1, 5.4], [0, 1, 15.3],
-    [1, .8, 2.1], [.8, 0, 5.5], [1, 0, 7.6]
+    [0, .8, 14.4], [.8, 1, 5.4], [0, 1, 19.8],
+    [1, .8, 2.1], [.8, 0, 10.68], [1, 0, 12.78]
   ]) {
     near(travel(from, to, hz), seconds, 1 / hz + 1e-8);
   }
@@ -91,7 +92,6 @@ test('M1 · dừng, đổi chiều và tiếp tục từ đúng vị trí hiện
 // Hold the boards in a fixed pose. With the same overall travel, the upper
 // rows must already be parked while the bottom rows stay on their sockets.
 test('M1 · các nhóm dây và đầu nối thật đi theo từng bước tách', () => {
-  const T = Function('window', js('vendor/three.min.js') + ';return THREE')(api);
   for (const file of ['model', 'box', 'assembly', 'harness', 'detach']) {
     Function('window', js(file + '.js'))(api);
   }
@@ -134,22 +134,32 @@ test('M1 · các nhóm dây và đầu nối thật đi theo từng bước tác
   assert.equal(scene.children.length, 0);
 });
 
-test('M1 · đủ 11 bước cơ khí, sau đó mới tới sáu nhóm dây', () => {
-  const steps = [1, .96, .928, .89, .78, .712, .65, .5, .38, .24, .115, 0];
-  for (let i = 0; i < steps.length; i++) {
-    const p = motion.advance(0, 1, .9 * i);
-    near(motion.pose(p), steps[i]);
-    near(motion.clearance(p), 0);
-    same(values(p), Array(6).fill(0));
+test('M1 · đủ 15 bước cơ khí, sau đó mới tới sáu nhóm dây', () => {
+  const boundaries=[0,.115,.18,.24,.38,.421,.475,.5,.65,.695,.712,.78,.89,.928,.96,1];
+  const names=['stud','guides','stopWasher','beams','lowerScrew','reader','readerScrew','plate','upperScrew','washer','nut','fsr','pcb','lid','case'];
+  for (const [i,s] of motion.stages.entries()) {
+    const start=motion.advance(1,0,2.1+s.first*10.68), end=motion.advance(0,1,(1-s.last)*14.4);
+    near(motion.pose(start),boundaries[i]);near(motion.pose(end),boundaries[i+1]);
+    same(values(start), Array(6).fill(0));
+    assert.equal(motion.phase(start,0).rig,names[i]);
+    assert.equal(motion.phase(end,1).rig,names[i]);
+    for(const p of [.15,.5,.85]){
+      const value=start+(end-start)*p;
+      const fit=motion.phase(value,0),undo=motion.phase(value,1);
+      assert.equal(fit.rig,names[i]);assert.equal(undo.rig,names[i]);
+      near(fit.progress,p);near(undo.progress,1-p);
+      assert.notEqual(fit.label,undo.label);
+      assert.notEqual(fit.label,motion.caption(value,0,true));
+    }
   }
   for (let i = 0; i < 6; i++) {
-    const p = motion.advance(0, 1, 9.9 + .9 * (i + .5));
+    const p = motion.advance(0, 1, 14.4 + .9 * (i + .5));
     near(motion.pose(p), 0);
     assert.equal(motion.wireIndex(p), i);
     values(p).forEach((v, j) => j === i ? assert.ok(v > 0 && v < 1) : near(v, j < i ? 1 : 0));
   }
   // Crossing the body / wiring boundary must consume the remainder of dt.
-  for (const [origin, goal, first] of [[0, 1, 9.87], [1, 0, .81]]) {
+  for (const [origin, goal, first] of [[0, 1, 14.37], [1, 0, 2.07]]) {
     const next = motion.advance(origin, goal, first);
     near(motion.advance(next, goal, .075), motion.advance(origin, goal, first + .075));
   }
@@ -205,20 +215,54 @@ test('M1 · tiếp tục nối dây sau khi kéo lùi, chỉ ráp máy khi chọ
   assert.equal(motion.controls(p, motion.scrubTarget(.8, p), false).resume, 1);
 });
 
-test('Đai ốc và vít chỉ xoay khi đã chạm ren, đổi chiều theo cùng đường',()=>{
-  function sample(t,rig){
-    const p={nut:[0,0],upperScrew:[0,0],lowerScrew:[0,0]};
-    motion.align(t,p);
-    const y=p[rig][1];return [y,motion.turn(rig,y)]
-  }
-  for(const [rig,a,b,sign] of [['nut',.712,.78,1],['upperScrew',.65,.712,1],['lowerScrew',.38,.446,-1]]){
-    const v=Array.from({length:101},(_,i)=>sample(a+(b-a)*i/100,rig));
-    near(v[0][1],sign*2*Math.PI);near(v[30][1],sign*2*Math.PI);
-    assert.ok(v[65][1]*sign>0&&v[65][1]*sign<2*Math.PI);
-    near(v[100][0],0);near(v[100][1],0);
-    v.forEach(([y,angle],i)=>{
-      if(i)assert.ok(y*sign<=v[i-1][0]*sign+1e-7&&angle*sign<=v[i-1][1]*sign+1e-7);
-      const [z,r]=sample(b-(b-a)*(100-i)/100,rig);near(y,z);near(angle,r);
+test('Ren phải · trượt tự do rồi xoay đúng theo bước ren ở cả hai chiều',()=>{
+  for(const nov of [false,true])for(const [rig,pitch,depth,sign] of [
+    ['upperScrew',.5,3,1],['lowerScrew',.5,3,-1],['readerScrew',.4,2.93,1],
+    ['nut',nov?.8:.72,nov?7.65:8.2,1]
+  ]){
+    const {start,end}=motion.stages.find(s=>s.rig===rig);
+    function sample(t){
+      const p={reader:[0,0,0],[rig]:[0,0,0]};
+      motion.align(t,p,nov);
+      const y=p[rig][1];return [y,motion.turn(rig,y,nov)];
+    }
+    const samples=Array.from({length:101},(_,i)=>sample(start+(end-start)*i/100));
+    assert.ok(samples[0][0]*sign>depth);
+    near(samples[0][1],sign*2*Math.PI*depth/pitch);
+    near(samples[100][0],0);near(samples[100][1],0);
+    samples.forEach(([y,angle],i)=>{
+      near(angle,sign*2*Math.PI*Math.min(depth,Math.abs(y))/pitch);
+      if(i)assert.ok(y*sign<=samples[i-1][0]*sign+1e-7&&angle*sign<=samples[i-1][1]*sign+1e-7);
+      const [z,r]=sample(end-(end-start)*(100-i)/100);near(y,z);near(angle,r);
     });
   }
+});
+
+test('Lát cắt M5 · lực siết cuối từ dưới, trục không lệch, không xuyên vòng đệm',()=>{
+  Function('window',js('fasteners.js'))(api);
+  const bolt=api.makeBolt(T);
+  const parts=bolt.children.map(m=>({m,baseY:m.position.y}));
+  const item=k=>parts.find(p=>p.m.userData.kind===k).m;
+  const state=p=>{motion.applyBolt(parts,p);return parts.map(({m})=>[m.position.y,m.rotation.y])};
+  const phaseNames=new Set();
+  for(let i=0;i<=480;i++){
+    const t=i/480;
+    const a=state(t);state(1-t);assert.deepEqual(state(t),a);
+    const phase=motion.boltPhase(t,1);
+    phaseNames.add(phase.rig);
+    const nut=item('nut'),rod=item('bolt');
+    near(rod.rotation.y,parts.find(p=>p.m.name==='Đầu lục giác').m.rotation.y);
+    const insertion=rod.position.y+35-nut.position.y;
+    near(nut.rotation.y-rod.rotation.y,Math.PI*2*(7.65-Math.max(0,insertion))/.8);
+    assert.ok(rod.position.y<=item('base').position.y+1e-8);
+    assert.ok(item('base').position.y+5<=item('sleeve').position.y+1e-8);
+    assert.ok(item('sleeve').position.y+14.5<=item('stopWasher').position.y+1e-8);
+    assert.ok(item('stopWasher').position.y+.8<=item('plate').position.y+1e-8);
+    assert.ok(item('plate').position.y+5<=item('nutWasher').position.y+1e-8);
+    assert.ok(item('nutWasher').position.y+.8<=nut.position.y+1e-8);
+    for (const {m} of parts)near(Math.hypot(m.position.x,m.position.z),0);
+  }
+  assert.deepEqual([...phaseNames],['nut','nutWasher','plate','stopWasher','sleeve','bolt']);
+  near(motion.advanceBolt(.25,1,0),.25);near(motion.advanceBolt(.25,0,0),.25);
+  assert.equal(motion.advanceBolt(0,1,7.15),1);assert.equal(motion.advanceBolt(1,0,5.28),0);
 });

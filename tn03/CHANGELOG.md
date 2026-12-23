@@ -2,6 +2,12 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 23/12/2026 · Từ cảm biến đến màn hình
+
+- [Tách M1 thành ba nhóm](https://giakhanh22102004abcd-cmyk.github.io/tn03/?day=1&v=m1nam#cau-tao). Chọn cụm ép, dây mạch hoặc hộp điều khiển để xem chú thích. Khi ráp, theo dõi vít và đai ốc xoay tại vị trí ăn ren.
+- [Xem thông số bo và đường tín hiệu](https://giakhanh22102004abcd-cmyk.github.io/tn03/?mach=esp&v=m1nam#cau-tao). Các chân GPIO lấy từ Bảng 3 tháng 11. Số liệu thử nghiệm tháng 12 được ghi riêng. Đầu nối, trụ đỡ và màu dây trên mô hình chỉ minh họa chức năng.
+- Bốn phim và phần mô phỏng dùng giọng nam Anh Khôi của VieNeu-TTS v3 Turbo, kèm lời thoại và phụ đề tiếng Việt.
+
 ## 23/12/2026 · Thực hành với chính máy M1 trên nộm
 
 - [Phim 19 giây](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=m1demo#hoc-di-vat) đối chiếu ảnh gá thử với mô hình tấm ép, hai gối đo và màn hình của M1. Bảng 6, trang 11 ghi nhận nhịp R03 có tổng lực 64,62 N. Cảnh nút xốp được minh họa riêng.

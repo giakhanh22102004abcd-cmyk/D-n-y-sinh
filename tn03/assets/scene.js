@@ -54,7 +54,54 @@ window.initViewer=function(){
  const pace=window.M1Motion;
  let wireView=-1,unplug=0;
  const callouts=window.M1Callouts(T,axis,value=>{focusCables(value);sync();update()});
- let selectedDetail=-1;
+ let selectedDetail=-1,traceView=null;
+ const traces=document.createElement('div');
+ traces.className='tracePoints';traces.hidden=true;axis.append(traces);
+ function cores([name,end,n]){
+   if(end===undefined)return [];
+   return pieces.filter(p=>p.m.name===name&&(!n||p.m.geometry.parameters.tubularSegments===n))
+     .map(({m})=>'#'+m.material.color.getHex().toString(16).padStart(6,'0'));
+ }
+ function trace(key,end,wire){
+   restoreDetail();
+   // Draw in the existing stage so zoom, drag, keyboard and reset remain available.
+   const cfg=window.M1Circuits,counts={};
+   for(const p of pieces){
+     const {m}=p;
+     if(cfg.visible(key,p)&&cfg.strand(key,p,wire,counts))continue;
+     masking.push({m,material:m.material,castShadow:m.castShadow,visible:m.visible,renderOrder:m.renderOrder});
+     m.visible=false;
+   }
+   groups.forEach(g=>g.visible=true);
+   const pair=cfg.anchors(key,pieces,T,wire);
+   traceView={...pair,key,end,wire};
+   traces.innerHTML=pair.ends.map((name,i)=>'<button type="button" data-socket="'+(i+1)+'">'+text(name)+'</button>').join('');
+   traces.hidden=false;
+   spinning=false;tween=null;frameBox=null;lastLayout='';reset();resize()
+ }
+ traces.addEventListener('click',ev=>{
+   const b=ev.target.closest('[data-socket]');
+   if(b)find('[data-end="'+b.dataset.socket+'"]')?.click()
+ });
+ function traceLabels(guard){
+   const {end,a,b}=traceView;
+   traces.hidden=spinning||!labels||!!drag?.moved;
+   if(traces.hidden)return;
+   const marks=[a,b].map(p=>p.clone().project(camera));
+   const swap=marks[0].y<marks[1].y;
+   for(const [i,btn] of [...traces.children].entries()){
+     const x=(1+marks[i].x)*w/2,y=(1-marks[i].y)*h/2;
+     btn.hidden=end>0&&end!==i+1||x<0||x>w-guard||y<0||y>h;
+     if(btn.hidden)continue;
+     const up=end?true:i===+swap;
+     const cx=Math.max(btn.offsetWidth/2+3,Math.min(w-guard-btn.offsetWidth/2-3,x));
+     const cy=up?17:h-17;
+     btn.style.left=cx+'px';btn.style.top=cy+'px';
+     const dx=x-cx,dy=y-cy;
+     btn.style.setProperty('--angle',Math.atan2(dy,dx)+'rad');
+     btn.style.setProperty('--length',Math.hypot(dx,dy)+'px');
+   }
+ }
  const rackSelect=document.createElement('select');
  rackSelect.id='wirePick';rackSelect.hidden=true;
  rackSelect.setAttribute('aria-label','Phóng to nhóm dây hoặc trở về máy');
@@ -63,17 +110,21 @@ window.initViewer=function(){
  stage.append(note);
  function focusCables(value,adjust=true){
    wireView=value;rackSelect.value=String(value);
-   camera.layers.set(value<0?0:value===6?8:value+1);
+   camera.layers.set(value<0?0:value>=6?value+2:value+1);
    stage.classList.toggle('wireFocus',value>=0);
+   stage.classList.toggle('groupFocus',value>=7);
    frameBox=null;lastLayout='';
-   if(adjust){spinning=false;zoom=1;tween=null;yaw=value<0?.14:.065;pitch=value<0?.19:.105}
+   if(adjust){spinning=false;zoom=1;tween=null;yaw=value<0?.09:.065;pitch=value<0?.14:.105}
    if(value>=0){
-     const pair=value===6?['Dây mạch M1','Chọn nhóm dây để xem riêng. Màu và khoảng cách dùng để minh họa.']:rack.kinds[value].slice(1);
-     note.innerHTML='<button type="button" aria-label="Trở về bảy cụm">← Về máy</button><b>'+pair[0]+'</b><span>'+pair[1]+'</span>';
+     const pair=value===7?['Cụm ép','Chọn tên chi tiết để xem ảnh và cách lắp.']:
+       value===8?['Hộp điều khiển và mạch đọc','Chọn một bo để xem thông số và đầu nối.']:
+       value===6?['Dây mạch','Chọn tên từng bó dây để nhìn rõ hai đầu nối.']:rack.kinds[value].slice(1);
+     note.innerHTML='<button type="button" aria-label="Về mô hình tách lớp">← Toàn cảnh</button><b>'+pair[0]+'</b><span>'+pair[1]+'</span>';
+     if(value!==7)note.innerHTML+='<button type="button" data-circuit="'+(['fsr','imu','load','idc','tft','hx'][value]||'esp')+'">Soi mạch →</button>';
    }
    note.hidden=value<0;
  }
- note.addEventListener('click',e=>{if(e.target.closest('button')){focusCables(-1);sync();update()}});
+ note.addEventListener('click',e=>{if(e.target.closest('button:not([data-circuit])')){focusCables(-1);sync();update()}});
  rackSelect.addEventListener('change',()=>{focusCables(+rackSelect.value);sync();update()});
  key('detach').title='Tách riêng các dây khỏi giắc hoặc nối lại để theo dõi đường đi';
  scene.traverse(m=>{if(m.isLight)m.layers.enableAll()});
@@ -89,6 +140,9 @@ window.initViewer=function(){
    });
    routeWires=window.linkM1Wires(T,pieces);
    rack=window.M1CableRack(T,pieces,scene);
+   // Layers 1–6 and 8 belong to the leads. The remaining two shelves
+   // contain only solid parts, projected from this same model.
+   for(const p of pieces)if(p.branch===undefined)p.m.layers.enable(p.i<=4||p.rig==='imu'?9:10);
    rackSelect.innerHTML='<option value="-1">Soi từng dây</option><option value="6">Tất cả dây</option>'+rack.kinds.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('');
  }
  measureParts();
@@ -285,6 +339,7 @@ window.initViewer=function(){
    frameBox=null;zoom=1;spin(false);return true
  }
  function clearLayers(){
+   traceView=null;stage.classList.remove('tracing');traces.hidden=true;
    if(wireView>=0)focusCables(-1,false);
    rack.restore();lastLayout='';
    restoreDetail();
@@ -378,39 +433,7 @@ window.initViewer=function(){
    const b=e.target.closest('[data-yaw]');if(!b)return;
    spin(false);tween=null;yaw+=Number(b.dataset.yaw)*Math.PI/6;update()
  });
- const phases=[
-   [.115,'Luồn bu lông','Rút bu lông'],[.24,'Lắp ngàm, ống','Nhấc ngàm, ống'],
-   [.38,'Đặt hai dầm','Nhấc hai dầm'],[.50,'Gắn mạch đọc','Rút mạch đọc'],
-   [.65,'Hạ tấm ép','Nâng tấm ép'],[.712,'Lắp vòng đệm','Nhấc vòng đệm'],
-   [.78,'Vặn đai ốc','Tháo đai ốc'],[.89,'Gắn màng FSR','Nhấc màng FSR'],
-   [.928,'Đặt bo vào hộp','Nhấc bo khỏi hộp'],[.96,'Gắn màn hình','Tách màn hình'],[1,'Đưa hộp vào','Tách hộp ra']
- ];
  const phaseText=find('#phaseText');
- // A small witness mark above each active fastener keeps its turning
- // direction visible even when the head covers just a few screen pixels.
- const marks=Array.from({length:4},()=>{
-   const tag=document.createElement('i');
-   tag.className='threadMark';tag.hidden=true;tag.setAttribute('aria-hidden','true');axis.append(tag);return tag
- });
- function indicateTurns(){
-   let count=0;
-   if(labels&&!loadMode&&isolated<0&&(boltMode||move>0&&move<pace.joint)){
-     for(const p of boltMode?boltParts:pieces){
-       const m=p.m,rig=boltMode?m.userData.kind:p.rig;
-       if(rig!=='nut'&&(!['lowerScrew','upperScrew'].includes(rig)||m.name!=='Vít lục giác chìm'))continue;
-       const dy=m.position.y-p.baseY,angle=boltMode?m.rotation.y:pace.turn(rig,dy);
-       if(!angle||Math.abs(angle)>=2*Math.PI-.001)continue;
-       const world=m.position.clone();world.y+=rig==='nut'?3.8:rig==='lowerScrew'?-1.6:1.6;
-       const aim=world.clone().add(new T.Vector3(Math.sin(angle),0,Math.cos(angle))).project(camera);
-       world.project(camera);
-       const tag=marks[count++];tag.hidden=false;tag.style.left=(world.x+1)*w/2+'px';tag.style.top=(1-world.y)*h/2+'px';
-       tag.style.setProperty('--turn',Math.atan2((world.y-aim.y)*h,(aim.x-world.x)*w)+'rad');
-       if(count===marks.length)break
-     }
-   }
-   for(let i=count;i<marks.length;i++)marks[i].hidden=true
- }
-
  let lastLayout='',frameBox;
  function layout(){
    const a=isolated<0&&!boltMode?move:0;
@@ -420,22 +443,16 @@ window.initViewer=function(){
    unplug=loadMode||!isWhole?0:clamp((a-pace.joint)/(1-pace.joint));
    ground.visible=isolated<0&&pitch>0&&!boltMode;ground.position.set(isWhole?70:0,-18,0);
    ground.scale.x=isWhole?1.09:.7;ground.material.opacity=(.77-.5*a)*ease(pitch/.1);
-   const key=[isNov,isWhole,isolated,a,boltMode,boltStep,loadMode,target,unplug,wireView,moving].join('/');
+   const key=[traceView?.key,traceView?.end,traceView?.wire,isNov,isWhole,isolated,a,boltMode,boltStep,loadMode,target,unplug,wireView,moving].join('/');
    if(key===lastLayout)return;
    lastLayout=key;frameBox=null;
    rack.restore();
    const pose=window.m1Pose(t,isWhole);
-   pace.align(t,pose);
+   pace.align(t,pose,isNov);
    if(unplug)pace.placeBoards(pose,a);
-   groups[6].visible=isolated<0?isWhole:isolated===6;
-   for(const p of pieces){
-     const {m,rig,baseX,baseY,baseZ}=p;
-     const [x,y,z]=pose[rig];
-     m.position.set(baseX+x,baseY+y,baseZ+z);
-     if(rig==='nut'||rig==='upperScrew'||rig==='lowerScrew'){
-       m.rotation.y=p.angle+(Math.cos(m.rotation.x)<0?-1:1)*pace.turn(rig,y);
-     }
-   }
+   groups[6].visible=Boolean(traceView)||(isolated<0?isWhole:isolated===6);
+
+   pace.apply(pieces,pose,t,isNov);
    routeWires(pose);
    rack.spread(unplug,unplug?pace.cables(a):null);
    const free=unplug===1;
@@ -449,26 +466,12 @@ window.initViewer=function(){
    cab.querySelector('span').textContent=state.connect?'Nối dây':'Tách dây';
    cab.hidden=boltMode||isolated>=0||loadMode;
    
-   if(boltMode){
-     // In the M5 cutaway the sleeve is stationary. Seat the lower sheet and
-     // bolt before the stop washer, upper sheet, washer and nut.
-     const order=['base','bolt','stopWasher','plate','nutWasher','nut'];
-     for(const {m,baseY} of boltParts){
-       const idx=order.indexOf(m.userData.kind);
-       const u=clamp(boltStep*order.length-(5-idx));
-       const dy=idx<0?0:m.userData.dy*ease(u);
-       if(idx===5){
-         const gap=6*ease(u/.7)+14*ease((u-.7)/.3);
-         m.position.y=baseY+gap;m.rotation.y=2*Math.PI*ease(gap/6);
-       }else m.position.y=baseY+dy;
-     }
-   }
+   if(boltMode)pace.applyBolt(boltParts,boltStep);
    slider.value=Math.round(move*1000);
-   const step=phases.findIndex(([end])=>t<=end);
-   const label=!a?'Đã ráp':free?'Đã tách dây':state.paused?state.status:unplug?pace.caption(a,target):
-     a===pace.joint?'Dây đã nối':t>.38&&t<.446?(target>move?'Tháo vít dưới':'Siết vít dưới'):
-     t>.65&&t<.712?(target>move?'Vít và đệm':'Lắp vít và đệm'):phases[step][target>move?2:1];
-   const active=unplug?[4,5,2,5,6,6][pace.wireIndex(a)]:[1,1,2,5,3,1,1,4,6,6,6][step];
+   const phase=pace.phase(a,target);
+   const label=!a?'Đã ráp':free?'Đã tách dây':a===pace.joint&&!moving?'Dây đã nối':phase.label;
+   const active=phase.group;
+   stage.dataset.phase=boltMode?pace.boltPhase(boltStep,boltTarget).rig:!a?'assembled':free?'tray':phase.rig;
    if(phaseText.dataset.step!==String(active)||a>0&&a<1&&!rail.querySelector('.currentPart')){
      phaseText.dataset.step=active;
      const focus=active;
@@ -505,6 +508,41 @@ window.initViewer=function(){
    });
    return frameBox={x,z,radius,lo,hi,pitch};
  }
+ // A second, fixed view of an actual screw. Both cameras share the same
+ // scene, including thread travel, occlusion and the machined witness mark.
+ const macro=new T.OrthographicCamera(-1,1,1,-1,1,78);
+ const loupe=document.createElement('div');
+ loupe.className='fastenerView';loupe.hidden=true;axis.append(loupe);
+ const seats={
+   lowerScrew:['Vít lục giác chìm','Vít dưới đế',6,-2.1,-.28,-.74,.59],
+   readerScrew:['Đầu vít mạch đọc','Vít mạch đọc',5.4,2.8,.52,.72,.48],
+   upperScrew:['Vít lục giác chìm','Vít tấm ép',6,2.2,-.3,.72,.66],
+   nut:['Đai ốc lục giác','Đai ốc và ren',9.8,5.3,-.46,.52,.83]
+ };
+ function showFastener(space){
+   const rig=stage.dataset.phase,seat=seats[rig];
+   loupe.hidden=true;
+   if(!seat||isolated>=0||boltMode||loadMode||wireView>=0||w<710||h<228||xray||spinning)return;
+   const [name,title,span,offset,dx,dy,dz]=seat;
+   const part=pieces.find(p=>p.rig===rig&&p.m.name===name&&
+     (rig==='readerScrew'?p.baseX>53:p.baseX<0)&&(rig==='lowerScrew'?p.baseZ<0&&p.baseZ>-26:p.baseZ>26));
+   if(!part)return;
+   const side=Math.floor(Math.min(216,w*.184,h*.48));
+   if(space<side+31||Math.abs(part.m.position.y-part.baseY)>span*1.54)return;
+   const left=18,bottom=Math.floor((h-side)/2)+8;
+   const centre=new T.Vector3(part.baseX,part.baseY+offset,part.baseZ);
+   macro.position.set(dx,dy,dz).setLength(39).add(centre);
+   macro.lookAt(centre);
+   macro.left=macro.bottom=-span;macro.right=macro.top=span;
+   macro.updateProjectionMatrix();
+   ren.setScissorTest(true);
+   ren.setViewport(left,bottom,side,side);ren.setScissor(left,bottom,side,side);
+   ren.setClearColor(0x10263d,1);
+   ren.render(scene,macro);
+   ren.setClearColor(0,0);ren.setScissorTest(false);ren.setViewport(0,0,w,h);
+   loupe.style.cssText='left:'+left+'px;bottom:'+bottom+'px;width:'+side+'px;height:'+side+'px';
+   loupe.dataset.title=title;loupe.hidden=false
+ }
  let shadowKey,shadowModel,shadowGhost,shadowDetail,shadowSolo;
  function draw(){
    if(!w||!h)return;
@@ -515,22 +553,37 @@ window.initViewer=function(){
    camera.lookAt(0,0,0);camera.updateMatrixWorld();
    const v=new T.Vector3();
    const {x,z,radius,lo,hi}=envelope(boltMode?boltParts:pieces);
-   const dock=w<540&&h>Math.max(w*.85,277)&&stage.classList.contains('sliced')&&
-     !boltMode&&!loadMode&&wireView<0&&isolated<0;
+   const dock=w<540&&h>Math.max(w*.80,256)&&stage.classList.contains('sliced')&&
+     !boltMode&&!loadMode&&isolated<0;
    stage.classList.toggle('bottomTools',dock);
    if(dock)stage.style.setProperty('--tool-top',(el.offsetTop+h-37)+'px');
    const guard=dock?0:w<540?44:66;
    v.set(x,0,z).applyMatrix4(camera.matrixWorldInverse);
    const split=unplug===1&&wireView<0&&isolated<0;
    const columns=unplug>=.155&&wireView<0&&isolated<0&&Math.cos(yaw)>.95&&Math.abs(pitch)<.34;
-   const annotate=labels&&!boltMode&&!loadMode&&(isolated>=0||wireView>=0);
+   const annotate=!traceView&&labels&&!boltMode&&!loadMode&&(isolated>=0||wireView>=0);
    const singleWire=wireView>=0&&wireView<6;
-   const margin=annotate?(singleWire?Math.min(76,w*.038):(w<520?74:Math.min(128,w*.204))+9):0;
+   const margin=wireView>=6&&annotate?Math.min(152,w*.196):annotate?(singleWire?Math.min(76,w*.038):(w<520?74:Math.min(128,w*.204))+9):0;
    const wide=w>=810;
-   const budget=w-guard-(dock?16:0)-2*margin-(w>=810?Math.min(236,w*.245)*pace.column(move):0);
-   const scale=zoom*Math.min(Math.max(52,budget)/(2*radius+(wireView>=0?24:0)),(h-(dock?50:0))*(annotate?.89:.955)/(hi-lo)),mid=v.x+guard*(annotate?.48:.28)/scale,top=v.y+(lo+hi)/2-(dock?15/scale:0);
+   const budget=w-guard-(dock?16:0)-2*margin;
+   // Keep framing stable across the last frame of detaching the wires.
+   const headroom=labels&&wireView<0&&isolated<0?Math.min(h*.19,49)*pace.column(move):0;
+   let scale=zoom*Math.min(Math.max(52,budget)/(2*radius+(wireView>=0?12:0)),(h-headroom-(dock?50:0))*(annotate?.89:.975)/(hi-lo));
+   let mid=v.x+guard*.5/scale,top=v.y+(lo+hi)/2+(headroom*.5-(dock?22:0))/scale;
+   if(traceView){
+     const {a,b,end}=traceView;
+     if(end){
+       const c=(end===1?a:b).clone().applyMatrix4(camera.matrixWorldInverse);
+       scale=zoom*Math.min(w-guard,h-38)/(traceView.wire>=0?21:39);
+       mid=c.x+guard*.5/scale;top=c.y;
+     }else{
+       // Fit the local route. Keep space above and below for only the two leads.
+       scale=zoom*Math.min((w-guard-18)/(2*radius),Math.max(60,h-93)/(hi-lo));
+       mid=v.x+guard*.5/scale;
+     }
+   }
    const screenBoxes=groups.map(()=>[Infinity,-Infinity,Infinity,-Infinity]);
-   if(wireView<0&&!boltMode&&labels&&!spinning&&!moving&&!drag?.moved&&!loadMode&&isolated<0&&zoom<=1.5){
+   if(!split&&wireView<0&&!boltMode&&labels&&!spinning&&!moving&&!drag?.moved&&!loadMode&&isolated<0&&zoom<=1.5){
      for(const {i,g,m,rig,flex,branch,baseX,baseY,baseZ,corners} of pieces){
        if(!g.visible||!m.visible)continue;
        // Label the body of each group. Detached fasteners have their own
@@ -554,8 +607,8 @@ window.initViewer=function(){
    }
    if(loadMode)alignForceGlyphs();
    ren.render(scene,camera);
+   showFastener((w-guard)*.5-radius*scale);
    if(loadMode)projectForces();
-   indicateTurns();
    if(boltMode){
      const placed=[];
      for(const {tag,center,m,baseY,west} of boltLabels){
@@ -568,7 +621,8 @@ window.initViewer=function(){
        placed.push([y,west]);tag.style.top=y+'px';tag.style.left=x+(west?-len:len)+'px';tag.style.setProperty('--stem',len+'px');
      }
    }
-   const withKeys=labels&&!boltMode&&!loadMode&&!spinning&&!moving&&!drag?.moved&&!tween;
+   if(traceView)traceLabels(guard);
+   const withKeys=!traceView&&labels&&!boltMode&&!loadMode&&!spinning&&!moving&&!drag?.moved&&!tween;
    const keyed=withKeys&&callouts.draw({front:Math.cos(yaw)>.95&&Math.abs(pitch)<.34,w,h,camera,pieces,isolated,nov:isNov,wire:wireView,selected:selectedDetail,split:split||columns,ready:split,zoom});
    if(!withKeys)callouts.clear();
    // Place all type and leader lines outside screen-space geometry, even after a drag.
@@ -580,7 +634,7 @@ window.initViewer=function(){
    for(const {b,pos,i} of pins){
      const chosen=columns||split ? wide&&i<5 : (move>=pace.joint&&wide)||(isWhole?[4,5,6]:[3,2,5]).includes(i);
      b.hidden=true;
-     if(keyed||wireView>=0||boltMode||loadMode||!labels||isolated>=0||!chosen||!groups[i].visible||moving||drag?.moved||spinning||zoom>1.5)continue;
+     if(split||keyed||wireView>=0||boltMode||loadMode||!labels||isolated>=0||!chosen||!groups[i].visible||moving||drag?.moved||spinning||zoom>1.5)continue;
      const [l,r,t,d]=rects[i];
      if(!Number.isFinite(l))continue;
      b.hidden=false;
@@ -645,7 +699,7 @@ window.initViewer=function(){
    // the assembled pose follows elapsed time even on a slow projector.
    const elapsed=clock?Math.max(0,(time-clock)/1000):0;clock=time;
    const dt=Math.min(moving&&target<move?.13:.27,elapsed);
-   if(boltStep!==boltTarget)boltStep+=Math.sign(boltTarget-boltStep)*Math.min(Math.abs(boltTarget-boltStep),dt/(boltTarget?5.4:3.4));
+   if(boltStep!==boltTarget)boltStep=pace.advanceBolt(boltStep,boltTarget,dt);
    if(tween){
      tween.s+=dt;
      const u=ease(tween.s/tween.d);
@@ -653,7 +707,9 @@ window.initViewer=function(){
      if(u>=1)tween=null
    }else if(spinning)yaw-=dt*Math.PI/13;
    if(moving){
+     const before=move;
      move=reduced.matches?target:pace.advance(move,target,dt);
+     if(target===0&&before>pace.joint&&move<=pace.joint)toAngle(.42,.42,1.15);
      if(move===target){moving=false;sync()}
    }
    draw();
@@ -669,20 +725,31 @@ window.initViewer=function(){
  function reset(){
    angle=0;zoom=1;tween=null;spinning=false;yaw=isolated===6?.51:move>.1&&isolated<0?.27:.57;
    pitch=loadMode?.28:isolated===6?.43:isolated===4?.82:move>.1&&isolated<0?.30:.57;
+   if(traceView){
+     [yaw,pitch]=traceView.angle;
+     if(traceView.end){
+       const {key,end}=traceView;
+       if(key==='tft') [yaw,pitch]=end===2?[3.52,.07]:[.39,1.21];
+       if(key==='load') [yaw,pitch]=[.12,.53];
+       if(key==='hx') [yaw,pitch]=[.75,1.1];
+     }
+   }
+   if(wireView>=0){pitch=.105;yaw=.065}else if(move===1&&isolated<0){pitch=.14;yaw=.09}
    if(loadMode){pitch=.245;yaw=.055}
    if(boltMode){pitch=.21;yaw=.55}
    key('angles').querySelector('span').textContent='Góc nhìn';sync();update()
  }
  function travel(goal,quick=false){
-   if(wireView>=0)focusCables(-1,false);
+   if(wireView>=0)focusCables(-1);
    const on=goal>0;
    mode=Number(on);target=goal;zoom=1;angle=0;spinning=false;clock=performance.now();
-   if(quick||reduced.matches){move=target;moving=false;yaw=on?.13:.57;pitch=on?.19:.57;tween=null}
+   if(quick||reduced.matches){move=target;moving=false;yaw=on?.09:.57;pitch=on?.14:.57;tween=null}
    else{
      moving=move!==target;
      // A wire-only transition preserves the angle chosen by the presenter.
-     if(on&&move>=pace.joint)tween=null;
-     else toAngle(on?.13:.57,on?.19:.57,on?1.45:.85);
+     if(move>=pace.joint&&goal>=pace.joint)tween=null;
+     else if(on)toAngle(.09,.14,1.45);
+     else if(move<=pace.joint)toAngle(.42,.42,1.15);
    }
    key('angles').querySelector('span').textContent='Góc nhìn';sync();update()
  }
@@ -784,10 +851,14 @@ window.initViewer=function(){
      }
    }
    if(hit){
+     if(traceView)return;
      const branch=pieces.find(p=>p.m===hit.object)?.branch;
      if(unplug>.999&&branch!==undefined){focusCables(branch);sync();update();return}
-     if(wireView>=0)return;
-     const i=groups.indexOf(hit.object.parent);if(i<0)return;if(isolated>=0){if(!window.M1Detail.pick(i,hit.object.name))window.showPart(i)}else isolate(i)}
+     if(wireView>=0&&wireView<7)return;
+     const i=groups.indexOf(hit.object.parent);if(i<0)return;
+     if(isolated<0&&(i===5||i===6)&&window.M1Circuits.pick(hit.object.name))return;
+     if(wireView>=7&&window.M1Detail.pickPart(i,hit.object.name))return;
+     if(isolated>=0){if(!window.M1Detail.pick(i,hit.object.name))window.showPart(i)}else isolate(i)}
  }
  stage.addEventListener('pointerdown',startDrag);
  stage.addEventListener('pointermove',turn);
@@ -807,5 +878,5 @@ window.initViewer=function(){
     reset();resize()
  }
  new ResizeObserver(resize).observe(el);sync();resize();
- return {toggle:change,resize,isolate:focus,detail,spin,revise,viewBolt,splitBolt,telemetry}
+ return {toggle:change,resize,isolate:focus,detail,trace,cores,spin,revise,viewBolt,splitBolt,telemetry}
 };

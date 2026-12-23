@@ -3,7 +3,7 @@ window.M1_DETAILS=[
   [
     {
       "label": "Tấm đế mica",
-      "match": "^(Đế mica|Cạnh mica)",
+      "match": "^(Đế mica|Cạnh mica|Trụ đỡ mạch đọc)",
       "photo": "z05",
       "role": "Tấm đế nằm sát thân nộm, làm nền để lắp khung và hai gối đo lực. Khi tay ấn lên tấm phía ngoài, đế giữ phía còn lại của cụm đo.",
       "check": "Nhìn ngang, tìm tấm rộng hơn có hai dải đai luồn qua mép. Đó là đế, còn tấm phía trên nhận lực từ tay.",
@@ -238,10 +238,10 @@ window.M1_DETAILS=[
   [
     {
       "label": "Bo mạch đọc",
-      "match": "^(Mạch đọc|Mặt dưới mạch đọc và chân hàn|Linh kiện dán|Thiếc hàn|Lục giác chìm|Mạch đọc và cáp tín hiệu|Mạch HX711, MPU6050 và cáp tín hiệu)$",
+      "match": "^(Mạch đọc|Cổ hàn dây HX711, FSR và IMU|Vòng đệm vít mạch đọc|Đầu vít mạch đọc|Thân vít mạch đọc|Mặt dưới mạch đọc và chân hàn|Linh kiện dán|Thiếc hàn|Lục giác chìm|Mạch đọc và cáp tín hiệu|Mạch HX711, MPU6050 và cáp tín hiệu)$",
       "photo": "z08",
       "role": "Bo mạch này nằm cạnh cụm ép. Các dây nhỏ từ cảm biến về đây, còn cáp dẹt đưa tín hiệu sang hộp điều khiển.",
-      "check": "Tìm tấm nền có nhiều lỗ tròn. Bo nhỏ màu xanh gắn trên tấm này chỉ là một phần của cụm đọc.",
+      "check": "Tìm tấm nền có nhiều lỗ tròn. Trên mô hình để bàn, bốn trụ đỡ giữ bo cách đế. Hình dạng trụ là minh họa vì ảnh chưa cho thấy rõ cách bắt bo.",
       "nov": "Hai dầm nối chung vào một bộ đọc HX711.",
       "dec": "Bản ghi có hai cột lực riêng. Ảnh chưa cho biết có bao nhiêu bộ đọc."
     },
@@ -265,7 +265,7 @@ window.M1_DETAILS=[
     },
     {
       "label": "Dây cảm biến chạm",
-      "match": "^(Dây nối FSR|Băng cách điện tại chân FSR|Nếp băng)$",
+      "match": "^(Dây nối FSR|Ổ nối FSR|Băng cách điện tại chân FSR|Nếp băng)$",
       "photo": "z07",
       "role": "Khi bị ép, màng FSR thay đổi điện trở. Dây nối đưa thay đổi đó về mạch để nhận biết lúc chạm và vùng đang chịu tác động.",
       "check": "Hai dải mỏng trên cụm ép nối với hai mặt tròn. Số đọc thô của màng chưa phải là lực tính bằng niutơn.",
@@ -312,12 +312,12 @@ window.M1_DETAILS=[
   [
     {
       "label": "Vi điều khiển ESP32-S3",
-      "match": "^(ESP32-S3|Chân ESP32-S3|Vỏ chắn nhiễu ESP32-S3|Đầu anten đồng trục|Điện môi đầu anten|Tâm đầu anten|IC|Nút nhấn|LED trên bo|Linh kiện|Hàng chân cắm)$",
+      "match": "^(ESP32-S3|Cổ tiếp điểm ESP32-S3 và giắc cáp dẹt|Chân ESP32-S3|Vỏ chắn nhiễu ESP32-S3|Đầu anten đồng trục|Điện môi đầu anten|Tâm đầu anten|IC|Nút nhấn|LED trên bo|Linh kiện|Hàng chân cắm)$",
       "photo": "z23",
       "role": "ESP32-S3 nhận các số đọc, ghép chúng với thời điểm ghi và gửi dữ liệu sang máy tính. Nó cũng điều khiển thông tin hiện trên màn hình.",
       "check": "Ảnh cận cho thấy chữ N16R8 trên miếng kim loại. Mũi tên cạnh dây xanh chưa đủ để xác định dây nối vào chân nào.",
-      "nov": "Báo cáo ghi ESP32-S3-N16R8, hai lõi, xung nhịp 240 MHz.",
-      "dec": "Thử không tải trong bốn pha, mỗi pha 5 giây. F₂ xuống dưới −0,9 N 48 lần ở pha bật Wi-Fi và 0 lần trong cả ba pha tắt. Chưa xác định cơ chế nhiễu."
+      "nov": "ESP32-S3-N16R8 có hai lõi, xung tối đa 240 MHz, 16 MB Flash và 8 MB PSRAM. Bo nền đục lỗ có kích thước 50 × 70 mm.",
+      "dec": "Ảnh cận ghi N16R8, tương ứng 16 MB Flash và 8 MB PSRAM. Nhóm thử không tải trong bốn pha, mỗi pha 5 giây. F₂ xuống dưới −0,9 N 48 lần ở pha bật Wi-Fi và 0 lần trong cả ba pha tắt. Chưa xác định cơ chế nhiễu."
     },
     {
       "label": "Vỏ hộp và bo nền",
@@ -348,7 +348,7 @@ window.M1_DETAILS=[
     },
     {
       "label": "Bó dây màn hình",
-      "match": "^(Dây TFT|Dây phía sau TFT|Bó dây bọc đen)$",
+      "match": "^(Dây TFT|Cổ tiếp điểm sau màn hình TFT|Cổ chống gập bó TFT|Dây phía sau TFT|Bó dây bọc đen)$",
       "photo": "z16",
       "role": "Bó dây nối bo ở đáy hộp với màn hình trên nắp. Các dây dẫn nguồn và mang lệnh vẽ chữ, số từ ESP32-S3 tới màn hình.",
       "check": "Lần theo bó dây bọc đen tới bo đỏ trên nắp. Đừng nhầm với dải cáp xám đi qua thành hộp.",
@@ -366,7 +366,7 @@ window.M1_DETAILS=[
     },
     {
       "label": "Đầu cáp trong hộp",
-      "match": "^(Giắc cáp dẹt|Khe cáp|Miệng khe cáp|Cáp dẹt trong hộp|Răng ép IDC|Lẫy giữ cáp|Dây nhảy đến giắc cáp)$",
+      "match": "^(Giắc cáp dẹt|Vách khe IDC|Khe cáp|Miệng khe cáp|Cáp dẹt trong hộp|Răng ép IDC|Lẫy giữ cáp|Dây nhảy đến giắc cáp)$",
       "photo": "z19",
       "role": "Cáp đi qua khe ở thành hộp rồi cắm vào giắc trên bo nền. Các dây nối ngắn dẫn tín hiệu từ giắc tới chân của bộ điều khiển.",
       "check": "Ảnh cho thấy hai vị trí riêng biệt. Khe trên vỏ chỉ cho cáp đi qua, còn đầu cắm màu đen trên bo mới tạo tiếp xúc điện.",
@@ -375,7 +375,7 @@ window.M1_DETAILS=[
     },
     {
       "label": "Kênh áp suất tham chiếu",
-      "match": "^(MPS20N0040D / HX710B|Chân linh kiện áp suất|Linh kiện lọc|Ký hiệu cổng áp suất và linh kiện|HX710B|Chân IC|Điểm bắt vít|Lỗ bắt vít|Chân cảm biến|Cảm biến áp suất vi sai|Cổng dẫn áp suất|Lòng cổng|Giắc bốn chân|Chân tín hiệu|Dây mô-đun áp suất)$",
+      "match": "^(MPS20N0040D / HX710B|Cổ tiếp điểm mô-đun áp suất|Cổ tiếp điểm áp suất trên ESP32-S3|Chân linh kiện áp suất|Linh kiện lọc|Ký hiệu cổng áp suất và linh kiện|HX710B|Chân IC|Điểm bắt vít|Lỗ bắt vít|Chân cảm biến|Cảm biến áp suất vi sai|Cổng dẫn áp suất|Lòng cổng|Giắc bốn chân|Chân tín hiệu|Dây mô-đun áp suất)$",
       "photo": "z24",
       "role": "Trong bản tháng 11, ống dẫn nối túi khí với cảm biến áp suất. HX710B đổi tín hiệu thành số để bộ điều khiển đọc riêng với lực ép trên dầm.",
       "check": "Bo đỏ trong ảnh có bốn nhãn VCC, OUT, SCK và GND. Chỉ bốn nhãn này chưa đủ để khẳng định đúng mã cảm biến.",

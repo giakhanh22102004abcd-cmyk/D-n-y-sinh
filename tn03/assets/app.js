@@ -132,7 +132,7 @@ function overview(){
 }
 function scope(){return '<p class="scope">'+icon('Info')+'<span>Thử nghiệm trên nộm. Hai kênh lực còn chờ hiệu chuẩn. Không dùng số đo để xác định mức lực an toàn cho người thật.</span></p>'}
 function hardware(){
- return title('Bảy cụm của M1 qua ảnh thật','Chọn ảnh để xem chức năng và thông số. Dùng “Xem riêng 3D” để so với ảnh gốc.',nov?'':'<a href="assets/M1.glb?v=oc6" class="small" download>'+icon('Download')+'Tải 3D · GLB</a>')+
+ return title('Bảy cụm của M1 qua ảnh thật','Chọn ảnh để xem chức năng và thông số. Dùng “Xem riêng 3D” để so với ảnh gốc.',nov?'':'<a href="assets/M1.glb?v=m1nam" class="small" download>'+icon('Download')+'Tải 3D · GLB</a>')+
  '<div class="photos">'+parts.map(([name,spec,,file],id)=>'<button class="panel photo" data-part="'+id+'"><img src="assets/photos/'+file+'.webp" alt="'+name+'"><span><b>'+name+'</b><small>'+spec+'</small></span></button>').join('')+
  '<button class="panel photo" data-do="gallery"><img src="assets/photos/z01.webp" alt="Toàn bộ thiết bị"><span><b>Toàn bộ '+photos.length+' ảnh</b><small>Cụm ép, nộm và hộp điều khiển</small></span></button></div>'+
  '<details class="panel budgetInfo"><summary>'+icon('Table2')+' Dự toán linh kiện tháng 11 · 780.000 đ</summary>'+M1Inspect.table()+'</details>'+
@@ -235,7 +235,7 @@ function docs(){
    group('Box','Khám phá mô hình và kết nối máy',
      link('Xem từng bộ phận của M1','3D','#cau-tao')+
      item('Xoay nộm đã gắn máy','3D','data-mount')+
-     link('Tải mô hình M1 và hộp điều khiển','GLB','assets/M1.glb?v=oc6',true)+
+     link('Tải mô hình M1 và hộp điều khiển','GLB','assets/M1.glb?v=m1nam',true)+
      link('Kết nối máy qua USB','PDF','docs/ket-noi-m1.pdf')+
      link('Hướng dẫn dự án','Đọc trên web','docs/huong-dan.html')+
      link('Tải hướng dẫn dự án','Word','docs/huong-dan.docx',true),'cấu tạo lắp ráp'),
@@ -343,13 +343,13 @@ function render(reset=true){
      <h1>Đo lực ép bụng<br>trên nộm với <em>M1</em></h1>
      <p>Khi luyện sơ cứu hóc dị vật, làm sao biết tay ép lệch bên nào? M1 dùng hai cảm biến để đo lực bên trái và bên phải trên bụng nộm.</p>
      <div class="actions"><button class="btn blue" data-film="0">${icon('Play')} Xem phim · 1:28</button><button class="btn" data-press>${icon('Hand')} Thử ép trên nộm</button></div>
-     <div class="firstLinks"><a href="docs/huong-dan.html">Lần đầu xem M1? ${icon('ArrowRight')}</a><button data-live="usb">${icon('usb')}Kết nối USB</button></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=oc6" download>'+icon('Download')+'Tải GLB</a></div>';
+     <div class="firstLinks"><a href="docs/huong-dan.html">Lần đầu xem M1? ${icon('ArrowRight')}</a><button data-live="usb">${icon('usb')}Kết nối USB</button></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
    if(index===1){
      intro.querySelector('h1').innerHTML=nov?'Cụm ép và <em>SideDock 05</em>':'Cấu tạo mô-đun <em>M1</em>';
      intro.querySelector('.eyebrow').innerHTML=nov?'<span></span>BC-TN03 <b>/</b> MỤC 3.1':'<span></span>PHỤ LỤC IIIa <b>/</b> MỤC 2.2';
-     const f=nov?'Bản gốc dùng hai dầm chung một kênh, đế 145 mm. Màu, khoảng cách dầm và vị trí dây dùng để minh họa.':'Bản tháng 12 có hai kênh lực, đế 140 mm. Chọn tên cụm để xem từng chi tiết. Chọn Nối dây để xem đường đi, hoặc chọn từng nhóm dây để phóng to.';
+     const f=nov?'Bản gốc dùng hai dầm chung một kênh, đế 145 mm. Màu, khoảng cách dầm và vị trí dây dùng để minh họa.':'Chọn một trong ba nhóm để phóng to. Mở Soi mạch để xem hai đầu dây, ảnh thật và thông số.';
      intro.querySelector('.actions').insertAdjacentHTML('beforebegin','<div class="editionPicker"><button data-rev="nov" aria-pressed="'+nov+'">Gốc · 11/2026</button><button data-rev="dec" aria-pressed="'+(!nov)+'">M1 · 12/2026</button></div><p class="revCaption">'+f+'</p>');
-     intro.insertAdjacentHTML('beforeend','<div class="extras"><button data-parts-index>'+icon('Layers')+'Chi tiết 7 cụm</button><button data-bolt="open">'+icon('Focus')+'Chốt M5</button><button data-use-m1>'+icon('Play')+'Cách dùng trên nộm</button><button data-press>'+icon('Orbit')+'Ép với M1 3D</button></div>');
+     intro.insertAdjacentHTML('beforeend','<div class="extras"><button data-circuit="esp">'+icon('Focus')+'Soi mạch</button><button data-parts-index>'+icon('Layers')+'Chi tiết 7 cụm</button><button data-bolt="open">'+icon('Focus')+'Chốt M5</button><button data-use-m1>'+icon('Play')+'Cách dùng trên nộm</button><button data-press>'+icon('Orbit')+'Ép với M1 3D</button></div>');
      intro.querySelector('.actions').insertAdjacentHTML('afterbegin','<button data-costs class="btn">'+icon('Table2')+'Dự toán</button>');
      if(nov)intro.querySelector('.actions a').outerHTML='<a href="docs/bc-tn03.pdf" class="btn" target="_blank" rel="noopener">'+icon('FileText')+'Bản gốc</a>'
    }
@@ -477,3 +477,4 @@ try{viewer=initViewer()}catch(error){
 render();
 
 M1Detail.linked();
+if(route==='cau-tao')M1Circuits.linked();

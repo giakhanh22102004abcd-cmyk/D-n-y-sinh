@@ -49,7 +49,7 @@
    '<p class="rxCaption" aria-live="polite"></p><div class="pressData" hidden><b>R03 · '+N(row.total)+'</b><div><span>Trái '+N(row.f1)+'</span><span>Phải '+N(row.f2)+'</span></div></div></div>'+
    '<div class="rxEnd"><p>Chỉ dùng M1 trên nộm. <a href="assets/photos/setup.webp" target="_blank" rel="noopener">Ảnh gá thử ↗</a> · <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6, trang 11 ↗</a></p>'+video+'</div></div>','rxModal pressModal');
   const root=dialog.querySelector('.rx'),q=s=>root.querySelector(s),by=id=>q('[data-press-op="'+id+'"]');
-  const cv=q('canvas'),range=q('input'),chips=[...q('.rxKey').children],voice=new Audio('media/hoc-di-vat.mp3?v=m1demo');
+  const cv=q('canvas'),range=q('input'),chips=[...q('.rxKey').children],voice=new Audio('media/hoc-di-vat.mp3?v=m1nam');
   let v,playing=false,t=0,step=-1,frame=0,last=0,dead=false,serial=0;
   let speaking=Boolean(trigger?.isTrusted&&trigger.target.closest('[data-press]')?.dataset.quiet!=='true');
   const observe=new MutationObserver(()=>{if(!root.isConnected)close()});
