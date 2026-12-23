@@ -138,7 +138,7 @@ function filmSound(video,voiceURL){
 function watchM1(id,start=0,playNow=false){
  const f=mediaM1[id];if(!f)return;
  document.querySelectorAll('.studyView video').forEach(v=>v.pause());
- const src='media/'+f.id, key='?v=m1nam', voiceURL='media/thuyet-minh/'+f.id+'.mp3?v=m1audio1';
+ const src='media/'+f.id, key='?v=tn03-2312', voiceURL='media/thuyet-minh/'+f.id+'.mp3?v=m1audio1';
  const previous=document.getElementById('filmPlayer');
  if(previous){previous.pause();previous.removeAttribute('src');previous.load()}
  const initial=Number.isFinite(start)?Math.max(0,start):0;
@@ -243,7 +243,7 @@ function project(){
  '<details class="beginMore"><summary>Hai gối đo hoạt động thế nào?</summary>'+
  designStory()+'<section class="method"><div class="eyebrow">THÁNG 12/2026 · CÁCH ĐO</div><h2>Từ hai gối đo đến vị trí hợp lực</h2><div class="buildSteps">'+[
  ['z03','Chọn cơ cấu','Cảm biến màng đơn dễ bão hòa. Thanh trượt bị kẹt khi lực xiên. Nhóm chuyển sang hai gối đo song song, mỗi gối cách tâm 13 mm.'],
- ['z07','Gá lên nộm','Dây đai giữ đế mica 140 × 140 mm. Tấm ép 120 × 120 mm nằm trên hai gối. Hai tấm đều dày 5 mm. Hai vùng chạm ở bụng và ba vùng ở lưng ghi trình tự tiếp xúc.'],
+ ['z07','Gá lên nộm','Dây đai giữ đế mica trên nộm. Phiếu cắt ghi đế 140 × 140 mm và tấm ép 120 × 120 mm, cùng dày 5 mm. Hai vùng chạm ở bụng và ba vùng ở lưng ghi trình tự tiếp xúc.'],
  ['z14','Ghi tín hiệu','Sau khi gá, nhóm trừ bì khi không tải. Mạch đọc đưa hai kênh về ESP32-S3. Nhóm chọn USB sau thử nghiệm bật và tắt Wi-Fi trên bo.'],
  ['z18','Đọc kết quả','Tại thời điểm tổng lực đạt đỉnh, lấy đồng thời lực trái F₁ và lực phải F₂. So sánh hai giá trị này để xác định phía chịu tải lớn hơn.']
  ].map(([img,name,desc],i)=>'<article><button data-photo="'+ph(img)+'"><img loading="lazy" src="assets/photos/'+img+'.webp" alt="'+name+'">'+icon('Expand')+'</button><h3><em>0'+(i+1)+'</em> '+name+'</h3><p>'+desc+'</p></article>').join('')+'</div>'+
@@ -251,7 +251,7 @@ function project(){
  '</details><section class="projectResults"><div><div class="eyebrow">THỰC NGHIỆM &nbsp; / &nbsp; 21.12.2026</div><h2>Hai nhịp ép, hai hướng lệch</h2><p>Ở nhịp thứ 3, lực dồn sang phải. Đến nhịp thứ 10, lực dồn sang trái. Tổng lực chỉ chênh 4,94 N. Vị trí hợp lực quy đổi của chúng cách nhau <b>11,45 mm</b>. Chỉ nhìn tổng lực sẽ bỏ qua sự khác biệt này.</p><button class="link forceJump" data-load-link>Xem lực trên 3D</button><a class="link" href="#du-lieu">Đối chiếu 17 nhịp '+icon('ArrowRight')+'</a></div><div class="peakCompare">'+
  [D.rows[2],D.rows[9]].map(r=>'<div><div class="row"><b>'+r.id+' &nbsp; '+fmt(r.total)+' N</b><strong>'+signed(r.e)+' mm</strong></div><div class="ratio"><i style="width:'+100*(1-r.share)+'%"></i></div><div class="row"><span>Trái '+fmt(r.f1)+' N</span><span>Phải '+fmt(r.f2)+' N</span></div></div>').join('')+'</div></section>'+
  '<p class="readScope"><a href="docs/bao-cao.pdf#page=11">Bảng 6 · Trang 11, Phụ lục IIIa ↗</a> Nhóm đo trên nộm. Hai cảm biến còn cần hiệu chuẩn. Số liệu này chưa xác định được mức lực an toàn cho người.</p>'+
- '<details class="beginMore"><summary>Cách đọc số đo và giới hạn của kết quả</summary>'+medicalReading()+'<section class="projectLimits"><h3>Điều nhóm đã kiểm tra và việc còn phải làm</h3><p>Trong hai pha liên tiếp, mỗi pha 5 giây, kênh phải có 48 lần sụt dưới −0,9 N khi bật Wi-Fi và 0 lần khi tắt lại. Nhóm cần lặp phép đối chứng, hiệu chuẩn riêng hai kênh bằng tải chuẩn và ổn định đầu nối cảm biến quán tính.</p><p>Nhóm đã thử thời gian xử lý một cây quyết định trên bo. Chưa có bộ nhãn độc lập để xác nhận độ chính xác phân loại AI hoặc hiệu quả học tập. Thử nghiệm chỉ áp dụng cho nộm.</p><div class="actions"><a class="link" href="#tai-lieu">Đọc tài liệu và nguồn '+icon('ArrowRight')+'</a><button class="link" data-do="gallery">'+icon('Images')+'Xem '+photos.length+' ảnh thực tế</button></div></section></details><details class="beginMore"><summary>Hướng phát triển và hồ sơ gốc</summary>'+nextSteps()+fileLinks()+'</details>';
+ '<details class="beginMore"><summary>Cách đọc số đo và giới hạn của kết quả</summary>'+medicalReading()+'<section class="projectLimits"><h3>Điều nhóm đã kiểm tra và việc còn phải làm</h3><p>Trong hai pha liên tiếp, mỗi pha 5 giây, kênh phải có 48 lần sụt dưới −0,9 N khi bật Wi-Fi và 0 lần khi tắt lại. Nhóm cần lặp phép đối chứng, hiệu chuẩn riêng hai kênh bằng tải chuẩn và ổn định đầu nối cảm biến quán tính.</p><p>Nhóm đã thử thời gian xử lý một cây quyết định trên bo. Chưa có bộ nhãn độc lập để xác nhận độ chính xác phân loại AI hoặc hiệu quả học tập. Thử nghiệm chỉ áp dụng cho nộm.</p><div class="actions"><a class="link" href="#tai-lieu">Đọc tài liệu và nguồn '+icon('ArrowRight')+'</a><button class="link" data-do="gallery">'+icon('Images')+'Xem '+photos.length+' ảnh thực tế</button></div></section></details><details class="beginMore"><summary>Chi phí, hướng phát triển và hồ sơ gốc</summary>'+nextSteps()+fileLinks()+'</details>';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-film]');if(b)watchM1(+b.dataset.film,Number(b.dataset.start)||0,e.isTrusted)});
 const novemberParts=[
@@ -276,16 +276,16 @@ function designStory(){
  '<p class="fine">Ảnh từ Hình 2 và Hình 8, BC-TN03. Hình 8a ghi 160,9 N và dải xanh. Giá trị này thấp hơn ngưỡng mặc định nêu tại mục 3.2.3. Chưa xác minh cấu hình lúc chụp. Hình chỉ minh họa phản hồi của máy trên nộm.</p>'+
  '<div class="actions"><a href="docs/bc-tn03.pdf" target="_blank" rel="noopener" class="link">'+icon('FileText')+'Báo cáo gốc · 13 trang</a><a class="link" href="#cau-tao">So sánh hai bản 3D '+icon('ArrowRight')+'</a></div></section>'+
  '<section class="edition panel"><h3>Thay đổi cách đo từ tháng 11 sang tháng 12</h3><div class="tablewrap"><table><thead><tr><th>Hạng mục</th><th>BC-TN03 · 11/2026</th><th>Phụ lục IIIa · 12/2026</th></tr></thead><tbody>'+
- [['Đế đã mô tả','145 × 145 × 5 mm','140 × 140 × 5 mm'],['Phản lực','Hai dầm chung một kênh HX711','Bảng 6 ghi riêng F₁ và F₂'],['Tiếp xúc','Hai màng FSR đặt vuông góc','Hai vùng bụng và ba vùng lưng'],['Thông tin có thể đọc','Tổng lực và trạng thái hiển thị','Tổng lực và độ lệch trái, phải tại đỉnh']].map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>Hai báo cáo mô tả hai cấu hình. Hồ sơ chưa đủ để xác định chính xác thời điểm thay đế hay cách tách kênh. Phim 3D và phép tính độ lệch bên dưới theo bản tháng 12. Với máy chỉ xuất tổng lực, không thể suy ngược hai lực trái và phải.</p></section>';
+ [['Đế đã mô tả','145 × 145 × 5 mm','140 × 140 × 5 mm'],['Phản lực','Hai dầm chung một kênh HX711','Bảng 6 ghi riêng F₁ và F₂'],['Tiếp xúc','Hai màng FSR đặt vuông góc','Hai vùng bụng và ba vùng lưng'],['Thông tin có thể đọc','Tổng lực và trạng thái hiển thị','Tổng lực và độ lệch trái, phải tại đỉnh']].map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>Theo <a href="docs/lap-rap.pdf#page=2" target="_blank" rel="noopener">phiếu cắt ngày 19/11</a>, đế 140 mm là phương án được chọn. Cần đo đế đang lắp để xác nhận. Phim 3D và phép tính độ lệch bên dưới theo bản tháng 12. Với máy chỉ xuất tổng lực, không thể suy ngược hai lực trái và phải.</p></section>';
 }
 function nextSteps(){
- return '<section class="method"><div class="eyebrow">ĐỊNH HƯỚNG ỨNG DỤNG</div><h2>Từ buổi trình diễn đến bàn giao thiết bị</h2><p>BC-TN03 ước tính <b>780.000 đồng</b> cho linh kiện bản tháng 11, gồm 330.000 đồng cho cụm cơ khí và cảm biến, 450.000 đồng cho điều khiển và hiển thị. Dự toán này chưa xác định giá bán.</p>'+
+ return '<section class="method"><div class="eyebrow">ĐỊNH HƯỚNG ỨNG DỤNG</div><h2>Từ buổi trình diễn đến bàn giao thiết bị</h2><p><a href="docs/bc-tn03.pdf#page=8" target="_blank" rel="noopener">Dự toán tháng 11</a> là <b>780.000 đồng</b> cho linh kiện, chưa gồm thân nộm.</p><p>Nhóm đã trả <b>1.569.362 đồng</b> theo <a href="docs/chi-phi.html#don-hang">bảng kê 23 đơn</a>, gồm cả dụng cụ, vật tư mua theo gói và linh kiện có thể để dự phòng. Để tính giá một bộ M1, cần kiểm đếm phần đã lắp và <a href="docs/chi-phi.html#can-bo-sung">bổ sung các khoản còn thiếu</a>.</p>'+
  '<div class="milestones roadmap">'+[
  ['01','Trình diễn trên nộm','Cho người xem xoay và tháo mô hình. Sau đó kết nối máy bằng USB hoặc phát lại loạt 17 nhịp có ghi nguồn.'],
  ['02','Thử tại nơi sử dụng','Thống nhất nhu cầu với cơ sở đào tạo. Kiểm tra tải chuẩn, độ lặp, độ bền dây đai, tình trạng đầu nối và chất lượng dữ liệu.'],
  ['03','Xác nhận cấu hình và giá','Sau thử nghiệm, chốt phiên bản phần cứng. Tính thêm công lắp, kiểm định, vận chuyển và bảo hành trước khi lập báo giá.'],
  ['04','Bàn giao và hỗ trợ','Nếu được chấp thuận, lập biên bản nghiệm thu, hướng dẫn dùng trên nộm, lưu bản ghi, tiếp nhận phản hồi và bảo trì.']
- ].map(([n,t,d])=>'<div><time>'+n+'</time><h3>'+t+'</h3><p>'+d+'</p></div>').join('')+'</div><p class="fine">Đây là lộ trình đề xuất. Hồ sơ hiện có chưa xác nhận mở bán, đơn hàng hay doanh thu.</p></section>';
+ ].map(([n,t,d])=>'<div><time>'+n+'</time><h3>'+t+'</h3><p>'+d+'</p></div>').join('')+'</div><p class="fine">Đây là lộ trình đề xuất. Hồ sơ ghi nhận việc mua vật tư. Chưa có thông tin xác nhận mở bán M1 hay doanh thu.</p></section>';
 }
 
 function medicalReading(){

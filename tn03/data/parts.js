@@ -64,16 +64,16 @@ window.PART_FACTS = {
       fn: 'Giữ cụm đo cố định trên bụng nộm mà không cần khoan hoặc cắt thân nộm.',
       build: 'Dây đai luồn qua khe ở đế. Sau khi gá cụm đo và mặc áo phủ cho nộm, người vận hành trừ bì khi không tì tay.',
       material: 'Đế mica và dây đai dệt. Hồ sơ chưa ghi loại sợi hay vật liệu của khóa.',
-      spec: 'Đế 140 × 140 × 5 mm theo Phụ lục IIIa. Bản tháng 11 ghi cạnh đế 145 mm.',
-      price: 'Chưa có giá riêng cho đế và đai của bản tháng 12.',
-      source: 'Phụ lục IIIa, mục 2.2, tr. 2–3, Hình 2 và 3a. Mục 2.3.1, tr. 4.'
+      spec: 'Phiếu cắt 19/11 và Phụ lục IIIa ghi đế 140 × 140 × 5 mm. Báo cáo tháng 11 ghi cạnh 145 mm. Cần đo lại đế đang lắp.',
+      price: 'Ảnh A05–A07 cho thấy đai trên nộm. Bảng kê 23 đơn chưa có khoản cắt mica, đai và khóa.',
+      source: 'Phụ lục IIIa, mục 2.2, tr. 2–3, Hình 2 và 3a. Mục 2.3.1, tr. 4. Phiếu cắt trong tài liệu lắp ráp, tr. 2.'
     },
     {
       fn: 'Giữ tấm ép song song với đế và hạn chế hành trình khi có tải.',
       build: 'Bốn ngàm giữ hai tấm. Bốn bu lông ở mép khung làm chốt chặn. Ảnh nhìn ngang cho thấy khe giữa hai tấm.',
       material: 'Ngàm nhựa in 3D và bu lông thép theo bản thuyết minh gốc. Chưa xác nhận loại nhựa hoặc mác thép.',
-      spec: '4 ngàm và 4 bu lông. Kích thước M5 × 35 mm và ống PETG dài 14,5 mm chỉ có trong báo cáo tháng 11.',
-      price: 'Chưa có đơn giá ngàm hay bu lông cho bản tháng 12.',
+      spec: '4 ngàm và 4 bu lông. Mẫu ống chặn 08B trong tệp STL dài 14,5 mm. Chưa đo ống đang lắp.',
+      price: 'D04 có 10 bu lông M5 × 20 mm giá 17.000 đ. D09 có 10 bu lông M5 × 35 mm giá 20.800 đ. Cần kiểm tra loại đang lắp và bổ sung phí in ngàm.',
       source: 'Phụ lục IIIa, mục 2.2, tr. 2–3, Hình 3a–3b. Bản Word gốc, mục 2.2.2. Đối chiếu BC-TN03, mục 3.1.1, tr. 3.'
     },
     {
@@ -81,15 +81,15 @@ window.PART_FACTS = {
       build: 'Hai cảm biến nằm đối xứng dưới tấm ép. Phần mềm lấy hai số đọc cùng thời điểm tổng lực đạt đỉnh.',
       material: 'Ảnh cho thấy dầm kim loại. Phụ lục IIIa chưa xác nhận hợp kim của dầm.',
       spec: '50 kg mỗi cảm biến, mỗi gối cách tâm 13 mm. Hai gối cách nhau 26 mm. Số đo dùng hệ số quy đổi mặc định, cần hiệu chuẩn riêng từng kênh.',
-      price: 'Chưa có giá mua hai cảm biến của bản tháng 12.',
+      price: 'D10 ghi 54.000 đ cho cặp cảm biến 50 kg. Cảm biến 5 kg ở D19 là loại khác. Cần đối chiếu cặp đang lắp.',
       source: 'Phụ lục IIIa, mục 2.2, tr. 2–3, Hình 3a và 5, tr. 3–4. Bảng 6, tr. 9 và mục 4.4, tr. 11.'
     },
     {
       fn: 'Truyền lực ép xuống hai gối. Chênh lệch phản lực giúp ước tính vị trí hợp lực theo chiều ngang.',
       build: 'Tấm cứng đặt phía trên hai gối. Khi tấm gần cân bằng, gối phải chịu lực lớn hơn thì độ lệch dương, gối trái chịu lực lớn hơn thì độ lệch âm.',
       material: 'Tấm mica. Báo cáo không quy định cấp vật liệu hay độ cứng của tấm.',
-      spec: '120 × 120 × 5 mm. Vị trí hợp lực được quy đổi từ hai kênh, chưa có phép đo độc lập vị trí bàn tay.',
-      price: 'Chưa có giá riêng cho tấm ép tháng 12.',
+      spec: 'Phiếu cắt 19/11 ghi 120 × 120 × 5 mm. Cần đo lại tấm thật. Vị trí hợp lực được ước tính từ hai kênh đo.',
+      price: 'Bảng kê chưa có phí cắt hai tấm mica. D16 ghi 46.481 đ cho một mô-đun MPU6050 theo dõi chuyển động.',
       source: 'Phụ lục IIIa, mục 2.2, tr. 2, mục 2.3.2 và Hình 5, tr. 4, mục 4.1, tr. 10.'
     },
     {
@@ -97,23 +97,23 @@ window.PART_FACTS = {
       build: 'Hai cảm biến đặt ở bụng. Ba cảm biến đặt ở lưng trên, giữa và dưới, ngoài cụm ép đang hiển thị.',
       material: 'Cảm biến điện trở nhạy lực dạng màng mỏng (FSR). Chưa xác nhận mã linh kiện của cả năm vị trí.',
       spec: '5 kênh, ghi bằng mã ADC. Hai kênh bụng có thể cùng tăng khi chạm một vùng. Cần kiểm tra riêng từng kênh trước khi so độ mạnh.',
-      price: 'Chưa có giá cho 5 cảm biến. Dự toán tháng 11 chỉ gồm 2 màng FSR.',
+      price: 'D20 ghi 94.100 đ cho một FSR-402. D21 có thêm một màng mua cùng mô-tơ rung. Cần bổ sung chứng từ cho 3 trong 5 màng theo cấu hình R57.',
       source: 'Phụ lục IIIa, mục 2.2, tr. 2, Hình 10 và Bảng 4, tr. 7, Bảng 6, tr. 9.'
     },
     {
       fn: 'Thu tín hiệu từ cụm ép và chuyển về hộp điều khiển.',
       build: 'Dây từ cảm biến đi về bo đọc. Hai đoạn cáp dẹt nối qua bo trung gian. Cần kiểm tra đầu cắm vì cảm biến quán tính từng ngừng cập nhật.',
-      material: 'Ảnh cho thấy bo đục lỗ, đầu cắm và cáp dẹt. Chưa có danh mục vật liệu chi tiết cho cáp.',
-      spec: 'D5 quy định cờ co_mau_moi cho HX711. Gần 200 dòng ghi/giây chưa xác nhận tốc độ chuyển đổi riêng của từng kênh hoặc số mô-đun đã lắp.',
-      price: 'Chưa có giá riêng của bo đọc và cáp tháng 12.',
+      material: 'Ảnh lắp ráp cho thấy bo đục lỗ, đầu cắm và cáp dẹt. D15 có hai bảng mạch đục lỗ và dây nối, chưa rõ số lượng đã lắp.',
+      spec: 'R57 khai báo hai kênh HX711. D5 dùng cờ co_mau_moi. Gần 200 dòng ghi/giây chưa cho biết tốc độ chuyển đổi của từng kênh.',
+      price: 'D19 ghi 35.749 đ cho cả bộ gồm một HX711 và cảm biến 5 kg. Theo bảng kê, còn thiếu chứng từ cho một HX711. Cần kiểm đếm trên máy.',
       source: 'Phụ lục IIIa, Hình 3b–3e, tr. 3, mục 3.1, tr. 7, mục 3.2.2, tr. 8. Quy trình v2.0, D5, mục 1.'
     },
     {
       fn: 'Nhận số đo, báo lỗi tín hiệu và chuyển dữ liệu qua USB để xem lại trên máy tính.',
       build: 'Hộp rời chứa bo ESP32-S3 và màn hình. Nhóm tắt Wi-Fi trên bo khi đo sau khi quan sát các lần sụt âm của kênh phải.',
       material: 'Vỏ đen, bo mạch điện tử và màn hình TFT. Ảnh chưa cho biết loại nhựa của vỏ.',
-      spec: 'ESP32-S3-N16R8 có 16 MB Flash và 8 MB PSRAM. Màn hình TFT 3,5 inch có độ phân giải 480 × 320 điểm ảnh, giao tiếp SPI. Bản tháng 12 chưa xác nhận kích thước hộp hoặc tốc độ cổng nối tiếp.',
-      price: 'Chưa có giá thực mua cho hộp, bo và màn hình tháng 12.',
+      spec: 'ESP32-S3-N16R8 có 16 MB Flash và 8 MB PSRAM. Màn hình TFT 3,5 inch có độ phân giải 480 × 320 điểm ảnh, giao tiếp SPI. Tệp STL 05A và 05B mô tả thân và nắp riêng. Chưa đo hộp sau khi lắp.',
+      price: 'D08 ghi 131.040 đ cho một bo ESP32-S3 N16R8. D22 có thêm một bo mua cùng hai nhíp. Chưa xác định bo nào đã lắp. Còn thiếu chứng từ cho màn hình và phí in hộp.',
       source: 'Phụ lục IIIa, Hình 3e, tr. 3, Hình 7a–7b, tr. 6, mục 3.1, Hình 8, tr. 7. Ảnh chi tiết z18 và z23. Tài liệu ESP32-S3-WROOM-1 của Espressif, bảng biến thể N16R8.'
     }
   ],
@@ -128,6 +128,6 @@ window.PART_FACTS = {
     {label:'Màn hình TFT ILI9488',amount:180000,scope:'1 màn hình 3,5 inch, 480 × 320 điểm ảnh'},
     {label:'Hộp và phụ kiện',amount:90000,scope:'1 bộ gồm vỏ PETG, còi, phần rung dự kiến, đai, cáp 1 m và linh kiện phụ'}
   ],
-  costSource: 'BC-TN03 tháng 11/2026, Bảng 4, trang in 6 (trang 8 của PDF), dòng 1–9. Đối chiếu Sổ thu thập dữ liệu v1.0, trang tính K2 Giá thành, dòng 17–46.',
-  costNote: 'Dự toán tháng 11 gồm 330.000 đ cho cơ khí và cảm biến, 450.000 đ cho điều khiển và hiển thị. Tổng 780.000 đ chưa tính thân nộm. Mỗi gói vật tư chỉ tính một lần. Sổ K2 chưa ghi đơn giá, nơi mua hoặc hóa đơn. Chưa có bảng giá riêng cho cấu hình tháng 12.'
+  costSource: 'BC-TN03 tháng 11/2026, Bảng 4, trang in 6 (trang 8 của PDF), dòng 1–9. Đối chiếu Sổ thu thập dữ liệu v1.0, trang tính K2 Giá thành, dòng 17–46. Số tiền mua hàng lấy từ bảng kê 23 đơn ngày 22/12 và 15 ảnh đơn hàng.',
+  costNote: 'Dự toán tháng 11 gồm 330.000 đ cho cơ khí và cảm biến, 450.000 đ cho điều khiển và hiển thị. Tổng 780.000 đ chưa tính thân nộm. Mỗi gói vật tư chỉ tính một lần. Bảng kê ngày 22/12 ghi 1.569.362 đ thực trả cho 23 đơn, gồm cả dụng cụ, vật tư mua theo gói và linh kiện có thể để dự phòng. Cần kiểm đếm phần đã lắp và bổ sung phí gia công để tính giá một bộ M1.'
 };

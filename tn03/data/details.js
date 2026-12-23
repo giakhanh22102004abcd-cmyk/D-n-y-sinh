@@ -8,7 +8,7 @@ window.M1_DETAILS=[
       "role": "Tấm đế nằm sát thân nộm, làm nền để lắp khung và hai gối đo lực. Khi tay ấn lên tấm phía ngoài, đế giữ phía còn lại của cụm đo.",
       "check": "Nhìn ngang, tìm tấm rộng hơn có hai dải đai luồn qua mép. Đó là đế, còn tấm phía trên nhận lực từ tay.",
       "nov": "Đế gia công 145 × 145 × 5 mm. Kích thước 140 × 140 × 6 mm thuộc bản vẽ ban đầu.",
-      "dec": "Phụ lục IIIa ghi đế 140 × 140 × 5 mm, cạnh ngắn hơn bản gia công tháng 11 là 5 mm."
+      "dec": "Phiếu cắt 19/11 và Phụ lục IIIa ghi 140 × 140 × 5 mm. Cạnh 145 mm thuộc phương án khác. Cần đo lại đế đang lắp."
     },
     {
       "label": "Lớp đệm mặt sau",
@@ -17,7 +17,7 @@ window.M1_DETAILS=[
       "role": "Lớp lót nằm giữa đế cứng và thân nộm. Khi đai ôm quanh thân, lớp lót giúp hạn chế cụm đo trượt trên bề mặt.",
       "check": "Ảnh mặt sau cho thấy lớp màu đen ở phía áp vào nộm. Chỉ nhìn màu chưa xác định được loại cao su hay chiều dày.",
       "nov": "Thiết kế đầu nêu đệm chống trượt dày 3 mm. Bảng vật tư có cao su NBR, chưa xác nhận chiều dày khi lắp.",
-      "dec": "Báo cáo không ghi độ dày lớp lót. Áo phủ ngoài là phần khác, được mô tả là không có lớp xốp dày."
+      "dec": "Đơn D06 có một tấm cao su dày 3 mm. Chưa xác định tấm này có dùng làm lớp lót trên nộm hay không."
     },
     {
       "label": "Đai dệt và khoen",
@@ -73,7 +73,7 @@ window.M1_DETAILS=[
       "role": "Mỗi bu lông đi qua một góc của khung và xuyên trong ống chặn. Cả cụm chốt giới hạn quãng đường tấm ép có thể đi xuống để bảo vệ dầm.",
       "check": "Nhìn hai đầu ren nhô qua tấm trên ở mép trái và phải ảnh. Độ dài ren nhô ra không cho biết tấm còn đi xuống được bao xa.",
       "nov": "Bốn bu lông inox 304 M5 × 35 mm. Tâm chốt cách hai trục giữa lần lượt 47 mm và 42 mm.",
-      "dec": "Bốn bu lông thép giới hạn hành trình. Chưa xác nhận đường kính, chiều dài hoặc mác thép."
+      "dec": "Bốn bu lông thép giới hạn hành trình. D04 có M5 × 20 mm, D09 có M5 × 35 mm. Cần đo bu lông trên máy để biết loại đang lắp."
     },
     {
       "label": "Ống chặn",
@@ -82,7 +82,7 @@ window.M1_DETAILS=[
       "role": "Ống bao quanh thân bu lông giữa hai tấm. Khi tấm ép đi hết khe hở, nó tì lên cụm ống và vòng đệm, nhờ đó hạn chế dầm bị ép thêm.",
       "check": "Nhìn ngang, tìm trụ tối màu nằm dưới đoạn ren bạc. Khe còn lại phía trên cụm chặn mới là khoảng tấm ép có thể dịch chuyển.",
       "nov": "Bốn ống PETG dài 14,5 mm. Khe hành trình thiết kế từ 1,0 đến 1,5 mm.",
-      "dec": "Ảnh bên cho thấy khoảng cách giữa hai tấm. Báo cáo chưa ghi chiều dài ống hay số đo khe hành trình."
+      "dec": "Tệp STL 08B có kích thước bao 13 × 13 × 14,5 mm. Cần đo riêng chiều dài ống và khe hành trình thực trên máy."
     },
     {
       "label": "Vòng đệm",
@@ -91,7 +91,7 @@ window.M1_DETAILS=[
       "role": "Vòng đệm là đĩa mỏng có lỗ để luồn qua bu lông. Nó tạo mặt tì rộng hơn, giúp phân bố lực quanh lỗ lắp.",
       "check": "Khi tách lớp, nhìn lỗ giữa vòng đệm và so với thân bu lông. Cần kiểm tra đường kính lỗ thực tế trước khi kết luận hai chi tiết lắp vừa.",
       "nov": "BC-TN03 ghi vòng đệm M4 cùng bu lông M5. Cặp kích thước này cần được đối chiếu với chi tiết thật.",
-      "dec": "Phụ lục IIIa chưa ghi cỡ hoặc bề dày vòng đệm. Các vòng trong hình 3D minh họa vị trí lắp."
+      "dec": "Đơn D09 có vòng đệm vành rộng DIN 9021 cỡ D4 và D5. Chưa xác nhận cỡ đã lắp hoặc bề dày thực."
     },
     {
       "label": "Đai ốc",
@@ -100,7 +100,7 @@ window.M1_DETAILS=[
       "role": "Đai ốc có lỗ ren ở giữa để vặn vào bu lông. Nó giữ các chi tiết trên trục chốt ở vị trí lắp.",
       "check": "Trên mô hình tách lớp, đai ốc dày và có sáu mặt phẳng bên ngoài. Vòng mỏng ngay dưới là vòng đệm. Ảnh góc nghiêng chỉ cho thấy rõ phần ren nhô lên.",
       "nov": "Hồ sơ nêu bu lông M5. Hình dáng và chiều dày đai ốc trên mô hình là minh họa.",
-      "dec": "Chưa có thông số đai ốc hay mức siết. Không thể suy ra mức siết từ số vòng ren nhìn thấy."
+      "dec": "Đơn D04 có 25 đai ốc M5. Cần xác nhận cỡ đang lắp. Số vòng ren nhìn thấy chưa cho biết mức siết."
     }
   ],
   [
@@ -158,7 +158,7 @@ window.M1_DETAILS=[
       "role": "Mặt ép nhận lực từ tay qua vùng tiếp xúc ở giữa rồi truyền lực xuống hai gối đỡ. Vị trí ép thay đổi có thể làm hai gối chịu tải khác nhau.",
       "check": "Nhìn qua tấm trong để thấy hai dầm nằm hai bên tâm. Chỉ biết tổng lực thì chưa biết gối nào chịu lực lớn hơn.",
       "nov": "Mặt ép gia công 120 × 120 × 5 mm. Hai dầm đấu chung một kênh nên chỉ đọc được tổng lực.",
-      "dec": "Tấm vẫn là 120 × 120 × 5 mm. Hai gối cách nhau 26 mm, có số đọc trái và phải riêng."
+      "dec": "Phiếu cắt 19/11 ghi 120 × 120 × 5 mm, khoảng cách thiết kế giữa hai tâm gối là 26 mm. Chưa có phiếu đo thực tế."
     },
     {
       "label": "Bệ cảm biến",
@@ -205,7 +205,7 @@ window.M1_DETAILS=[
       "role": "FSR là màng mỏng có điện trở thay đổi khi bị ấn. Hai đầu tròn nhận tác động của tay, còn các dầm dưới tấm ép đo lực truyền xuống hai gối.",
       "check": "Tìm một đầu tròn nằm phẳng ở giữa và một đầu tựa vào giá phía trên. Đừng nhầm hai đầu này với gối trái và gối phải.",
       "nov": "Hai FSR 402 đặt vuông góc trong khoang chữ L. Mỗi đĩa tỳ PETG có đường kính 12 mm, lớp trượt PTFE dày 0,2 mm.",
-      "dec": "Hai màng theo dõi vùng bụng. Ba màng ở lưng trên, giữa và dưới nằm ngoài cụm ép này."
+      "dec": "Hai màng theo dõi vùng bụng. Ảnh A08 cho thấy ba điểm chạm ở lưng. D20 và D21 mới xác nhận mua hai màng FSR-402."
     },
     {
       "label": "Điện cực đan xen",
@@ -243,7 +243,7 @@ window.M1_DETAILS=[
       "role": "Bo mạch này nằm cạnh cụm ép. Các dây nhỏ từ cảm biến về đây, còn cáp dẹt đưa tín hiệu sang hộp điều khiển.",
       "check": "Tìm tấm nền có nhiều lỗ tròn. Trên mô hình để bàn, bốn trụ đỡ giữ bo cách đế. Hình dạng trụ là minh họa vì ảnh chưa cho thấy rõ cách bắt bo.",
       "nov": "Hai dầm nối chung vào một bộ đọc HX711.",
-      "dec": "Bản ghi có hai cột lực riêng. Ảnh chưa cho biết có bao nhiêu bộ đọc."
+      "dec": "Bản ghi có hai cột lực riêng. R57 khai báo hai kênh HX711. D19 xác nhận mua một mạch, cần đối chiếu số mạch thực lắp."
     },
     {
       "label": "Bộ đọc lực HX711",
@@ -279,7 +279,7 @@ window.M1_DETAILS=[
       "role": "MPU6050 đi cùng tấm ép, ghi nhận gia tốc và tốc độ xoay. Bộ điều khiển đọc các số này qua dây nối để theo dõi chuyển động của tấm.",
       "check": "Tìm bo nhỏ sát mép tấm mica. Nếu số đọc đứng yên khi tấm đang di chuyển, cần kiểm tra đầu cắm trước khi nhận xét về nhịp ép.",
       "nov": "Hai vít M3 giữ cảm biến sáu trục dưới mặt ép. Đường truyền I²C chạy ở 100 kHz.",
-      "dec": "Báo cáo ghi nhận cảm biến từng ngừng cập nhật và đề nghị sửa đầu cắm."
+      "dec": "Ngày 21/12, cả 17 nhịp đều có cảnh báo MPU_FAULT. Cần kiểm tra đầu cắm và dữ liệu trước khi dùng góc nghiêng để đánh giá."
     },
     {
       "label": "Giắc và cáp dẹt",
@@ -326,7 +326,7 @@ window.M1_DETAILS=[
       "role": "Bo nền giữ các linh kiện và các điểm hàn nối dây. Thân hộp giữ bo ở đáy, còn nắp giữ màn hình để người tập nhìn thấy từ bên ngoài.",
       "check": "Nhìn vào hộp đang mở để phân biệt tấm nền đục lỗ với bo ESP32-S3 nhỏ hơn gắn bên trên.",
       "nov": "Hộp PETG SideDock 05 có kích thước 109 × 72 × 34 mm, bo nền 50 × 70 mm.",
-      "dec": "Ảnh cho thấy hộp màu đen, chưa xác nhận loại nhựa hoặc kích thước."
+      "dec": "Kích thước bao của từng tệp STL là 118 × 81 × 36 mm cho thân 05A và 118 × 81 × 12,5 mm cho nắp 05B. Hai phần lồng vào nhau nên không cộng hai chiều cao. Chưa đo hộp thực tế."
     },
     {
       "label": "Cổng USB",

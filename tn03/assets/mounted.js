@@ -6,7 +6,7 @@
   ['Toàn cảnh','M1 được gắn ở đâu?','Hai đai ngang ôm thân nộm. Hai dây qua vai giữ cụm ép ở phía trước. Cáp dẹt nối mạch đọc bên dưới với hộp hiển thị trên bàn.','setup',[-.51,.22,53,119,-5,967]],
   ['Cụm ép','Quan sát từ phía trước','Hai vùng tròn trên tấm ép là màng cảm biến tiếp xúc. Xoay ngang để thấy khoảng hở giữa hai tấm mica và các bu lông ở bốn góc.','z02',[-.31,.18,0,-7,27,233]],
   ['Đường dây','Từ mạch đọc đến hộp hiển thị','Các dây nhỏ đi từ cụm ép đến mạch đọc. Theo cáp dẹt màu xám qua bo nối màu xanh trên bàn đến khe của hộp.','z14',[-.28,1.03,63,-113,141,387]],
-  ['Màn hình','Hộp hiển thị trên bàn','Mặt màn hình lấy từ ảnh thử lắp. Ảnh đối chiếu cho thấy các dây nối bo điều khiển với màn hình khi mở nắp.','z15',[.05,1.29,132,-127,258,190]]
+  ['Màn hình','Hộp hiển thị trên bàn','Ảnh A03 cho thấy nút kim loại dưới màn hình và giá đỡ nghiêng. Mặt hiển thị trong mô hình lấy từ Hình 2. Góc nghiêng và đường dây là minh họa.','a03',[.45,.69,132,-93,247,177]]
  ];
  function withManikin(T,scene,redraw,lesson){
   const v=(...args)=>new T.Vector3(...args), bust=window.trainingBust(T);
@@ -52,7 +52,7 @@
    const form=new T.Mesh(geo,m);form.position.set(x,y,z);form.name=name;
    form.receiveShadow=form.castShadow=true;host.add(form);return form
   }
-  function box(x,y,z,w,h,d,r,m,name){return add(r?new T.RoundedBoxGeometry(w,h,d,2,r):new T.BoxGeometry(w,h,d),m,x,y,z,name)}
+  function box(x,y,z,w,h,d,r,m,name,host=scene){return add(r?new T.RoundedBoxGeometry(w,h,d,2,r):new T.BoxGeometry(w,h,d),m,x,y,z,name,host)}
   function tube(points,r,m,name,count=60){
    const cv=new T.CatmullRomCurve3(points.map(p=>v(...p)));
    add(new T.TubeGeometry(cv,count,r,9,false),m,0,0,0,name)
@@ -72,7 +72,7 @@
    }
   }
   ribbon([[-8,-129,31],[-8,-140,37],[1,-145,67],[39,-142,93],[53,-141,114]]);
-  ribbon([[53,-141,134],[59,-144,151],[86,-145,163],[122,-140,174],[132,-135,197],[132,-135,222]]);
+
   box(53,-147,124,22,2,28,.8,mat(0x13724b),'Bo chuyển tiếp');
   for(const z of [114,134]){
    box(53,-142.8,z,21,7,5,.65,black,'Giắc IDC');
@@ -80,14 +80,48 @@
   }
   for(let i=0;i<8;i++)for(let j=0;j<3;j++)
    add(new T.TorusGeometry(.72,.22,5,10),gold,44+i*2.54,-145.88,121+j*2.54,'Đảo hàn').rotation.x=Math.PI/2;
-  box(132,-135,253,110,29,68,4.4,black,'Hộp M1');
-  box(132,-118,253,110,7.5,68,3.4,slate,'Viền TFT');
-  box(132,-114.34,253,84,1.3,55,.62,black,'Khung hiển thị');
-  box(132,-135,218,20,5,3,.85,black,'Đầu cáp vào hộp');
-  for(const x of [83,181])for(const z of [225,281]){
-   add(new T.CylinderGeometry(2,2,1.4,24),steel,x,-114.2,z,'Vít nắp');
-   for(const a of [0,Math.PI/2])box(x,-113.46,z,2.62,.17,.53,0,black,'Rãnh vít').rotation.y=a+.21
+  // Enclosure based on photos A01–04 and A15. The two STL envelopes
+  // overlap. The inclination, depth of engagement and port paths are illustrative.
+  const dock=new T.Group();dock.name='Hộp hiển thị M1';scene.add(dock);
+  dock.position.set(132,-92,253);dock.rotation.x=.57;
+  const at=(...p)=>dock.localToWorld(v(...p)).toArray();
+  const shell=mat(0x171b22,.78),rim=mat(0x080b0f,.54),alloy=mat(0x96a0ae,.34,.52);
+  const part=(x,y,z,w,h,d,r,m,name)=>box(x,y,z,w,h,d,r,m,name,dock);
+  const stud=(x,y,z,r,h,m,name)=>add(new T.CylinderGeometry(r,r,h,32),m,x,y,z,name,dock);
+  part(0,-5.5,0,118,31,81,3.1,shell,'Thân hộp M1');
+  part(0,10,0,116.6,1.3,79.6,.54,rim,'Khe nắp');
+  part(0,16,0,118,11.2,81,2.8,slate,'Nắp hộp');
+  part(0,21.7,-4,86,1.1,57,.5,rim,'Viền TFT');
+  part(0,22.17,-4,81,.5,52,.2,black,'Khung hiển thị');
+  for(const x of [-52,52])for(const z of [-33,33]){
+   stud(x,21.63,z,3.18,.32,rim,'Lỗ vít chìm');
+   stud(x,21.85,z,2.17,.56,alloy,'Vít nắp');
+   for(const a of [0,Math.PI/2])part(x,22.15,z,2.85,.16,.56,0,rim,'Rãnh vít').rotation.y=a+.27
   }
+  stud(0,21.9,31.5,6.2,1.06,rim,'Đệm nút nhấn');
+  stud(0,22.5,31.5,5.6,1.3,steel,'Vành nút kim loại');
+  stud(0,23.2,31.5,4.4,.5,black,'Khe nút nhấn');
+  stud(0,23.52,31.5,3.94,.84,alloy,'Nút nhấn');
+  // Each strut runs from the tabletop cradle to the back of the inclined case.
+  for(const dx of [-43,43]){
+   const x=132+dx;
+   box(x,-144,238,13,8,94,1.7,black,'Đế giá nghiêng');
+   for(const z of [199,278])box(x,-148.35,z,11,2.6,10,.85,rim,'Chân cao su');
+   for(const [z,q] of [[199,-23],[277,32]]){
+    const a=v(x,-143,z),b=v(...at(dx,-20,q)),mid=a.clone().lerp(b,.5);
+    const brace=box(...mid.toArray(),11,a.distanceTo(b)+2,10,1.4,slate,'Thanh đỡ nghiêng');
+    brace.quaternion.setFromUnitVectors(v(0,1,0),b.sub(a).normalize())
+   }
+   part(dx,-22,1,12,4.5,78,1.3,black,'Gá đỡ thân hộp');
+   part(dx,-18,42,12,12,4,1.25,black,'Gờ chặn chân hộp')
+  }
+  for(const z of [197,279])box(132,-144,z,84,8,11,1.65,black,'Giằng chân đế');
+  part(0,-5,-41,21,8,5,1.2,rim,'Đầu cáp vào hộp');
+  part(0,-5,-44,17,4,4,.85,mat(0xc18c34,.58),'Bọc đầu cáp');
+  ribbon([[53,-141,134],[61,-144,152],[97,-144,163],[121,-124,172],[132,-78,186],at(0,-5,-59),at(0,-5,-45)]);
+  part(58.6,-4,6,1.8,10,16,.8,rim,'Khe cổng USB-C');
+  part(59.45,-4,6,1.6,5,10,.77,steel,'Vành USB-C');
+  part(60.24,-4,6,.26,3.84,8.7,.12,black,'Lòng cổng USB-C');
   const lcd=new T.PlaneGeometry(80,51),uv=lcd.attributes.uv;
   [[826,259],[882,254],[833,297],[889,293]].forEach(([x,y],i)=>uv.setXY(i,x/990,1-y/391));
   const screenImage=document.createElement('canvas');screenImage.width=990;screenImage.height=391;
@@ -101,9 +135,9 @@
    img.src='assets/photos/setup.webp'
   }
   texture.colorSpace=T.SRGBColorSpace;
-  const display=add(lcd,new T.MeshBasicMaterial({map:texture}),132,-113.56,253,'Ảnh TFT · Hình 2');
+  const display=add(lcd,new T.MeshBasicMaterial({map:texture}),0,22.49,-4,'Ảnh TFT · Hình 2',dock);
   display.rotation.x=-Math.PI/2;display.receiveShadow=display.castShadow=false;
-  box(190,-135,257,9,7,11,1,black,'Đầu USB');
+  box(...at(66,-4,6),12,7,11,1,black,'Đầu USB').rotation.x=dock.rotation.x;
   // The laptop on the right is present in the wide reference image. Keep
   // its screen blank. The still on the TFT is the only display evidence.
   const laptop=mat(0x303742,.4,.39),keys=mat(0x161921,.5);
@@ -122,7 +156,7 @@
   add(new T.RoundedBoxGeometry(268,172,7,2,3),slate,0,86,0,'Khung màn hình',lid);
   add(new T.BoxGeometry(250,149,1),mat(0x192736,.21,.27),0,87,3.6,'Màn hình máy tính',lid);
   box(200,-143,-34,18,6,14,1.2,black,'Đầu USB');
-  tube([[193,-135,257],[200,-137,256],[198,-145,243],[179,-146,196],[169,-146,140],[166,-146,80],[173,-146,0],[174,-145,-26],[193,-143,-34]],2.35,black,'Dây nối máy tính',110);
+  tube([at(71,-4,6),at(78,-4,6),[224,-107,248],[222,-141,217],[192,-146,169],[169,-146,140],[166,-146,80],[173,-146,0],[174,-145,-26],[193,-143,-34]],2.35,black,'Dây nối máy tính',110);
   // Soft white work surface. Its edge is outside all three close-up views.
   const tableGeo=new T.PlaneGeometry(1460,1220,150,136),pos=tableGeo.attributes.position;
   for(let i=0;i<pos.count;i++){
@@ -227,7 +261,7 @@
    '<div class="nomNav">'+views.map(([label],i)=>'<button data-pov="'+i+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')+'</div>'+
    '<div class="nomStage"><div class="nomField"><canvas tabindex="0" aria-label="Kéo hoặc dùng phím mũi tên để xoay M1 trên nộm"></canvas><div class="nomHint">Kéo để xoay 360°</div><div class="nomZoom"><button aria-label="Phóng to" data-factor=".8">+</button><button aria-label="Thu nhỏ" data-factor="1.25">−</button></div></div>'+
    '<aside><div class="eyebrow">ẢNH THỰC TẾ</div><button class="nomRef" title="Phóng to ảnh"><img></button><h3></h3><p></p><button data-film="0" data-start="69" class="btn blue">'+icon('Play')+'Ảnh gá máy · 01:09</button></aside></div>'+
-   '<div class="nomNote"><a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Phụ lục IIIa · Hình 2 ↗</a> · Cụm M1 và dây đai dựa trên ảnh gá thử. Đầu và tay được dựng thêm. Màn hình dùng ảnh tĩnh. <a href="docs/tai-lieu-tham-khao.html?v=oc6#mo-phong" target="_blank" rel="noopener">Nguồn đối chiếu ↗</a></div>','wide mountedView');
+   '<div class="nomNote"><a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Phụ lục IIIa · Hình 2 ↗</a> · <a href="docs/thiet-bi.html#hop" target="_blank" rel="noopener">Hộp và dây ↗</a> · Cụm M1 và dây đai dựa trên ảnh gá thử. Đầu và tay được dựng thêm. Màn hình dùng ảnh tĩnh. <a href="docs/tai-lieu-tham-khao.html?v=oc6#mo-phong" target="_blank" rel="noopener">Nguồn đối chiếu ↗</a></div>','wide mountedView');
   const el=dialog.querySelector('.nomStage'),ref=el.querySelector('.nomRef'),cv=el.querySelector('canvas');
   let stage=null;
   try{stage=makeMountedViewer(cv)}catch(err){

@@ -156,6 +156,92 @@ window.makeM1Guide = function({all,byid,orig,readRows,fmt,adc}) {
   const forPart=id=>({c4:0,c5:1,c6:2,c7:5,c8:4,c11:6,c15:2,m14:4,m1:2,x2:4})[id]??(/^pt[0-6]$/.test(id)?Number(id[2]):null);
   const costLines=[5,5,0,5,2,1,6];
   const money=n=>n.toLocaleString('vi-VN')+' đồng';
+  // Amounts are per order, including mixed baskets. The photo and PDF page identify the evidence.
+  const purchases={
+    D01: ['Dây điện đôi đỏ đen', 23466, 'M01', 2],
+    D02: ['Hai cuộn dây xoắn bọc cáp', 69110, 'M02', 2],
+    D03: ['Đầu chuyển USB-C', 42407, 'M03', 2],
+    D04: ['Đầu cắm, ốc vít và còi', 136000, 'M04', 3],
+    D05: ['Điện trở, chân cắm và transistor', 46828, 'M05', 3],
+    D06: ['Tấm cao su đặc', 28000, 'M06', 4],
+    D07: ['Ống, đầu nối chữ T và màng PTFE', 61000, 'M06', 4],
+    D08: ['Bo ESP32-S3 N16R8', 131040, 'M07', 4],
+    D09: ['Bu lông và vòng đệm inox', 108800, 'M08', 5],
+    D10: ['Cặp cảm biến lực 50 kg', 54000, 'M09', 5],
+    D11: ['Ống co nhiệt trong suốt', 34874, 'M10', 6],
+    D12: ['Bu lông đầu côn M3', 5206, 'M10', 6],
+    D13: ['Chân đế cao su', 10269, 'M10', 6],
+    D15: ['Diode, bảng mạch và dây nối', 53210, 'M11', 7],
+    D16: ['Cảm biến MPU6050', 46481, 'M12', 8],
+    D17: ['Máy phân tích logic', 133957, 'M12', 8],
+    D18: ['Cảm biến áp suất HX710B', 32499, 'M13', 8],
+    D19: ['Loadcell 5 kg và mạch HX711', 35749, 'M13', 8],
+    D20: ['Cảm biến FSR-402', 94100, 'M13', 8],
+    D21: ['Mô-tơ rung và FSR-402', 90900, 'M14', 9],
+    D22: ['Hai nhíp và bo ESP32-S3', 241553, 'M15', 9],
+    D23: ['Phụ kiện inox M2', 40839, 'M15', 9]
+  };
+  function orderAnswer(code){
+    if(code==='D14')return byid.d14;
+    if(!Object.hasOwn(purchases,code))return null;
+    const [product,paid,photo,page]=purchases[code];
+    return {...byid.orders,id:'orderLine',tag:'Đơn hàng  /  TN03',q:'Đơn '+code,
+      answer:code+' · '+product+'. Số tiền thực trả cho cả đơn là '+money(paid)+'.',
+      why:'Đơn có thể gồm nhiều món. Muốn xem quy cách và cách chia tiền cho từng món, hãy tra mã '+code+' ở trang Linh kiện trong bảng Excel.',
+      fact:'Ảnh '+photo+' ghi tiền của đơn '+code+'. Cần kiểm đếm trên máy mới biết phần nào đã lắp vào M1.',
+      source:['Ảnh '+photo+' · tr. '+page,'docs/don-hang.pdf#page='+page],
+      refs:[['Bảng kê 23 đơn','docs/chi-phi.html#don-hang'],['Chi tiết chi phí · Excel','data/chi-phi.xlsx']],
+      next:['orders','missingCost','c16'],images:[]}
+  }
+  const devicePhotos=[
+    ["Hộp trên giá đỡ", "Ảnh mờ, chưa rõ khớp giữa hộp và giá."],
+    ["Cạnh hộp có cổng USB-C", "Lỗ khoét chưa gọn, có keo."],
+    ["Mặt trước hộp, nút nhấn", "Chưa quay cho thấy nhấn thì máy làm gì."],
+    ["Dây ra phía sau hộp", "Chưa có kẹp giữ dây, dễ kéo vào mối hàn."],
+    ["Toàn bộ nộm", "Thiếu sáng, phông nền rối."],
+    ["Dây đi qua vai", "Dây có thể bị kéo khi nộm xoay."],
+    ["Hai đai nhìn bên hông", "Độ căng mỗi lần đeo chưa được ghi lại."],
+    ["Ba điểm chạm sau lưng", "Khi vỗ giữa, vùng dưới cũng có tín hiệu nhỏ (267 so với 2.593)."],
+    ["Cụm đo trước bụng", "Vải bọc che mất cơ cấu."],
+    ["Mép khung, vít và khe đai", "Có mạch nhỏ hở sát khung."],
+    ["Đệm và đầu nối dưới", "Dây sát vùng tay ép."],
+    ["Khe giữa hai tấm", "Ảnh tĩnh không cho biết khe thay đổi khi ép."],
+    ["Các lớp của cụm bụng", "Chưa biết tấm có chạm chỗ nào khi nhả."],
+    ["Bó dây từ cụm bụng", "Chưa tách dây lực khỏi dây khác."],
+    ["Màn hình và nút", "Màn hình tắt, chưa thấy số."]
+  ];
+  function photoAnswer(index){
+    const [name,note]=devicePhotos[index-1];
+    const code='A'+String(index).padStart(2,'0');
+    return {...byid.photoSet,q:'Ảnh '+code,images:[],answer:'Ảnh '+code+' · '+name+'. '+note,
+      source:['Ảnh '+code+' · tr. '+(index+1),'docs/anh-thiet-bi.pdf#page='+(index+1)],
+      fact:'Các ảnh ghi lại nguyên mẫu. Cần đo trực tiếp để xác nhận kích thước thực tế.'}
+  }
+  function documents(q,prev){
+    const amount=q.replace(/(\d)[_ ](?=\d{3}\b|\d{3}_)/g,'$1');
+    const photo=q.match(/\ba(0[1-9]|1[0-5])\b/);
+    if(photo)return photoAnswer(+photo[1]);
+    const code=q.match(/\b(?:don (?:so )?|d\s?)(\d{1,2})\b/);
+    if(code&&/\bd\d{2}\b|don|tien|chi phi|mua|gia |chung tu/.test(q)){
+      // D5 alone is also the name of the 18-column serial protocol.
+      const order=orderAnswer('D'+code[1].padStart(2,'0'));
+      if(order)return order
+    }
+    if(/\b(31574|49074|17500|vit inox m4|anh m11)\b/.test(amount))return byid.d14;
+    if(/\b(gen ?2|943000|943k|943 nghin)\b/.test(amount)&&/943|gia|chi phi|tien|du toan|dien tu|mua|don hang/.test(q))return byid.genCost;
+    if(/\b(235900|1333462|dung cu dung (chung|lai)|tien dung cu|chi phi dung cu|chi phi nghien cuu|tru dung cu|phan bo dung cu)\b/.test(amount))return byid.toolsCost;
+    if(/\b(can kiem dem|thieu bao nhieu (fsr|hx ?711))\b/.test(q))return byid.missingCost;
+    if(/\b(thieu|bo sung|con can|chua co|chua thay|chua du)\b/.test(q)&&
+       (/chung tu|hoa don|minh chung mua|bang chung mua|khoan|trong don|chi phi|don hang|gia thanh|bang ke|anh don/.test(q)||['orders','missingCost','toolsCost','d14','c16','c14','orderLine'].includes(prev?.id)&&/thieu gi|bo sung gi/.test(q)))return byid.missingCost;
+    if(/\b(hoa don|chung tu mua|ten cua hang|nha cung cap)\b/.test(q))return byid.c16;
+    if(/du toan/.test(q)&&/thuc te|thuc tra|da chi|da mua|thuc chi/.test(q))return byid.c14;
+    if(/\b(780000|780 nghin|780k|gia (lam|thanh|che tao)|gia (mot|1|tron) bo|gia cua (mot|1) bo|chi phi (mot|1) bo|vuot du toan|lam them (mot|1) bo)\b/.test(amount))return byid.c14;
+    if(/\b(1569362|1779464|210102|23 don|45 dong hang|15 anh (mua|don)|tien da (tra|mua|chi)|chi phi da chi|tong (so )?tien mua|don hang|don mua|lich su mua|bang ke|thuc (tra|chi)|da (tra|chi|mua) bao nhieu|chi phi (thuc te|mua|thang 12)|bang chi phi)\b/.test(amount))return byid.orders;
+    if(/\b(anh thiet bi|anh lap rap|anh bo day|anh tren nom|anh may tren nom)\b/.test(q))return byid.photoSet;
+    if(/\b(phieu cat|kich thuoc thuc te|kich thuoc thiet ke|140|145|hai tam mica|ban ve mica|tam ep 120|mica 120)\b/.test(q)||
+       /\b(tam de|de mica|tam ep|mat ep|mica)\b/.test(q)&&/kich thuoc|day (bao nhieu|may|\d)|rong|dai bao nhieu|so do thuc|do thuc te/.test(q))return byid.c4;
+    return null
+  }
   function price(q,part){
     if(/\b(gen ?2|buong thu|bon ray)\b/.test(q))return byid.gen;
     if(/\b(hoa don|noi mua|chung tu|du toan.*dau|o dau|gia thuc|thuc mua|gia that)\b/.test(q))return byid.c16;
@@ -170,11 +256,11 @@ window.makeM1Guide = function({all,byid,orig,readRows,fmt,adc}) {
     const grouped=which===5||which===8;
     const title=grouped?'Dự toán cả nhóm '+line.label.toLowerCase()+' là '+money(line.amount)+'. Chưa có giá tách riêng cho chi tiết này.':
       line.label+' được dự toán '+money(line.amount)+' ('+line.scope+').';
-    return {...ref,id:'costLine',simple:grouped?'Bảng dự toán gộp nhiều món vào một khoản. Chưa thể biết riêng món này hết bao nhiêu.':'Nhóm tính '+money(line.amount)+' cho mục này trong bản dự toán. Số tiền đã trả thực tế cần hóa đơn xác nhận.',q:'Dự toán tháng 11 · '+line.label,part,topic:ref.id,proofKey:which===3?'c9':which===4?'c10':part!=null?'pt'+part:ref.id,costName:which===3?'mpu6050':which===4?'ap suat':which===7?'tft':which===8?'phu kien':'',
+    return {...ref,id:'costLine',simple:grouped?'Bảng dự toán gộp nhiều món vào một khoản. Chưa thể biết riêng món này hết bao nhiêu.':'Nhóm tính '+money(line.amount)+' cho mục này trong bản dự toán. Để xem số đã trả, mở bảng kê đơn hàng.',q:'Dự toán tháng 11 · '+line.label,part,topic:ref.id,proofKey:which===3?'c9':which===4?'c10':part!=null?'pt'+part:ref.id,costName:which===3?'mpu6050':which===4?'ap suat':which===7?'tft':which===8?'phu kien':'',
       answer:'Dự toán tháng 11. '+title,
       why: grouped?line.scope+'. Khoản này chỉ được cộng một lần vào tổng dự toán 780.000 đồng.':line.scope+'. Đây là chi phí dự kiến của cấu hình tháng 11.',
-      fact:'Bảng 4, dòng '+(which+1)+'. Chưa có hóa đơn đối chiếu hoặc đơn giá xác nhận cho bản tháng 12.',
-      source:['BC-TN03 · Bảng 4','docs/bc-tn03.pdf#page=8'],next:['c14','c16','c3']};
+      fact:'Bảng 4, dòng '+(which+1)+'. Ảnh đơn hàng ghi tiền theo từng đơn và có thể bao gồm nhiều món.',
+      source:['BC-TN03 · Bảng 4','docs/bc-tn03.pdf#page=8'],next:['orders','c16','c14']};
   }
   const ord={mot:1,hai:2,ba:3,bon:4,tu:4,nam:5,sau:6,bay:7,tam:8,chin:9,muoi:10};
   const numbers='(?:\\d{1,3}|muoi (?:mot|hai|ba|bon|tu|lam|sau|bay)|'+Object.keys(ord).join('|')+')';
@@ -225,8 +311,8 @@ window.makeM1Guide = function({all,byid,orig,readRows,fmt,adc}) {
       answer='Bạn có thể đối chiếu ở '+src[0]+'. '+related.fact;
       why=related.why;
     }else if(kind==='photo'){
-      answer=related.images.map(id=>PHOTOS_TN03[ph(id)]?.note||'').join(' ');
-      why='Ảnh dùng để đối chiếu hình dạng và vị trí. Để kiểm tra số liệu, mở '+src[0]+'.';
+      answer=related.images?.length?related.images.map(id=>PHOTOS_TN03[ph(id)]?.note||'').join(' '):'Mở '+src[0]+' để xem ảnh của '+related.q.toLowerCase()+'.';
+      why=(related.id==='orderLine'||!related.images?.length)?related.fact:'Ảnh dùng để đối chiếu hình dạng và vị trí. Để kiểm tra số liệu, mở '+src[0]+'.';
     }else if(kind==='simple'){
       const simple={
         start:'Hãy hình dung một tấm ván đặt trên hai chiếc cân. Ép gần bên nào thì cân bên đó nhận nhiều lực hơn. M1 cho người học nhìn thấy sự chênh lệch đó khi tập trên nộm.',
@@ -252,6 +338,8 @@ window.makeM1Guide = function({all,byid,orig,readRows,fmt,adc}) {
     if(exact)return exact;
     if(/\b(an toan|tren nguoi|nguoi that|benh nhan|nguong ep|cap cuu|hoi suc|cuu nguoi|tre em|lam tren nguoi|ep bao nhieu.*(dung|du))\b/.test(q))return byid.limits;
     if(/\b(dien thoai cua|mat khau|dia chi nha|so dien thoai|sac pin|pin dung|dung luong pin|dung duoc.*tieng|khoi luong (ca|may|bo|hop|cua)|nang.*(gam|gram|kg|ky|bao nhieu)|giai (may|nhat|thuong|nhi|ba|khuyen khich)|du bao thoi tiet|du bao gia|bao hanh|mua o dau|dat mua|bao gio ban|ten nguoi tap)\b/.test(q))return null;
+    const record=documents(q,prev);
+    if(record)return record;
     if(/\b(dung ai|tich hop ai|co ai khong|dung tri tue nhan tao|ung dung ai|ai tren may|ai co chinh xac|ai la gi|may hoc|mo hinh ai)\b/.test(q)&&!/(ai .*kiem chung|ai .*xac nhan|ai thuc hien|ai lam)/.test(q))return byid.m18;
     if(/\b(co so (ly thuyet|ly luan|tham khao)|tham khao (o dau|tu dau)|bai bao khoa hoc|nen tang khoa hoc|tai lieu nen)\b/.test(q))return byid.refs;
     if(/\b((khong|chua|loi) (the )?(ket noi|noi duoc) (usb|cong|may|m1|duoc)|usb (khong|chua) (ket noi|nhan)|ko ket noi)\b/.test(q))return byid.u7;

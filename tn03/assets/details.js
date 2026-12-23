@@ -41,7 +41,7 @@ window.M1Detail=(()=>{
       '<div class="detailCitation"><a href="'+source+'" target="_blank" rel="noopener">'+text(f.source)+' ↗</a>'+
       (i===2&&!nov?'<a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 · 17 nhịp đo ↗</a>':'')+
       (i===6&&j===0&&!nov?'<a href="docs/bao-cao.pdf#page=9" target="_blank" rel="noopener">Hình 8–9 · Thử Wi-Fi ↗</a>':'')+
-      '<details><summary>Vật liệu và chi phí của cụm</summary>'+text(f.material)+' '+text(f.price)+' <a href="docs/bc-tn03.pdf#page=8" target="_blank" rel="noopener">Bảng 4 · Dự toán tháng 11 ↗</a></details></div>'+
+      '<details><summary>Vật liệu và chi phí của cụm</summary>'+text(f.material)+' '+text(f.price)+' <a href="docs/bc-tn03.pdf#page=8" target="_blank" rel="noopener">Bảng 4 · Dự toán tháng 11 ↗</a> · <a href="docs/chi-phi.html#don-hang" target="_blank" rel="noopener">Đơn hàng ↗</a> · <a href="docs/lap-rap.pdf#page=2" target="_blank" rel="noopener">Bản vẽ và kích thước ↗</a></details></div>'+
       (i===1?'<button data-bolt="open" class="small">'+icon('Focus')+'Mặt cắt chốt M5 · 11/2026</button>':'')
    }
    if(stage.querySelector('.isopart'))stage.querySelector('.isopart').scrollTop=matchMedia('(max-width:745px)').matches&&item?Math.max(0,dst.offsetTop-6):0

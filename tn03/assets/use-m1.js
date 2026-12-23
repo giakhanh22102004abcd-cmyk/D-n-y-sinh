@@ -74,6 +74,35 @@
    loft(support,'Ngón ôm ngoài',outer,[[-11,y,63,7,7],[9,y,64,9.2,10],[26+x,y,60,9,9.8],[39+x,y+1,53,8.6,9.1],[48+x,y+1,44,7.7,8.2],[50+x,y+1,37,5,6],[50+x,y+1,34,0,0]])
   }
   loft(support,'Ngón cái',outer,[[-46,16,47,11,12],[-31,28,40,13,10],[-17,35,28,11.2,10],[1,36,18,9,9],[15,33,16,7,8],[20,31,16,0,0]],[0,0,1]);
+  // Each digit rotates about the first ring where it meets the palm.
+  // Keep these pivots in glove space so moving the wrist never offsets them.
+  function hinge(part,x,y,z){
+   part.geometry.translate(-x,-y,-z);
+   part.position.set(x,y,z);
+   return part.rotation
+  }
+  const digits=[inner,support].map((hand,side)=>{
+   const fingers=hand.children.filter(m=>m.name===(side?'Ngón ôm ngoài':'Ngón gập'));
+   const thumb=hand.children.find(m=>m.name==='Ngón cái');
+   return {
+    fingers:fingers.map((m,i)=>side?hinge(m,-11,24-16.7*i,63):hinge(m,4,22-16.5*i,26)),
+    thumb:side?hinge(thumb,-46,16,47):hinge(thumb,44,12,21)
+   }
+  });
+  pair.flex=(reach,pressure)=>{
+   // Use absolute pose values for scrubbing and replay. The inner fist
+   // settles first, followed by the fingers that wrap over it.
+   digits.forEach(({fingers,thumb},side)=>{
+    const relax=smooth(reach*(side?1.18:.92));
+    fingers.forEach((joint,i)=>{
+     const spread=(1.5-i)*relax;
+     const open=smooth(relax*(1.08-.055*i));
+     joint.set(0,side?-.235*open+.033*pressure:.095*open-.024*pressure,
+       (side ? .025 : -.018)*spread)
+    });
+    thumb.set(-.055*relax,.062*relax-.018*pressure,(side?1:-1)*(.145*relax-.035*pressure))
+   })
+  };
   return pair
  }
  window.makeTrainingGloves=gloves;
@@ -107,22 +136,24 @@
    }
    ctx.fillStyle='#071b33';ctx.fillRect(0,0,640,408);
    if(code!==-1){
-    print('M1   /   '+(row?row.id:'TRỪ BÌ'),34,69,40,'#67eddf');
-    print(row?peak(row):'Mốc 0',34,191,99);
+    print('M1   /   '+(row?row.id:'TRỪ BÌ'),28,62,44,'#71ebda');
+    print(row?peak(row):'Mốc 0',28,179,101);
     if(row){
-     ctx.fillStyle='#4a8bff';ctx.fillRect(34,238,572,34);
-     ctx.fillStyle='#21ceb5';ctx.fillRect(34,238,572*row.f1/(row.f1+row.f2),34);
-     print('T   '+num(row.f1),34,343,45,'#67eddf');print('P   '+num(row.f2),334,343,45,'#8fbcff')
-    }else print('KHÔNG TẢI',36,313,48,'#67eddf')
+     ctx.fillStyle='#81adff';ctx.fillRect(28,209,584,19);
+     ctx.fillStyle='#51e1c7';ctx.fillRect(28,209,584*row.f1/(row.f1+row.f2),19);
+     print('Trái  '+num(row.f1),28,294,44,'#71ebda');
+     print('Phải  '+num(row.f2),327,294,44,'#aaccff');
+     print('Lệch '+side(row)+' '+num(Math.abs(row.e))+' mm',28,375,43)
+    }else print('KHÔNG TẢI',30,312,48,'#71ebda')
    }
    tex.needsUpdate=true
   }
   const shots=[
    [0,-.69,.19,8,133,-12,968],[3.3,-.47,.18,4,116,0,895],[5,-.37,.22,0,38,17,506],
-   [6.4,-.21,1,108,-116,131,418],[8,-.21,1,108,-116,131,418],[9.35,.025,1.27,132,-118,250,156],
-   [10.26,.025,1.27,132,-118,250,156],[11.03,-.77,.20,0,142,-69,1045],[12.16,-.74,.21,0,134,-60,1014],[13.1,-.83,.26,0,3,55,333],[15.6,-.82,.23,0,3,55,288],
-   [17,-.82,.23,0,3,55,304],[18.18,.68,.18,0,143,-72,1041],[19.36,.83,.29,0,3,55,320],[21.6,1,.32,0,3,55,288],
-   [23,.09,.33,18,4,39,413],[24.5,.015,1.26,132,-117,252,157],[28,.015,1.26,132,-117,252,157]
+   [6.4,-.21,1,108,-116,131,418],[8,-.21,1,108,-116,131,418],[9.35,.105,.95,132,-78,262,149],
+   [10.26,.105,.95,132,-78,262,149],[11.03,-.79,.19,0,150,-67,1075],[12.16,-.74,.19,0,146,-60,1058],[13.1,-.83,.26,0,3,55,333],[15.6,-.82,.23,0,3,55,288],
+   [16.46,.025,.97,132,-78,262,138],[17,.025,.97,132,-78,262,138],[18.18,.68,.18,0,143,-72,1041],[19.36,.83,.29,0,3,55,320],[21.6,1,.32,0,3,55,288],
+   [23,.09,.33,18,4,39,413],[24.5,.015,.98,132,-78,262,138],[28,.015,.98,132,-78,262,138]
   ];
   function camera(t){
    const j=shots.findIndex(a=>a[0]>t);
@@ -152,6 +183,7 @@
    hands.position.set(0,practice?-26+12*compress:-14,73+travel*290-17*contact);
    hands.children[1].position.z=(1-contact)*8+travel*35;
    demonstrate(t);
+   if(hands.visible)hands.flex(t>=28?1-ramp(28.2,29.38,t)+ramp(30.56,31.9,t):travel,contact);
    const push=practice?compress:action?ramp(2.23,2.65,u)-ramp(3.39,3.84,u):0;
    plate.children[3].position.y=plate.children[4].position.y=-1.8*push;
    arrow.visible=action&&u>1.32&&u<4.62;
@@ -178,7 +210,7 @@
    '<div class="muScene"><canvas aria-label="Mô phỏng M1 trên nộm. Kéo để xoay hoặc dùng các phím mũi tên." tabindex="0"></canvas><div class="muPin" hidden><i></i><b></b></div><span class="muBadge">MINH HỌA 3D</span><div class="muShade"></div><div class="muEnd" hidden><div><small>NHÓM NGHIÊN CỨU</small><strong>Nhóm học sinh TN03</strong><p>Hai gối đo cho thấy lực dồn về bên nào.</p><div class="muBy"><img alt="GK" src="assets/logo-GK.svg"><b>Đặng Gia Khánh · Hỗ trợ kỹ thuật</b></div></div></div><strong class="muPhase"></strong><button class="muVoice" data-op="voice" type="button"></button><button class="muFocus" title="Về góc máy hướng dẫn" aria-label="Về góc máy hướng dẫn">'+icon('Focus')+'</button></div>'+
    '<div class="muText"><div class="muTitle" aria-live="polite"><h3></h3><p></p></div><div class="muDetails"></div></div>'+
    '<div class="muBar"><button data-op="back" title="Bước trước" aria-label="Bước trước">'+icon('ChevronLeft')+'</button><button data-op="play"></button><button data-op="next" title="Bước tiếp" aria-label="Bước tiếp">'+icon('ChevronRight')+'</button><input type="range" min="0" max="'+end+'" value="0" step=".01" aria-label="Tua mô phỏng"><span class="muClock"></span><button data-op="reset" aria-label="Phát lại từ đầu" title="Phát lại từ đầu">'+icon('RotateCcw')+'</button></div>'+
-   '<div class="muNote"><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 · Phụ lục IIIa ↗</a> · <a href="media/cach-dung.txt?v=m1nam" target="_blank" rel="noopener">Lời đọc ↗</a> · Thử nghiệm trên nộm. Các đỉnh lực lấy từ hồ sơ. Người và chuyển động là minh họa 3D.</div></div>','wide muDialog');
+   '<div class="muNote"><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 · Phụ lục IIIa ↗</a> · <a href="media/cach-dung.txt?v=m1nam" target="_blank" rel="noopener">Lời đọc ↗</a> · <a href="docs/thiet-bi.html#hop" target="_blank" rel="noopener">Ảnh hộp thật ↗</a> · Thử nghiệm trên nộm. Các đỉnh lực lấy từ hồ sơ. Người và chuyển động là minh họa 3D.</div></div>','wide muDialog');
   const root=dialog.querySelector('.mu'),get=s=>root.querySelector(s),cv=get('canvas'),range=get('input'),btn=get('[data-op="play"]');
   const chips=[...root.querySelectorAll('[data-lesson]')],detail=get('.muDetails'),phaseHint=get('.muPhase');
   let stopAtPlug=plugOnly,clip=null;
@@ -254,7 +286,8 @@
    p.add(new window.THREE.Vector3(56,37,33));
    if(at>2.9&&at<5.35){label='Đai vai';p.set(71,141,14)}
    if(at>=5.35&&at<8.45){label='Cáp dẹt';p.set(44,-142,99)}
-   if((at>=8.45&&at<=11.84)||at>=23.8){label='Màn hình';p.set(170,-113,230)}
+   if((at>9&&at<10.6)||(at>16.1&&at<17.48)||at>24.1){pin.hidden=true;return}
+   if((at>=8.45&&at<=11.84)||at>=23.8){label='Màn hình';p.set(180,-74,263)}
    if((at>11.84&&at<23.8)){
     const edge=cam.position.x<0?-1:1;
     label='Tấm ép';p.set(edge*55,34,39+plate.children[3].position.y)
@@ -292,7 +325,7 @@
     clip.setAttribute('aria-label','Minh họa tay ép và nút xốp bật ra trên nộm');
     clip.onloadeddata=()=>{if(!closed)videoPose()};
     clip.onerror=()=>{clip.hidden=true;get('.muDiagram').hidden=index!==5};
-    clip.src='media/nut-xop.mp4?v=m1nam';
+    clip.src='media/nut-xop.mp4?v=tn03-2312';
     get('.muDiagram').before(clip);
    }
    if(!clip)return;
@@ -307,7 +340,7 @@
   function events(id){
    if(id==='0')return '<div class="muTip">'+icon('Info')+'<span>Mạch đọc nằm dưới đế. Hộp hiển thị đặt riêng trên bàn. Kéo mô hình để nhìn từ bên cạnh.</span></div>';
    if(id==='1')return '<div class="muTip">'+icon('Gauge')+'<span>Trừ bì lấy mốc không tải. Hai kênh vẫn cần hiệu chuẩn riêng. Mô hình ẩn áo phủ để thấy rõ linh kiện.</span></div>';
-   if(id==='4')return gauge(rows[0],0)+gauge(rows[1],1)+'<p class="muDiff">Chênh <b>'+num(Math.abs(rows[0].total-rows[1].total))+' N</b> về tổng lực. Hai vị trí hợp lực cách nhau <b>'+num(Math.abs(rows[0].e-rows[1].e))+' mm</b>.</p>';
+   if(id==='4')return gauge(rows[0],0)+gauge(rows[1],1)+'<p class="muDiff">Chênh <b>'+num(Math.abs(rows[0].total-rows[1].total))+' N</b> về tổng lực. Hai vị trí hợp lực cách nhau <b>'+num(Math.abs(rows[0].e-rows[1].e))+' mm</b>. <a href="docs/phuong-phap.html" target="_blank" rel="noopener">Cách làm tròn ở R10 ↗</a></p>';
    if(id==='5')return '<div class="muShots" role="group" aria-label="Dừng hình theo thao tác"><button data-pose="28.45">Đặt tay</button><button data-pose="29.84">Ép</button><button data-pose="31.52">Nút bật</button></div>'+
      '<button class="muAction" data-op="again">'+icon('Play')+' Thử ép trên nộm</button><button class="muAction secondary" data-press>'+icon('Orbit')+' Xem nhịp ép với M1</button>'+
      '<div class="muTip">'+icon('Info')+'<span>M1 đo lực và ghi vùng chạm. Cảnh nút bật khỏi miệng nộm là minh họa riêng, độc lập với R03 và R10.</span></div>'+

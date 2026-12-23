@@ -2,12 +2,10 @@
 // stopper, not a feature, measurement, or recorded outcome of the M1 trials.
 window.foamDemo=function foamDemo(T,models){
  'use strict';const {scene}=models;
- const stage=new T.Group(),pi=Math.PI,angle=1.38,origin=new T.Vector3(0,349,6.5);
+ const stage=new T.Group(),pi=Math.PI,angle=1.38,origin=new T.Vector3(0,344.6,6.5);
  stage.name='Minh họa riêng · nút xốp của áo tập';stage.position.copy(origin);stage.visible=false;scene.add(stage);
- const nozzle=new T.Group();stage.add(nozzle);nozzle.rotation.x=angle;nozzle.position.y=7;
  const plug=new T.Group();stage.add(plug);
  const mat=(color,roughness=.5,metalness=.035)=>new T.MeshStandardMaterial({color,roughness,metalness});
- const navy=mat(0x102f47),slate=mat(0x24435a),rim=mat(0x19b6b0,.37),inner=mat(0x071626,.92);
  const orange=mat(0xff721c,.89),tip=mat(0xffa82e,.91);
  // Fine, repeatable open-cell grain, generated locally.
  if(typeof document!=='undefined'&&T.CanvasTexture){
@@ -42,37 +40,93 @@ window.foamDemo=function foamDemo(T,models){
   geo.clearGroups();geo.deleteAttribute('normal');geo.setAttribute('position',new Attr(new Float32Array(xyz),3));geo.setAttribute('uv',new Attr(new Float32Array(uv),2));geo.setIndex(idx);geo.computeVertexNormals();
   const obj=new T.Mesh(geo,m);obj.name=label;obj.castShadow=obj.receiveShadow=true;host.add(obj);
  }
- // Recessed insert in the mannequin's mouth.
- nozzle.position.y=0;nozzle.scale.x=1.30;
- // Move the lower jaw of this training shell, preserving the original closed
- // face in the fitting and measurement lessons. No displacement from sensors.
- let face=null,open=false;
+ // Reuse the scan's closed boundary around the lips. The open pose replaces
+ // everything inside this edge loop, so no second set of lips or tube can
+ // intersect the face. The rest pose keeps its original mesh and normals.
+ let face;
  models.bust.traverse(m=>{if(m.name==='Khuôn mặt và vành tai')face=m});
- const vertices=face?.geometry.attributes.position;
- const rest=vertices?.array.slice(),spoken=rest?.slice();
- if(vertices){
-  for(let i=0;i<rest.length;i+=3){
-   const x=rest[i],y=rest[i+1],z=rest[i+2];
-   if(z<-20||y>387||y<302)continue;
-   const jaw=1/(1+Math.exp((y-355)/2.4))*Math.exp(-((x/47)**4))*Math.min(1,(z+20)/23);
-   const Y=y-9*jaw,dist=(x/18)**2+((Y-350)/14)**2;
-   spoken[i+1]=Y;spoken[i+2]=z-2*jaw-10*Math.exp(-dist*dist*1.48);
+ function fitFace(mesh){
+  const {geometry,material}=mesh,rest=geometry.attributes.position;
+  // One complete loop on the 4,372-vertex hm08 head in head.js, clockwise
+  // from the philtrum. The chin rotates down and back into the neck.
+  const edge=[1787,3921,3922,3923,3924,3941,3920,2594,2597,2598,3579,2599,2600,3542,2619,2620,2621,2694,2700,491,
+    485,479,401,400,399,1392,380,379,1429,378,377,374,1786,1808,1791,1790,1789,1788];
+  if(rest.count!==4372||!geometry.index)return;
+  const idx=geometry.index.array,neighbors=Array.from({length:rest.count},()=>[]);
+  for(let k=0;k<idx.length;k+=3){
+   const a=idx[k],b=idx[k+1],c=idx[k+2];
+   neighbors[a].push(b,c);neighbors[b].push(a,c);neighbors[c].push(a,b)
   }
+  const seam=new Set(edge),remove=new Set([474]);
+  for(const i of remove)for(const j of neighbors[i])if(!seam.has(j))remove.add(j);
+  if(remove.size!==722)return;
+  const shell=[],lips=[],lining=[],throat=[];
+  for(let k=0;k<idx.length;k+=3){
+   const a=idx[k],b=idx[k+1],c=idx[k+2];
+   if(!remove.has(a)&&!remove.has(b)&&!remove.has(c))shell.push(a,b,c)
+  }
+  const p=Array.from(rest.array);
+  for(let k=0;k<p.length;k+=3){
+   const x=p[k],y=p[k+1],z=p[k+2];
+   if(z<=-86||y>=390||y<285)continue;
+   const blend=Math.min(1,Math.max(0,(y-285)/21),Math.max(0,(z+86)/77));
+   const jaw=17*blend*blend*(3-2*blend)*Math.exp(-((x/49)**4))/(1+Math.exp((y-355)/4));
+   p[k+1]-=jaw;p[k+2]-=jaw*.17;
+  }
+  // Follow the cheek contour on both sides. The upper and lower lips are
+  // different depths. The inner shell tapers to a closed, recessed cavity.
+  let outer=edge;
+  function loop(out,w,h,top,bottom,bend,center,soft){
+   const ids=edge.map((j,i)=>{
+    const theta=Math.atan2(p[3*j]/28,(p[3*j+1]-346)/23);
+    const a=theta*.66+Math.sign(theta)*Math.min(i,edge.length-i)*pi/19*.34;
+    const x=Math.sin(a),y=Math.cos(a);
+    const arch=soft*Math.max(0,y)*Math.exp(-((x/.22)**2));
+    const z=(top+bottom)/2+(top-bottom)/2*y-bend*x*x;
+    return p.push(w*x, center+h*y*(1-.105*x*x)-arch,z)/3-1
+   });
+   for(let i=0;i<ids.length;i++){
+    const j=(i+1)%ids.length;
+    out.push(outer[j],outer[i],ids[i],outer[j],ids[i],ids[j]);
+   }
+   outer=ids
+  }
+  loop(shell,25.4,19.8,21.8,13.2,10.8,346.1,1.6);
+  loop(shell,22.9,17.9,23.4,15.9,11.0,346.6,1.8);
+  loop(lips,21.4,16.9,24.1,17.0,11.2,346.8,1.6);
+  loop(lips,19.4,15.1,23.8,17.3,10.4,346.9,1.3);
+  loop(lips,18.4,13.7,21.6,16.2,9.7,347.0,.7);
+  loop(lining,18.2,13.2,17.5,13.8,8.4,347.0,.4);
+  loop(lining,18.6,13.4,12.1,9.5,7.6,346.1,.2);
+  loop(throat,19.6,14.6,5.5,3.6,5.2,345,0);
+  loop(throat,19.0,14.6,-5,-6,4.2,343,0);
+  loop(throat,15.0,11.2,-17,-18,2.2,341,0);
+  const back=p.push(0,340,-23)/3-1;
+  outer.forEach((a,i)=>throat.push(outer[(i+1)%outer.length],a,back));
+  const g=geometry.clone();
+  g.clearGroups();g.deleteAttribute('normal');
+  g.setAttribute('position',new rest.constructor(new Float32Array(p),3));
+  g.setIndex(shell.concat(lips,lining,throat));
+  let start=0;
+  [shell,lips,lining,throat].forEach((row,i)=>{g.addGroup(start,row.length,i);start+=row.length});
+  g.computeVertexNormals();
+  const opened=new T.Mesh(g,[material[0],material[1],mat(0x632d30,.93),mat(0x452027,1)]);
+  opened.name=mesh.name;opened.castShadow=opened.receiveShadow=true;
+  opened.visible=false;mesh.parent.add(opened);
+  return opened
  }
+ const opened=face&&fitFace(face);
  function airway(visible){
-  if(!vertices||visible===open)return;
-  open=visible;vertices.array.set(open?spoken:rest);vertices.needsUpdate=true;face.geometry.computeVertexNormals();
+  if(!opened)return;
+  face.visible=!visible;opened.visible=visible
  }
- turn(nozzle,'Vành mô phỏng ở miệng nộm',mat(0xbb735d),[[-6,13],[0,15.2],[2.1,15.7],[5.4,15.3],[6.7,14],[8.9,12],[8,10.8],[7,11]]);
- turn(nozzle,'Lòng miệng',mat(0x431f20),[[9.6,11.65],[8,11.65],[8,11],[7,10.2],[7,0]]);
- turn(nozzle,'Cửa thoát trên nộm',inner,[[9.55,10.58],[9,10.6],[8.9,10],[8.58,8],[8.55,0]]);
  turn(plug,'Nút xốp',orange,[[-18,0],[-18,11],[-17,13],[-15,14],[-11,14.1],[1,14.1],[3,14.7],[4,16],[4.8,18],[6,19],[15,19],[17,18.6],[18.2,17.5],[19,15],[19,0]]);
  turn(plug,'Viền nút',tip,[[8,18.97],[8.4,19.15],[11.5,19.15],[12,18.97]]);
  const ease=a=>{a=Math.min(1,Math.max(0,a));return a*a*a*(10+a*(-15+6*a))};
  // Time remap eases into the first few centimetres and arrests the flight
  // near its apex. Parabolic travel is independent of all M1 inputs.
  const axis=new T.Vector3(0,Math.cos(angle),Math.sin(angle));
- const base=axis.clone().multiplyScalar(8.1).add(nozzle.position);
+ const base=axis.clone().multiplyScalar(19.8);
  const air=new T.Group();stage.add(air);
  const vapor=new T.MeshBasicMaterial({color:0x18bac5,transparent:true,opacity:0,depthWrite:false});
  for(let i=-1;i<=1;i++){

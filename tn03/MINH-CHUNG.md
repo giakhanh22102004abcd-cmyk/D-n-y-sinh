@@ -21,16 +21,25 @@ Số trang PDF tính cả bìa và mục lục.
 | Nhịp R09 | Khi tổng lực đạt đỉnh, kênh phải ghi 23,09 N. Lúc nhả tay, kênh này xuống −1,02 N và máy báo lỗi. | [Hình 13 và đoạn dưới Bảng 6](docs/bao-cao.pdf#page=11). CSV chỉ chứa số đo tại đỉnh. Cảnh báo nằm ở `Poster!D38:F38` trong Excel. |
 | Wi-Fi trên bo ngày 21/12/2026 | Trong bốn pha không tải, mỗi pha 5 giây, kênh phải sụt dưới −0,9 N 48 lần lúc bật Wi-Fi và 0 lần ở cả ba pha tắt. | [Hình 8–9, mục 3.1](docs/bao-cao.pdf#page=9). Chưa xác định cơ chế nhiễu. |
 | Tốc độ xử lý ngày 21/12/2026 | ESP32-S3 chạy cây quyết định mẫu 1.000 lần, trung vị 1 µs mỗi lần. | [Bảng 5](docs/bao-cao.pdf#page=10). Chưa đo độ trễ toàn hệ thống hay độ chính xác phân loại của AI. |
+| Cảm biến góc | Cả 17 nhịp ngày 21/12 đều có cảnh báo `MPU_FAULT`. | [Báo cáo tiến độ 22/12, trang 3](docs/tien-do-22-12.pdf#page=3). Nhóm chưa dùng góc nghiêng hay độ lún để đánh giá thao tác. |
 
-## Phân biệt hai cấu hình và chi phí
+## Phân biệt hai cấu hình
 
 - **Tháng 11/2026** · [BC-TN03, mục 3.1.1](docs/bc-tn03.pdf#page=5) mô tả đế 145 × 145 × 5 mm, bu lông M5 × 35 mm và ống chặn PETG dài 14,5 mm. [Hình 4a](docs/bc-tn03.pdf#page=6) là nguồn cho [phim 19 giây minh họa tháo và ráp chốt M5](media/chot.mp4?v=oc6). [Mục 3.2.1](docs/bc-tn03.pdf#page=8) ghi hai dầm chung một kênh HX711 nên chỉ biết tổng lực.
-- **Tháng 12/2026** · [Phụ lục IIIa, mục 2.2](docs/bao-cao.pdf#page=4) mô tả đế 140 × 140 × 5 mm, hai gối cách nhau 26 mm và năm vùng tiếp xúc. [Bảng 6](docs/bao-cao.pdf#page=11) ghi riêng hai lực. Hồ sơ chưa xác định thời điểm đổi đế hoặc cách tách kênh.
-- **Dự toán tháng 11** · Trong [chín khoản linh kiện](data/du-toan.csv), cộng dòng 1–6 được 330.000 đồng, dòng 7–9 được 450.000 đồng. [Bảng 4 của BC-TN03](docs/bc-tn03.pdf#page=8) ước tính **780.000 đồng**, chưa gồm thân nộm. Chưa có hóa đơn xác nhận hay bảng giá riêng cho bản tháng 12.
+- **Tháng 12/2026** · [Phụ lục IIIa, mục 2.2](docs/bao-cao.pdf#page=4) mô tả đế 140 × 140 × 5 mm, hai gối cách nhau 26 mm và năm vùng tiếp xúc. [Bảng 6](docs/bao-cao.pdf#page=11) ghi riêng hai lực. Hồ sơ chưa ghi thời điểm tách kênh.
+- **Đối chiếu kích thước** · Theo [phiếu cắt ngày 19/11](docs/lap-rap.pdf#page=2), đế rộng 140 mm. Cần đo lại trên máy để xác nhận. Bảng kích thước [26 mẫu 3D](docs/thiet-bi.html#stl) gồm nhiều phương án thiết kế.
+
+## Đối chiếu chi phí
+
+- **Dự toán tháng 11** · Trong [chín khoản linh kiện](data/du-toan.csv), cộng dòng 1–6 được 330.000 đồng, dòng 7–9 được 450.000 đồng. [Bảng 4 của BC-TN03](docs/bc-tn03.pdf#page=8) ước tính **780.000 đồng**, chưa gồm thân nộm.
+- **Mua hàng** · Cộng số tiền cuối mỗi đơn trong [23 đơn hàng](docs/chi-phi.html#don-hang) được **1.569.362 đồng**, gồm cả dụng cụ và vật tư mua theo gói. [15 ảnh lịch sử mua hàng](docs/don-hang.pdf) không thay thế hóa đơn thuế.
+- **Giá một bộ M1** · Cần kiểm kê linh kiện thực lắp và bổ sung chứng từ cho các khoản như cắt mica, in 3D. [10 khoản cần đối chiếu](docs/chi-phi.html#can-bo-sung) · [Bảng kê Excel](data/chi-phi.xlsx).
 
 ## Đối chiếu đường tín hiệu
 
 Trong [phim nguyên mẫu dài 24 giây](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-that), dừng ở 00:10 để tìm cáp dẹt. Cảnh quay thực tế kéo dài 17 giây, bắt đầu ở 00:03. Lời thuyết minh tiếng Việt thay cho âm thanh hiện trường. Dùng [Hình 3d và 3e](docs/bao-cao.pdf#page=5) để lần theo cáp qua bo trung gian. Từ 00:45, [bản tin y sinh](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) minh họa lần lượt dây hai gối đo, dây cảm biến chạm, cáp dẹt và dây màn hình.
+
+Xem [đường dây và hộp hiển thị](docs/thiet-bi.html#hop) trong [bộ 15 ảnh có chú thích](docs/anh-thiet-bi.pdf). Đối chiếu với [ảnh 05 và 06 trước khi bọc đệm](docs/lap-rap.pdf#page=1) để tìm đầu nối cáp dẹt và bo trong hộp.
 
 Mở [mô hình đã tách dây](https://giakhanh22102004abcd-cmyk.github.io/tn03/?day=1#cau-tao) để so vị trí các cụm với ảnh. Nút **Tách dây** và thao tác tách hết các lớp đều tách dây khỏi cụm. Dùng **Nối dây** để xem các kết nối hoặc **Ráp lại** để xem cả máy. Màu và đường đi dây trên mô hình chỉ minh họa chức năng. Ảnh không đủ để xác định sơ đồ chân điện.
 

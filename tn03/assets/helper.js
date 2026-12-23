@@ -120,9 +120,26 @@ window.makeRescuer=function makeRescuer(T,scene,hands,standing){
   const rib=sleeve('Bo cổ tay '+side,wrist,5,0);
   return (reach,effort=0)=>{
    const dz=i===0?16:48;
-   const wy=hands.position.y+4,wz=hands.position.z+glove.position.z+dz;
-   const S=[201,247,-291],E=standing?[270+20*reach,4+effort*16+7*i,-125+reach*20-effort*14+12*i]:[309+4*reach,25+14*reach+5*i,-44+28*reach+10*i];
-   const dx=standing?sign*glove.position.x:0;
+   const S=[201,247,-291];
+   let E,ring;
+   if(standing){
+    E=[270+20*reach,4+effort*16+7*i,-125+reach*20-effort*14+12*i];
+    ring=(x,y,z)=>new V(sign*x+glove.position.x,hands.position.y+y,hands.position.z+glove.position.z+dz+z);
+   }else{
+    // Solve the two-link arm in shirt space. The contact point on M1 stays
+    // fixed as the demonstrator shifts weight, leans and looks down.
+    glove.updateMatrix();
+    const map=body.matrix.clone().invert().multiply(hands.matrix).multiply(glove.matrix);
+    ring=(x,y,z)=>new V(sign*x,y,dz+z).applyMatrix4(map);
+    const shoulder=new V(sign*S[0]-8,S[1],S[2]);
+    const axis=ring(80,4,-2).sub(shoulder),d=axis.length();
+    axis.normalize();
+    const along=(347**2-276**2+d*d)/(2*d),bend=Math.sqrt(Math.max(0,347**2-along*along));
+    const pole=new V(sign*(311+10*reach),24+13*reach+6*i-9*effort,-44+21*reach+10*i).sub(shoulder);
+    pole.addScaledVector(axis,-pole.dot(axis)).normalize();
+    const elbow=shoulder.addScaledVector(axis,along).addScaledVector(pole,bend);
+    E=[elbow.x*sign,elbow.y,elbow.z];
+   }
    const segment=(u,r,h=r)=>{
     const x=S[0]+(E[0]-S[0])*u+16*Math.sin(u*pi);
     return [sign*x-8*(1-u),S[1]+(E[1]-S[1])*u,S[2]+(E[2]-S[2])*u,r,h]
@@ -136,20 +153,23 @@ window.makeRescuer=function makeRescuer(T,scene,hands,standing){
    band([segment(.394,54.2,55.4),segment(.399,55.7,56),segment(.441,55.5,54.9),segment(.446,54,53.5)]);
    const row=(x,y,z,r,h=r)=>[sign*x,y,z,r,h];
    const [ex,ey,ez]=E;
-   const forearm=(x,r,h)=>{
-    const u=(ex-x)/(ex-80),arc=Math.sin(pi*u);x+=dx*u;
-    return row(x,ey+(wy-ey)*u+2*arc,ez+(wz-ez)*u+19*arc,r,h)
+   const cuff=(x,y,z,r,h)=>[...ring(x,y,z).toArray(),r,h];
+   const end=ring(80,4,0);
+   const forearm=(x,fraction,r,h)=>{
+    const u=standing?(ex-x)/(ex-80):fraction,arc=Math.sin(pi*u);
+    return row(ex+(sign*end.x-ex)*u,ey+(end.y-ey)*u+2*arc,ez+(end.z-ez)*u+19*arc,r,h)
    };
+   const inset=standing?0:1.4;
    arm([
     segment(.36,43,43),segment(.47,46,45),segment(.56,47,46),segment(.69,42,42),
     segment(.77,39,39),segment(.86,39,39),segment(.93,38,38),
-    row(ex-6,ey+8,ez-4,39,38),forearm(ex-22,40,39),
-    forearm(standing?233:253,42,37),forearm(standing?210:224,41,36),
-    forearm(182,36,31),forearm(143,32,28),
-    row(115+dx,wy+5,wz-9,28,24),row(91+dx,wy+2,wz-4,25,21),row(72+dx,wy,wz-1,22,18)
+    row(ex-6,ey+8,ez-4,39,38),forearm(ex-22,.10,40,39),
+    forearm(233,.24,42,37),forearm(210,.38,41,36),
+    forearm(182,.56,36,31),forearm(143,.72,32,28),
+    cuff(115,9,-9,28-inset,24-inset),cuff(91,6,-4,25-inset,21-inset),cuff(72,4,-1,22-inset,18-inset)
    ]);
-   rib([row(109+dx,wy+4,wz-8,27,23),row(105+dx,wy+3,wz-7,28,24),
-        row(88+dx,wy+1,wz-4,26.7,22.8),row(82+dx,wy,wz-2,25.5,21),row(79+dx,wy,wz-2,23,19)])
+   rib([cuff(109,8,-8,27,23),cuff(105,7,-7,28,24),
+        cuff(88,5,-4,26.7-inset,22.8-inset),cuff(82,4,-2,25.5-inset,21-inset),cuff(79,4,-2,23,19)])
   }
  });
  if(standing){
@@ -159,7 +179,8 @@ window.makeRescuer=function makeRescuer(T,scene,hands,standing){
    for(const pose of sides)pose(reach,effort);
   }
  }
- let last='';
+ const hip=new V(0,-143,-430),offset=new V();
+ let last;
  return time=>{
   const active=time>=10.30&&time<=24.45,example=time>=28&&time<=41;
   body.visible=hands.visible=active||example;
@@ -170,11 +191,30 @@ window.makeRescuer=function makeRescuer(T,scene,hands,standing){
   const pressure=example?ramp(time,29.12,29.90)-ramp(time,30.36,31):
    ramp(t,1.42,2.62)-ramp(t,3.39,4.55);
   const reach=example?1-ramp(time,28.2,29.38)+ramp(time,30.56,31.9):1-ramp(t,.65,1.94)+ramp(t,4.25,5.66);
-  hands.position.set(0,-20+6*pressure,73+43*reach-17*pressure);
-  hands.children[1].position.z=(1-pressure)*3+reach*2;
-  head.rotation.set(.215+.032*pressure,.06,.124);
-  const key=pressure.toFixed(3)+'/'+reach.toFixed(3);
-  if(key===last)return;
-  last=key;for(const pose of sides)pose(reach)
+  const shift=example?ramp(time,28,29)-ramp(time,30.8,31.95):ramp(t,.32,1.64)-ramp(t,4.62,5.88);
+  const pull=example?ramp(time,29,29.94)-ramp(time,30.46,31.28):ramp(t,1.38,2.68)-ramp(t,3.47,4.77);
+  const look=example?ramp(time,30.05,30.96):0;
+  const breath=Math.sin(1.62*time),balance=Math.sin(1.03*time+.75);
+  // The two hands meet before contact. Both stay locked to the pad
+  // throughout compression, then open independently as the arms relax.
+  hands.position.set(5*balance*reach,-20+6*pressure-9*reach,73+43*reach-17*pressure);
+  hands.rotation.set(.045*reach,.048*reach,-.055*reach);
+  hands.children[0].position.x=22*reach;
+  hands.children[1].position.set(-31*reach,5*reach,3*(1-pressure)+10*reach);
+  if(time===last)return;
+  last=time;
+  // Rotate about the hips rather than the centre of the model. The upper
+  // body leads the reach and rocks back with the pull. Let the head follow
+  // slightly later and turn towards the foam plug as it leaves the mouth.
+  body.rotation.set(-.057+.059*shift-.070*pull+.006*breath,
+   .031-.058*shift+.022*pull+.012*balance,.037+.036*shift-.020*pull+.012*balance,'YXZ');
+  body.position.copy(hip).sub(offset.copy(hip).applyQuaternion(body.quaternion));
+  body.position.x+=3*balance-5*shift;
+  body.position.y+=2*breath-7*shift+10*pull;
+  body.position.z-=10;
+  head.rotation.set(.25+.12*shift+.032*pressure-.165*look+.011*Math.sin(time*1.62-.45),
+   .074+.054*shift+.057*look+.022*balance,.116+.066*shift-.061*look);
+  body.updateMatrix();hands.updateMatrix();
+  for(const pose of sides)pose(reach,pull)
  }
 };

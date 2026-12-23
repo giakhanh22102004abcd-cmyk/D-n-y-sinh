@@ -18,24 +18,24 @@ window.M1Inspect=(()=>{
    const sourceLink=nov?'docs/bc-tn03.pdf#page=5':'docs/bao-cao.pdf#page=2';
    return '<section class="partSheet" style="--tone:'+shades[i]+'">'+h+'<div class="partData">'+(solo?M1Detail.panel(i):'<button class="small" data-parts-index>'+icon('Layers')+'Phân tích từng chi tiết</button>')+(!nov&&(solo||!viewer?.isolate)?lessonPanel(i):renderPhotos(i))+
     '<p class="taskOfPart">'+text(f.fn)+'</p>'+feature+
-    '<div class="inspectCost"><b>'+price+'</b><div>'+text(f.price)+'</div>'+priceNote+'</div>'+
+    '<div class="inspectCost"><b>'+price+'</b><div>'+text(f.price)+'</div>'+(nov?'':ref('docs/chi-phi.html#don-hang','Tra 23 đơn hàng'))+priceNote+'</div>'+
     [['Cấu tạo',f.build],['Vật liệu',f.material],['Thông số',f.spec]].map(([k,v])=>'<section><h4>'+k+'</h4><div>'+text(v)+'</div></section>').join('')+
-    '<div class="sourceLines">'+text(f.source)+'<div>'+ref(sourceLink,nov?'Đọc BC-TN03':'Đọc Phụ lục IIIa')+' '+sourcesFor(i)+'</div></div></div></section>';
+    '<div class="sourceLines">'+text(f.source)+'<div>'+ref(sourceLink,nov?'Đọc BC-TN03':'Đọc Phụ lục IIIa')+' '+sourcesFor(i)+(nov?'':' '+ref('docs/thiet-bi.html','Ảnh và kích thước'))+'</div></div></div></section>';
  }
  function table(){
    const n=[2,1,2,1,1,1,1,1,1];
    const subtotal=(from,to)=>m.costs.slice(from,to).reduce((s,c)=>s+c.amount,0);
    return '<div class="costBox"><div class="costIntro"><div><small>DỰ TOÁN LINH KIỆN &nbsp; / &nbsp; 11.2026</small><h3>'+currency(subtotal(0,9))+'</h3></div><div>Cơ khí và cảm biến <b>'+currency(subtotal(0,6))+'</b></div><div>Điều khiển và hiển thị <b>'+currency(subtotal(6,9))+'</b></div></div>'+
-   '<p>Ước tính của nhóm nghiên cứu cho cấu hình tháng 11. Bản tháng 12 thay đổi số kênh đo và số vùng tiếp xúc, chưa có dự toán riêng.</p>'+
+   '<p>Nhóm đã trả <b>1.569.362 đ</b> cho 23 đơn, gồm cả dụng cụ và vật tư mua theo gói. Cần kiểm đếm linh kiện đã lắp để tính giá một bộ M1. '+ref('docs/chi-phi.html','Xem chi phí và chứng từ')+'</p><p>Dưới đây là 9 khoản dự toán tháng 11, chưa gồm thân nộm.</p>'+
    '<div class="bom">'+m.costs.map((v,i)=>
     (i===0||i===6?'<h4>'+(i===0?'01 &nbsp; Cơ khí và cảm biến':'02 &nbsp; Điều khiển và hiển thị')+'</h4>':'')+
     '<div><span><b>'+text(v.label)+'</b><small>'+text(v.scope)+'</small></span><span class="priceQty">'+n[i]+' × '+currency(v.amount/n[i])+'</span><b>'+currency(v.amount)+'</b></div>').join('')+'</div>'+
-    '<p>'+text(m.costNote)+'</p><div class="costSource">'+text(m.costSource)+'</div><div class="partButtons">'+ref('docs/bc-tn03.pdf#page=8','Bảng 4 · BC-TN03')+
+    '<div class="costSource">'+text(m.costSource)+'</div><div class="partButtons">'+ref('docs/bc-tn03.pdf#page=8','Bảng 4 · BC-TN03')+
     '<a class="link" href="data/du-toan.csv" download>'+icon('Download')+' Tải CSV</a></div></div>'
  }
  function costs(){
    const was=dialog.open?dialog.querySelector('[data-part-current]')?.dataset.partCurrent:null;
-   modal('Dự toán theo 9 khoản mục',(was!=null?'<button class="small" data-part="'+was+'">'+icon('ArrowLeft')+'Trở về chi tiết</button>':'')+table(),'wide')
+   modal('Chi phí mua hàng và dự toán',(was!=null?'<button class="small" data-part="'+was+'">'+icon('ArrowLeft')+'Trở về chi tiết</button>':'')+table(),'wide')
  }
  function rail(){
    const bar=$('.partRail');

@@ -42,7 +42,7 @@
  }));
  const extra=[
  {id:'schedule',q:'Nhóm cần chuẩn bị gì trước ngày thi?',keys:['lịch thi','ngày thi','cuộc thi','hạn nộp','việc còn lại','tiến độ','tổng duyệt','nộp sở','chữ ký','còn việc gì','còn thiếu gì'],answer:'Theo lịch chuẩn bị của nhóm, cần hoàn tất hồ sơ và lưu xác nhận nộp trước 17 giờ ngày 24/12/2026. Dự kiến thi ngày 10/01/2027.',why:'Từ 25/12 đến 05/01 chạy thử thiết bị. Chốt poster trước 05/01 và bài nói trước 07/01. Tổng duyệt ngày 08/01, kiểm tra hậu cần ngày 09/01. Dấu kiểm trên trang do từng người tự lưu.',refs:[['Lịch và biểu mẫu','#tien-do'],['Bảng tiến độ','data/TN03.xlsx']],next:['u11','u1','u12']},
- {id:'photos',q:'Ảnh gốc và video của máy thật ở đâu?',keys:['hình thật','video thực tế','video máy thật','phim thật','ảnh thực tế','ảnh thật','ảnh gốc','hình ảnh','video gốc'],answer:'Phim nguyên mẫu dài 24 giây, trong đó có 17 giây quay máy thật. Từ 00:03, bạn có thể thấy hộp điều khiển, cáp dẹt và cụm ép. Lời thuyết minh tiếng Việt thay cho âm thanh hiện trường. Trong phần Đối chiếu với máy thật, chọn từng cụm để so với mô hình có thể xoay.',why:'Ảnh và phim cho phép kiểm tra hình dáng và bố trí. Kích thước lấy theo báo cáo từng phiên bản. Chi tiết ren và đường dây trên mô hình được minh họa theo ảnh.',refs:[['Phim nguyên mẫu · 00:24','#phim-that'],['Tải MP4','media/nguyen-mau.mp4?v=m1nam'],pdf(5,'Ảnh Hình 3'),model],next:['hardware','learn','c17']},
+ {id:'photos',q:'Ảnh gốc và video của máy thật ở đâu?',keys:['hình thật','video thực tế','video máy thật','phim thật','ảnh thực tế','ảnh thật','ảnh gốc','hình ảnh','video gốc'],answer:'Phim nguyên mẫu dài 24 giây, trong đó có 17 giây quay máy thật. Từ 00:03, bạn có thể thấy hộp điều khiển, cáp dẹt và cụm ép. Lời thuyết minh tiếng Việt thay cho âm thanh hiện trường. Trong phần Đối chiếu với máy thật, chọn từng cụm để so với mô hình có thể xoay.',why:'Ảnh và phim cho phép kiểm tra hình dáng và bố trí. Kích thước lấy theo báo cáo từng phiên bản. Chi tiết ren và đường dây trên mô hình được minh họa theo ảnh.',refs:[['15 ảnh thiết bị','docs/anh-thiet-bi.pdf'],['Ảnh khi lắp ráp','docs/lap-rap.pdf#page=1'],['Phim nguyên mẫu · 00:24','#phim-that'],['Tải MP4','media/nguyen-mau.mp4?v=m1nam'],pdf(5,'Ảnh Hình 3'),model],next:['hardware','learn','c17']},
  {id:'author',q:'Ai thực hiện đề tài TN03?',keys:['tên tác giả','nhóm tác giả','ai làm ra','ai làm đề tài','ai chế tạo','của ai','người thực hiện','tác giả'],answer:'TN03 là ký hiệu trên bộ tài liệu của dự án dự thi khoa học kỹ thuật học sinh trung học. Bản công khai không nêu tên từng người thực hiện.',why:'Các kết quả gắn với nhóm nghiên cứu TN03. Tên tài khoản lưu mã nguồn không đủ để xác định học sinh, người hướng dẫn hoặc đơn vị xác nhận.',refs:[pdf(1,'Bìa báo cáo'),pdf(3,'Đề tài')],next:['origin','proof','refs']},
  {id:'sample',q:'17 nhịp có đủ để kết luận không?',keys:['cỡ mẫu','đủ mẫu','17 nhịp đủ không','bao nhiêu người','mẫu nhỏ','bao nhiêu học sinh','đối tượng thử nghiệm'],answer:'17 lần ép đủ để chỉ ra ví dụ hai nhịp có tổng lực gần nhau nhưng lệch về hai phía. Số lần ép chưa cho biết số người tham gia hay mức tiến bộ của người học.',why:'Các nhịp nằm trong cùng loạt thử trên nộm. Một nhịp còn có thể xuất hiện trong nhiều cặp so sánh. Để đánh giá hiệu quả huấn luyện cần thử nghiệm có người học và tiêu chí độc lập.',refs:[table,stats,scope],next:['pairs','proof','limits']},
  {id:'sensors',q:'Có bao nhiêu cảm biến trên M1?',keys:['mấy cảm biến','số cảm biến','cảm biến nào','bao nhiêu cảm biến'],answer:'Báo cáo tháng 12 mô tả 2 gối đo lực, 5 cảm biến chạm và 1 cảm biến chuyển động MPU-6050. Trong 5 vùng chạm, có 2 vùng ở bụng và 3 vùng ở lưng.',why:'Hai gối cho biết tải mỗi bên. Các màng tiếp xúc cung cấp tín hiệu chạm. Cảm biến chuyển động theo dõi cụm ép. Ba vùng ở lưng nằm ngoài cụm bụng trong mô hình 3D.',refs:[pdf(4,'Cấu tạo'),pdf(5,'Ảnh 3a–3e'),pdf(9,'Kiểm tra')],next:['pt2','pt4','c3']},
@@ -131,7 +131,7 @@
    "c1": "Hai lần ép mạnh gần như nhau vẫn có thể dồn lực sang hai bên khác nhau. M1 giúp bạn thấy bên nào chịu lực nhiều hơn và vùng nào trên nộm có chạm.",
    "c2": "Khi ép mạnh, màng đo cũ khó phân biệt được lực tăng thêm, còn thanh trượt dễ kẹt khi đẩy xiên. Nhóm chuyển sang đo lực ở hai bên và dùng màng để nhận biết chỗ chạm.",
    "c3": "Bản tháng 11 cho một con số chung cho cả hai bên. Bản tháng 12 ghi riêng từng bên nên bạn biết lực dồn sang trái hay phải.",
-   "c4": "Đế làm vào tháng 11 rộng 145 mm, còn báo cáo tháng 12 ghi 140 mm. Nếu cần cắt tấm thay thế, hãy đo lại đế trên máy của bạn.",
+   "c4": "Phiếu cắt chọn đế 140 mm và tấm ép 120 mm, cùng dày 5 mm. Có phương án đế 145 mm nên cần đo máy thật trước khi thay.",
    "c5": "Ngàm giữ tấm ép song song với đế. Bốn bu lông chặn tấm ép để nó không đi xuống quá xa.",
    "c6": "Không thể cộng hai số 50 kg để kết luận máy chịu được 100 kg. Khi ép lệch, một bên có thể phải chịu phần lớn lực.",
    "c7": "Mạch đọc có thể gửi lại số cũ trong lúc chờ số đo mới. Vì vậy, gần 200 dòng mỗi giây chưa chắc là gần 200 lần đo mới.",
@@ -141,9 +141,9 @@
    "c11": "Đặt hộp màn hình bên ngoài giúp phần gắn trên bụng nộm mỏng hơn. Dây cáp dẹt đưa tín hiệu từ cụm ép về hộp.",
    "c12": "Dùng đai cố định cụm đo ở bụng nộm rồi mặc áo phủ. Bỏ tay khỏi tấm ép và dùng chức năng trừ bì để máy lấy lúc chưa ép làm mốc 0.",
    "c13": "Trong lần thử ngắn, số đo bên phải bớt dao động khi tắt Wi-Fi trên bo M1. Nhóm dùng cáp USB để ghi lực và vẫn giữ Wi-Fi trên bo ở trạng thái tắt.",
-   "c14": "Nhóm ước tính linh kiện bản tháng 11 hết 780.000 đồng, chưa tính thân nộm. Bản tháng 12 chưa có dự toán riêng.",
+   "c14": "780.000 đồng là dự toán tháng 11. Tổng 1.569.362 đồng gồm cả dụng cụ và vật tư dư. Nhóm chưa xác định được giá một bộ M1.",
    "c15": "Theo dự toán tháng 11, hai dầm giá 90.000 đồng và đã nằm trong 235.000 đồng cho cảm biến cùng mạch đọc. Thêm 95.000 đồng vật tư cơ khí là 330.000 đồng.",
-   "c16": "Các con số là giá ước tính trong Bảng 4 của báo cáo tháng 11. Hồ sơ chưa có hóa đơn để kiểm tra số tiền thực trả.",
+   "c16": "Có 15 ảnh chụp lịch sử mua hàng cho 23 đơn. Ảnh ghi tiền cuối đơn và tên cửa hàng, chưa thấy số hóa đơn thuế.",
    "c17": "Ảnh ngày 26/11 cho thấy màn hình đổi màu khi nhóm ép thử trên nộm. Ảnh xác nhận máy có phản hồi, còn độ chính xác cần kiểm tra riêng.",
    "c18": "Nhóm dự kiến đặt vật có khối lượng đã biết lên tấm ép rồi so số đo với giá trị chuẩn. Sau đó, nhóm sẽ dịch vật sang hai bên để kiểm tra máy báo lệch bao nhiêu.",
    "u1": "Cắm cáp USB truyền dữ liệu, mở “Theo dõi” trên Chrome hoặc Edge ở máy tính rồi bấm “Kết nối USB”. Chọn đúng tốc độ, kiểu dữ liệu và cổng COM của M1.",
@@ -198,11 +198,11 @@
    return next
  }
  const topics=[
-  ['Bắt đầu',['start','terms','c1','method','result','origin','photos','learn','refs','author','units','limits']],
+  ['Bắt đầu',['start','terms','c1','method','result','origin','photos','photoSet','learn','refs','author','units','limits']],
   ['Cấu tạo',['hardware','sensors','x1','pt0','pt1','pt2','pt3','pt4','pt5','pt6',...Array.from({length:12},(_,i)=>'c'+(i+2)),'c17']],
   ['Đọc số liệu',['pair','calc','m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11','m12','m13','m14','mean','pairs','x2','x3','x4','x5','x6','x7','x12','x13','x14']],
   ['Kiểm chứng',['origin','sample','proof','c18','m15','m16','m17','m18','m19','m20','gen','x8','x9','x10','x11']],
-  ['Chi phí',['c14','c15','c16','u14','gen']],
+  ['Chi phí',['orders','c14','d14','missingCost','toolsCost','c16','c15','u14','genCost','gen']],
   ['Sử dụng',['schedule',...Array.from({length:14},(_,i)=>'u'+(i+1))]]
  ];
  // CHAT UI

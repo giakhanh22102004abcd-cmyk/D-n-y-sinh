@@ -52,7 +52,7 @@ Bấm **Tách dây** để xem riêng đường tín hiệu từ cụm ép tới
 
 | Nguồn | Cấu hình được mô tả | Dữ liệu |
 |---|---|---|
-| [BC-TN03 tháng 11](docs/bc-tn03.pdf) | Đế gia công 145 × 145 × 5 mm. Hai dầm chung một HX711. USB-C UART/COM 921600 baud theo mục 3.1.2. | Với máy chỉ xuất tổng lực, chọn CSV một kênh. Không suy ra được hai lực riêng. |
+| [BC-TN03 tháng 11](docs/bc-tn03.pdf) | Phương án đế 145 × 145 × 5 mm. Hai dầm chung một HX711. USB-C UART/COM 921600 baud theo mục 3.1.2. | Với máy chỉ xuất tổng lực, chọn CSV một kênh. Không suy ra được hai lực riêng. |
 | [Phụ lục IIIa tháng 12](docs/bao-cao.pdf) | Đế 140 × 140 × 5 mm. Hai gối cách tâm 13 mm. | [Bảng 6](data/bang-6.csv) ghi lực từng bên, tổng lực và độ lệch tại 17 đỉnh. |
 | [Quy trình và nguyên lý](docs/phuong-phap.html) | Chu kỳ thiết kế 5 ms cho bản tin. HX711 có tần suất chuyển đổi riêng. | Tốc độ bản tin chưa cho biết số lần chuyển đổi mới trên mỗi cảm biến. |
 
@@ -88,4 +88,10 @@ Trong **Theo dõi**, sau khi nhận bản tin hợp lệ, trang tự bật **L�
 
 ## Cấu tạo và dự toán
 
-Chọn [Cấu tạo](https://giakhanh22102004abcd-cmyk.github.io/tn03/#cau-tao), kéo trên máy hoặc nền để xoay và bấm mũi tên hai bên góc để quay từng 30°. Nút mắt ẩn hoặc hiện nhãn. Chọn từng bộ phận để đối chiếu ảnh gốc, vật liệu, thông số và chi phí. **Ráp lại** đưa các nhóm về vị trí lắp. Dùng **Dự toán** hoặc phím B để xem [9 khoản dự toán](data/du-toan.csv) từ Bảng 4 của BC-TN03. Dự toán 780.000 đ chỉ áp dụng cấu hình tháng 11 và chưa được đối chiếu hóa đơn. Hình học lỗ, bước ren, dây, vị trí linh kiện và chi tiết bề mặt được minh họa theo ảnh.
+Chọn [Cấu tạo](https://giakhanh22102004abcd-cmyk.github.io/tn03/#cau-tao), kéo trên máy hoặc nền để xoay và bấm mũi tên hai bên góc để quay từng 30°. Nút mắt ẩn hoặc hiện nhãn. Chọn từng bộ phận để đối chiếu ảnh gốc, vật liệu, thông số và chi phí. **Ráp lại** đưa các nhóm về vị trí lắp. Đường dây, lỗ và bước ren trên hình chỉ mang tính minh họa.
+
+Đối chiếu [15 ảnh thiết bị](docs/thiet-bi.html) với [ảnh lắp ráp trước khi bọc đệm](docs/lap-rap.pdf). Theo [phiếu cắt ngày 19/11](docs/lap-rap.pdf#page=2), đế rộng 140 mm. Cần đo lại trên máy. Kích thước [26 mẫu 3D](docs/thiet-bi.html#stl) lấy từ tệp thiết kế.
+
+Dùng **Dự toán** hoặc phím B để xem [9 khoản dự toán](data/du-toan.csv) trong [Bảng 4 của BC-TN03](docs/bc-tn03.pdf#page=8). Tổng **780.000 đồng** áp dụng cho cấu hình tháng 11, chưa gồm thân nộm.
+
+[Báo cáo tiến độ](docs/tien-do-22-12.pdf) ngày 22/12 ghi **1.569.362 đồng** cho [23 đơn hàng](docs/chi-phi.html#don-hang), gồm cả dụng cụ và vật tư mua theo gói. [Ảnh đơn hàng](docs/don-hang.pdf) không thay thế hóa đơn thuế. Để tính chi phí một bộ, cần kiểm kê linh kiện đã lắp và bổ sung chứng từ còn thiếu. [10 khoản cần đối chiếu](docs/chi-phi.html#can-bo-sung) · [Bảng kê Excel](data/chi-phi.xlsx).

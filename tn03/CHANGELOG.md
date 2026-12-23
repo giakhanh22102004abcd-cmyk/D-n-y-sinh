@@ -2,6 +2,12 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 23/12/2026 · Hồ sơ ngày 22/12 và mô phỏng trên nộm
+
+- [Báo cáo tiến độ](docs/tien-do-22-12.pdf) ghi nhận 17 nhịp ép qua USB. Cả 17 nhịp đều có cảnh báo cảm biến góc. Phần Tiến độ tách riêng các bước cần kiểm chứng trên máy và dự toán Gen2.
+- [Ảnh thiết bị và kích thước](docs/thiet-bi.html) có 15 ảnh chú thích và 26 mẫu thiết kế. [Chi phí](docs/chi-phi.html) cho phép tra 23 đơn và đối chiếu ảnh mua hàng. Số tiền 1.569.362 đồng gồm cả dụng cụ và vật tư mua theo gói.
+- [Mô phỏng trên nộm](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?use=1#cau-tao) có thêm giá nghiêng, nút kim loại và góc nhìn cận màn hình. Người hỗ trợ chuyển động theo từng nhịp. Cảnh nút xốp có đường thoát qua miệng nộm mới trên web và trong phim.
+
 ## 23/12/2026 · Trang dự án và phòng video
 
 - [Trang chính TN03](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/) giữ bảy mục của dự án. Nút **Kiểm tra máy** cạnh **Kết nối USB** mở trạm ở thẻ riêng.

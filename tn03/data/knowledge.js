@@ -642,11 +642,23 @@ window.TN03_QA = [
    "tấm ép dày mấy mm",
    "hai tấm mica",
    "độ dày đế",
-   "bản vẽ ban đầu"
+   "bản vẽ ban đầu",
+   "phiếu cắt mica",
+   "kích thước thực tế",
+   "kích thước tấm ép",
+   "đế 140 mm"
   ],
-  "answer": "Đế gia công tháng 11 có kích thước 145 × 145 × 5 mm. Phụ lục IIIa tháng 12 ghi đế 140 × 140 × 5 mm.",
-  "why": "Cả hai báo cáo đều ghi tấm ép phía trên là 120 × 120 × 5 mm. Con số 140 × 140 × 6 mm thuộc bản vẽ ban đầu trước khi gia công. Khi đối chiếu mô hình với máy, cần xác định phiên bản và đo lại tấm đế.",
+  "answer": "Phiếu cắt mica ngày 19/11 chọn đế 140 × 140 × 5 mm và tấm ép 120 × 120 × 5 mm. Đây là kích thước thiết kế. Cần đo lại trên M1 để xác nhận kích thước thực tế.",
+  "why": "Báo cáo tháng 11 ghi đế 145 × 145 × 5 mm sau gia công và bản vẽ ban đầu dày 6 mm. Tài liệu lắp ráp xếp đế 145 mm vào phương án khác. Báo cáo tiến độ dùng đế 140 mm. Hai tâm cảm biến cách nhau 26 mm theo thiết kế.",
   "refs": [
+   [
+    "Kích thước thiết kế · tr. 2",
+    "docs/lap-rap.pdf#page=2"
+   ],
+   [
+    "Tiến độ 22/12 · tr. 2",
+    "docs/tien-do-22-12.pdf#page=2"
+   ],
    [
     "Mục 3.1.1 · BC-TN03",
     "docs/bc-tn03.pdf#page=5"
@@ -946,14 +958,29 @@ window.TN03_QA = [
    "780000 đồng",
    "780 nghìn",
    "tổng tiền linh kiện",
-   "có tính thân nộm không"
+   "có tính thân nộm không",
+   "780.000 và 1.569.362",
+   "giá một bộ m1",
+   "giá thực tế của máy"
   ],
-  "answer": "Dự toán linh kiện tháng 11 là 780.000 đồng, chưa gồm thân nộm. Chưa có bảng giá riêng cho cấu hình tháng 12.",
-  "why": "Cơ khí và cảm biến chiếm 330.000 đồng. Bo điều khiển và màn hình mỗi món 180.000 đồng, cộng 90.000 đồng cho hộp và phụ kiện, thành 450.000 đồng. Cộng hai phần được 780.000 đồng, trong đó đai và cáp đã nằm trong gói phụ kiện.",
+  "answer": "Chưa đủ dữ liệu để tính giá một bộ M1. Nhóm dự toán 780.000 đồng tiền linh kiện tháng 11, chưa gồm thân nộm. Còn 1.569.362 đồng là tổng thực trả cho 23 đơn, gồm cả dụng cụ và vật tư mua theo gói.",
+  "why": "Dự toán gồm 330.000 đồng cho cơ khí và cảm biến cùng 450.000 đồng cho phần điều khiển và phụ kiện. Phạm vi hai bảng khác nhau nên không thể lấy hiệu để kết luận vượt dự toán.",
   "refs": [
    [
-    "Bảng 4 · BC-TN03",
+    "23 đơn mua hàng",
+    "docs/chi-phi.html#don-hang"
+   ],
+   [
+    "Tiến độ 22/12 · tr. 3",
+    "docs/tien-do-22-12.pdf#page=3"
+   ],
+   [
+    "Dự toán tháng 11 · Bảng 4",
     "docs/bc-tn03.pdf#page=8"
+   ],
+   [
+    "10 khoản cần bổ sung",
+    "docs/chi-phi.html#can-bo-sung"
    ],
    [
     "Dự toán 9 khoản · CSV",
@@ -975,16 +1002,20 @@ window.TN03_QA = [
    "giá mica và ngàm",
    "330000 đồng"
   ],
-  "answer": "Năm khoản cảm biến và mạch đọc trong dự toán tháng 11 cộng lại là 235.000 đồng. Thêm 95.000 đồng vật tư cơ khí thì cụm bụng hết 330.000 đồng.",
-  "why": "Hai dầm giá 45.000 đồng mỗi chiếc và một HX711 giá 20.000 đồng, cộng lại là 110.000 đồng. Hai màng FSR 402 giá 22.500 đồng mỗi màng, MPU6050 giá 35.000 đồng và bộ đo áp suất giá 45.000 đồng. Dự toán này chỉ tính hai màng FSR của bản tháng 11.",
+  "answer": "Đơn D10 ghi 54.000 đồng cho cặp cảm biến lực 50 kg. Trước đó, nhóm dự toán 90.000 đồng cho hai dầm. Cần đối chiếu linh kiện thực lắp để tính giá một bộ.",
+  "why": "Tháng 11, năm khoản cảm biến và mạch đọc được dự toán 235.000 đồng, cộng thêm 95.000 đồng phần cơ khí. Đơn D19 có bộ 5 kg kèm HX711, khác với cặp 50 kg ở D10.",
   "refs": [
    [
-    "Bảng 4, dòng 1–6 · BC-TN03",
+    "D10 · Ảnh M09, tr. 5",
+    "docs/don-hang.pdf#page=5"
+   ],
+   [
+    "Dự toán tháng 11 · Bảng 4",
     "docs/bc-tn03.pdf#page=8"
    ],
    [
-    "Dự toán 9 khoản · CSV",
-    "data/du-toan.csv"
+    "Chi tiết chi phí · Excel",
+    "data/chi-phi.xlsx"
    ]
   ]
  },
@@ -999,18 +1030,30 @@ window.TN03_QA = [
    "hóa đơn mua hàng",
    "giá thực trả",
    "nhà cung cấp",
-   "bảng kê vật tư"
+   "bảng kê vật tư",
+   "ảnh lịch sử mua hàng",
+   "hóa đơn thuế",
+   "chứng từ mua hàng",
+   "tên cửa hàng"
   ],
-  "answer": "Các đơn giá đến từ Bảng 4 của báo cáo BC-TN03 tháng 11/2026. Hồ sơ hiện có chưa kèm hóa đơn hoặc tên nhà cung cấp để xác nhận số tiền thực trả.",
-  "why": "Bảng dự toán có chín khoản. Chẳng hạn, 95.000 đồng là giá ước tính chung cho mica, chi tiết in 3D, đệm, màng trượt và ốc. Từ số này chưa thể tách riêng giá từng tấm mica hay từng bu lông.",
+  "answer": "Bảng kê ngày 22/12 ghi tên cửa hàng và số tiền của 23 đơn dựa trên 15 ảnh lịch sử mua hàng. Ảnh cho thấy dòng “Thành tiền” nhưng không thể hiện số hóa đơn thuế.",
+  "why": "Các mã D01–D23 chỉ dùng để tra đơn. M01–M15 là mã ảnh. Một ảnh có thể chứa nhiều đơn. Mở bảng kê để xem từng đơn và ảnh tương ứng.",
   "refs": [
    [
-    "Bảng 4 · Trang in 6 · BC-TN03",
-    "docs/bc-tn03.pdf#page=8"
+    "Bảng kê và ảnh đơn hàng",
+    "docs/don-hang.pdf"
    ],
    [
-    "Dự toán 9 khoản · CSV",
-    "data/du-toan.csv"
+    "23 đơn mua hàng",
+    "docs/chi-phi.html#don-hang"
+   ],
+   [
+    "Chi tiết chi phí · Excel",
+    "data/chi-phi.xlsx"
+   ],
+   [
+    "Dự toán tháng 11 · Bảng 4",
+    "docs/bc-tn03.pdf#page=8"
    ]
   ]
  },
@@ -1432,9 +1475,17 @@ window.TN03_QA = [
    "phím B",
    "mở bảng vật tư"
   ],
-  "answer": "Vào “Cấu tạo”, chọn bản tháng 11 hoặc tháng 12 rồi bấm vào từng bộ phận để xem ảnh, vật liệu và thông số. Chọn “Dự toán” hoặc nhấn B để xem chín khoản linh kiện.",
-  "why": "Dùng “Tách lớp” để nhìn bên trong và “Ráp lại” để trở về vị trí lắp. Bảng 4 tháng 11 ước tính 330.000 đồng cho cơ khí và cảm biến cộng 450.000 đồng cho điều khiển và hiển thị, tổng 780.000 đồng. Nhiều chi tiết dùng chung một gói vật tư nên chỉ cộng mỗi gói một lần. Chưa có hóa đơn xác nhận hoặc bảng giá riêng của bản tháng 12.",
+  "answer": "Vào “Cấu tạo” để xem vật liệu và thông số từng cụm. Mở bảng chi phí để tra 23 đơn theo mã, hoặc tải Excel để xem 45 dòng hàng.",
+  "why": "Bảng 4 tháng 11 có chín khoản dự toán. Bảng mới ghi tiền đã trả theo đơn. Với đơn nhiều món, bảng tính phân bổ số tiền theo tỉ lệ giá từng món. Phần chia cho từng món là số ước tính.",
   "refs": [
+   [
+    "23 đơn mua hàng",
+    "docs/chi-phi.html#don-hang"
+   ],
+   [
+    "Chi tiết chi phí · Excel",
+    "data/chi-phi.xlsx"
+   ],
    [
     "Mở mô hình",
     "#cau-tao"
@@ -1446,6 +1497,174 @@ window.TN03_QA = [
    [
     "Bảng dự toán CSV",
     "data/du-toan.csv"
+   ]
+  ]
+ },
+ {
+  "id": "orders",
+  "q": "Nhóm đã chi bao nhiêu tiền mua hàng?",
+  "keys": [
+   "tổng thực trả",
+   "chi phí thực tế",
+   "bảng kê 23 đơn",
+   "tiền mua linh kiện",
+   "1.569.362 đồng",
+   "45 dòng hàng",
+   "15 ảnh đơn hàng"
+  ],
+  "answer": "Nhóm đã trả 1.569.362 đồng cho 23 đơn mua hàng, gồm 45 dòng hàng trong 15 ảnh. Mỗi đơn được cộng một lần theo dòng “Thành tiền”.",
+  "why": "Tổng giá từng món là 1.779.464 đồng. Sau các khoản cộng và giảm trên đơn, tổng thực trả thấp hơn 210.102 đồng. Một số khoản cộng thêm chưa rõ nguyên nhân. Tổng này gồm cả dụng cụ dùng lại và vật tư mua theo gói.",
+  "refs": [
+   [
+    "23 đơn mua hàng",
+    "docs/chi-phi.html#don-hang"
+   ],
+   [
+    "Bảng kê và ảnh đơn hàng",
+    "docs/don-hang.pdf"
+   ],
+   [
+    "Tiến độ 22/12 · tr. 3",
+    "docs/tien-do-22-12.pdf#page=3"
+   ],
+   [
+    "Chi tiết chi phí · Excel",
+    "data/chi-phi.xlsx"
+   ]
+  ]
+ },
+ {
+  "id": "d14",
+  "q": "Vì sao đơn D14 chênh 31.574 đồng?",
+  "keys": [
+   "D14",
+   "ảnh M11",
+   "đơn vít inox M4",
+   "17.500 đồng",
+   "49.074 đồng",
+   "chênh lệch đơn D14"
+  ],
+  "answer": "Đơn D14 ghi giá vít inox M4 là 17.500 đồng nhưng dòng “Thành tiền” ghi 49.074 đồng. Ảnh M11 chưa cho biết vì sao số tiền tăng 31.574 đồng.",
+  "why": "Nhóm giữ nguyên 49.074 đồng khi cộng tổng thực trả. Cần mở chi tiết đơn trên ứng dụng mua hàng để xác định khoản chênh trước khi phân loại.",
+  "refs": [
+   [
+    "Đơn D14",
+    "docs/chi-phi.html#D14"
+   ],
+   [
+    "Ảnh M11 · tr. 7",
+    "docs/don-hang.pdf#page=7"
+   ],
+   [
+    "Chi tiết chi phí · Excel",
+    "data/chi-phi.xlsx"
+   ]
+  ]
+ },
+ {
+  "id": "missingCost",
+  "q": "Còn thiếu chứng từ nào để tính giá M1?",
+  "keys": [
+   "10 khoản chưa có trong đơn",
+   "thiếu chứng từ",
+   "còn thiếu hóa đơn",
+   "chưa có trong đơn",
+   "giá làm thêm một bộ"
+  ],
+  "answer": "Bảng tính liệt kê 10 khoản còn thiếu minh chứng. Trong 15 ảnh đơn hàng, nhóm chỉ thấy 2 trong 5 cảm biến chạm FSR và 1 trong 2 mạch HX711 cần đối chiếu. Chưa thể kết luận máy thiếu linh kiện.",
+  "why": "Cần bổ sung chứng từ cho màn hình TFT, cắt mica, in 3D, đai và khóa, nút nhấn, cáp USB, vải và đệm, công hàn và phí giao hàng khác. Nhóm cũng cần kiểm đếm lượng thực dùng của 41 dòng ngoài dụng cụ.",
+  "refs": [
+   [
+    "10 khoản cần bổ sung",
+    "docs/chi-phi.html#can-bo-sung"
+   ],
+   [
+    "Chi tiết chi phí · Excel",
+    "data/chi-phi.xlsx"
+   ],
+   [
+    "Tiến độ 22/12 · tr. 3",
+    "docs/tien-do-22-12.pdf#page=3"
+   ],
+   [
+    "Ảnh thiết bị A01–A15",
+    "docs/anh-thiet-bi.pdf"
+   ]
+  ]
+ },
+ {
+  "id": "toolsCost",
+  "q": "Dụng cụ dùng lại được chiếm bao nhiêu tiền?",
+  "keys": [
+   "dụng cụ dùng chung",
+   "chi phí nghiên cứu và phát triển",
+   "235.900",
+   "1.333.462"
+  ],
+  "answer": "Khoảng 235.900 đồng được phân bổ cho máy phân tích logic, hai nhíp và đầu chuyển USB-C. Sau khi trừ dụng cụ còn khoảng 1.333.462 đồng, gồm cả vật tư thử nghiệm và phần dư.",
+  "why": "Đơn D22 gồm cả nhíp và bo mạch nên tiền dụng cụ được chia theo tỉ lệ giá món. Chưa có số lượng lắp thực tế để tách chính xác chi phí nghiên cứu khỏi chi phí một bộ.",
+  "refs": [
+   [
+    "Chi tiết chi phí · Excel",
+    "data/chi-phi.xlsx"
+   ],
+   [
+    "23 đơn mua hàng",
+    "docs/chi-phi.html#don-hang"
+   ],
+   [
+    "10 khoản cần bổ sung",
+    "docs/chi-phi.html#can-bo-sung"
+   ]
+  ]
+ },
+ {
+  "id": "genCost",
+  "q": "Các dự toán Gen2 có phạm vi nào?",
+  "keys": [
+   "943.000 đồng",
+   "phần điện tử Gen2",
+   "kinh phí gen 2",
+   "Gen2 đã mua chưa"
+  ],
+  "answer": "Bảng chi phí ngày 22/12 ghi dự toán 943.000 đồng cho phần điện tử Gen2. Trong 15 ảnh chưa thấy đơn nào xác định là mua riêng cho phần này.",
+  "why": "Báo cáo IIIa đề cập dự toán 270.000–430.000 đồng cho buồng thử Gen-2. Hồ sơ chưa làm rõ mức trùng lặp giữa hai dự toán nên không cộng hai khoản hoặc tính vào tiền đã mua cho M1.",
+  "refs": [
+   [
+    "Chi tiết chi phí · Excel",
+    "data/chi-phi.xlsx"
+   ],
+   [
+    "Buồng thử · IIIa, tr. 13",
+    "docs/bao-cao.pdf#page=13"
+   ]
+  ]
+ },
+ {
+  "id": "photoSet",
+  "q": "Tìm ảnh thiết bị A01 đến A15 ở đâu?",
+  "keys": [
+   "ảnh thiết bị",
+   "ảnh lắp ráp",
+   "ảnh bó dây",
+   "ảnh A08",
+   "ảnh M1 trên nộm",
+   "ảnh 15 bộ phận"
+  ],
+  "answer": "Mở bộ ảnh thiết bị. A01–A04 cho thấy hộp và cổng nối, A05–A07 là nộm và hai đai, A08 là ba điểm chạm ở lưng, A09–A13 là cụm bụng, A14 là bó dây và A15 là màn hình.",
+  "why": "Ảnh lắp ráp trước khi bọc đệm cho thấy mạch và các đầu cắm. Vị trí dây có thể đã thay đổi. Cần chụp rõ hai đầu nối trước khi xác định sơ đồ chân.",
+  "refs": [
+   [
+    "Ảnh thiết bị A01–A15",
+    "docs/anh-thiet-bi.pdf"
+   ],
+   [
+    "Ảnh lắp ráp · tr. 1",
+    "docs/lap-rap.pdf#page=1"
+   ],
+   [
+    "Tiến độ 22/12 · tr. 3",
+    "docs/tien-do-22-12.pdf#page=3"
    ]
   ]
  }

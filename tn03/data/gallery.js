@@ -29,3 +29,96 @@ PHOTOS_TN03.push(
  {file:'hinh-8a.webp',title:'Chạy thử với dải báo màu xanh',note:'BC-TN03, Hình 8a, ngày 26/11/2026. Chú thích ảnh ghi 160,9 N. Cần xác minh cấu hình ngưỡng khi chụp. Chỉ ghi nhận phản hồi của màn hình.'},
  {file:'hinh-8b.webp',title:'Chạy thử với cảnh báo màu đỏ',note:'BC-TN03, Hình 8b, ngày 26/11/2026. Màn hình đổi trạng thái trong lúc thử. Cảm biến góc và độ lún còn cần kiểm tra với dụng cụ đối chiếu.'}
 );
+// A01–A15, photos and original annotations from the technical album.
+PHOTOS_TN03.push(...[
+ {
+  "file": "a01.jpeg",
+  "title": "A01 · Giá đỡ hộp hiển thị",
+  "note": "Hộp tựa trên một giá nghiêng để người tập dễ nhìn. Chưa đo góc nghiêng và chiều cao giá.",
+  "source": "docs/anh-thiet-bi.pdf#page=2"
+ },
+ {
+  "file": "a02.jpeg",
+  "title": "A02 · Cổng USB-C trên vách hộp",
+  "note": "Cổng USB-C nằm ở cạnh hộp. Cần xác nhận cổng nào trên bo đang nối với máy tính.",
+  "source": "docs/anh-thiet-bi.pdf#page=3"
+ },
+ {
+  "file": "a03.jpeg",
+  "title": "A03 · Nút nhấn và vít giữ nắp",
+  "note": "Nút kim loại nằm dưới màn hình. Ảnh tĩnh chưa cho biết chức năng của nút.",
+  "source": "docs/anh-thiet-bi.pdf#page=4"
+ },
+ {
+  "file": "a04.jpeg",
+  "title": "A04 · Dây ra phía sau hộp",
+  "note": "Bó dây đi qua khe sau hộp. Chưa thấy kẹp chống kéo tại điểm dây đi ra.",
+  "source": "docs/anh-thiet-bi.pdf#page=5"
+ },
+ {
+  "file": "a05.jpeg",
+  "title": "A05 · M1 trên nộm thực hành",
+  "note": "Hai đai giữ cụm đo trước bụng. Thiết bị gắn ngoài nên có thể tháo khỏi nộm.",
+  "source": "docs/anh-thiet-bi.pdf#page=6"
+ },
+ {
+  "file": "a06.jpeg",
+  "title": "A06 · Đường dây qua vai",
+  "note": "Dây từ phía lưng đi qua vai. Cần kiểm tra độ chùng khi xoay nộm.",
+  "source": "docs/anh-thiet-bi.pdf#page=7"
+ },
+ {
+  "file": "a07.jpeg",
+  "title": "A07 · Hai đai giữ cụm bụng",
+  "note": "Hai đai đi qua khe trên tấm đế. Chưa ghi độ căng của đai sau mỗi lần gá.",
+  "source": "docs/anh-thiet-bi.pdf#page=8"
+ },
+ {
+  "file": "a08.jpeg",
+  "title": "A08 · Ba điểm chạm sau lưng",
+  "note": "Ba vùng trên, giữa và dưới ghi nhận vị trí chạm. Tín hiệu ở các vùng gần nhau có thể ảnh hưởng lẫn nhau.",
+  "source": "docs/anh-thiet-bi.pdf#page=9"
+ },
+ {
+  "file": "a09.jpeg",
+  "title": "A09 · Cụm đo ở bụng",
+  "note": "Đệm phủ lên cụm ép. Hai điểm chạm ở bụng bổ sung thông tin cho hai gối đo lực.",
+  "source": "docs/anh-thiet-bi.pdf#page=10"
+ },
+ {
+  "file": "a10.jpeg",
+  "title": "A10 · Vít và khe luồn đai",
+  "note": "Vít ở mép khung và khe đai giữ cụm đo. Cần kiểm tra kích thước thực bằng thước kẹp.",
+  "source": "docs/anh-thiet-bi.pdf#page=11"
+ },
+ {
+  "file": "a11.jpeg",
+  "title": "A11 · Đệm và đầu nối dưới",
+  "note": "Đầu nối nằm cạnh đệm, gần vị trí đặt tay. Cần kiểm tra phần dây còn chùng.",
+  "source": "docs/anh-thiet-bi.pdf#page=12"
+ },
+ {
+  "file": "a12.jpeg",
+  "title": "A12 · Khe giữa hai tấm mica",
+  "note": "Khe này cho phép tấm ép dịch chuyển. Cần đo cả lúc không tải và khi đang ép.",
+  "source": "docs/anh-thiet-bi.pdf#page=13"
+ },
+ {
+  "file": "a13.jpeg",
+  "title": "A13 · Các lớp bên dưới đệm",
+  "note": "Khi lật đệm có thể thấy tấm ép, ngàm và bu lông. Khoảng hở quanh bu lông chưa được đo.",
+  "source": "docs/anh-thiet-bi.pdf#page=14"
+ },
+ {
+  "file": "a14.jpeg",
+  "title": "A14 · Bó dây từ cụm bụng",
+  "note": "Dây tín hiệu được bó chung trước khi đi vào hộp. Cần đối chiếu từng đầu nối trên máy thật.",
+  "source": "docs/anh-thiet-bi.pdf#page=15"
+ },
+ {
+  "file": "a15.jpeg",
+  "title": "A15 · Mặt hiển thị TFT",
+  "note": "Ảnh ghi lúc màn hình tắt. Các con số trong cảnh 3D được dựng lại từ Bảng 6 của báo cáo tháng 12.",
+  "source": "docs/anh-thiet-bi.pdf#page=16"
+ }
+]);

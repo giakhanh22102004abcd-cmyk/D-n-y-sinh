@@ -81,11 +81,18 @@ Hai kênh lực cần được hiệu chuẩn riêng. Độ lệch là ước t�
 | Giai đoạn | Vấn đề và cách xử lý | Tư liệu |
 | --- | --- | --- |
 | Tháng 3–5/2026 | Cảm biến màng bão hòa. Cơ cấu trượt dễ kẹt khi đẩy xiên. Nhóm chuyển sang hai gối. | [Nhật ký](docs/cap-nhat.html) |
-| Tháng 11/2026 | Hộp điều khiển tách khỏi cụm bụng. Đế gia công 145 × 145 × 5 mm. Hai dầm dùng chung một kênh đọc. | [Báo cáo BC-TN03](docs/bc-tn03.pdf) |
+| Tháng 11/2026 | Hộp điều khiển tách khỏi cụm bụng. Báo cáo mô tả đế 145 × 145 × 5 mm. Hai dầm dùng chung một kênh đọc. | [Báo cáo BC-TN03](docs/bc-tn03.pdf) |
 | Tháng 12/2026 | Đế 140 × 140 × 5 mm. Báo cáo ghi riêng hai lực và mô tả hai vùng chạm bụng, ba vùng chạm lưng. | [Phụ lục IIIa](docs/bao-cao.pdf) |
 | 21/12/2026 | Ở hai pha không tải liên tiếp, mỗi pha 5 giây, số lần kênh phải xuống dưới −0,9 N giảm từ 48 xuống 0 sau khi tắt Wi-Fi. Cần lặp phép thử để kiểm tra nguyên nhân. | [Hình 8](docs/bao-cao.pdf#page=9) |
+| 22/12/2026 | Cả 17 nhịp ngày 21/12 đều có cảnh báo cảm biến góc. Nhóm chưa dùng góc nghiêng hay độ lún để đánh giá thao tác. | [Báo cáo tiến độ](docs/tien-do-22-12.pdf) |
 
-Dự toán tháng 11 là **780.000 đồng**, chưa gồm thân nộm. Đây là dự toán của cấu hình cũ, chưa có hóa đơn đối chiếu hoặc dự toán riêng cho tháng 12. [Bảng 4 của BC-TN03](docs/bc-tn03.pdf#page=8) · [Chín khoản dự toán](data/du-toan.csv).
+[15 ảnh thiết bị](docs/thiet-bi.html) · [Ảnh có chú thích (PDF)](docs/anh-thiet-bi.pdf) · [Ảnh lắp ráp và kích thước theo phiếu cắt](docs/lap-rap.pdf) · [Kích thước 26 mẫu 3D](docs/thiet-bi.html#stl)
+
+### Chi phí dự án
+
+- **Dự toán tháng 11** gồm [chín khoản](data/du-toan.csv) với tổng **780.000 đồng**, chưa gồm thân nộm. Xem [Bảng 4 của BC-TN03](docs/bc-tn03.pdf#page=8).
+- **Tổng tiền mua hàng** là **1.569.362 đồng** cho [23 đơn hàng](docs/chi-phi.html#don-hang), gồm cả dụng cụ và vật tư mua theo gói. [15 ảnh lịch sử mua hàng](docs/don-hang.pdf) không thay thế hóa đơn thuế.
+- **Giá một bộ M1** còn chờ kiểm kê linh kiện đã lắp và bổ sung chứng từ gia công. [10 khoản cần đối chiếu](docs/chi-phi.html#can-bo-sung) · [Bảng kê Excel](data/chi-phi.xlsx).
 
 ## Hỗ trợ kỹ thuật
 

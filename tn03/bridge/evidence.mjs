@@ -6,7 +6,7 @@ export const sources = [
   },
   {
     id:'S2', title:'IIIa · Hình 2 và 3 · Cấu tạo tháng 12/2026', link:'docs/bao-cao.pdf#page=4',
-    text:'Đế mica 140 × 140 × 5 mm, tấm ép 120 × 120 × 5 mm. Bốn ngàm giữ hai tấm song song, bốn bu lông giới hạn hành trình. Hai gối đo cách nhau 26 mm, tải danh định 50 kg mỗi gối. Hai màng FSR ở bụng và ba ở lưng theo dõi tiếp xúc. MPU-6050 theo dõi chuyển động, ESP32-S3 chuyển dữ liệu qua USB. Màng đo lực đơn dễ bão hòa, thanh trượt dễ kẹt khi đẩy xiên.'
+    text:'Theo thiết kế, đế mica 140 × 140 × 5 mm, tấm ép 120 × 120 × 5 mm. Chưa có phiếu đo hoàn chỉnh trên máy. Bốn ngàm giữ hai tấm song song, bốn bu lông giới hạn hành trình. Hai gối đo cách nhau 26 mm, tải danh định 50 kg mỗi gối. Hai màng FSR ở bụng và ba ở lưng theo dõi tiếp xúc. MPU-6050 theo dõi chuyển động, ESP32-S3 chuyển dữ liệu qua USB. Màng đo lực đơn dễ bão hòa, thanh trượt dễ kẹt khi đẩy xiên.'
   },
   {
     id:'S3', title:'IIIa · Mục 2.3 và Hình 5 · Phép tính hai gối', link:'docs/bao-cao.pdf#page=6',
@@ -41,16 +41,16 @@ export const sources = [
     text:'Kế hoạch hiệu chuẩn từng kênh dùng 6 mức 0, 5, 10, 20, 30, 40 kg, tăng và giảm qua 3 vòng thành 36 điểm, kiểm tra độc lập 12 điểm. Mục tiêu sai số lực tối đa 5% ở 10–40 kg. Thử cùng tải tại −10, 0 và +10 mm rồi gá lại để kiểm tra mục tiêu ±2 mm. AI cần nhãn độc lập. Buồng thử Gen-2 so thành phẳng với 4 ray mới là thiết kế, dự toán 270.000–430.000 đồng.'
   },
   {
-    id:'S11', title:'BC-TN03 · Mục 3.1.1 · Cơ khí tháng 11/2026', link:'docs/bc-tn03.pdf#page=5',
-    text:'Bản vẽ ban đầu dùng đế 140 × 140 × 6 mm. Khi gia công tháng 11, đế là 145 × 145 × 5 mm và tấm ép 120 × 120 × 5 mm. Hai lá uốn PETG dày 1,4 mm. Bốn bu lông inox 304 M5 × 35 mm lồng trong ống PETG dài 14,5 mm, khe thiết kế 1,0–1,5 mm. Chốt bảo vệ dầm khi quá tải. Các kích thước chốt này thuộc bản tháng 11.'
+    id:'S11', title:'Ảnh lắp ráp · tr. 2 và BC-TN03 · mục 3.1.1', link:'docs/lap-rap.pdf#page=2',
+    text:'Phiếu cắt mica 19/11/2026 chọn đế 140 × 140 × 5 mm và tấm ép 120 × 120 × 5 mm. Đế 145 mm là phương án khác. Kích thước STL là kích thước bao, chưa đo xác nhận trên máy. BC-TN03 tháng 11 ghi đế bản vẽ ban đầu 140 × 140 × 6 mm và đế gia công 145 × 145 × 5 mm. Hai lá uốn PETG dày 1,4 mm. Bốn bu lông inox 304 M5 × 35 mm lồng trong ống PETG dài 14,5 mm, khe thiết kế 1,0–1,5 mm. Chốt bảo vệ dầm khi quá tải. Các kích thước chốt này thuộc bản tháng 11.'
   },
   {
     id:'S12', title:'BC-TN03 · Mục 3.1.2 · Điện tử tháng 11/2026', link:'docs/bc-tn03.pdf#page=6',
     text:'Hộp rời SideDock 05 kích thước 109 × 72 × 34 mm nối với cụm bụng bằng cáp 1 m. Bo ESP32-S3-N16R8 chạy 240 MHz, Flash 16 MB, PSRAM 8 MB. Hai dầm 50 kg đấu song song vào một HX711 24 bit nên chỉ đọc tổng lực. USB-C UART/COM chạy 921600 bit/giây. Tránh USB-OTG trên bản này vì dùng chung chân GPIO 19 và 20.'
   },
   {
-    id:'S13', title:'BC-TN03 · Bảng 4 · Chín khoản dự toán tháng 11', link:'docs/bc-tn03.pdf#page=8',
-    text:'Đơn vị nghìn đồng. Hai dầm 90, HX711 80 mẫu/giây giá 20, hai màng FSR 402 giá 45, MPU6050 giá 35, bộ đo áp suất MPS20N0040D và HX710B giá 45, vật tư cơ khí 95. Cộng 330. Bo ESP32-S3 giá 180, màn hình TFT 3,5 inch 480 × 320 giá 180, hộp và phụ kiện 90. Cộng 450. Tổng dự toán 780.000 đồng, chưa gồm nộm. Chưa có hóa đơn hay bảng giá riêng tháng 12.'
+    id:'S13', title:'Bảng kê 22/12 · Đơn mua và dự toán tháng 11', link:'docs/chi-phi.html',
+    text:'BC-TN03 tháng 11, Bảng 4, đơn vị nghìn đồng. Hai dầm 90, HX711 80 mẫu/giây giá 20, hai màng FSR 402 giá 45, MPU6050 giá 35, bộ đo áp suất MPS20N0040D và HX710B giá 45, vật tư cơ khí 95. Cộng 330. Bo ESP32-S3 giá 180, màn hình TFT 3,5 inch 480 × 320 giá 180, hộp và phụ kiện 90. Cộng 450. Tổng dự toán 780.000 đồng, chưa gồm nộm. Bảng kê 22/12/2026 có 15 ảnh lịch sử mua hàng, 23 đơn, 45 dòng. Tổng giá món 1.779.464 đồng. Tổng thực trả 1.569.362 đồng gồm dụng cụ dùng lại ước 235.900 đồng, hàng thử và vật tư theo gói. Chưa xác định chi phí một bộ do chưa kiểm lượng thực dùng của 41 dòng ngoài dụng cụ và 10 khoản thiếu chứng từ, trong đó thiếu bằng chứng mua 3 FSR và 1 HX711. Ảnh không ghi số hóa đơn thuế. D10 cặp dầm 50 kg giá 54.000 đồng. D14 vít M4 ảnh M11 trang 7 giá món 17.500 đồng, thực trả 49.074 đồng, chênh 31.574 đồng chưa rõ nguyên nhân. Excel dự toán 943.000 đồng cho phần điện tử Gen2, chưa có đơn riêng. Không cộng với dự toán buồng thử hoặc tiền đã chi cho M1.'
   },
   {
     id:'S14', title:'BC-TN03 · Hình 8 và Bảng 6 · Chạy thử trên nộm', link:'docs/bc-tn03.pdf#page=11',
