@@ -46,7 +46,18 @@ window.M1FaultView=function(host){
      const m=p.m;
      p.branch=harness[m.name]??(p.rig==='ribbon'?3:m.name==='Băng cách điện màu hổ phách'?(m.position.y>24?0:2):undefined);
      if(p.i===2)p.left=m.position.x<0;
-     if(p.branch===2)p.left=m.name==='Dây tín hiệu'?m.geometry.parameters.path.getPoint(0).x<0:m.position.x<27;
+     if(p.branch===2)p.left=m.name==='Dây tín hiệu'?m.geometry.parameters.path.getPoint(0).x<0:m.position.z>49;
+     // Each FSR has a separate flexible tail, connector and pair of wires.
+     // The two tails are strips whose positions are baked into the mesh.
+     if(p.i===4||p.branch===0){
+       let z=m.position.z;
+       if(m.name==='Dây nối FSR')z=m.geometry.parameters.path.getPoint(0).z;
+       else if(!z){
+         if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+         z=m.geometry.boundingBox.getCenter(v()).z;
+       }
+       if(z)p.contact=z>0?'FSR_IN':'FSR_UP';
+     }
      p.tip=m.name==='Cáp dẹt'&&m.geometry.parameters.tubularSegments===32;
    }
    return {model,list};
@@ -71,6 +82,7 @@ window.M1FaultView=function(host){
    if(key==='all')return true;
    if(key==='idc')return p.rig==='ribbon';
    if(key==='load'&&zone!=='load'&&p.left!==undefined&&p.left!==(zone==='left'))return false;
+   if(key==='fsr'&&p.contact&&(part==='FSR_IN'||part==='FSR_UP')&&p.contact!==part)return false;
    return circuits.visible(key,p);
  }
  const angles={
@@ -120,7 +132,9 @@ window.M1FaultView=function(host){
      right:[['Gối đo F₂',a],['Giắc mạch đọc',b]],
      load:[['Gối đo F₁',v(-13,19,32)],['Gối đo F₂',v(13,19,32)]],
      imu:[['MPU-6050',a],['Mạch đọc',b]],
-     fsr:[['Màng FSR',v(0,37,6.2)],['Đầu dây FSR',v(44,17,4)]],
+     fsr:part==='FSR_IN'||part==='FSR_UP'?
+       [[part==='FSR_IN'?'Đuôi FSR trong':'Đuôi FSR trên',a],['Giắc mạch đọc',b]]:
+       [['FSR trong',v(0,36.94,6.2)],['FSR trên',v(0,44.16,-8.22)]],
      idc:loose.visible?[['Giắc IDC',v(84.5,7,-39)],['Đầu cáp rời',v(84.5,13,-28)]]:
        [['Phía mạch đọc',v(84.5,9,-62),[v(76,9,-62),v(93,9,-62)]],
         ['Phía hộp điều khiển',v(84.5,9,-42),[v(76,9,-42),v(93,9,-42)]]],
@@ -134,11 +148,9 @@ window.M1FaultView=function(host){
      if(part==='IDC_IN')marks=marks.slice(0,1);
      if(part==='IDC_OUT')marks=marks.slice(1);
    }
-   if(key==='fsr'){
-     if(part==='FSR_IN')marks=[['Đuôi FSR trong',v(0,35.57,56.38)],['Mạch đọc',v(44,18.36,8.98)]];
-     if(part==='FSR_UP')marks=[['Đuôi FSR lên',v(0,35.57,-56.38)],['Mạch đọc',v(44,18.36,-1.24)]];
-   }
-   if((kind==='heat'||part)&&['esp','hx','alert','pressure','imu','left','right','usb','fsr'].includes(key))marks=marks.slice(0,1);
+   // For a data gap, mark both ends of a branch. A missing field
+   // cannot identify which end is loose or even confirm a loose cable.
+   if(kind==='heat'&&key!=='idc'&&zone!=='load'&&zone!=='all')marks=marks.slice(0,1);
    canvas.setAttribute('aria-label',marks.map(([name])=>name).join(' · ')+'. Dùng phím mũi tên để xoay, dấu cộng và trừ để thu phóng, Home để đặt lại.');
    const mid=loose.visible?-44:-52;
    // Fit a detail window on the junction. Other views fit every selected mesh.

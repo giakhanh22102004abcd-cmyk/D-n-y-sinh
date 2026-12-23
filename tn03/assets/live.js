@@ -30,6 +30,7 @@ window.Live=(()=>{
    }
    return {
      get single(){return mono},
+     get layout(){return mono?null:split.layout},
      parse(line){
        if(line.length>8192)throw Error('Dòng vượt quá 8.192 ký tự.');
        if(!['auto','single'].includes(mode))return split.parse(line);
@@ -49,8 +50,12 @@ window.Live=(()=>{
        if(blocked)throw Error('Chỉ nhận tiêu đề t_ms,luc_N. Kiểm tra đơn vị của dữ liệu.');
        const delim=sep||(text.includes('\t')?'\t':text.includes(';')?';':',');
        const fields=text.split(delim);
-       if(fields.length!==2)throw Error('Tổng lực cần đúng hai cột t_ms,luc_N.');
-       const t=value(fields[0]),luc_N=value(fields[1]);
+       if(fields.length!==2)throw Object.assign(Error('Tổng lực cần đúng hai cột t_ms,luc_N.'),{m1:{expected:2,received:fields.length}});
+       const names=['t_ms','luc_N'],missing=names.filter((_,i)=>/^(?:"")?$/.test(fields[i].trim()));
+       if(missing.length)throw Object.assign(Error('Thiếu giá trị '+missing.join(', ')+'.'),{m1:{missing}});
+       const [t,luc_N]=fields.map((s,i)=>{
+         try{return value(s)}catch(err){err.m1={invalid:[names[i]]};throw err}
+       });
        if(t<0)throw Error('Thời gian t_ms phải từ 0 trở lên.');
        sep=delim;return {t,luc_N};
      }
@@ -82,7 +87,7 @@ window.Live=(()=>{
    '<div class="row resultline" id="splitResult"><b id="sideNow">Độ lệch</b><b id="offsetNow">—</b></div>'+
    '<div class="row resultline"><span>Lực đỉnh của phiên</span><b id="maxNow">—</b></div></article>'+
    '<div id="m1Review" hidden></div>'+
-   '<div class="subsignal"><span id="feednote"></span><span id="linkstate"></span></div>'+
+   '<div class="subsignal"><button type="button" data-fault id="usbIssue" class="small" hidden></button><span id="feednote"></span><span id="linkstate"></span></div>'+
    '<div class="sessionOpts"><div class="actions">'+action('pause','Tạm dừng','Pause')+action('end','Dừng phiên','X')+action('phone','Ghép điện thoại','phone')+action('help','Cách kết nối','CircleHelp')+'</div><a href="#du-lieu" class="link">Phân tích 17 nhịp gốc '+icon('ArrowRight')+'</a></div>'+
    '<details class="panel telemetry"><summary>Tín hiệu bổ sung và chất lượng dữ liệu</summary><div id="optional"></div><p id="quality"></p><p id="splitInfo">Chỉ tính vị trí hợp lực khi hai kênh không âm và tổng lực từ 1 N trở lên để hạn chế nhiễu gần điểm 0. Mốc này chỉ dùng cho hiển thị.</p><p>Tần số bản tin có thể khác tốc độ chuyển đổi của cảm biến.</p><details id="recentUSB" hidden><summary>Xem 5 dòng USB gần nhất</summary><p>Chỉ để kiểm tra định dạng tại máy. Mỗi dòng xem trước tối đa 265 ký tự. Hãy ẩn thông tin riêng trước khi chia sẻ.</p><pre id="recentText"></pre></details></details></div>'+
    '<p class="scope">'+icon('Info')+'<span>Thử nghiệm trên nộm. Cần kiểm tra hiệu chuẩn theo cấu hình máy. Không dùng số đo để xác định mức lực an toàn cho người thật.</span></p>';
@@ -95,7 +100,7 @@ window.Live=(()=>{
     beats?.begin(kind,single);health?.begin(kind,single);
  }
  function canReplace(){return !dirty||!frames.length||confirm('Phiên trước có dữ liệu chưa tải xuống. Bạn muốn thay bằng phiên mới?')}
- function push(r){
+ function push(r,layout){
     if(!active)return;
     if(!r||!Number.isFinite(single?r.luc_N:r.f1+r.f2)){if(kind==='usb'){beats?.invalid();health?.invalid()}return}
     const prev=frames.at(-1);
@@ -103,7 +108,7 @@ window.Live=(()=>{
     if(prev&&r.t-prev.t>7.5)gaps++;
     frames.push(r);last=performance.now();needPlot=true;
     peak=Math.max(peak,r.luc_N??(r.f1+r.f2));if(raw())dirty=true;
-    if(kind==='usb'){beats?.frame(r);health?.frame(r)}
+    if(kind==='usb'){beats?.frame(r);health?.frame(r,layout)}
     if(frames.length>=limit&&raw()){notice='Đủ 240.000 bản tin. Hãy lưu CSV và bắt đầu phiên mới.';end()}
  }
  function exportData(){
@@ -188,9 +193,9 @@ window.Live=(()=>{
            beats?.single();health?.single();
            if(peer.role==='host'){window.M1Peer?.stop();notify(totalOnly)}
          }
-         if(r){push(r);if(!single&&window.M1Peer&&peer.connected&&peer.role==='host')M1Peer.send(r)}
+         if(r){push(r,parser.layout);if(!single&&window.M1Peer&&peer.connected&&peer.role==='host')M1Peer.send(r)}
        }
-       catch(err){errors++;reason=err.message;beats?.invalid();health?.invalid()}
+       catch(err){errors++;reason=err.message;beats?.invalid();health?.invalid(err.m1)}
      }
      while(active){
        const {done,value}=await stream.read();if(done||!active)break;
@@ -334,7 +339,13 @@ window.Live=(()=>{
    line('feedcount',sample?frames.length+' / 17 nhịp':fmt(frames.length,0)+' bản tin');
    const past=Math.max(resetIndex,frames.length-201),delta=r?r.t-frames[past].t:0;
    line('feedrate',sample?'Nhịp phát lại · 1,4 s/đỉnh':delta>0&&!stale?'≈ '+fmt((frames.length-1-past)*1000/delta,1)+' dòng/s':'');
-   line('feednote',notice||(errors?errors+' dòng lỗi. '+reason:sample?'Dữ liệu đỉnh trong Bảng 6. Khoảng cách khi phát do phần mềm đặt.':kind==='idle'?'Chỉ dùng với mô hình nộm. Dữ liệu USB được lưu tạm trên thiết bị.':stale?'Kiểm tra cáp. Màn hình đang giữ giá trị cuối.':kind==='file'?'Phát lại theo thời gian trong tệp, không truyền sang máy khác.':'Giữ trang mở. Dừng phiên và lưu CSV trước khi thoát.'));
+   const scan=kind==='usb'?health?.snapshot():null;
+   const event=scan?.interruption?.event||scan?.alerts.find(e=>e.source!=='probe');
+   const warning=get('usbIssue');
+   warning.hidden=!event;
+   line('usbIssue',event?event.summary+' Xem vùng kiểm tra 3D →':'');
+   const previous=event?'':scan?.lastRejected?.length&&active?'Đã nhận lại số đo. Dòng bị bỏ qua gần nhất — '+scan.lastRejected.join(' '):reason;
+   line('feednote',notice||(errors?errors+' dòng lỗi đã bỏ qua. '+previous:sample?'Dữ liệu đỉnh trong Bảng 6. Khoảng cách khi phát do phần mềm đặt.':kind==='idle'?'Chỉ dùng với mô hình nộm. Dữ liệu USB được lưu tạm trên thiết bị.':stale?'Kiểm tra cáp. Màn hình đang giữ giá trị cuối.':kind==='file'?'Phát lại theo thời gian trong tệp, không truyền sang máy khác.':'Giữ trang mở. Dừng phiên và lưu CSV trước khi thoát.'));
    line('linkstate',peer.role?peer.status:'');
    line('quality','Dòng lỗi '+errors+'. Khoảng cách giữa hai dòng trên 7,5 ms '+(sample?'không áp dụng':gaps)+'. '+(errors?reason:''));
    const labels={co_mau_moi:'Cờ mẫu mới',fsr_trong:'FSR trong (ADC)',fsr_len:'FSR lên (ADC)',goc:'Góc (°)',do_lun:'Độ lún (mm)',ap_suat:'Áp suất (kPa)',ax:'ax (m/s²)',ay:'ay (m/s²)',az:'az (m/s²)',gx:'gx (°/s)',gy:'gy (°/s)',gz:'gz (°/s)',trang_thai:'Trạng thái từ máy'};

@@ -15,6 +15,37 @@ window.M1Faults=(()=>{
  const targets={left:'left',right:'right',total:'load',inside:'fsr',up:'fsr',imu:'imu',idle:'right'};
  const names={left:'Gối trái F₁',right:'Gối phải F₂',total:'Tổng lực',inside:'FSR trong',up:'FSR lên',imu:'Bo quán tính',idle:'Không tải'};
  const issue=(code,zone,summary,source='usb',level='check',extra={})=>({code,zone,summary,source,level,...extra});
+ // The station is also used without the CSV parser on the repair server.
+ // Only these canonical fields are eligible for a report, never raw input.
+ const signals={
+   t_ms:['esp','mốc thời gian'],luc1_N:['left','lực gối trái F₁','F1'],luc2_N:['right','lực gối phải F₂','F2'],
+   luc_N:['load','tổng lực'],alpha_cop:['esp','vị trí hợp lực'],co_mau_moi:['hx','cờ mẫu lực mới'],
+   fsr_trong:['fsr','FSR trong','FSR_IN'],fsr_len:['fsr','FSR trên','FSR_UP'],
+   ...Object.fromEntries(['ax','ay','az','gx','gy','gz'].map(k=>[k,['imu','tín hiệu quán tính','MPU6050']])),
+   ap_suat:['pressure','áp suất','PRESSURE'],goc:['esp','góc'],do_lun:['esp','độ lún'],trang_thai:['esp','trạng thái']
+ };
+ const supplemental=Object.keys(signals).slice(3);
+ function missingSignals(input,optional=false){
+   const groups=new Map(),both=input.includes('luc1_N')&&input.includes('luc2_N');
+   for(const field of Object.keys(signals)){
+     if(!input.includes(field))continue;
+     const [zone,name,part]=both&&['luc1_N','luc2_N'].includes(field)?['load','lực hai gối']:signals[field];
+     const group=groups.get(name)||{fields:[],zone,part};
+     group.fields.push(field);groups.set(name,group)
+   }
+   return [...groups].map(([name,{zone,part,fields}])=>{
+     const label=name+' ('+fields.join(', ')+')';
+     const summary=optional?'Ngừng nhận '+label+' ít nhất 2 giây.':'Thiếu '+label+'.';
+     return issue('MISSING',zone,summary,'usb','check',{fields,optional,part,target:name[0].toUpperCase()+name.slice(1)})
+   })
+ }
+ function formatIssue(d){
+   let summary='Chưa đọc được dòng dữ liệu mới nhất.';
+   const names=(d?.invalid||d?.header||[]).filter(k=>Object.hasOwn(signals,k));
+   if(names.length)summary=(d.header?'Tiêu đề D5 thiếu ':'Giá trị không hợp lệ ở ')+names.join(', ')+'.';
+   else if(d?.expected&&Number.isInteger(d.received))summary='Cần '+d.expected+' cột, nhận '+d.received+'. Chưa xác định được cột nào sai.';
+   return issue('FORMAT','esp',summary)
+ }
  const mvText=mv=>(mv/1000).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:3})+' V';
  function inspectLine(raw){
    if(typeof raw!=='string'||raw.length>192)return null;
@@ -43,7 +74,8 @@ window.M1Faults=(()=>{
    function begin(kind='idle',mono=false){
      const t=now();
      s={kind,mono,session:++session,active:kind==='usb',started:t,last:null,count:0,bad:0,unknown:0,reason:'',zero:null,
-       badSince:null,reset:false,stuck:null,deviceTime:null,link:'',voltage:null,events:new Map(),seen:new Set()};
+       badSince:null,reset:false,stuck:null,deviceTime:null,link:'',voltage:null,events:new Map(),seen:new Set(),
+       blank:new Map(),optional:[],rejected:[],lastRejected:[],lapsed:[]};
      probe=result=null
    }
    begin();
@@ -83,18 +115,39 @@ window.M1Faults=(()=>{
      if(!event)return false;
      record(event,now());return true
    }
-   function invalid(){
+   function invalid(detail){
      if(!s.active)return;
-     s.bad++;s.badSince??=now()
+     s.bad++;s.badSince??=now();
+     s.rejected=missingSignals(detail?.missing||[]);
+     if(!s.rejected.length)s.rejected=[formatIssue(detail)]
+     s.lastRejected=s.rejected.map(e=>e.summary);
    }
    function incidentAt(at){
      return {at,last:s.last,count:s.count,deviceTime:s.deviceTime}
    }
-   function frame(row){
+   function watchExtras(row,layout,t){
+     // Empty optional cells do not invalidate the forces. Only report a
+     // lapse when new rows keep arriving without a previously active field.
+     // A pause in the entire stream is a transport symptom instead.
+     if(s.mono)return;
+     if(!layout?.length){s.blank.clear();s.optional=[];s.lapsed=[];return}
+     if(s.last!=null&&(t-s.last>=TIMEOUT||row.t<s.deviceTime))s.blank.clear();
+     const pending=[],declared=new Set(layout.map(f=>f.key));
+     s.optional=[];
+     for(const k of supplemental){
+       if(!declared.has(k)||row[k]!==undefined){s.blank.delete(k);continue}
+       if(!s.seen.has(k)){s.optional.push(k);continue}
+       if(!s.blank.has(k))s.blank.set(k,t);
+       if(t-s.blank.get(k)>=TIMEOUT)pending.push(k)
+     }
+     s.lapsed=missingSignals(pending,true)
+   }
+   function frame(row,layout){
      if(!s.active)return;
      const t=now();
      if(probe&&t-probe.start>5000)finish(t);
      const resumed=s.last!=null&&t-s.last>=TIMEOUT;
+     watchExtras(row,layout,t);s.rejected=[];
      if(resumed){s.zero=s.stuck=null;if(probe)probe.broken=true}
      if(s.deviceTime!=null&&row.t<s.deviceTime){s.reset=true;s.zero=null;if(probe)probe.broken=true}
      if(!resumed&&s.deviceTime===row.t)s.stuck??=s.last;
@@ -167,7 +220,8 @@ window.M1Faults=(()=>{
      if(s.link==='lost')for(const e of s.events.values()){
        if(e.at>=s.ended-TIMEOUT&&e.at<=s.ended)report=e
      }
-     const event=report||alerts.find(e=>e.code===(stalled||reason));
+     const event=report||alerts.find(e=>e.code===(stalled||reason))||
+       alerts.find(e=>e.code==='MISSING'&&!e.optional);
      return {...incident,reason,event}
    }
    function snapshot(){
@@ -180,16 +234,19 @@ window.M1Faults=(()=>{
        if(s.link==='failed')alerts.push(issue('PORT','usb','Không mở được cổng USB.'));
        if(s.active){
          const lost=t-(s.last??s.started)>=TIMEOUT;
-         if(s.badSince!=null)alerts.push(issue('FORMAT','esp','Chưa đọc được dòng dữ liệu mới nhất.'));
+         if(s.badSince!=null)alerts.push(...s.rejected);
          if(lost&&s.badSince==null)alerts.push(issue(s.count?'GAP':'EMPTY','usb',s.count?'Đã quá 2 giây không có số đo mới.':'Cổng đã mở nhưng chưa nhận được số đo.'));
          if(s.noFresh)alerts.push(issue('FRESH','hx','Không có cờ mẫu lực mới trong 2 giây.'));
          if(s.frozen)alerts.push(issue('CLOCK','esp','Mốc thời gian không đổi trong 2 giây.'));
          if(s.reset&&!s.events.has('BROWN:'))alerts.push(issue('RESET','esp','Mốc thời gian của máy đã lùi.'));
+         if(!lost)alerts.push(...s.lapsed);
        }
        if(result?.level==='check')alerts.push(result);
      }
      return {session:s.session,kind:s.kind,active:s.active,mono:s.mono,count:s.count,bad:s.bad,unknown:s.unknown,link:s.link,
-       alerts,interruption:interruption(alerts,t),result,seen:[...s.seen],voltage:s.voltage&&{mv:s.voltage.mv,stale:!s.active||t-s.voltage.at>=TIMEOUT},
+       alerts,missing:alerts.filter(e=>e.code==='MISSING'),optional:s.active&&!latched?s.optional.slice():[],
+       lastRejected:s.lastRejected.slice(),
+       interruption:interruption(alerts,t),result,seen:[...s.seen],voltage:s.voltage&&{mv:s.voltage.mv,stale:!s.active||t-s.voltage.at>=TIMEOUT},
        probe:probe&&{key:probe.key,count:probe.count,left:Math.max(0,5-Math.floor((t-probe.start)/1000))},
        danger:latched,waiting:s.active&&s.last==null}
    }
@@ -203,5 +260,5 @@ window.M1Faults=(()=>{
      single(){s.mono=true;probe=null;result=null},cancel(){probe=null},manualStop(zone){record(issue('OBSERVED',zone,'Bạn báo có dấu hiệu nóng, khói hoặc mùi khét.','observer','danger'),now())},
      acknowledge(){if(!s.active){latched=null;begin()}},locked:()=>!!latched}
  }
- return {create,inspectLine,fields,targets,names,locations,mvText}
+ return {create,inspectLine,fields,targets,names,locations,mvText,missingSignals}
 })();

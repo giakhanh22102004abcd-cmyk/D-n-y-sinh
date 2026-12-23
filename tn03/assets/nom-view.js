@@ -2,16 +2,15 @@
    Times are seconds in makeM1Lesson, not readings from a connected device. */
 (() => {
  'use strict';
- // The guided lesson's R03 segment spans 11–17 s. The cutaway is a separate
- // example with its own media clock, never another measured phase of R03.
- const pressStart=11,cutAt=pressStart+6,pressEnd=cutAt+4.5;
+ // R03 occupies [11, 17) in the guided lesson. Hold its last pose at the end.
+ const pressStart=11,pressEnd=pressStart+6;
  const modes = [
   {id:'all',title:'Toàn cảnh',icon:'Boxes',at:8.25,view:[-.51,.22,53,119,-5,967],
    photo:'media/3d/m1-tren-nom.webp',hint:'Kéo để xoay nộm'},
   {id:'gan',title:'Gắn M1',icon:'Layers',at:0,start:0,end:9.4,
    photo:'assets/photos/a05.jpeg',movie:'media/gan-m1.mp4?v=tn03-bio76'},
   {id:'press',title:'Ép bụng',icon:'Hand',at:pressStart,start:pressStart,end:pressEnd,
-   photo:'media/3d/mo-phong-r03.webp'},
+   photo:'media/3d/mo-phong-r03.webp?v=mouthsync'},
   {id:'lung',title:'Sau lưng',icon:'ScanLine',at:8.25,view:[Math.PI,.03,19,135,-215,285],
    photo:'media/3d/m1-lung.webp',hint:'Ba cảm biến chạm'},
   {id:'lcd',title:'Hộp hiển thị',icon:'Monitor',at:16.9,view:[.33,.79,132,-93,247,186],
@@ -31,10 +30,8 @@
    '<div class="nvStage"><canvas tabindex="0" aria-label="Mô hình nộm và M1. Kéo hoặc dùng phím mũi tên để xoay, phím cộng và trừ để thu phóng."></canvas>'+
    '<div class="nvLabels" aria-hidden="true">'+[0,1,2].map(()=>'<span hidden><i></i><b></b></span>').join('')+'</div>'+
    '<img class="nvStill" alt="" hidden><video class="nvFilm" controls playsinline preload="none" hidden></video>'+
-   '<video class="nvPress" aria-label="Nhịp R03 trên nộm" poster="media/3d/mo-phong-r03.webp" muted playsinline preload="auto" hidden></video>'+
-   '<video class="nvAirway" aria-label="Mặt cắt vùng họng. Khối thức ăn màu tím đi qua ổ miệng rồi ra ngoài." muted playsinline preload="auto" hidden></video>'+
+   '<video class="nvPress" aria-label="Nhịp R03 trên nộm. Minh họa dị vật màu tím ra khỏi miệng khi ép bụng." muted playsinline preload="auto" hidden></video>'+
    '<a class="nvClipError" target="_blank" rel="noopener" hidden>Chưa phát được. Mở đoạn phim ↗</a></div>'+
-   '<div class="nvCutInfo" hidden>Minh họa riêng · M1 không theo dõi dị vật</div>'+
    '<div class="nvTools">'+action('home','RotateCcw','Khôi phục góc nhìn')+action('in','ZoomIn','Phóng to')+action('out','ZoomOut','Thu nhỏ')+action('full','Expand','Toàn màn hình')+'</div>'+
    '<div class="nvControls">'+
    '<div class="nvRow">'+action('play','Play','Phát thao tác','Phát thao tác')+
@@ -54,38 +51,29 @@
   const key=k=>get('[data-nv="'+k+'"]'),cv=get('canvas'),range=get('input');
   const phase=get('.nvPhase'),time=get('.nvTime'),choices=get('.nvChoices');
   const still=get('.nvStill'),film=get('.nvFilm'),layers=get('.nvLabels');
-  const pressFilm=get('.nvPress'),airway=get('.nvAirway'),error=get('.nvClipError');
-  const isCut=()=>mode?.id==='press'&&at>=cutAt;
-  const activeClip=()=>isCut()?airway:mode?.id==='press'&&!model?pressFilm:null;
+  const pressFilm=get('.nvPress'),error=get('.nvClipError');
   const labels=Array.from(layers.children),angle=get('.nvDegrees span');
   const watch=new MutationObserver(()=>{if(!root.isConnected)dispose()});
   const events=new AbortController(),on=(el,name,fn)=>el.addEventListener(name,fn,{signal:events.signal});
   let model=null,mode,at=0,playing=false,spin=false,closed=false,raf=0,last=0,started=false;
   let custom=false,labelsOn=true;
-  function syncClips(){
-   const clip=activeClip(),cut=isCut();
-   root.classList.toggle('nvCut',cut);
-   get('.nvCutInfo').hidden=!cut;
-   cv.hidden=!model||cut;layers.hidden=!model||cut||!labelsOn;
-   if(cut){spinMode(false);menu(false)}
-   for(const video of [pressFilm,airway]){
-    video.hidden=clip!==video;
-    if(!video.paused)video.pause();
-   }
-   error.hidden=!clip?.error;
-   if(!clip)return;
-   error.href=clip.src;
-   const offset=at-(cut?cutAt:pressStart);
-   if(Math.abs(clip.currentTime-offset)>.004)clip.currentTime=offset;
-   if(playing)clip.play().catch(e=>{
-    if(!closed&&clip===activeClip()&&playing&&e.name!=='AbortError')clipError()
+  function pose(reset=false){
+   model?.pose(mode.id==='press'?Math.min(at,pressEnd-.001):at,reset)
+  }
+  function syncPressFilm(){
+   if(pressFilm.hidden)return;
+   error.hidden=!pressFilm.error;
+   const offset=at-pressStart;
+   if(Math.abs(pressFilm.currentTime-offset)>.004)pressFilm.currentTime=offset;
+   if(playing)pressFilm.play().catch(e=>{
+    if(!closed&&!pressFilm.hidden&&playing&&e.name!=='AbortError')clipError()
    })
   }
   function clipError(){
    playing=false;error.hidden=false;refresh()
   }
   function pause(){
-   playing=false;pressFilm.pause();airway.pause()
+   playing=false;pressFilm.pause()
   }
   function rename(b,name,glyph){
    if(b.title===name)return;
@@ -109,10 +97,8 @@
    key('play').hidden=mode.id==='lung'||mode.id==='lcd'||(!model&&!film.hidden);
    get('[data-mount]').hidden=mode.id!=='lung';
    get('[data-use-m1]').hidden=mode.id!=='all';
-   const t=at-cutAt;
    const note=mount?(at<2.3?'Đặt đế lên bụng':at<3.3?'Luồn đai vai':at<5?'Cài đai bụng':at<8?'Nối cáp':'Trừ bì'):
-    isCut()?(t<1?'Dị vật ở cửa vào thanh quản':t<2.35?'Dị vật đi lên qua họng':t<3.32?'Dị vật đi qua ổ miệng':'Dị vật ra khỏi miệng'):
-    press?(elapsed<1.42?'Đặt tay':elapsed<2.62?'Ép trên nộm':elapsed<3.39?'Đỉnh lực R03':elapsed<4.55?'Nhả tay':'R03 · Lệch phải'):mode.hint;
+    press?(elapsed<1.42?'Đặt tay':elapsed<2.25?'Ép trên nộm':elapsed<3.9?'Dị vật ra khỏi miệng · Minh họa':elapsed<4.55?'Nhả tay':'R03 · Lệch phải'):mode.hint;
    phase.textContent=!model&&!press&&(!mount||!film.hidden)?(film.hidden?'Ảnh đối chiếu':'Video minh họa'):note;
    if(!model&&mount&&film.hidden){
     const name=at<3.3?'a05.jpeg':at<5?'a07.jpeg':at<8?'z14.webp':'a01.jpeg';
@@ -121,7 +107,7 @@
    }
   }
   function project(cam,models){
-   if(closed||!mode||!model||isCut())return;
+   if(closed||!mode||!model)return;
    const degrees=(Math.round(model.angle()*180/Math.PI)%360+360)%360;
    if(angle.textContent!==degrees+'°')angle.textContent=degrees+'°';
    if(!labelsOn)return;
@@ -138,8 +124,6 @@
     if(at<6.17)add('Mạch đọc',53,-2,25);
     else if(at<8.15)add('Cáp dẹt',53,-142,100,-1);
     else add('Hộp hiển thị',168,-74,261)
-   }else if(mode.id==='press'&&at>15.75){
-    add('Màn hình',168,-74,261)
    }else if(cam.position.z>40&&mode.id!=='lung'){
     const z=models.plate.position.z;
     add(mode.id==='press'?'Tấm ép':'Cụm ép',-54,models.plate.position.y+34,z+32,-1);
@@ -188,14 +172,10 @@
    if(elapsed>=.029){
     last=now;
     if(playing){
-     const clip=activeClip();
-     if(clip===airway){
-      at=airway.ended?pressEnd:Math.min(pressEnd,cutAt+airway.currentTime);
-     }else{
-      at=clip?pressStart+pressFilm.currentTime:Math.min(mode.end,at+elapsed);
-      if(isCut()||clip?.ended){at=cutAt;syncClips()}
-      else model?.pose(at)
-     }
+     if(model){
+      at=Math.min(mode.end,at+elapsed);
+      pose()
+     }else at=pressFilm.ended?pressEnd:Math.min(pressEnd,pressStart+pressFilm.currentTime);
      if(at>=mode.end)pause();
      refresh()
     }
@@ -205,8 +185,7 @@
   }
   function restore(){
    custom=false;spinMode(false);
-   if(isCut())return;
-   model?.pose(at,true);
+   pose(true);
    if(mode.view)model?.view(mode.view,true)
   }
   function select(id){
@@ -217,11 +196,14 @@
    root.querySelectorAll('[data-nv-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nvMode===mode.id)));
    still.hidden=!!model||mode.id==='press';
    if(!still.hidden){still.src=mode.photo;still.alt=mode.title}
-   if(mode.id==='press'){
-    if(!airway.src)airway.src='media/day-di-vat.mp4?v=m1credits';
-    if(!model&&!pressFilm.src)pressFilm.src='media/ep-nom.mp4?v=m1credits';
+   pressFilm.hidden=!!model||mode.id!=='press';
+   error.hidden=true;
+   if(!pressFilm.hidden){
+    if(!pressFilm.src)pressFilm.src='media/ep-nom.mp4?v=mouthsync';
+    error.href=pressFilm.src;
+    syncPressFilm()
    }
-   syncClips();restore();refresh()
+   restore();refresh()
   }
   function play(restart=false){
    if(!mode.end)select('press');
@@ -231,9 +213,9 @@
     refresh();return
    }
    if(playing&&!restart){pause();refresh();return}
-   if(restart||at>=mode.end){at=mode.start;restore()}
-   else if(!custom)restore();
-   started=playing=true;syncClips();refresh();animate()
+   if(restart||at>=mode.end)at=mode.start;
+   if(mode.id==='press'||custom)pose();else restore();
+   started=playing=true;syncPressFilm();refresh();animate()
   }
   function manual(){
    custom=true;spinMode(false)
@@ -256,7 +238,7 @@
    if(closed)return;closed=true;
    watch.disconnect();events.abort();cancelAnimationFrame(raf);
    if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});
-   for(const video of [film,pressFilm,airway]){
+   for(const video of [film,pressFilm]){
     video.pause();video.removeAttribute('src');video.load()
    }
    model?.close();model=null
@@ -291,12 +273,12 @@
   });
   on(range,'input',()=>{
    pause();started=true;at=mode.start+(mode.end-mode.start)*range.valueAsNumber/1000;
-   syncClips();
-   if(!isCut()){if(!custom)restore();else model?.pose(at)}
+   syncPressFilm();
+   if(mode.id==='press'||custom)pose();else restore();
    refresh()
   });
-  for(const video of [pressFilm,airway])on(video,'error',()=>{
-   if(activeClip()===video)clipError()
+  on(pressFilm,'error',()=>{
+   if(!pressFilm.hidden)clipError()
   });
   on(dialog,'cancel',e=>{
    if(!choices.hidden){e.preventDefault();menu(false);key('angles').focus()}

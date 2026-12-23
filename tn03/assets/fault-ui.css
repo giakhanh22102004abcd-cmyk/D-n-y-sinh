@@ -134,3 +134,11 @@
 #fd-info details p,#fd-info details h3{margin-top:12px}
 #fd-info .fdAction li{font-size:16px}
 @media(min-width:871px){.fdScene{max-height:620px;position:sticky;top:88px}}
+
+/* Empty optional data is informational. Keep it distinct from USB faults. */
+#fd-fields{margin:0 0 16px;border:1px solid #d8e3ed;background:#fff;border-radius:14px;padding:0 17px;font-size:14px;color:#445b74}
+#fd-fields summary{padding:12px 0;cursor:pointer;color:#274c67;font-weight:600}
+#fd-fields ul{list-style:none;padding:0;margin:12px 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px}
+#fd-fields li{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;background:#f2f7fb;border-radius:7px;padding:7px 10px}
+#fd-fields code{font-size:.93em;color:#143f51}
+#fd-events button,#fd-break div,#fd-info h2,#fd-fields li{max-width:100%;min-width:0;overflow-wrap:anywhere;white-space:normal}

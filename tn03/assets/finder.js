@@ -32,7 +32,7 @@
    ['Phim giới thiệu M1','01:40','Play','#ban-tin','video bản tin y sinh phim tổng quan phim tổng thể 1:40 140 100 giây 1 phút 40 giây lực dồn về bên nào'],
    ['Thực hành trên nộm','Tương tác 3D','Orbit','data-use-m1','mô phỏng 41 giây hướng dẫn cách dùng gá gắn máy kết nối luyện tập từ đầu đến cuối có lời đọc'],
    ['Cấu tạo M1','Mô hình 3D','Layers','#cau-tao','tháo lắp ráp tách lớp linh kiện máy bo mạch cảm biến 7 cụm'],
-   ['Ép nộm và xem lực','Tương tác 3D','Hand','practice','nhấn ép dị vật ra ngoài qua miệng khối thức ăn tím so sánh hai nhịp đo lực r03 r10 chạy số mô phỏng'],
+   ['Ép nộm và xem lực','Tương tác 3D','Hand','practice','nhấn ép dị vật ra khỏi miệng giữ góc nhìn khối thức ăn tím so sánh hai nhịp đo lực r03 r10 chạy số mô phỏng'],
    ['Kết nối USB','Trạm đo','usb','usb','cắm dây cổng máy serial com baud'],
    ['Kiểm tra lỗi M1','Chẩn đoán 3D','Focus','data-fault','quét kiểm tra máy mất kết nối thiếu điện sụt áp nguồn dây sửa hỏng cháy mạch usb'],
    ['Tài liệu dự án','Thư viện','BookOpen','#tai-lieu','hồ sơ tài liệu tham khảo biểu mẫu'],

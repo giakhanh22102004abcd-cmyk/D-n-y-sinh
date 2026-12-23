@@ -12,7 +12,8 @@ async function load(path){
  assert.equal(response.status,200,path);
  return response.text()
 }
-const names={all:'Toàn máy M1',esp:'Bo ESP32-S3',idc:'Cáp dẹt IDC',power:'Đường cấp nguồn',usb:'Cổng USB-C',imu:'Bo quán tính MPU-6050',hx:'Mạch đọc HX711'};
+const names={all:'Toàn máy M1',esp:'Bo ESP32-S3',idc:'Cáp dẹt IDC',power:'Đường cấp nguồn',usb:'Cổng USB-C',imu:'Bo quán tính MPU-6050',hx:'Mạch đọc HX711',
+ left:'Gối trái F₁',right:'Gối phải F₂',load:'Hai gối đo lực',fsr:'Cảm biến chạm FSR'};
 const tick=()=>new Promise(r=>setImmediate(r));
 const frame=t=>t+',12,22';
 const diag=cmd=>'#M1DIAG,1,'+cmd;
@@ -203,4 +204,107 @@ test('direct demo link needs no USB, replays and leaves live idle',async t=>{
  u.click('case-dung');u.expect('all','view');
  u.click('scan');u.advance(5000);u.expect('all','view');u.interruption(null);
  assert.equal(u.state().alerts.length,0)
+});
+test('CSV · giữ đúng cột theo tiêu đề, bỏ dòng thiếu và khoanh đúng bên cho tới khi có mẫu hợp lệ',async t=>{
+ const u=await station(t);
+ await u.send('luc2_N,t_ms,luc1_N','0,0,0');
+ assert.equal(u.state().count,1);assert.ok(u.e('fields').hidden);
+ await u.send(',50,12');u.expect('right','check','F2');u.interruption(null);
+ assert.equal(u.state().count,1);assert.equal(u.state().bad,1);
+ assert.match(u.e('info').textContent,/luc2_N/);
+ assert.equal(u.state().missing[0].optional,false);
+ u.advance(2000);u.interruption('FORMAT','right');u.expect('right','check','F2');
+ assert.match(u.e('break').textContent,/luc2_N/);
+ await u.send('14,2050,');u.expect('left','check','F1');
+ await u.send(',2055,');u.expect('load');assert.match(u.e('info').textContent,/luc1_N, luc2_N/);
+ await u.send('0,2060,0');u.expect('all','view');u.interruption(null);
+ assert.equal(u.state().missing.length,0);assert.equal(u.state().count,2)
+});
+test('CSV · dòng ngắn hoặc sai kiểu không chỉ nhầm dây, ưu tiên cảnh báo trực tiếp từ bo',async t=>{
+ const u=await station(t);
+ await u.send(frame(0),'5,24');u.expect('esp');
+ assert.match(u.e('info').textContent,/3 cột, nhận 2/);
+ assert.equal(u.state().missing.length,0);
+ await u.send('10,?,24');u.expect('esp');assert.match(u.e('info').textContent,/luc1_N/);
+ await u.send('15,,24',diag('OPEN,IDC_IN'));u.expect('idc','check','IDC_IN');
+ u.advance(2000);u.interruption('FORMAT','idc');
+ await u.send(diag('CLEAR,IDC_IN'));u.expect('left','check','F1');
+ await u.send(diag('VDD_MV,2880'));u.expect('power');
+ await u.send(diag('VDD_MV,3300'));u.expect('left','check','F1');
+ await u.lost();u.expect('usb');u.interruption('LINK','usb')
+});
+test('JSON · nhận alias, không đưa dữ liệu thô vào phiếu, xác thực đúng tên và vị trí tại phòng kỹ thuật',async t=>{
+ const u=await station(t,'jsonl');
+ await u.send('{"t":0,"f1":0,"f2":0}','{"t":5,"f1":null,"f2":3,"device_id":"private"}');
+ u.expect('left','check','F1');
+ await u.send('{"t":11,"f1":7}');u.expect('right','check','F2');
+ const s=u.state(),ticket=u.w.M1Ticket.make(s,s.missing[0],false,'11111111-1111-4111-8111-111111111111');
+ assert.doesNotMatch(JSON.stringify(ticket),/private|device_id/);
+ const submit=()=>worker.fetch(new Request(origin+'/analyze',{method:'POST',headers:{'content-type':'application/json','x-m1':'review'},body:JSON.stringify({ticket})}));
+ const reply=await submit();assert.equal(reply.status,200);
+ const {analysis,hint}=await reply.json();
+ assert.equal(hint,null);assert.equal(analysis.learn,false);
+ assert.equal(analysis.events[0].part,'F2');assert.match(analysis.guide.tech,/luc2_N/);
+ ticket.events[0].fields=['luc1_N'];assert.equal((await submit()).status,422);
+ ticket.events[0].fields=['private'];assert.equal((await submit()).status,422);
+ await u.send('{"luc1_N":0,"luc2_N":0}');u.expect('esp');assert.match(u.e('info').textContent,/t_ms/);
+ await u.send('{"t_ms":50,"luc1_N":0,"luc2_N":0}');u.expect('all','view')
+});
+test('D5 · phân biệt ô tùy chọn trống từ đầu, mất tạm thời và mất kênh trong lúc vẫn có dữ liệu',async t=>{
+ const u=await station(t,'d5');
+ const row=(time,upper,ax=0,gy=0)=>[time,0,0,0,0,1,'',upper,ax,0,9.81,0,gy,0,'','','','Chờ ép'].join(',');
+ await u.send(u.w.M1Parser.columns.join(','),row(0,0));u.expect('all','view');
+ assert.ok(!u.e('fields').hidden);assert.match(u.e('fields').textContent,/fsr_trong/);
+ assert.ok(!u.state().optional.includes('fsr_len'));
+ await u.send(row(5,''));u.advance(1200);await u.send(row(1205,0));
+ assert.equal(u.state().alerts.length,0);
+ await u.send(row(1210,''));u.advance(1050);await u.send(row(2260,''));u.expect('all','view');
+ u.advance(950);await u.send(row(3210,''));
+ u.interruption(null);u.expect('fsr','check','FSR_UP');assert.match(u.e('info').textContent,/fsr_len/);
+ assert.equal(u.state().missing[0].optional,true);
+ assert.equal(u.state().missing.length,1);assert.equal(u.state().bad,0);
+ await u.send(row(3220,0,'',''));u.expect('all','view');
+ for(let i=1;i<=2;i++){u.advance(1000);await u.send(row(3220+1000*i,0,'',''))}
+ u.expect('imu','check','MPU6050');assert.match(u.e('info').textContent,/ax, gy/);
+ await u.send(row(5230,0));u.expect('all','view');
+ assert.equal(u.state().alerts.length,0)
+});
+test('Một kênh tổng lực · không suy ra bên trái hoặc phải',async t=>{
+ const u=await station(t,'single');
+ await u.send('t_ms,luc_N','0,0');u.expect('all','view');
+ assert.equal(u.state().optional.length,0);
+ await u.send('1,');u.expect('load');assert.match(u.e('info').textContent,/luc_N/);
+ assert.doesNotMatch(u.e('info').textContent,/luc[12]_N/);
+ await u.send('2,0');u.expect('all','view')
+});
+test('JSON · ghi nhận trường bỏ hẳn giữa phiên, không suy diễn sau khi mất toàn bộ luồng',async t=>{
+ const u=await station(t,'jsonl');
+ const sample=(t,more={})=>JSON.stringify({t,f1:0,f2:0,...more});
+ await u.send(sample(0,{fsr_duoi:0}),sample(5));
+ for(let i=1;i<=2;i++){u.advance(1050);await u.send(sample(i*1050))}
+ u.expect('fsr','check','FSR_IN');assert.match(u.e('info').textContent,/fsr_trong/);
+ u.advance(2000);u.expect('usb');u.interruption('GAP','usb');
+ assert.equal(u.state().missing.length,0);
+ await u.send(sample(4200,{fsr_trong:0}));u.expect('all','view');
+ await u.send('{"t":4300,"f1":12}',sample(4400));u.expect('all','view');
+ assert.equal(u.state().missing.length,0);
+ assert.match(u.state().lastRejected.join(' '),/luc2_N/);
+ await u.stop();await u.connect();assert.equal(u.state().lastRejected.length,0)
+});
+test('Thiếu cột ở tiêu đề · giữ lý do đến khi nhận lại tiêu đề và mẫu hợp lệ',async t=>{
+ const u=await station(t,'csv3');
+ await u.send('t_ms,luc1_N','0,21','5,23');u.expect('right','check','F2');
+ assert.equal(u.state().count,0);u.interruption(null);
+ await u.send('t_ms,luc1_N,luc2_N',frame(15));u.expect('all','view');
+ assert.equal(u.state().count,1)
+});
+test('Mô phỏng hai trường thiếu · hiển thị và phiếu tách khỏi phiên thật',async t=>{
+ const u=await station(t,'demo');
+ for(const [sample,field,zone,part] of [['missing','luc2_N','right','F2'],['missingfsr','fsr_len','fsr','FSR_UP']]){
+   u.e('examples').value=sample;u.e('examples').dispatchEvent(new u.w.Event('change',{bubbles:true}));
+   u.expect(zone,'check',part);
+   u.click('note');assert.match(u.$('#popup').textContent,new RegExp(field));
+   assert.match(u.$('#popup').textContent,/MINH HỌA/);u.$('#popup').close();
+   assert.equal(u.state().missing.length,0)
+ }
 });

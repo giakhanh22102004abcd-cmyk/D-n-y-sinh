@@ -17,6 +17,13 @@
   const metadata = /^(?:firmware(?:_version)?|fw(?:_version)?|device_id|ma_may|calib(?:ration)?|he_so|metadata|phiên bản|mã máy)(?:\s*[:=,;\t]|\s+)/iu;
   const decimal = /^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?$/i;
   function ensure(ok,txt){ if(!ok)throw new Error(txt); }
+  // Only known schema names and counts leave the parser. A short positional
+  // record cannot tell us which value was omitted, even with a CSV header.
+  function fail(message,detail){throw Object.assign(new Error(message),{m1:detail})}
+  const canonical=key=>columns[keys.indexOf(key)];
+  function requireLength(expected,received,message){
+    if(expected!==received)fail(message,{expected,received})
+  }
   function number(v,label){
     if(typeof v==='string'){
       v=v.trim();
@@ -45,26 +52,33 @@
       used.add(id);
       return {name,key};
     });
-    for(let i=0;i<3;i++)ensure(used.has(required[i]),'Thiếu cột '+columns[i]+'. Cần t_ms, luc1_N và luc2_N.');
-    if(format==='d5')ensure(fields.length===18&&keys.every(k=>used.has(k)),'Chế độ D5 cần đủ 18 cột theo từ điển dữ liệu.');
+    const absent=required.filter(k=>!used.has(k)).map(canonical);
+    if(absent.length)fail('Thiếu cột '+absent.join(', ')+'. Cần t_ms, luc1_N và luc2_N.',
+      required.some(k=>used.has(k))?{missing:absent}:{});
+    if(format==='d5'&&(fields.length!==18||!keys.every(k=>used.has(k))))
+      fail('Chế độ D5 cần đủ 18 cột theo từ điển dữ liệu.',{header:keys.filter(k=>!used.has(k)).map(canonical)});
     if(format==='csv3')ensure(fields.length===3,'Chế độ ba cột chỉ nhận t_ms, luc1_N, luc2_N.');
     return fields;
   }
   const fixed3 = schema(columns.slice(0,3),'csv3',false);
   const fixed18 = schema(columns,'d5',false);
   function sample(fields,values){
-    ensure(fields.length===values.length,'Cần '+fields.length+' cột theo tiêu đề, nhận được '+values.length+'.');
+    requireLength(fields.length,values.length,'Cần '+fields.length+' cột theo tiêu đề, nhận được '+values.length+'.');
+    const empty=fields.filter(({key},i)=>required.includes(key)&&(values[i]==null||values[i]==='')).map(f=>canonical(f.key));
+    if(empty.length)fail('Thiếu giá trị '+empty.join(', ')+'.',{missing:empty});
     const out={};
     for(let i=0;i<fields.length;i++){
       const {name,key}=fields[i], v=values[i];
-      if(v===''&&!required.includes(key))continue;
-      if(key==='trang_thai'){out[key]=state(v);continue}
-      const n=number(v,name);
+      if((v===''||v===null)&&key&&!required.includes(key))continue;
+      if(v===''&&!key)continue;
+      let n;
+      try{n=key==='trang_thai'?state(v):number(v,name)}
+      catch(err){if(key)err.m1={invalid:[canonical(key)]};throw err}
       if(key)out[key]=n;
       else (out.extra||(out.extra=Object.create(null)))[name]=n;
     }
-    ensure(out.t>=0,'Thời gian t_ms phải từ 0 trở lên.');
-    if('co_mau_moi' in out)ensure(out.co_mau_moi===0||out.co_mau_moi===1,'Cờ co_mau_moi chỉ nhận 0 hoặc 1.');
+    if(out.t<0)fail('Thời gian t_ms phải từ 0 trở lên.',{invalid:['t_ms']});
+    if('co_mau_moi' in out&&out.co_mau_moi!==0&&out.co_mau_moi!==1)fail('Cờ co_mau_moi chỉ nhận 0 hoặc 1.',{invalid:['co_mau_moi']});
     return out;
   }
   // RFC-style quoting, one physical line per record. A comma can be a
@@ -95,14 +109,28 @@
     ensure(!quoted,'Thiếu dấu ngoặc kép kết thúc cột.');
     list.push(text.trim());return list;
   }
-  function jsonRecord(line){
+  function jsonRecord(line,parser){
     let o;
     try{o=JSON.parse(line)}catch{throw new Error('Sai cú pháp JSON. Mỗi dòng cần một đối tượng đầy đủ.')}
     ensure(o&&typeof o==='object'&&!Array.isArray(o),'Mỗi dòng JSON cần một đối tượng.');
     const labels=Object.keys(o);
     const fields=labels.filter(k=>!metadata.test(k+'='));
     if(!fields.length&&labels.length)return null;
-    return sample(schema(fields,'json',true),fields.map(k=>o[k]));
+    let layout;
+    try{layout=schema(fields,'json',true)}
+    catch(err){
+      if(err.m1?.missing)for(const k of fields){
+        const key=names.get(k.toLowerCase())||short.get(k.toLowerCase());
+        if(required.includes(key)&&(o[k]==null||o[k]===''))err.m1.missing.push(canonical(key))
+      }
+      throw err
+    }
+    const row=sample(layout,fields.map(k=>o[k]));
+    // A JSON object has no persistent header. Keep only previously received
+    // canonical names to notice a field omitted entirely in later packets.
+    for(const f of layout)if(f.key&&row[f.key]!==undefined)parser.jsonKeys.set(f.key,f);
+    parser.layout=layout.concat([...parser.jsonKeys.values()].filter(f=>!layout.some(g=>f.key===g.key)));
+    return row;
   }
   function cell(v){
     if(v===undefined)return '';
@@ -121,7 +149,7 @@
       this.format=mode;
       this.reset();
     }
-    reset(){this.fields=null;this.sep=null;this.blocked=false}
+    reset(){this.fields=null;this.sep=null;this.blocked=false;this.layout=null;this.jsonKeys=new Map()}
     parse(line){
       ensure(typeof line==='string','Bản ghi M1 phải là một dòng văn bản.');
       ensure(line.length<=MAX,'Dòng vượt quá 8.192 ký tự.');
@@ -131,7 +159,7 @@
       const json=/^[{[]/.test(line.trimStart());
       if(json||this.format==='json'){
         ensure(this.format==='auto'||this.format==='json','Đang nhận CSV nhưng dòng có dạng JSON.');
-        return jsonRecord(line);
+        return jsonRecord(line,this);
       }
       const sep=separator(line), values=split(line,sep);
       const isHeader=values.some(v=>names.has(v.toLowerCase()))||
@@ -139,20 +167,23 @@
       if(isHeader){
         // A rejected raw/ADC header must not silently fall back to positional N values.
         this.blocked=true;
-        this.fields=schema(values,this.format,false);
+        try{this.fields=schema(values,this.format,false)}
+        catch(e){this.blocked=e.m1||true;throw e}
         this.sep=sep;this.blocked=false;
         return null;
       }
-      ensure(!this.blocked,'Tiêu đề trước đó không hợp lệ. Gửi lại tiêu đề có t_ms, luc1_N và luc2_N.');
+      if(this.blocked)fail('Tiêu đề trước đó không hợp lệ. Gửi lại tiêu đề có t_ms, luc1_N và luc2_N.',this.blocked);
       if(this.fields){
         ensure(this.sep===sep,'Dấu phân cách không khớp với dòng tiêu đề.');
-        return sample(this.fields,values);
+        this.layout=this.fields;
+        return sample(this.layout,values);
       }
       const length=values.length;
-      if(this.format==='d5')ensure(length===18,'Bản ghi D5 cần đúng 18 cột.');
-      if(this.format==='csv3')ensure(length===3,'Bản ghi rút gọn cần đúng 3 cột.');
-      ensure(length===3||length===18,'Dòng không có tiêu đề cần 3 hoặc 18 cột, nhận được '+length+'.');
-      return sample(length===3?fixed3:fixed18,values);
+      if(this.format==='d5')requireLength(18,length,'Bản ghi D5 cần đúng 18 cột.');
+      if(this.format==='csv3')requireLength(3,length,'Bản ghi rút gọn cần đúng 3 cột.');
+      if(length!==3&&length!==18)fail('Dòng không có tiêu đề cần 3 hoặc 18 cột, nhận được '+length+'.',{expected:'3 hoặc 18',received:length});
+      this.layout=length===3?fixed3:fixed18;
+      return sample(this.layout,values);
     }
     static toCSV(rows){
       ensure(Array.isArray(rows),'Cần một danh sách bản ghi M1.');

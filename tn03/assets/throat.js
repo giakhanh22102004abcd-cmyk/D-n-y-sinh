@@ -360,7 +360,7 @@
   }catch(e){
    stage?.close();stage=null;console.warn('WebGL',e);
    ctrl('three').textContent='Ảnh nộm 3D';cv.hidden=true;
-   const still=document.createElement('img');still.className='neckStill';still.src='media/3d/m1-giai-phau.webp?v=m1credits';still.alt='Hình 3D tĩnh khi thiết bị chưa hỗ trợ WebGL';
+   const still=document.createElement('img');still.className='neckStill';still.src='media/3d/m1-giai-phau.webp?v=mouthsync';still.alt='Hình 3D tĩnh khi thiết bị chưa hỗ trợ WebGL';
    cv.after(still);q('.neckList').hidden=true;select(0);q('.neckInfo p').textContent+=' Trình duyệt đang dùng ảnh tĩnh. Chọn “15 cấu trúc” để xem từng vị trí.'
   }}
   select(0);display(transport?.src.includes('/giai-phau-m1.mp4')?'study':'chart');

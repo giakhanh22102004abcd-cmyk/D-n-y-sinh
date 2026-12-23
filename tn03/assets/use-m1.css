@@ -158,7 +158,5 @@ dialog.muDialog{width:min(1160px,96vw);padding:18px 22px;max-height:96dvh;oversc
 
 .muBy b{line-height:1.38;text-wrap:balance}
 @media(max-width:450px){.mu .muEnd:not([hidden]){padding:10px 5%}.muEnd small{font-size:10px}.muEnd strong{margin:4px 0}.muEnd .muBy{margin-top:7px;padding-top:7px}.muFinal .muScene{min-height:220px}}
-
-.muScene .muAirway{position:absolute;inset:0;width:100%;height:100%;background:#e3edf5;object-fit:contain}
-.muScene .muAirway[hidden],.muScene.muCut :is(.muPin,.muFocus){display:none}
-.muScene.muCut canvas{visibility:hidden;pointer-events:none}
+.muScene .muPress{position:absolute;inset:0;width:100%;height:100%;background:#dfebf4;object-fit:contain}
+.muScene .muPress[hidden]{display:none}

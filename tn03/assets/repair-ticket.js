@@ -19,6 +19,15 @@ window.M1Ticket=(()=>{
  }
  const uint=(n,max=100000000)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
  function event(raw,mode){
+   if(raw?.code==='MISSING'){
+     fields(raw,['code','zone','part','fields','optional']);
+     const names=raw.fields,extra=raw.optional;
+     ok(typeof extra==='boolean'&&Array.isArray(names)&&names.length>0&&names.length<=6);
+     ok(names.every(k=>typeof k==='string'&&(extra?!['t_ms','luc1_N','luc2_N'].includes(k):['t_ms','luc1_N','luc2_N','luc_N'].includes(k))));
+     const [record]=F.missingSignals(names,extra);
+     ok(record&&record.zone===raw.zone&&record.part===raw.part&&record.fields.length===names.length);
+     return record
+   }
    fields(raw,['code','zone','part','key','count','dips']);
    const {code,zone,part,key,count,dips}=raw;
    ok(own(zones,zone)&&typeof code==='string');
@@ -75,7 +84,7 @@ window.M1Ticket=(()=>{
    }
    const main=list[0],signature=[main.code,main.zone,main.part||'',main.key||''].join('/');
    const caution=main!==urgent?'Còn cảnh báo cần kỹ thuật viên kiểm tra. '+urgent.summary:'';
-   const learn=mode==='usb'&&!['stop','watch'].includes(guide.level)&&main.code!=='SHORT'&&list.length===1&&!unknown&&!(main.code==='LOW'&&voltage?.stale);
+   const learn=mode==='usb'&&!['stop','watch'].includes(guide.level)&&!['SHORT','MISSING'].includes(main.code)&&list.length===1&&!unknown&&!(main.code==='LOW'&&voltage?.stale);
    return {id,mode,time,samples,errors,unknown,voltage,events:list,guide,signature,learn,location:zones[main.zone],source:modes[mode],caution}
  }
  const example={idc:'IDC_IN',imu:'MPU6050',fsr:'FSR_IN',alert:'BUZZER',pressure:'PRESSURE',esp:'ESP',tft:'TFT'};
@@ -88,9 +97,13 @@ window.M1Ticket=(()=>{
    for(const e of new Set(all)){
      if(!e||['LOW','HIGH','VDD','TEST'].includes(e.code))continue;
      const {code,zone}=e,record={code,zone};
+     if(code==='MISSING'){
+       Object.assign(record,{fields:e.fields,optional:e.optional});
+       if(e.part)record.part=e.part
+     }
      if(['OPEN','NO_ACK','HOT','OVER_CURRENT'].includes(code))record.part=e.part||example[zone];
      if(own(tests,code))Object.assign(record,{key:e.key||({STATIC:'left',DIP:'idle'})[code],count:e.count??50,dips:e.dips??Number(code==='DIP')});
-     if(!events.some(x=>x.code===code&&x.zone===zone&&x.part===record.part))events.push(record)
+     if(!events.some(x=>x.code===code&&x.zone===zone&&x.part===record.part&&x.fields?.join(',')===record.fields?.join(',')))events.push(record)
    }
    const voltage=demo?(selected.code==='LOW'?{mv:2870,stale:false}:null):(s.voltage||null);
    const ticket={format:'M1/1',id,time,mode,samples:demo?0:s.count,errors:demo?0:s.bad,unknown:demo?0:s.unknown,voltage,events};

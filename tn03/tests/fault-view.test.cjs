@@ -60,10 +60,23 @@ test('USB-C · hai ổ thoáng, nhãn tránh vỏ ESP32 khi đổi cỡ, xoay v�
  }
  a.view.destroy();
 });
-test('IDC và FSR · một nhãn ở đúng đầu khi có mã từ bo',()=>{
+test('IDC chỉ đúng đầu báo lỗi · FSR hiện cả hai đầu của nhánh cần kiểm tra',()=>{
  const a=scene(665,350);
- for(const [k,p,name] of [['idc','IDC_IN','Phía mạch đọc'],['idc','IDC_OUT','Phía hộp điều khiển'],
-   ['fsr','FSR_IN','Đuôi FSR trong'],['fsr','FSR_UP','Đuôi FSR lên']])assert.deepEqual(a.render(k,p),[name]);
+ assert.deepEqual(a.render('idc','IDC_IN'),['Phía mạch đọc']);
+ assert.deepEqual(a.render('idc','IDC_OUT'),['Phía hộp điều khiển']);
+ for(const [part,name,sign] of [['FSR_IN','Đuôi FSR trong',1],['FSR_UP','Đuôi FSR trên',-1]]){
+   assert.deepEqual(a.render('fsr',part),['Giắc mạch đọc',name]);
+   const wires=a.meshes('Dây nối FSR');
+   assert.equal(wires.length,2,part);
+   assert.equal(a.meshes('Màng FSR').length,1,part);
+   for(const wire of wires){
+     const path=wire.geometry.parameters.path;
+     assert.equal(Math.sign(path.getPoint(0).z),sign,part);
+     assert.equal(Math.sign(path.getPoint(1).z),sign,part);
+   }
+ }
+ assert.deepEqual(a.render('fsr'),['FSR trong','FSR trên']);
+ assert.equal(a.meshes('Dây nối FSR').length,4);
  assert.equal(a.render('idc').length,2);
  for(const z of ['all','power','hx','left','right','load','esp','imu','tft','alert','pressure'])assert.equal(a.render(z).length,2,z);
  a.view.destroy();

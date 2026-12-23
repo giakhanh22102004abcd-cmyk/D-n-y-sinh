@@ -28,7 +28,7 @@ Mở [mặt cắt vùng họng](https://giakhanh22102004abcd-cmyk.github.io/tn03
 
 [Gắn máy, trừ bì và đo lực · 01:00](media/quy-trinh.mp4) · [So sánh hai nhịp đo](index.html?epnom=1#cau-tao)
 
-Chọn **R03** hoặc **R10**, bấm **Nhấn ép**. Hai tay giữ sát nhau khi ép và nhả. Mặt cắt hầu họng minh họa khối thức ăn tím ra khỏi miệng sau mỗi nhịp. Số liệu ở đỉnh lấy từ Bảng 6. M1 không đo đường đi của dị vật.
+Chọn **R03** hoặc **R10**, bấm **Nhấn ép**. Hai tay giữ sát nhau khi ép và nhả. Khối thức ăn tím bật ra từ miệng nộm trong lúc ép. Giữ nguyên góc nhìn suốt nhịp 6 giây. Phần giải phẫu có thể mở riêng. Số liệu ở đỉnh lấy từ Bảng 6. M1 không đo đường đi của dị vật.
 
 Phòng video có ba phim chính. Các đoạn cận cảnh chỉ dùng để xem thêm trong phần cấu tạo.
 

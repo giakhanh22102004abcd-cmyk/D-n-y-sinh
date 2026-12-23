@@ -4,7 +4,8 @@
 
 - Bổ sung phần hỗ trợ giải phẫu của Đặng Gia Khánh bên cạnh kỹ thuật website. Thống nhất lời mở đầu phim thứ ba và chỉ giữ tên bên cạnh 15 mốc trên hình giải phẫu.
 
-- Sửa tư thế hai tay ở R03 và R10. [Ép nộm](index.html?epnom=1#cau-tao) hiển thị đỉnh lực rồi chuyển sang mặt cắt minh họa dị vật màu tím ra ngoài qua miệng. Phim thực hành dùng cùng hình từ 00:37,5.
+- [Ép nộm](index.html?epnom=1#cau-tao) giữ cùng góc nhìn suốt nhịp ép. Hai tay giữ sát nhau, lực tăng và dị vật màu tím bật ra từ miệng nộm trong cùng khung hình. Phim thực hành và chế độ dự phòng dùng chung chuyển động này.
+- [Kiểm tra USB](docs/kiem-tra-loi.html#thieu-du-lieu) nêu trường bị thiếu và chỉ vùng cần kiểm tra trên mô hình. Phân biệt dữ liệu trống, mất kết nối và sụt áp có bằng chứng từ bo.
 - [Ba phim chính](index.html#phong-video) có lời chào và 12 giây cảm ơn cuối mỗi phim. Đã đồng bộ phụ đề, giọng đọc và các điểm chọn cảnh.
 - [Mặt cắt 15 mốc](index.html?use=throat#cau-tao) dùng khối thức ăn tím. Các nhịp thực hành trên nộm thể hiện lực đo tại hai gối.
 - [Quy chuẩn nội dung](docs/quy-chuan-m1.md) ghi tên dự án, đơn vị và phạm vi kiểm chứng.

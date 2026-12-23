@@ -70,6 +70,13 @@ window.M1Repair=(()=>{
      'Mở bằng Chrome hoặc Edge trên máy tính. Chọn Kết nối USB và cấp quyền cho đúng cổng M1.',
      'Nếu không thấy cổng, ghi lại thông báo và báo kỹ thuật viên.'
     ],'Ứng dụng khác có thể đang giữ cổng hoặc trình duyệt chưa có quyền.','Kiểm tra quyền cổng nối tiếp, trình điều khiển USB và loại cáp.')
+   case 'MISSING':
+    return result('basic',e.optional?'Đối chiếu kênh bổ sung':'Kiểm tra dữ liệu gửi về',[
+     e.optional?'M1 vẫn gửi số đo cơ bản. Kiểm tra xem máy có bật kênh này trong chế độ hiện tại không.':
+       'Dòng thiếu đã được bỏ qua. Đối chiếu định dạng đã chọn với dữ liệu máy gửi.',
+     'Nếu lỗi lặp lại, lưu phiếu và gửi kỹ thuật viên. Không tự mở hộp hoặc cắm dây bên trong.'
+    ],'Dữ liệu thiếu chưa chứng minh dây lỏng, giắc chưa cắm hay nguồn yếu.',
+    'Đối chiếu '+(e.fields?.join(', ')||'các trường cần có')+' trong bản tin và cấu hình gửi. '+check)
    case 'FORMAT':
     return result('basic','Đối chiếu cài đặt kết nối',[
      'Kiểm tra đúng cổng M1, tốc độ truyền và định dạng theo hồ sơ máy.',

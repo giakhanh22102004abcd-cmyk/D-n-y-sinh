@@ -38,8 +38,9 @@ body:not(.inspecting):not(.m1Start) #stage [data-epnom]{display:none}
 .epTransport input{height:19px;cursor:pointer;margin:0;width:100%;min-width:0;accent-color:#91f5e6}
 .epFine{font-size:12px;line-height:1.5;color:#c0d5e8;text-wrap:pretty}
 .epFine a{color:#9cf3e7;text-decoration:underline;text-underline-offset:2px}
-.epFrame .epStatus,.epFrame .epOrbit,.epTools{position:absolute;display:flex;gap:3px;padding:6px 10px;align-items:center;font-weight:600;font-size:12px;border-radius:9px;background:#0c253ce8;color:#f2f9ff}
-.epFrame .epStatus{bottom:11px;left:11px;pointer-events:none}
+.epFrame .epOrbit,.epTools{position:absolute;display:flex;gap:3px;padding:6px 10px;align-items:center;font-weight:600;font-size:12px;border-radius:9px;background:#0c253ce8;color:#f2f9ff}
+.epCaption{min-width:0}
+.epStatus{color:#f3f8ff;font-size:14px;font-weight:600;line-height:1.35;margin-bottom:4px}
 .epFrame .epOrbit,.epTools{right:10px;bottom:10px}
 .epTools{padding:2px;gap:2px}
 .epTools button{min-height:30px;width:30px;padding:4px}
@@ -69,7 +70,8 @@ body:not(.inspecting):not(.m1Start) #stage [data-epnom]{display:none}
  #stage:not(.large) .epGauges strong{font-size:18px}
  #stage:not(.large) .epTransport{grid-column:1/-1;flex-direction:row;align-items:center;gap:15px}
  #stage:not(.large) .epTransport button{flex:none;padding-inline:14px;font-size:14px;min-height:38px}
- #stage:not(.large) .epFine{grid-column:1/-1;font-size:11px}
+ #stage:not(.large) .epCaption{grid-column:1/-1}
+ #stage:not(.large) .epFine{font-size:11px}
 }
 @media(max-width:720px) and (orientation:portrait){
  #stage.large .epLab{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;bottom:60px}
@@ -79,7 +81,7 @@ body:not(.inspecting):not(.m1Start) #stage [data-epnom]{display:none}
  #stage.large .epGauges strong{font-size:18px}
  #stage.large .epTransport{grid-column:1/-1;flex-direction:row;align-items:center}
  #stage.large .epTransport button{flex:none;padding-inline:14px}
- #stage.large .epFine{grid-column:1/-1}
+ #stage.large .epCaption{grid-column:1/-1}
 }
 @media(max-width:560px){
  #stage .modes,#stage.large .modes{max-width:99%;width:max-content;gap:1px;padding:3px}
@@ -87,15 +89,15 @@ body:not(.inspecting):not(.m1Start) #stage [data-epnom]{display:none}
  .epPanel{padding:10px}.epLab{gap:7px}
  .epHeading strong{font-size:14px}.epHeading button{min-height:25px;width:25px}.epHeading .icon{width:15px;height:15px}
  .epGauges b{font-size:14px}
- .epFrame .epStatus,.epFrame .epOrbit{font-size:11px;padding-inline:7px}
- .epFrame .epStatus{left:7px}.epFrame .epOrbit,.epTools{right:7px}
+ .epFrame .epOrbit{font-size:11px;padding-inline:7px}
+ .epFrame .epOrbit,.epTools{right:7px}
 }
 @media(max-width:390px){
  #stage .modes button,#stage.large .modes button,#stage:not(.large) .modes button{padding-inline:3px}
  .epHeading strong{display:none}.epHeading button{width:29px;min-height:29px}
  .epGauges b,.epGauges span{font-size:12px}
  #stage .epGauges strong{font-size:15px!important}
- .epFrame .epStatus{font-size:10px;max-width:46%}
+ .epStatus{font-size:13px}
 }
 @media(max-height:540px) and (orientation:landscape){
  #stage.large .epLab{top:6px;bottom:54px;grid-template-columns:minmax(0,1fr) 222px}
@@ -114,8 +116,5 @@ body:not(.inspecting):not(.m1Start) #stage [data-epnom]{display:none}
 #stage.epActive .epPanel input{margin:0}
 @media(max-width:355px){#stage .modes button,#stage.large .modes button,#stage:not(.large) .modes button{font-size:9px;padding-inline:3px}}
 
-/* The purple bolus travels left past the lips. Keep that edge clear. */
-#stage .epFrame [hidden],#stage .epFine [hidden]{display:none!important}
-.epFrame.epCut .epStatus{left:auto;right:10px;bottom:10px;max-width:calc(100% - 20px);background:#241842ee}
-.epFrame.epCut .epStatus::before{content:"";margin-right:4px;width:8px;height:8px;border-radius:50%;background:#bc95ff}
+#stage .epFrame [hidden]{display:none!important}
 .epFrame .epError{background:#f8fbffed;padding:10px;border-radius:10px}

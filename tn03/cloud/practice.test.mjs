@@ -1,5 +1,5 @@
-// The transport must complete a press before playing the anatomical illustration.
-// Simulate both clocks independently of GPU performance and video decoding.
+// A single six-second sample drives the view, force display and manikin.
+// Model time and the video clock can be exercised without a physical GPU.
 import {JSDOM} from 'jsdom';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +8,8 @@ const source = file => fs.readFileSync(new URL('../'+file, import.meta.url), 'ut
 async function runSequence(engine,index){
  const dom=new JSDOM('<div id="stage"><canvas id="webgl"></canvas><div class="modes"><button data-epnom></button></div></div>',{url:'https://example.test/tn03/?epnom=1#cau-tao',runScripts:'outside-only'});
  const w=dom.window,d=w.document;
- let queue=new Map(),rid=0,clock=0,lastPose;
+ const queue=new Map(),models={};
+ let rid=0,clock=0,lastPose,zoom=1,resets=0;
  w.requestAnimationFrame=cb=>{queue.set(++rid,cb);return rid};
  w.cancelAnimationFrame=id=>queue.delete(id);
  Object.defineProperty(w.performance,'now',{value:()=>clock});
@@ -17,50 +18,77 @@ async function runSequence(engine,index){
  mp.pause=function(){this.isPlaying=false};
  mp.load=()=>{};
  mp.play=function(){this.isPlaying=true;return Promise.resolve()};
- Object.defineProperty(mp,'ended',{get(){return this.currentTime>=(this.classList.contains('epAirway')?4.5:6)}});
+ Object.defineProperty(mp,'ended',{get(){return this.currentTime>=6}});
  w.eval(source('data/sample.js'));
- Object.assign(w,{viewer:{spin(){},toggle(){}},dialog:{open:false},route:'cau-tao',icon:()=>'',isopart:-1,THREE:engine,makeM1UsageViewer:(c,f)=>{let guide=f({},{});
-    return {pose:t=>lastPose=guide(t),close(){}}},makeM1Lesson:()=>t=>t});
+ Object.assign(w,{viewer:{spin(){},toggle(){}},dialog:{open:false},route:'cau-tao',icon:()=>'',isopart:-1,THREE:engine,
+  makeM1UsageViewer:(c,f)=>{
+   const guide=f({},models);
+   return {
+    pose(t,reset){if(reset){resets++;zoom=1}lastPose=guide(t)},
+    zoom(factor){zoom*=factor},close(){}
+   }
+  },makeM1Lesson:()=>t=>t});
  w.eval(source('assets/ep-nom.js'));
- const button=k=>d.querySelector('[data-ep='+k+']'),go=button('go'),[film,clinical]=d.querySelectorAll('video'),range=d.querySelector('input');
+ const button=k=>d.querySelector('[data-ep='+k+']'),go=button('go'),film=d.querySelector('.epFrame video'),range=d.querySelector('.epTransport input');
+ const text=sel=>d.querySelector(sel).textContent;
  function seek(t){range.value=t;range.dispatchEvent(new w.Event('input'))}
  async function tick(n){
   for(let j=0;j<n;j++){
    await Promise.resolve();clock+=50;
-   for(const el of [film,clinical])if(el.isPlaying)el.currentTime+=.05;
-   let callbacks=[...queue.values()];queue.clear();callbacks.forEach(f=>f(clock));await Promise.resolve()
+   if(film.isPlaying)film.currentTime+=.05;
+   const callbacks=[...queue.values()];queue.clear();callbacks.forEach(f=>f(clock));await Promise.resolve()
   }
  }
- d.querySelector('[data-ep-row="'+index+'"]').click();
- const peak=index?'69,56 N':'64,62 N';
- assert.equal(clinical.hidden,true);
- assert.equal(+range.max,10.5);
- assert.match(clinical.src,/day-di-vat[.]mp4/);
- assert.equal(+range.value,0);
- assert.equal(film.hidden,!!engine);
- go.click();
- await tick(55);
- if(engine)assert(Math.abs(lastPose-(index?19.75:13.75))<.0001);
- assert.equal(d.querySelector('.epTotal strong').textContent,peak);
- await tick(73);
- assert.equal(clinical.hidden,false);assert.equal(film.hidden,true);assert(clinical.isPlaying);
- assert.equal(d.querySelector('.epTotal strong').textContent,peak);
- go.click();assert(!clinical.isPlaying);assert(!film.isPlaying);
- seek(7.85);assert(Math.abs(clinical.currentTime-1.85)<.0001);
- go.click();await tick(32);
- assert.equal(d.querySelector('.epStatus').textContent,'Dị vật ra khỏi miệng');
- await tick(40);
- assert.equal(go.textContent,'Ép lại');assert.equal(+range.value,10.5);
+ const choose=n=>d.querySelector('[data-ep-row="'+n+'"]').click();
+ choose(index);
+ const peak=index?'69,56 N':'64,62 N',offset=index?17:11;
+ assert.equal(d.querySelectorAll('.epFrame video').length,1);
+ assert.equal(d.querySelector('.epFrame .epStatus'),null);
+ assert.equal(+range.max,6);assert.equal(+range.value,0);
+ assert.equal(film.hidden,engine);
+ if(engine)button('zoom').click();
+ else assert.equal(film.getAttribute('src'),'media/ep-nom'+(index?'-r10':'')+'.mp4?v=mouthsync');
+ go.click();await tick(44);
+ assert.equal(text('.epStatus'),'Ép tấm M1');
+ assert.notEqual(text('.epTotal strong'),peak);
+ await tick(4);
+ assert.equal(text('.epStatus'),'Dị vật ra khỏi miệng');
+ assert.notEqual(text('.epTotal strong'),peak);
+ assert.equal(film.hidden,engine);
+ if(engine){
+  assert(Math.abs(lastPose-(offset+2.4))<.0001);
+  assert.equal(models.pressReading.id,index?'R10':'R03');
+  assert(!models.pressReading.peak);
+ }
+ await tick(7);
+ assert.equal(text('.epTotal strong'),peak);
+ assert.equal(text('.epLeft b'),index?'51,62 N':'19,48 N');
+ assert.equal(text('.epRight b'),index?'17,95 N':'45,14 N');
+ if(engine)assert(models.pressReading.peak);
+ go.click();assert(!film.isPlaying);assert.equal(queue.size,0);
+ seek(4.1);assert.equal(text('.epStatus'),'Nhả tay');
+ seek(2.32);assert.equal(text('.epStatus'),'Dị vật ra khỏi miệng');
+ if(engine)assert.equal(lastPose,offset+2.32);
+ else assert.equal(film.currentTime,2.32);
+ go.click();await tick(78);
+ assert.equal(go.textContent,'Ép lại');assert.equal(+range.value,6);
+ assert.equal(text('.epTotal strong'),peak);
+ assert.equal(text('.epStatus'),index?'R10 · Lệch trái':'R03 · Lệch phải');
+ assert.equal(film.hidden,engine);
+ if(engine)assert(lastPose<offset+6&&lastPose>offset+5.99);
  go.click();await tick(25);
- assert.equal(clinical.hidden,true);
- assert.equal(d.querySelector('.epTotal strong').textContent,'0,00 N');
- seek(9.4);assert(!clinical.hidden);assert.equal(d.querySelector('.epTotal strong').textContent,peak);
- seek(1.32);assert(clinical.hidden);assert.equal(d.querySelector('.epTotal strong').textContent,'0,00 N');
- seek(5.93);go.click();await tick(4);assert(!clinical.hidden);assert(clinical.isPlaying);assert(clinical.currentTime<.15);
- button('reset').click();assert(!clinical.isPlaying);assert.equal(+range.value,0);
- go.click();await tick(4);button('back').click();assert.equal(queue.size,0);assert.equal(d.querySelector('.epLab'),null);
+ assert.equal(text('.epTotal strong'),'0,00 N');
+ choose(1-index);assert.equal(+range.value,0);
+ seek(2.7);assert.equal(text('.epTotal strong'),index?'64,62 N':'69,56 N');
+ if(engine){
+  assert.equal(resets,0);assert.equal(zoom,.8);
+  button('focus').click();assert.equal(resets,1);assert.equal(zoom,1);
+ }else assert.equal(film.getAttribute('src'),'media/ep-nom'+(index?'':'-r10')+'.mp4?v=mouthsync');
+ button('reset').click();assert(!film.isPlaying);assert.equal(+range.value,0);
+ go.click();await tick(4);button('back').click();
+ assert.equal(queue.size,0);assert.equal(d.querySelector('.epLab'),null);
  w.close()
 }
 for(const mode of [true,false])for(const index of [0,1]){
- test((mode?'3D':'MP4')+' '+(index?'R10':'R03')+' · nhấn ép, minh họa, tua và phát lại',()=>runSequence(mode,index))
+ test((mode?'3D':'MP4')+' '+(index?'R10':'R03')+' · một góc nhìn, dị vật ra khi ép, tua và phát lại',()=>runSequence(mode,index))
 }

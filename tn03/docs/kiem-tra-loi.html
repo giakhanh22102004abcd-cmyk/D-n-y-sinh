@@ -67,6 +67,15 @@ details p{margin-block:11px}
 </div>
 <p class="muted">Nếu máy đang kết nối ở thẻ khác, hãy trở lại thẻ đó để xem phiên đo hiện tại.</p>
 
+<section id="thieu-du-lieu">
+<h2>M1 vẫn gửi dữ liệu nhưng thiếu một kênh</h2>
+<p>Đọc tên kênh trên cảnh báo rồi nhìn vùng được đánh dấu trên mô hình. Ví dụ, <strong>F₂</strong> là lực ở gối phải. Kiểm tra đầu dây của gối này và đầu nối tại mạch đọc. Nếu thiếu cả hai bên, kiểm tra đường chung trước.</p>
+<p>Ô trống khác với số 0. Một trường bắt buộc bị trống làm mẫu đó không dùng được. Nếu một kênh tùy chọn từng có dữ liệu rồi để trống liên tục trong các mẫu nhận được từ 2 giây trở lên, trạm báo mất dữ liệu kênh đó. Bản ghi rút gọn không yêu cầu đủ mọi kênh.</p>
+<details><summary>Đầu dây lỏng, chưa cắm hay nguồn yếu?</summary>
+<p>Một dòng thiếu dữ liệu có thể do phần mềm gửi sai định dạng. Nếu không có cảnh báo riêng từ bo, chỉ từ dòng đó chưa thể xác nhận một giắc đã tuột. Đối chiếu giắc được đánh dấu với máy thật sau khi tắt máy và ngắt mọi nguồn điện. Chỉ kiểm tra dây ngoài dễ tiếp cận. Nếu phải mở hộp hoặc đo điện, lưu phiếu và chuyển kỹ thuật viên.</p>
+<p>Khi có cảnh báo sụt áp của ESP32-S3 hoặc số đo VDD33 dưới dải cho phép, trạm chỉ vùng cấp nguồn. Mất USB hoặc thiếu số đo điện áp chưa đủ để kết luận nguồn yếu. <a href="#nguon-dien">Xem giới hạn VDD33</a>.</p></details>
+<p class="jump"><a href="../?kiemtra=missing#theo-doi">Thử thiếu F₂</a><a href="../?kiemtra=missingfsr#theo-doi">Thử thiếu FSR trên</a><a href="../?kiemtra=idc#theo-doi">Thử giắc chưa cắm</a><a href="../?kiemtra=power#theo-doi">Thử sụt áp</a></p>
+</section>
 <section id="doi-chieu">
 <h2>Chọn dấu hiệu bạn đang gặp</h2>
 <p>Chỉ xem đầu nối trên máy đã tắt và ngắt mọi nguồn điện. Bấm vào tên cụm để soi từng đường dây trên mô hình 3D.</p>

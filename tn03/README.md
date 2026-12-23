@@ -12,7 +12,7 @@
 
 Từ **00:21**, theo dõi khối thức ăn tím đi vào thực quản. So sánh hai ví dụ tắc hoàn toàn ở **00:49** và tắc một phần ở **00:53**. Từ **01:05**, phim chuyển sang hai nhịp ép R03 và R10 trên nộm.
 
-[**Ép nộm 3D**](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?epnom=1#cau-tao) · Chọn R03 hoặc R10 rồi bấm **Nhấn ép**. Sau 6 giây, mặt cắt hầu họng minh họa dị vật đi qua miệng và ra ngoài. Mô phỏng dùng số đo tại đỉnh trong [Bảng 6](docs/bao-cao.pdf#page=11).
+[**Ép nộm 3D**](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?epnom=1#cau-tao) · Chọn R03 hoặc R10 rồi bấm **Nhấn ép**. Trong một nhịp 6 giây, tay ép tấm M1, lực tăng và khối thức ăn tím bật ra khỏi miệng nộm. Góc nhìn giữ nguyên. Đường đi của dị vật là minh họa. Mô phỏng dùng số đo tại đỉnh trong [Bảng 6](docs/bao-cao.pdf#page=11).
 
 ## Kiểm tra thiết bị
 
