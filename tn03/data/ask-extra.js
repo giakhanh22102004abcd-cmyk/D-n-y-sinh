@@ -1,13 +1,13 @@
 window.M1_EXTRA = [
   {
     id:'throat',q:'Trong phim 3D, nuốt và hóc khác nhau ở đâu?',
-    keys:['hầu họng','giải phẫu vùng họng','mặt cắt vùng cổ','phim giải phẫu','phim 3d','phim thở nuốt và ho','thở nuốt và ho','đường thở và đường nuốt','khối thức ăn màu tím','viên màu tím','đường đi của thức ăn','ho đẩy dị vật','M1 có phát hiện dị vật không','tắc một phần','tắc hoàn toàn','cửa vào thanh quản','thức ăn đi đâu'],
+    keys:['hầu họng','giải phẫu vùng họng','mặt cắt vùng cổ','phim giải phẫu','phim 3d','phim thở nuốt và ho','cơ chế thở nuốt và ho','thở nuốt và ho','đường thở và đường nuốt','khối thức ăn màu tím','viên màu tím','đường đi của thức ăn','ho đẩy dị vật','M1 có phát hiện dị vật không','tắc một phần','tắc hoàn toàn','cửa vào thanh quản','thức ăn đi đâu'],
     answer:'Khi nuốt, thức ăn màu tím đi vào thực quản, phía sau khí quản. Khi hóc, khối thức ăn màu tím có thể chặn cửa vào thanh quản. Trong phim 01:35, hãy so sánh cảnh tắc hoàn toàn ở 00:49 với ví dụ tắc một phần ở 00:53,1.',
     simple:'Ống phía trước dẫn khí. Ống phía sau dẫn thức ăn. Dị vật có thể chặn lối vào đường thở.',
     why:'Trong cảnh tắc một phần, không khí vẫn đi qua khe cạnh dị vật. Ho mạnh có thể đẩy dị vật ra ngoài.',
     fact:'Từ 01:05, phim chuyển sang M1. Máy đo lực ép trên nộm, không phát hiện dị vật hoặc đo áp suất đường thở.',
     source:['So sánh mặt cắt vùng họng','docs/giai-phau-m1.html#doi-chieu'],
-    refs:[['Thở, nuốt và ho · 23 cảnh','#giai-phau-m1'],['15 mốc giải phẫu','?use=throat#cau-tao'],['Liên hệ giữa các cấu trúc','docs/giai-phau-m1.html#moc'],['Bảng 6 · IIIa','docs/bao-cao.pdf#page=11']],
+    refs:[['Cơ chế thở, nuốt và ho · 23 cảnh','#giai-phau-m1'],['15 mốc giải phẫu','?use=throat#cau-tao'],['Liên hệ giữa các cấu trúc','docs/giai-phau-m1.html#moc'],['Bảng 6 · IIIa','docs/bao-cao.pdf#page=11']],
     next:['learn','pair','limits']
   },
   {
@@ -666,13 +666,13 @@ window.M1_EXTRA = [
       keys:['ai thực hiện đề tài TN03','tên tác giả','nhóm tác giả','ai chế tạo','ai làm ra','dự án cá nhân','dự án tập thể','lĩnh vực dự thi','mấy học sinh','bao nhiêu thành viên'],
       answer:'Bản tra cứu TN03 ghi dự án cá nhân, một học sinh, lĩnh vực Vật lý kỹ thuật. Cần đối chiếu đăng ký với nhà trường để xác nhận. Một số tài liệu và lời đọc cũ vẫn dùng chữ “nhóm”.',
       why:'Quy định cấp tỉnh cho phép một học sinh hoặc hai học sinh cùng trường thực hiện một dự án. Mỗi dự án chỉ đăng ký một lĩnh vực. Không suy ra danh tính thí sinh từ tài khoản đăng mã nguồn.',
-      fact:'Website ghi nhận Đặng Gia Khánh hỗ trợ kỹ thuật. Hồ sơ cần nêu đúng phần việc của học sinh và của từng người hỗ trợ.',
+      fact:'Website ghi nhận Đặng Gia Khánh hỗ trợ kỹ thuật website và giải phẫu. Hồ sơ cần nêu đúng phần việc của học sinh và của từng người hỗ trợ.',
       refs:[review(2),regulation(2),disclose],next:['support','eligibility','declaration']
     },
     {
       id:'support',q:'Ai hỗ trợ website và học sinh phải tự làm gì?',
-      keys:['ai làm web','đặng gia khánh','GK','hỗ trợ kỹ thuật','người hỗ trợ','làm thay','người hướng dẫn','liêm chính','phần cốt lõi','tự thực hiện'],
-      answer:'Đặng Gia Khánh hỗ trợ kỹ thuật cho giao diện USB, mô hình 3D và biểu đồ lực. Việc viết mã và nội dung web có dùng ChatGPT/Codex. Học sinh phải tự thực hiện phần nghiên cứu cốt lõi và giải thích được kết quả.',
+      keys:['ai làm web','đặng gia khánh','GK','hỗ trợ giải phẫu','hỗ trợ phần giải phẫu','ai hỗ trợ giải phẫu','hỗ trợ kỹ thuật','người hỗ trợ','làm thay','người hướng dẫn','liêm chính','phần cốt lõi','tự thực hiện'],
+      answer:'Đặng Gia Khánh hỗ trợ phần giải phẫu và kỹ thuật website, gồm giao diện USB, mô hình 3D và biểu đồ lực. Việc viết mã và nội dung web có dùng ChatGPT/Codex. Học sinh phải tự thực hiện phần nghiên cứu cốt lõi và giải thích được kết quả.',
       why:'Với dự án kỹ thuật, phần cốt lõi gồm thiết kế nghiên cứu, thu thập và xử lý dữ liệu gốc, chế tạo, kiểm tra nguyên mẫu hoặc mô hình và kết luận. Nếu có người khác làm thay một phần, báo đúng việc đó với trường để rà soát trước khi nộp.',
       fact:'Đối chiếu nhật ký và tệp gốc để khai rõ ai đã làm gì, kể cả với mô hình và video. Chỉ ghi “hỗ trợ” chưa đủ để xác định mức đóng góp.',
       refs:[disclose,circular(14),regulation(3),review(2)],next:['declaration','journal','author']

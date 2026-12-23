@@ -19,8 +19,7 @@
 <circle cx="832" cy="409" r="4.15" fill="#fffaf2"/>
 <circle cx="443" cy="266" r="27" fill="#065e55"/>
 <text xml:space="preserve" x="443" y="275" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">1</text>
-<text xml:space="preserve" x="399" y="267" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Khẩu cái cứng</text>
-<text xml:space="preserve" x="399" y="304" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">Vòm xương phía trước</text>
+<text xml:space="preserve" x="399" y="277" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Khẩu cái cứng</text>
 </g>
 <g id="moc-2"><title>2. Khẩu cái mềm</title><desc>Phần sau của vòm miệng nối tiếp khẩu cái cứng. Khi nuốt, phần này nâng lên và áp vào thành sau họng, giúp thức ăn đi xuống.</desc>
 <path d="M1576,280 L1399,280 L1168,455 L1058,455" stroke="#fffaf2" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -30,8 +29,7 @@
 <circle cx="1058" cy="455" r="4.15" fill="#fffaf2"/>
 <circle cx="1605" cy="280" r="27" fill="#065e55"/>
 <text xml:space="preserve" x="1605" y="289" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">2</text>
-<text xml:space="preserve" x="1649" y="281" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Khẩu cái mềm</text>
-<text xml:space="preserve" x="1649" y="318" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Phần sau của vòm miệng</text>
+<text xml:space="preserve" x="1649" y="291" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Khẩu cái mềm</text>
 </g>
 <g id="moc-3"><title>3. Ổ miệng</title><desc>Khoang từ môi đến eo họng, nằm dưới khẩu cái và chứa phần trước của lưỡi. Qua eo họng, ổ miệng thông với hầu miệng.</desc>
 <path d="M472,405 L626,405 L724,513 L754,513" stroke="#fffaf2" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -41,8 +39,7 @@
 <circle cx="754" cy="513" r="4.15" fill="#fffaf2"/>
 <circle cx="443" cy="405" r="27" fill="#065e55"/>
 <text xml:space="preserve" x="443" y="414" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">3</text>
-<text xml:space="preserve" x="399" y="406" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Ổ miệng</text>
-<text xml:space="preserve" x="399" y="443" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">Thông với hầu qua eo họng</text>
+<text xml:space="preserve" x="399" y="416" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Ổ miệng</text>
 </g>
 <g id="moc-4"><title>4. Lưỡi</title><desc>Khối cơ ở sàn miệng giúp gom thức ăn. Khi nuốt, lưỡi áp dần vào khẩu cái từ trước ra sau để đẩy thức ăn vào hầu.</desc>
 <path d="M472,541 L589,541 L602,551 L882,551" stroke="#fffaf2" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -52,8 +49,7 @@
 <circle cx="882" cy="551" r="4.15" fill="#fffaf2"/>
 <circle cx="443" cy="541" r="27" fill="#065e55"/>
 <text xml:space="preserve" x="443" y="550" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">4</text>
-<text xml:space="preserve" x="399" y="542" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Lưỡi</text>
-<text xml:space="preserve" x="399" y="579" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">Đẩy thức ăn ra sau</text>
+<text xml:space="preserve" x="399" y="552" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Lưỡi</text>
 </g>
 <g id="moc-5"><title>5. Hầu miệng</title><desc>Đoạn hầu phía sau ổ miệng, từ khẩu cái mềm đến bờ trên nắp thanh môn. Cả không khí và thức ăn đều có thể đi qua đây.</desc>
 <path d="M1576,427 L1414,427 L1205,585 L1162,585" stroke="#fffaf2" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -63,8 +59,7 @@
 <circle cx="1162" cy="585" r="4.15" fill="#fffaf2"/>
 <circle cx="1605" cy="427" r="27" fill="#065e55"/>
 <text xml:space="preserve" x="1605" y="436" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">5</text>
-<text xml:space="preserve" x="1649" y="428" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Hầu miệng</text>
-<text xml:space="preserve" x="1649" y="465" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Đoạn chung sau ổ miệng</text>
+<text xml:space="preserve" x="1649" y="438" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Hầu miệng</text>
 </g>
 <g id="moc-6"><title>6. Cơ cằm lưỡi</title><desc>Cơ hình quạt từ mặt trong xương hàm dưới, tỏa vào lưỡi và tới xương móng. Khi hai bên cùng co, cơ giúp đưa lưỡi ra trước và hạ phần giữa lưỡi.</desc>
 <path d="M472,673 L578,673 L593,661 L858,661" stroke="#fffaf2" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -74,8 +69,7 @@
 <circle cx="858" cy="661" r="4.15" fill="#fffaf2"/>
 <circle cx="443" cy="673" r="27" fill="#a24b30"/>
 <text xml:space="preserve" x="443" y="682" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">6</text>
-<text xml:space="preserve" x="399" y="674" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Cơ cằm lưỡi</text>
-<text xml:space="preserve" x="399" y="711" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">Tỏa từ hàm dưới vào lưỡi</text>
+<text xml:space="preserve" x="399" y="684" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Cơ cằm lưỡi</text>
 </g>
 <g id="moc-7"><title>7. Rễ lưỡi</title><desc>Phần sau của lưỡi tạo nên một phần thành trước hầu miệng. Khi nuốt, rễ lưỡi lùi về phía thành sau hầu, giúp đẩy thức ăn xuống.</desc>
 <path d="M1576,568 L1347,568 L1242,647 L1008,647" stroke="#fffaf2" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -85,8 +79,7 @@
 <circle cx="1008" cy="647" r="4.15" fill="#fffaf2"/>
 <circle cx="1605" cy="568" r="27" fill="#a24b30"/>
 <text xml:space="preserve" x="1605" y="577" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">7</text>
-<text xml:space="preserve" x="1649" y="569" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Rễ lưỡi</text>
-<text xml:space="preserve" x="1649" y="606" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Thành trước hầu miệng</text>
+<text xml:space="preserve" x="1649" y="579" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Rễ lưỡi</text>
 </g>
 <g id="moc-8"><title>8. Nắp thanh môn</title><desc>Lá sụn đàn hồi nằm sau rễ lưỡi. Khi nuốt, nắp gập ra sau và xuống dưới, góp phần bảo vệ cửa vào thanh quản.</desc>
 <path d="M1576,706 L1360,706 L1324,679 L1038,679" stroke="#fffaf2" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -96,8 +89,7 @@
 <circle cx="1038" cy="679" r="4.15" fill="#fffaf2"/>
 <circle cx="1605" cy="706" r="27" fill="#a24b30"/>
 <text xml:space="preserve" x="1605" y="715" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">8</text>
-<text xml:space="preserve" x="1649" y="707" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Nắp thanh môn</text>
-<text xml:space="preserve" x="1649" y="744" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Lá sụn sau rễ lưỡi</text>
+<text xml:space="preserve" x="1649" y="717" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Nắp thanh môn</text>
 </g>
 <g id="moc-9"><title>9. Dây chằng móng – nắp thanh môn</title><desc>Dải mô nối thân xương móng với mặt trước của nắp thanh môn, phía hướng về rễ lưỡi.</desc>
 <path d="M472,812 L619,812 L688,759 L990,759" stroke="#fffaf2" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -107,9 +99,8 @@
 <circle cx="990" cy="759" r="4.15" fill="#fffaf2"/>
 <circle cx="443" cy="812" r="27" fill="#a24b30"/>
 <text xml:space="preserve" x="443" y="821" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">9</text>
-<text xml:space="preserve" x="399" y="789" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Dây chằng móng –</text>
-<text xml:space="preserve" x="399" y="828" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">nắp thanh môn</text>
-<text xml:space="preserve" x="399" y="863" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">Nối xương móng với nắp</text>
+<text xml:space="preserve" x="399" y="803" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Dây chằng móng –</text>
+<text xml:space="preserve" x="399" y="842" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">nắp thanh môn</text>
 </g>
 <g id="moc-10"><title>10. Hầu thanh quản</title><desc>Đoạn hầu nằm sau và hai bên thanh quản. Thức ăn có thể đi hai bên cửa vào thanh quản rồi xuống thực quản.</desc>
 <path d="M1576,1004 L1404,1004 L1244,831 L1214,831" stroke="#fffaf2" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -119,8 +110,7 @@
 <circle cx="1214" cy="831" r="4.15" fill="#fffaf2"/>
 <circle cx="1605" cy="1004" r="27" fill="#a24b30"/>
 <text xml:space="preserve" x="1605" y="1013" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">10</text>
-<text xml:space="preserve" x="1649" y="1005" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Hầu thanh quản</text>
-<text xml:space="preserve" x="1649" y="1042" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Tiếp nối với thực quản</text>
+<text xml:space="preserve" x="1649" y="1015" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Hầu thanh quản</text>
 </g>
 <g id="moc-11"><title>11. Cửa vào thanh quản</title><desc>Lối thông từ hầu thanh quản vào thanh quản, ngay sau nắp thanh môn. Không khí qua đây để đi xuống khí quản.</desc>
 <path d="M1576,847 L1377,847 L1202,715 L1102,715" stroke="#fffaf2" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -130,8 +120,7 @@
 <circle cx="1102" cy="715" r="4.15" fill="#fffaf2"/>
 <circle cx="1605" cy="847" r="27" fill="#175b78"/>
 <text xml:space="preserve" x="1605" y="856" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">11</text>
-<text xml:space="preserve" x="1649" y="848" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Cửa vào thanh quản</text>
-<text xml:space="preserve" x="1649" y="885" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Lối từ hầu vào thanh quản</text>
+<text xml:space="preserve" x="1649" y="858" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Cửa vào thanh quản</text>
 </g>
 <g id="moc-12"><title>12. Sụn giáp</title><desc>Hai lá sụn gặp nhau ở phía trước, tạo thành tấm chắn bảo vệ thanh quản. Sụn giáp ở trên sụn nhẫn, phía trong là chỗ bám của cuống nắp thanh môn.</desc>
 <path d="M472,956 L673,956 L785,871 L982,871" stroke="#fffaf2" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -141,8 +130,7 @@
 <circle cx="982" cy="871" r="4.15" fill="#fffaf2"/>
 <circle cx="443" cy="956" r="27" fill="#175b78"/>
 <text xml:space="preserve" x="443" y="965" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">12</text>
-<text xml:space="preserve" x="399" y="957" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Sụn giáp</text>
-<text xml:space="preserve" x="399" y="994" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">Che phía trước thanh quản</text>
+<text xml:space="preserve" x="399" y="967" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Sụn giáp</text>
 </g>
 <g id="moc-13"><title>13. Sụn nhẫn</title><desc>Vòng sụn kín ở đáy thanh quản, hẹp phía trước và rộng phía sau. Phía dưới, sụn nhẫn nối với vòng sụn đầu tiên của khí quản.</desc>
 <path d="M472,1078 L689,1078 L819,979 L1036,979" stroke="#fffaf2" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -152,8 +140,7 @@
 <circle cx="1036" cy="979" r="4.15" fill="#fffaf2"/>
 <circle cx="443" cy="1078" r="27" fill="#175b78"/>
 <text xml:space="preserve" x="443" y="1087" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">13</text>
-<text xml:space="preserve" x="399" y="1079" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Sụn nhẫn</text>
-<text xml:space="preserve" x="399" y="1116" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">Vòng kín dưới sụn giáp</text>
+<text xml:space="preserve" x="399" y="1089" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Sụn nhẫn</text>
 </g>
 <g id="moc-14"><title>14. Khí quản</title><desc>Ống dẫn khí tiếp nối thanh quản ngay dưới sụn nhẫn. Khí quản nằm trước thực quản và dẫn khí về phía phổi.</desc>
 <path d="M472,1198 L702,1198 L793,1129 L1144,1129" stroke="#fffaf2" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -163,8 +150,7 @@
 <circle cx="1144" cy="1129" r="4.15" fill="#fffaf2"/>
 <circle cx="443" cy="1198" r="27" fill="#175b78"/>
 <text xml:space="preserve" x="443" y="1207" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">14</text>
-<text xml:space="preserve" x="399" y="1199" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Khí quản</text>
-<text xml:space="preserve" x="399" y="1236" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">Dẫn khí về phía phổi</text>
+<text xml:space="preserve" x="399" y="1209" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Khí quản</text>
 </g>
 <g id="moc-15"><title>15. Thực quản</title><desc>Ống cơ tiếp nối hầu thanh quản, nằm sau khí quản ở cổ và dẫn thức ăn tới dạ dày.</desc>
 <path d="M1576,1180 L1444,1180 L1363,1119 L1256,1119" stroke="#fffaf2" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -174,8 +160,7 @@
 <circle cx="1256" cy="1119" r="4.15" fill="#fffaf2"/>
 <circle cx="1605" cy="1180" r="27" fill="#175b78"/>
 <text xml:space="preserve" x="1605" y="1189" font-size="25" fill="#ffffff" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">15</text>
-<text xml:space="preserve" x="1649" y="1181" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Thực quản</text>
-<text xml:space="preserve" x="1649" y="1218" font-size="23" fill="#465953" font-family="Noto Sans, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Dẫn thức ăn tới dạ dày</text>
+<text xml:space="preserve" x="1649" y="1191" font-size="31" fill="#182f36" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Thực quản</text>
 </g>
 <path d="M60,1285 L1988,1285" stroke="#d8d3c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <text xml:space="preserve" x="60" y="1343" font-size="22" fill="#065e55" font-family="Noto Sans, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="1.8">ĐƯỜNG THỞ</text>

@@ -23,8 +23,8 @@
 .directoryByline strong,#gkName{color:#1c2e3b;font-weight:600}
 #m1Directory .directoryByline a{padding:0;color:#00675c;text-decoration:underline;text-underline-offset:3px}
 #m1Directory .gkCredit{padding-top:15px;justify-content:space-between;gap:14px 22px;flex-wrap:wrap}
-.directoryAuthor{gap:6px}
-#m1Directory .directoryAuthor img{width:32px;height:32px;padding:5px;margin-right:4px;filter:none;background:#112e3e;border-radius:8px}
+.directoryAuthor{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;line-height:1.45}.directoryAuthor span{color:#536272}
+#m1Directory .directoryAuthor img{grid-row:1/3;width:38px;height:38px;padding:5px;margin-right:4px;filter:none;background:#112e3e;border-radius:8px}
 .directoryContact{flex-wrap:wrap;gap:0 12px}
 .directoryContact>*+*{position:relative;margin-left:12px}
 .directoryContact>*+*:before{content:"";position:absolute;width:1px;height:13px;left:-12px;background:#afb9c3}

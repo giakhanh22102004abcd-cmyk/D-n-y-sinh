@@ -2,6 +2,9 @@
 
 ## Bản trình bày dự án TN03 · M1
 
+- Bổ sung phần hỗ trợ giải phẫu của Đặng Gia Khánh bên cạnh kỹ thuật website. Thống nhất lời mở đầu phim thứ ba và chỉ giữ tên bên cạnh 15 mốc trên hình giải phẫu.
+
+- Sửa tư thế hai tay ở R03 và R10. [Ép nộm](index.html?epnom=1#cau-tao) hiển thị đỉnh lực rồi chuyển sang mặt cắt minh họa dị vật màu tím ra ngoài qua miệng. Phim thực hành dùng cùng hình từ 00:37,5.
 - [Ba phim chính](index.html#phong-video) có lời chào và 12 giây cảm ơn cuối mỗi phim. Đã đồng bộ phụ đề, giọng đọc và các điểm chọn cảnh.
 - [Mặt cắt 15 mốc](index.html?use=throat#cau-tao) dùng khối thức ăn tím. Các nhịp thực hành trên nộm thể hiện lực đo tại hai gối.
 - [Quy chuẩn nội dung](docs/quy-chuan-m1.md) ghi tên dự án, đơn vị và phạm vi kiểm chứng.
@@ -10,7 +13,7 @@ Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản
 
 ## 23/12/2026 · Từ giải phẫu vùng họng đến số đo M1
 
-- Phim [Thở, nuốt và ho](index.html#giai-phau-m1) dài 01:35, có giọng Anh Khôi, phụ đề, 23 cảnh và [chú giải](docs/giai-phau-m1.html).
+- Phim [Cơ chế thở, nuốt và ho](index.html#giai-phau-m1) dài 01:35, có giọng Anh Khôi, phụ đề, 23 cảnh và [chú giải](docs/giai-phau-m1.html).
 - [Mặt cắt vùng họng](index.html?use=throat#cau-tao) và [sáu thời điểm để đối chiếu](docs/giai-phau-m1.html#doi-chieu) giúp theo dõi thức ăn màu tím.
 - Đồng bộ vị trí bo đọc bên phải và dây cáp trong mô hình gá trên nộm, phim và tệp GLB. [Tám góc nhìn](docs/de-do-mach.html) cho thấy các trụ minh họa bên dưới bo đọc và bo điều khiển.
 - Giữ nguyên ảnh lắp thực tế và số liệu gốc. M1 không đo áp suất đường thở, không phát hiện dị vật.

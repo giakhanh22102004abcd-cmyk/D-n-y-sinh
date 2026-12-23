@@ -2,13 +2,16 @@
    Times are seconds in makeM1Lesson, not readings from a connected device. */
 (() => {
  'use strict';
+ // The guided lesson's R03 segment spans 11–17 s. The cutaway is a separate
+ // example with its own media clock, never another measured phase of R03.
+ const pressStart=11,cutAt=pressStart+6,pressEnd=cutAt+4.5;
  const modes = [
   {id:'all',title:'Toàn cảnh',icon:'Boxes',at:8.25,view:[-.51,.22,53,119,-5,967],
    photo:'media/3d/m1-tren-nom.webp',hint:'Kéo để xoay nộm'},
   {id:'gan',title:'Gắn M1',icon:'Layers',at:0,start:0,end:9.4,
    photo:'assets/photos/a05.jpeg',movie:'media/gan-m1.mp4?v=tn03-bio76'},
-  {id:'press',title:'Ép bụng',icon:'Hand',at:11.5,start:11.5,end:16.96,
-   photo:'media/3d/mo-phong-r03.webp',movie:'media/quy-trinh.mp4?v=m1atlas15#t=18,30'},
+  {id:'press',title:'Ép bụng',icon:'Hand',at:pressStart,start:pressStart,end:pressEnd,
+   photo:'media/3d/mo-phong-r03.webp'},
   {id:'lung',title:'Sau lưng',icon:'ScanLine',at:8.25,view:[Math.PI,.03,19,135,-215,285],
    photo:'media/3d/m1-lung.webp',hint:'Ba cảm biến chạm'},
   {id:'lcd',title:'Hộp hiển thị',icon:'Monitor',at:16.9,view:[.33,.79,132,-93,247,186],
@@ -27,7 +30,11 @@
    '<div class="nvDegrees">'+action('left','ChevronLeft','Xoay trái 15°')+'<span aria-label="Góc xoay">0°</span>'+action('right','ChevronRight','Xoay phải 15°')+'</div></div>'+
    '<div class="nvStage"><canvas tabindex="0" aria-label="Mô hình nộm và M1. Kéo hoặc dùng phím mũi tên để xoay, phím cộng và trừ để thu phóng."></canvas>'+
    '<div class="nvLabels" aria-hidden="true">'+[0,1,2].map(()=>'<span hidden><i></i><b></b></span>').join('')+'</div>'+
-   '<img class="nvStill" alt="" hidden><video class="nvFilm" controls playsinline preload="none" hidden></video></div>'+
+   '<img class="nvStill" alt="" hidden><video class="nvFilm" controls playsinline preload="none" hidden></video>'+
+   '<video class="nvPress" aria-label="Nhịp R03 trên nộm" poster="media/3d/mo-phong-r03.webp" muted playsinline preload="auto" hidden></video>'+
+   '<video class="nvAirway" aria-label="Mặt cắt vùng họng. Khối thức ăn màu tím đi qua ổ miệng rồi ra ngoài." muted playsinline preload="auto" hidden></video>'+
+   '<a class="nvClipError" target="_blank" rel="noopener" hidden>Chưa phát được. Mở đoạn phim ↗</a></div>'+
+   '<div class="nvCutInfo" hidden>Minh họa riêng · M1 không theo dõi dị vật</div>'+
    '<div class="nvTools">'+action('home','RotateCcw','Khôi phục góc nhìn')+action('in','ZoomIn','Phóng to')+action('out','ZoomOut','Thu nhỏ')+action('full','Expand','Toàn màn hình')+'</div>'+
    '<div class="nvControls">'+
    '<div class="nvRow">'+action('play','Play','Phát thao tác','Phát thao tác')+
@@ -37,7 +44,7 @@
    '<button type="button" class="nvMore" '+throatLink+'>Giải phẫu họng '+icon('ArrowUpRight')+'</button></div>'+
    '<div class="nvModes" role="group" aria-label="Chọn cảnh">'+modes.map(button).join('')+'</div>'+
    '</div></div>'+
-   '<div class="nvFooter"><span>Minh họa 3D trên nộm · M1 ghi lực và vùng chạm.</span><a href="media/gan-m1.mp4?v=tn03-bio76" target="_blank" rel="noopener">Phim gắn M1 · 00:10 ↗</a><a href="docs/thiet-bi.html" target="_blank" rel="noopener">Ảnh nguyên mẫu ↗</a><a href="docs/de-do-mach.html" target="_blank" rel="noopener">Xem đế đỡ</a><a href="docs/giai-phau-m1.html" target="_blank" rel="noopener">Thở, nuốt và ho</a></div>'
+   '<div class="nvFooter"><span>Minh họa 3D trên nộm · M1 ghi lực và vùng chạm.</span><a href="media/gan-m1.mp4?v=tn03-bio76" target="_blank" rel="noopener">Phim gắn M1 · 00:10 ↗</a><a href="docs/thiet-bi.html" target="_blank" rel="noopener">Ảnh nguyên mẫu ↗</a><a href="docs/de-do-mach.html" target="_blank" rel="noopener">Xem đế đỡ</a><a href="docs/giai-phau-m1.html" target="_blank" rel="noopener">Cơ chế thở, nuốt và ho</a></div>'
  }
  function openStudio(initial){
   if(dialog.open&&dialog.querySelector('.nv'))return;
@@ -46,12 +53,40 @@
   const root=dialog.querySelector('.nv'),get=s=>root.querySelector(s);
   const key=k=>get('[data-nv="'+k+'"]'),cv=get('canvas'),range=get('input');
   const phase=get('.nvPhase'),time=get('.nvTime'),choices=get('.nvChoices');
-  const still=get('.nvStill'),film=get('video'),layers=get('.nvLabels');
+  const still=get('.nvStill'),film=get('.nvFilm'),layers=get('.nvLabels');
+  const pressFilm=get('.nvPress'),airway=get('.nvAirway'),error=get('.nvClipError');
+  const isCut=()=>mode?.id==='press'&&at>=cutAt;
+  const activeClip=()=>isCut()?airway:mode?.id==='press'&&!model?pressFilm:null;
   const labels=Array.from(layers.children),angle=get('.nvDegrees span');
   const watch=new MutationObserver(()=>{if(!root.isConnected)dispose()});
   const events=new AbortController(),on=(el,name,fn)=>el.addEventListener(name,fn,{signal:events.signal});
   let model=null,mode,at=0,playing=false,spin=false,closed=false,raf=0,last=0,started=false;
   let custom=false,labelsOn=true;
+  function syncClips(){
+   const clip=activeClip(),cut=isCut();
+   root.classList.toggle('nvCut',cut);
+   get('.nvCutInfo').hidden=!cut;
+   cv.hidden=!model||cut;layers.hidden=!model||cut||!labelsOn;
+   if(cut){spinMode(false);menu(false)}
+   for(const video of [pressFilm,airway]){
+    video.hidden=clip!==video;
+    if(!video.paused)video.pause();
+   }
+   error.hidden=!clip?.error;
+   if(!clip)return;
+   error.href=clip.src;
+   const offset=at-(cut?cutAt:pressStart);
+   if(Math.abs(clip.currentTime-offset)>.004)clip.currentTime=offset;
+   if(playing)clip.play().catch(e=>{
+    if(!closed&&clip===activeClip()&&playing&&e.name!=='AbortError')clipError()
+   })
+  }
+  function clipError(){
+   playing=false;error.hidden=false;refresh()
+  }
+  function pause(){
+   playing=false;pressFilm.pause();airway.pause()
+  }
   function rename(b,name,glyph){
    if(b.title===name)return;
    b.title=name;b.setAttribute('aria-label',name);
@@ -59,7 +94,7 @@
   }
   function refresh(){
    const mount=mode.id==='gan',press=mode.id==='press';
-   const timed=mode.end&&!!model;
+   const timed=mode.end&&(!!model||press);
    const span=timed?mode.end-mode.start:1,elapsed=timed?at-mode.start:0;
    range.hidden=time.hidden=key('replay').hidden=!timed;
    if(timed){
@@ -74,9 +109,11 @@
    key('play').hidden=mode.id==='lung'||mode.id==='lcd'||(!model&&!film.hidden);
    get('[data-mount]').hidden=mode.id!=='lung';
    get('[data-use-m1]').hidden=mode.id!=='all';
+   const t=at-cutAt;
    const note=mount?(at<2.3?'Đặt đế lên bụng':at<3.3?'Luồn đai vai':at<5?'Cài đai bụng':at<8?'Nối cáp':'Trừ bì'):
-    press?(at<12.4?'Đặt tay':at<14.4?'Ép trên nộm':at<15.8?'Nhả tay':'Đỉnh lực R03'):mode.hint;
-   phase.textContent=!model&&(!mount||!film.hidden)?(film.hidden?'Ảnh đối chiếu':'Video minh họa'):note;
+    isCut()?(t<1?'Dị vật ở cửa vào thanh quản':t<2.35?'Dị vật đi lên qua họng':t<3.32?'Dị vật đi qua ổ miệng':'Dị vật ra khỏi miệng'):
+    press?(elapsed<1.42?'Đặt tay':elapsed<2.62?'Ép trên nộm':elapsed<3.39?'Đỉnh lực R03':elapsed<4.55?'Nhả tay':'R03 · Lệch phải'):mode.hint;
+   phase.textContent=!model&&!press&&(!mount||!film.hidden)?(film.hidden?'Ảnh đối chiếu':'Video minh họa'):note;
    if(!model&&mount&&film.hidden){
     const name=at<3.3?'a05.jpeg':at<5?'a07.jpeg':at<8?'z14.webp':'a01.jpeg';
     if(!still.src.endsWith(name))still.src='assets/photos/'+name;
@@ -84,7 +121,7 @@
    }
   }
   function project(cam,models){
-   if(closed||!mode||!model)return;
+   if(closed||!mode||!model||isCut())return;
    const degrees=(Math.round(model.angle()*180/Math.PI)%360+360)%360;
    if(angle.textContent!==degrees+'°')angle.textContent=degrees+'°';
    if(!labelsOn)return;
@@ -151,9 +188,16 @@
    if(elapsed>=.029){
     last=now;
     if(playing){
-     at=Math.min(mode.end,at+elapsed);
-     if(at>=mode.end)playing=false;
-     model?.pose(at);refresh()
+     const clip=activeClip();
+     if(clip===airway){
+      at=airway.ended?pressEnd:Math.min(pressEnd,cutAt+airway.currentTime);
+     }else{
+      at=clip?pressStart+pressFilm.currentTime:Math.min(mode.end,at+elapsed);
+      if(isCut()||clip?.ended){at=cutAt;syncClips()}
+      else model?.pose(at)
+     }
+     if(at>=mode.end)pause();
+     refresh()
     }
     if(spin)model.orbit(model.angle()+elapsed*.41)
    }
@@ -161,18 +205,23 @@
   }
   function restore(){
    custom=false;spinMode(false);
+   if(isCut())return;
    model?.pose(at,true);
    if(mode.view)model?.view(mode.view,true)
   }
   function select(id){
+   pause();
    mode=modes.find(m=>m.id===id)||modes[0];
    film.pause();film.hidden=true;
    playing=started=false;at=mode.at;
    root.querySelectorAll('[data-nv-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nvMode===mode.id)));
-   if(!model){
-    still.src=mode.photo;still.alt=mode.title;still.hidden=false
+   still.hidden=!!model||mode.id==='press';
+   if(!still.hidden){still.src=mode.photo;still.alt=mode.title}
+   if(mode.id==='press'){
+    if(!airway.src)airway.src='media/day-di-vat.mp4?v=m1credits';
+    if(!model&&!pressFilm.src)pressFilm.src='media/ep-nom.mp4?v=m1credits';
    }
-   restore();refresh()
+   syncClips();restore();refresh()
   }
   function play(restart=false){
    if(!mode.end)select('press');
@@ -181,10 +230,10 @@
     film.src=mode.movie;film.play().catch(()=>{});
     refresh();return
    }
-   if(playing&&!restart){playing=false;refresh();return}
+   if(playing&&!restart){pause();refresh();return}
    if(restart||at>=mode.end){at=mode.start;restore()}
    else if(!custom)restore();
-   started=playing=true;refresh();animate()
+   started=playing=true;syncClips();refresh();animate()
   }
   function manual(){
    custom=true;spinMode(false)
@@ -207,7 +256,9 @@
    if(closed)return;closed=true;
    watch.disconnect();events.abort();cancelAnimationFrame(raf);
    if(document.fullscreenElement===root)document.exitFullscreen().catch(()=>{});
-   film.pause();film.removeAttribute('src');film.load();
+   for(const video of [film,pressFilm,airway]){
+    video.pause();video.removeAttribute('src');video.load()
+   }
    model?.close();model=null
   }
   try{
@@ -239,9 +290,13 @@
    if(op==='in'||op==='out'){manual();model.zoom(op==='in'?.82:1.22)}
   });
   on(range,'input',()=>{
-   playing=false;started=true;at=mode.start+(mode.end-mode.start)*range.valueAsNumber/1000;
-   if(!custom)restore();else model?.pose(at);
+   pause();started=true;at=mode.start+(mode.end-mode.start)*range.valueAsNumber/1000;
+   syncClips();
+   if(!isCut()){if(!custom)restore();else model?.pose(at)}
    refresh()
+  });
+  for(const video of [pressFilm,airway])on(video,'error',()=>{
+   if(activeClip()===video)clipError()
   });
   on(dialog,'cancel',e=>{
    if(!choices.hidden){e.preventDefault();menu(false);key('angles').focus()}
@@ -253,7 +308,7 @@
    else if(e.key.startsWith('Arrow')||e.key==='+'||e.key==='-')manual()
   });
   on(document,'fullscreenchange',fullLabel);
-  on(document,'visibilitychange',()=>{if(document.hidden){playing=false;spinMode(false);refresh()}});
+  on(document,'visibilitychange',()=>{if(document.hidden){pause();spinMode(false);refresh()}});
   on(dialog,'close',dispose);watch.observe(dialog,{childList:true});
   key('labels').setAttribute('aria-pressed','true');menu(false);
   select(initial)

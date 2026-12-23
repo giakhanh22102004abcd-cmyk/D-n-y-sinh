@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "python3 shared.py",
-    "test": "node check.mjs && node flow.mjs && node interruptions.mjs && node --test home.test.mjs",
+    "test": "node check.mjs && node flow.mjs && node interruptions.mjs && node --test home.test.mjs practice.test.mjs",
     "dev": "node dev.mjs"
   },
   "devDependencies": {

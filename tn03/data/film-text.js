@@ -38,13 +38,13 @@ const filmSpeech = {
   ],
   [
    35.33,
-   37.86,
+   37.64,
    "Lần đầu lệch phải, lần sau lệch trái."
   ],
   [
-   39.255,
-   41.148,
-   "M1 chỉ ghi lực và vùng chạm."
+   37.66,
+   41.9,
+   "Cảnh dị vật ra ngoài chỉ là minh họa. M1 đo lực và vùng chạm."
   ],
   [
    42.815,
@@ -71,7 +71,7 @@ const filmSpeech = {
   [
    2.65,
    5.380000000000001,
-   "Em xin giới thiệu cách thở, nuốt và ho."
+   "Em xin giới thiệu cơ chế thở, nuốt và ho."
   ],
   [
    7.48,

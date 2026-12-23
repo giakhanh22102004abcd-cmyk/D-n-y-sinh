@@ -12,7 +12,7 @@
 
 Từ **00:21**, theo dõi khối thức ăn tím đi vào thực quản. So sánh hai ví dụ tắc hoàn toàn ở **00:49** và tắc một phần ở **00:53**. Từ **01:05**, phim chuyển sang hai nhịp ép R03 và R10 trên nộm.
 
-[**Ép nộm 3D**](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?epnom=1#cau-tao) · Chọn R03 hoặc R10 rồi bấm **Nhấn ép**. Mô phỏng dùng số đo tại đỉnh trong [Bảng 6](docs/bao-cao.pdf#page=11).
+[**Ép nộm 3D**](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?epnom=1#cau-tao) · Chọn R03 hoặc R10 rồi bấm **Nhấn ép**. Sau 6 giây, mặt cắt hầu họng minh họa dị vật đi qua miệng và ra ngoài. Mô phỏng dùng số đo tại đỉnh trong [Bảng 6](docs/bao-cao.pdf#page=11).
 
 ## Kiểm tra thiết bị
 
@@ -109,9 +109,9 @@ Hai kênh lực cần được hiệu chuẩn riêng. Độ lệch là ước t�
 
 Bản tra cứu TN03 ghi dự án cá nhân, lĩnh vực Vật lý kỹ thuật. Nhà trường cần xác nhận đăng ký và phần việc thực tế của từng người. Lời đọc cũ còn dùng cách xưng “nhóm”. Cần [rà soát bản ẩn danh](docs/the-le.html#an-danh) trước khi nộp.
 
-## Hỗ trợ kỹ thuật
+## Hỗ trợ kỹ thuật website và giải phẫu
 
-- **[Đặng Gia Khánh](https://giakhanh22102004abcd-cmyk.github.io/)** (GK) hỗ trợ kỹ thuật cho giao diện USB, mô hình 3D và biểu đồ lực.
+- **[Đặng Gia Khánh](https://giakhanh22102004abcd-cmyk.github.io/)** (GK) hỗ trợ phần giải phẫu và kỹ thuật website, gồm giao diện USB, mô hình 3D và biểu đồ lực.
 - Việc chuẩn bị mã và nội dung web có sử dụng ChatGPT/Codex. [Đối chiếu hỗ trợ và công cụ cần khai báo](docs/the-le.html#khai-bao).
 - Giọng đọc tiếng Việt trong phim và mô phỏng được tổng hợp bằng [VieNeu-TTS v3 Turbo, giọng Anh Khôi](media/voice-credit.txt).
 

@@ -102,7 +102,7 @@ export const sources = [
   },
   {
     id:'S26', title:'Website TN03 · Khai báo hỗ trợ và công cụ số', link:'docs/the-le.html#khai-bao',
-    text:'Đặng Gia Khánh hỗ trợ kỹ thuật cho giao diện USB, mô hình 3D và biểu đồ lực. Việc viết mã và nội dung web có dùng ChatGPT/Codex. Khai cụ thể ai làm gì với trang web, mô hình 3D, video và công cụ đã dùng. Tên gọi hỗ trợ không thay cho khai đầy đủ. Nếu có người làm thay, báo đúng với trường để rà soát. Theo Điều 16.2 Quy chế kèm TT 84, học sinh phải tự làm phần cốt lõi như thiết kế nghiên cứu, thu thập và xử lý dữ liệu gốc, chế tạo và kiểm tra nguyên mẫu kỹ thuật, kết luận.'
+    text:'Đặng Gia Khánh hỗ trợ phần giải phẫu và kỹ thuật website, gồm giao diện USB, mô hình 3D và biểu đồ lực. Việc viết mã và nội dung web có dùng ChatGPT/Codex. Khai cụ thể ai làm gì với trang web, mô hình 3D, video và công cụ đã dùng. Tên gọi hỗ trợ không thay cho khai đầy đủ. Nếu có người làm thay, báo đúng với trường để rà soát. Theo Điều 16.2 Quy chế kèm TT 84, học sinh phải tự làm phần cốt lõi như thiết kế nghiên cứu, thu thập và xử lý dữ liệu gốc, chế tạo và kiểm tra nguyên mẫu kỹ thuật, kết luận.'
   },
   {
     id:'S27', title:'Đối chiếu poster và ẩn danh', link:'docs/the-le.html#an-danh',
@@ -113,7 +113,7 @@ export const sources = [
     text:'Ít nhất ba giám khảo đánh giá độc lập qua báo cáo và phỏng vấn tại poster. Theo Phụ lục 2 Quy chế kèm Thông tư 84, dự án kỹ thuật có 20 tiêu chí, mỗi tiêu chí tối đa 5 điểm. Tự đánh giá không phải kết quả chấm. Chỉ dự án giải Nhất cấp tỉnh vào vòng chọn dự thi quốc gia.'
   },
   {
-    id:'S29', title:'Thở, nuốt và ho · Hình minh họa và giới hạn của M1', link:'docs/giai-phau-m1.html',
+    id:'S29', title:'Cơ chế thở, nuốt và ho · Hình minh họa và giới hạn của M1', link:'docs/giai-phau-m1.html',
     text:'Phim giải phẫu 3D dài 95 giây, 23 cảnh. Khối thức ăn màu tím vào thực quản phía sau khí quản. Hai ví dụ độc lập minh họa khối thức ăn màu tím gây tắc hoàn toàn (00:49) và tắc một phần (00:53,1) ở cửa vào thanh quản. Ho mạnh có thể đẩy dị vật ra khi còn luồng khí. Từ 01:05, phim chuyển sang M1 trên nộm. Có thể so sánh R03 và R10 (S8) ở 00:35 trong phim thực hành hoặc 01:11 trong phim tổng quan. M1 ghi lực và vùng chạm, không phát hiện dị vật hoặc đo áp suất đường thở. Hình minh họa không phải kết quả thử nghiệm trên người.'
   }
 ];

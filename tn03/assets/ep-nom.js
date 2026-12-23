@@ -1,8 +1,8 @@
-// One clock controls hands, mounted M1, the LCD and the force comparison.
+// Keep the six-second force sample independent from the subsequent anatomical illustration.
 // Only the peaks are observations from Table 6. Never feed this clock into Live.
 (()=>{
  'use strict';
- const duration=6;
+ const pressEnd=6,airwayLength=4.5,duration=pressEnd+airwayLength;
  const eased=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
  const amount=t=>eased((t-1.42)/1.20);
  const rows=['R03','R10'].map(id=>window.SAMPLE_TN03.rows.find(r=>r.id===id));
@@ -18,7 +18,7 @@
    models.pressReading=reading(index,time);
    // Match the two six-second segments of the narrated lesson frame for frame.
    // At exactly six seconds keep the last frame of the selected cycle.
-   return move((index?17:11)+Math.min(time,duration-.001))
+   return move((index?17:11)+Math.min(time,pressEnd-.001))
   }
  };
  const stage=document.getElementById('stage'),entry=stage?.querySelector('[data-epnom]');
@@ -34,6 +34,7 @@
   root.innerHTML=`<div class="epFrame">
    <canvas tabindex="0" aria-label="Nộm và M1. Kéo để xoay, dùng phím cộng và trừ để phóng to, thu nhỏ."></canvas>
    <video hidden playsinline muted preload="metadata" aria-label="Mô phỏng M1 trên nộm"></video>
+   <video class="epAirway" hidden playsinline muted preload="auto" aria-label="Mặt cắt dọc vùng họng. Khối thức ăn màu tím đi lên qua họng và ra khỏi miệng."></video>
    <div class="epStatus" role="status"></div>
    <div class="epTools">${tool('focus','Góc nhìn ban đầu','Focus')}${tool('zoom','Phóng to','ZoomIn')}${tool('out','Thu nhỏ','ZoomOut')}</div>
    <button class="epOrbit" data-ep="orbit" hidden>${icon('Orbit')} Xoay 3D</button>
@@ -47,8 +48,8 @@
     <div class="epLeft"><span>Trái</span><b></b><i><i></i></i></div>
     <div class="epRight"><span>Phải</span><b></b><i><i></i></i></div>
    </div>
-   <div class="epTransport"><button type="button" data-ep="go"></button><input type="range" min="0" max="${duration}" step=".01" value="0" aria-label="Tua cảnh ép nộm"></div>
-   <p class="epFine">Số thay đổi là minh họa. Đỉnh từ <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>. <a href="docs/giai-phau-m1.html#atlas15" target="_blank" rel="noopener">Xem 15 mốc</a></p>
+   <div class="epTransport"><button type="button" data-ep="go"></button><input type="range" min="0" max="${duration}" step=".01" value="0" aria-label="Tua cảnh ép nộm và minh họa dị vật ra khỏi miệng"></div>
+   <p class="epFine"><span>Đỉnh từ <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>. Số chạy và cảnh dị vật thoát ra là minh họa.</span><span hidden>M1 ghi lực và vùng chạm. Chuyển động của dị vật là minh họa.</span> <a href="docs/giai-phau-m1.html#atlas15" target="_blank" rel="noopener">15 mốc giải phẫu</a></p>
   </div>`;
   stage.classList.add('epActive');
   stage.append(root);
@@ -56,23 +57,51 @@
   const other=[...stage.querySelectorAll('.modes [data-do]')];
   other.forEach(b=>b.setAttribute("aria-pressed","false"));
   const q=s=>root.querySelector(s),op=id=>q('[data-ep="'+id+'"]'),cv=q('canvas'),film=q('video'),slider=q('input'),go=op('go');
+  const airway=q('.epAirway'),frame=q('.epFrame'),note=q('.epFine'),error=q('.epError');
+  airway.muted=true;
+  airway.src='media/day-di-vat.mp4?v=m1credits';
   const controls=[...root.querySelectorAll('[data-ep-row]')];
-  let index=0,t=0,playing=false,raf=0,last=0,v=null,disposed=false,serial=0;
+  let index=0,t=0,playing=false,raf=0,last=0,v=null,disposed=false,serial=0,orbit=false;
+  const clip=()=>t>=pressEnd?airway:v?null:film;
+  // Keep the measured peaks on screen while the anatomical example runs.
+  // Seeking across the boundary must pause both media elements and re-cue
+  // the selected one. A WebGL press never starts its fallback movie.
+  function showPhase(){
+   const cut=t>=pressEnd;
+   frame.classList.toggle('epCut',cut);
+   cv.hidden=q('.epTools').hidden=cut||!v;
+   film.hidden=cut||!!v;airway.hidden=!cut;
+   op('orbit').hidden=cut||!orbit;
+   note.firstElementChild.hidden=cut;note.querySelector('span+span').hidden=!cut;
+   const current=clip();
+   error.hidden=!current?.error;
+   if(current)error.querySelector('a').href=current.src
+  }
+  function cue(video,at){
+   if(video&&Math.abs(video.currentTime-at)>.004)video.currentTime=at
+  }
   const tell=(sel,word)=>{const e=q(sel);if(e.textContent!==word)e.textContent=word};
   const display=(time,reset=false)=>{
+   const wasCut=t>=pressEnd;
    t=Math.max(0,Math.min(duration,time));
+   const cut=t>=pressEnd,elapsed=t-pressEnd;
+   if(wasCut&&!cut)cue(airway,0);
+   if(wasCut!==cut||reset)showPhase();
    slider.value=t;
    const r=reading(index,t);
-   const phase=t===0?'M1 trên nộm':t<1.42?'Đặt tay':t<2.62?'Ép tấm M1':t<3.39?'Đỉnh lực '+r.id:t<4.55?'Nhả tay':r.id+(r.e<0?' · Lệch trái':' · Lệch phải');
+   const phase=cut?(elapsed<1?'Dị vật ở cửa vào thanh quản':elapsed<2.35?'Dị vật đi lên qua họng':elapsed<3.32?'Dị vật đi qua ổ miệng':'Dị vật ra khỏi miệng'):
+    t===0?'M1 trên nộm':t<1.42?'Đặt tay':t<2.62?'Ép tấm M1':t<3.39?'Đỉnh lực '+r.id:t<4.55?'Nhả tay':r.id+(r.e<0?' · Lệch trái':' · Lệch phải');
    tell('.epStatus',phase);
+   const spoken=(cut?'Minh họa · ':'')+phase;
+   if(slider.getAttribute('aria-valuetext')!==spoken)slider.setAttribute('aria-valuetext',spoken);
    tell('.epTotal span',r.peak?'Đỉnh '+r.id:'Tổng lực');
    tell('.epTotal strong',format(r.total)+' N');
    for(const [s,n] of [['.epLeft',r.f1],['.epRight',r.f2]]){
     tell(s+' b',format(n)+' N');
     q(s+' i i').style.width=100*n/rows[index].total+'%';
    }
-   if(v)v.pose(t,reset);
-   else if(!playing&&Math.abs(film.currentTime-t)>.005)film.currentTime=t;
+   if(!cut&&v)v.pose(t,reset);
+   if(!playing)cue(clip(),cut?elapsed:t);
   };
   function button(){
    const label=playing?'Tạm dừng':t>=duration?'Ép lại':t>0?'Tiếp tục':'Nhấn ép';
@@ -80,42 +109,55 @@
    go.setAttribute('aria-label',label)
   }
   function pause(){
-   serial++;playing=false;cancelAnimationFrame(raf);film.pause();button()
+   serial++;playing=false;cancelAnimationFrame(raf);film.pause();airway.pause();button()
+  }
+  function finish(){
+   if(disposed||!playing||t<pressEnd)return;
+   display(duration);pause()
+  }
+  function advance(){
+   if(disposed||!playing||t>=pressEnd)return;
+   cancelAnimationFrame(raf);film.pause();
+   display(pressEnd);cue(airway,0);start()
   }
   function tick(now){
    if(disposed||!playing)return;
-   const next=v?t+Math.min((now-last)/1000,.12):film.currentTime;
-   last=now;display(next);
-   if(t>=duration||!v&&film.ended){display(duration);pause();return}
-   raf=requestAnimationFrame(tick)
+   if(t>=pressEnd){
+    if(airway.ended||airway.currentTime>=airwayLength){finish();return}
+    display(pressEnd+airway.currentTime)
+   }else{
+    const next=v?t+Math.min((now-last)/1000,.12):film.currentTime;
+    if(next>=pressEnd||(!v&&film.ended)){advance();return}
+    display(next)
+   }
+   last=now;raf=requestAnimationFrame(tick)
+  }
+  function start(){
+   const request=++serial,current=clip();
+   const valid=()=>playing&&!disposed&&request===serial;
+   const begin=()=>{if(valid()){last=performance.now();raf=requestAnimationFrame(tick)}};
+   playing=true;error.hidden=true;button();
+   if(!current){begin();return}
+   const result=current.play();
+   if(result)result.then(begin).catch(()=>{if(valid()){pause();error.hidden=false}});
+   else begin()
   }
   function run(){
    if(playing){pause();return}
    if(t>=duration)display(0,true);
-   const request=++serial;
-   const begin=()=>{if(!playing||disposed||request!==serial)return;last=performance.now();raf=requestAnimationFrame(tick)};
-   playing=true;button();
-   if(v){display(t,true);begin()}
-   else{
-    const start=film.play();
-    if(start)start.then(begin).catch(()=>{if(!disposed&&playing&&request===serial){pause();if(film.error)q('.epError').hidden=false}});
-    else begin()
-   }
+   start()
   }
   function loadFilm(){
-   const src='media/ep-nom'+(index?'-r10':'')+'.mp4?v=m1atlas15';
+   const src='media/ep-nom'+(index?'-r10':'')+'.mp4?v=m1credits';
    if(film.getAttribute('src')===src)return;
-   q('.epError a').href=src;q('.epError').hidden=true;
    film.muted=true;film.src=src;
   }
   function useMovie(allow3D=false){
-   pause();cv.hidden=q('.epTools').hidden=true;
-   film.hidden=false;op('orbit').hidden=!allow3D;loadFilm();
-   display(t);button()
+   pause();orbit=allow3D;loadFilm();
+   display(t,true);button()
   }
   function make3D(){
-   pause();cv.hidden=q('.epTools').hidden=false;
-   op('orbit').hidden=film.hidden=q('.epError').hidden=true;
+   pause();orbit=false;
    try{
     v=window.makeM1UsageViewer(cv,(T,m)=>window.M1PressGuide(T,m,()=>index));
     display(t,true);
@@ -130,7 +172,9 @@
   function exit(next){
    if(disposed)return;
    disposed=true;active=null;pause();v?.close();v=null;
-   film.removeAttribute('src');film.load();
+   for(const video of [film,airway]){
+    video.onerror=video.onended=null;video.removeAttribute('src');video.load()
+   }
    root.remove();entry.setAttribute('aria-pressed','false');
    stage.classList.remove('epActive');
    document.removeEventListener('visibilitychange',pause);
@@ -156,8 +200,11 @@
   cv.addEventListener('keydown',pause);
   cv.addEventListener('webglcontextlost',()=>{if(!disposed){const prev=v;v=null;prev?.close();useMovie()}});
   slider.oninput=()=>{pause();display(+slider.value,true);button()};
-  film.onerror=()=>{if(!disposed&&!v){q('.epError').hidden=false;pause()}};
-  film.onended=()=>{if(!disposed&&!v&&playing){display(duration);pause()}};
+  for(const video of [film,airway])video.onerror=()=>{
+   if(!disposed&&clip()===video){error.hidden=false;pause()}
+  };
+  film.onended=()=>{if(!v&&film.ended)advance()};
+  airway.onended=()=>{if(airway.ended)finish()};
   document.addEventListener('visibilitychange',pause);
   // A software renderer struggles to keep a short press synchronized with the readings.
   // Offer the same pre-rendered motion and keep free rotation available.

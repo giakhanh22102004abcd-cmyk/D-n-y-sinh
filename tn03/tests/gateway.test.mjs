@@ -64,7 +64,7 @@ for(const [q,id] of [
   ['Thể lệ cuộc thi ở đâu?','rules'],['Quyết định 3195','rules'],['khi nào thi?','schedule'],['Hạn nộp hồ sơ?','schedule'],
   ['Khi nào kết thúc nghiên cứu?','cutoff'],['Có được đo thêm không?','cutoff'],['TN03 có đủ hồ sơ chưa?','dossier'],
   ['Dùng ChatGPT có phải khai không?','declaration'],['AI phải khai báo không?','declaration'],['Nhật ký nghiên cứu','journal'],
-  ['Cá nhân hay nhóm?','author'],['Ai làm web?','support'],['Ai hỗ trợ kỹ thuật?','support'],['Poster có để QR không','anonymity'],
+  ['Cá nhân hay nhóm?','author'],['Ai làm web?','support'],['Ai hỗ trợ kỹ thuật?','support'],['Hỗ trợ giải phẫu','support'],['Ai hỗ trợ phần giải phẫu?','support'],['Poster có để QR không','anonymity'],
   ['giám khảo chấm điểm thế nào?','grading'],['điều kiện dự thi','eligibility'],['AI trên máy','m18'],['Ai kiểm chứng?','proof'],
   ['R03 và R10','rows'],['An toàn trên người?','limits'],['D14','d14'],['100 điểm trên đồ thị','x6'],
 ])assert.equal(ctx.guide.resolve(q)?.id,id,q);

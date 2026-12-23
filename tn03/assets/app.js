@@ -287,7 +287,7 @@ function docs(){
      link('Kết nối máy qua USB','PDF','docs/ket-noi-m1.pdf')+
      link('Kiểm tra lỗi và nguồn điện','Đọc trên web','docs/kiem-tra-loi.html')+
      link('Hướng dẫn dự án','Đọc trên web','docs/huong-dan.html')+
-     link('Hướng dẫn lưu trữ','Word','docs/huong-dan.docx',true),'cấu tạo lắp ráp'),
+     link('Hướng dẫn M1','Word','docs/huong-dan.docx',true),'cấu tạo lắp ráp'),
    group('Monitor','Chuẩn bị thuyết trình',
      item('Trình chiếu trên web','14 trang','data-talk="start"')+
      link('Bài thuyết trình','PDF','docs/thuyet-trinh.pdf')+

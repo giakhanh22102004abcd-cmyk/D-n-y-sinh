@@ -113,3 +113,9 @@ body:not(.inspecting):not(.m1Start) #stage [data-epnom]{display:none}
 #stage.epActive .epFrame button:focus-visible,#stage.epActive .epPanel button:focus-visible{outline:2px solid #c6fcf1;outline-offset:2px}
 #stage.epActive .epPanel input{margin:0}
 @media(max-width:355px){#stage .modes button,#stage.large .modes button,#stage:not(.large) .modes button{font-size:9px;padding-inline:3px}}
+
+/* The purple bolus travels left past the lips. Keep that edge clear. */
+#stage .epFrame [hidden],#stage .epFine [hidden]{display:none!important}
+.epFrame.epCut .epStatus{left:auto;right:10px;bottom:10px;max-width:calc(100% - 20px);background:#241842ee}
+.epFrame.epCut .epStatus::before{content:"";margin-right:4px;width:8px;height:8px;border-radius:50%;background:#bc95ff}
+.epFrame .epError{background:#f8fbffed;padding:10px;border-radius:10px}

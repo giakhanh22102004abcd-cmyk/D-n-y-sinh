@@ -14,19 +14,21 @@ Bản tra cứu TN03 ghi dự án cá nhân, lĩnh vực Vật lý kỹ thuật.
 
 ## Trình diễn
 
-Năm phim trong phòng video có thuyết minh tiếng Việt. Trong cảnh quay nguyên mẫu, lời đọc thay cho âm thanh hiện trường. Phần mô phỏng trên nộm và các phim về M1 dùng [giọng nam Anh Khôi, tổng hợp bằng VieNeu-TTS v3 Turbo](media/voice-credit.txt?v=m1nam).
+Ba phim chính và hai đoạn phim về linh kiện, nguyên mẫu đều có thuyết minh tiếng Việt. Trong cảnh quay nguyên mẫu, lời đọc thay cho âm thanh hiện trường. Phần mô phỏng trên nộm và các phim về M1 dùng [giọng nam Anh Khôi, tổng hợp bằng VieNeu-TTS v3 Turbo](media/voice-credit.txt?v=m1credits).
 
-[Thở, nuốt và ho · 01:35 · 23 cảnh](https://giakhanh22102004abcd-cmyk.github.io/tn03/#giai-phau-m1) · [MP4](media/giai-phau-m1.mp4) · [Phụ đề](media/giai-phau-m1.vtt) · [Lời đọc](media/giai-phau-m1.txt)
+[Cơ chế thở, nuốt và ho · 01:35 · 23 cảnh](https://giakhanh22102004abcd-cmyk.github.io/tn03/#giai-phau-m1) · [MP4](media/giai-phau-m1.mp4) · [Phụ đề](media/giai-phau-m1.vtt) · [Lời đọc](media/giai-phau-m1.txt)
 
 Mở [mặt cắt vùng họng](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=throat#cau-tao) và [so sánh sáu thời điểm](docs/giai-phau-m1.html#doi-chieu). Khối thức ăn màu tím đi vào thực quản. Khối thức ăn màu tím có thể chặn đường thở. Từ **01:05**, phim chuyển sang lực đo trên nộm. M1 không xác định vị trí dị vật hay đo áp suất đường thở.
 
 [Bản tin y sinh · 01:40](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [MP4](media/m1-bantin.mp4) · [Phụ đề](media/m1-bantin.vtt) · [Lời đọc](media/m1-bantin.txt)
 
-[Phim nguyên mẫu · 00:24](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-that) · [MP4](media/nguyen-mau.mp4?v=m1nam) · [Phụ đề](media/nguyen-mau.vtt?v=m1nam) · [Lời đọc](media/nguyen-mau.txt?v=m1nam)
+[Phim nguyên mẫu · 00:24](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-that) · [MP4](media/nguyen-mau.mp4?v=m1credits) · [Phụ đề](media/nguyen-mau.vtt?v=m1credits) · [Lời đọc](media/nguyen-mau.txt?v=m1credits)
 
-[Tháo và ráp chốt M5 · 00:19](https://giakhanh22102004abcd-cmyk.github.io/tn03/#chot-m5) · [MP4](media/chot.mp4?v=m1nam) · [Phụ đề](media/chot.vtt?v=m1nam) · [Lời đọc](media/chot.txt?v=m1nam)
+[Tháo và ráp chốt M5 · 00:19](https://giakhanh22102004abcd-cmyk.github.io/tn03/#chot-m5) · [MP4](media/chot.mp4?v=m1credits) · [Phụ đề](media/chot.vtt?v=m1credits) · [Lời đọc](media/chot.txt?v=m1credits)
 
 [Gắn máy, trừ bì và đo lực · 01:00](media/quy-trinh.mp4) · [So sánh hai nhịp đo](index.html?epnom=1#cau-tao)
+
+Chọn **R03** hoặc **R10**, bấm **Nhấn ép**. Hai tay giữ sát nhau khi ép và nhả. Mặt cắt hầu họng minh họa khối thức ăn tím ra khỏi miệng sau mỗi nhịp. Số liệu ở đỉnh lấy từ Bảng 6. M1 không đo đường đi của dị vật.
 
 Phòng video có ba phim chính. Các đoạn cận cảnh chỉ dùng để xem thêm trong phần cấu tạo.
 
@@ -45,7 +47,7 @@ Phim nguyên mẫu dài 24 giây. Từ 00:03 đến 00:20 là 17 giây quay máy
 | Kết quả | 01:22,5 | Tóm tắt câu trả lời và mã QR tới trang M1. |
 | Lời cảm ơn | 01:28 | Tên dự án, đơn vị dự thi và các bên hỗ trợ. |
 
-1. Xem [cảnh quay nguyên mẫu](media/nguyen-mau.mp4?v=m1nam) để nhận ra cụm ép, cáp dẹt và hộp điều khiển trên máy thật. Sau mục ảnh trên nộm có ba thẻ **Cách làm**, **Lỗi đã gặp** và **Kết quả**. Mục **Đối chiếu với máy thật** cho phép chọn một trong bảy cụm, xoay 3D, xem ảnh, xem đoạn phim thực tế và tự kiểm tra.
+1. Xem [cảnh quay nguyên mẫu](media/nguyen-mau.mp4?v=m1credits) để nhận ra cụm ép, cáp dẹt và hộp điều khiển trên máy thật. Sau mục ảnh trên nộm có ba thẻ **Cách làm**, **Lỗi đã gặp** và **Kết quả**. Mục **Đối chiếu với máy thật** cho phép chọn một trong bảy cụm, xoay 3D, xem ảnh, xem đoạn phim thực tế và tự kiểm tra.
 2. Trong mục **Cấu tạo**, bấm **Trên nộm 3D**. Lần lượt chọn **Toàn cảnh**, **Cụm ép**, **Đường dây** và **Màn hình**. Kéo mô hình để xoay, dùng nút + hoặc − để phóng to hoặc thu nhỏ. Chọn ảnh thật để phóng to rồi bấm lần nữa để trở về. Trong bản tin, ảnh gá máy xuất hiện ở 01:09. Muốn xem dữ liệu trực tiếp, hãy đóng khung 3D và vào **Theo dõi**.
 
    Để phân tích từng bộ phận, mở **Cấu tạo** rồi chọn **Phân tích**. Trong hình đã tách lớp, bấm **Phân tích 7 cụm** ở phía trên danh sách bên trái. Chọn tên chi tiết để làm mờ các phần còn lại. Dùng **Chỉ xem phần này** khi cần xoay một chi tiết, **Cả cụm** để nhìn các bộ phận cạnh nhau và **Về mô hình** để quay lại 7 cụm. Khi bấm vào ảnh gốc có thể phóng to và tải ảnh. Vật liệu và chi phí được ghi theo cụm, không chia đơn giá khi hồ sơ chưa tách riêng.
@@ -73,7 +75,7 @@ Trang nhận văn bản UTF-8, mỗi dòng một bản tin, dấu chấm thập 
 
 ## Giới hạn
 
-Mô hình Three.js dựng lại theo báo cáo và ảnh. [GLB](assets/M1.glb) và các cảnh 3D trong bản tin minh họa cấu hình tháng 12. [Phim riêng về chốt M5](media/chot.mp4?v=m1nam) minh họa cấu hình tháng 11 theo BC-TN03. Khe lắp, đường đi dây, vị trí mạch, khoảng cách trong chế độ tách và một số chi tiết bề mặt được ước lượng. Cần bản vẽ và đo lại trước khi gia công. Dữ liệu của dự án chưa xác nhận ngưỡng lực an toàn cho người, hiệu quả huấn luyện hay độ chính xác phân loại AI. Lộ trình bàn giao chỉ là đề xuất.
+Mô hình Three.js dựng lại theo báo cáo và ảnh. [GLB](assets/M1.glb) và các cảnh 3D trong bản tin minh họa cấu hình tháng 12. [Phim riêng về chốt M5](media/chot.mp4?v=m1credits) minh họa cấu hình tháng 11 theo BC-TN03. Khe lắp, đường đi dây, vị trí mạch, khoảng cách trong chế độ tách và một số chi tiết bề mặt được ước lượng. Cần bản vẽ và đo lại trước khi gia công. Dữ liệu của dự án chưa xác nhận ngưỡng lực an toàn cho người, hiệu quả huấn luyện hay độ chính xác phân loại AI. Lộ trình bàn giao chỉ là đề xuất.
 
 ## Mở bản sao cục bộ
 
@@ -81,15 +83,15 @@ Giải nén, vào thư mục chứa thư mục tn03 rồi chạy `python -m http
 
 ## Nguồn và ghi công
 
-Đặng Gia Khánh (GK) hỗ trợ kỹ thuật cho giao diện USB, mô hình 3D và biểu đồ lực. Việc chuẩn bị mã và nội dung trang web có sử dụng ChatGPT/Codex. Xem [cách khai báo công cụ và hỗ trợ](docs/the-le.html#khai-bao).
+Đặng Gia Khánh (GK) hỗ trợ phần giải phẫu và kỹ thuật website, gồm giao diện USB, mô hình 3D và biểu đồ lực. Việc chuẩn bị mã và nội dung trang web có sử dụng ChatGPT/Codex. Xem [cách khai báo công cụ và hỗ trợ](docs/the-le.html#khai-bao).
 
-[Hành trình phát triển](docs/hanh-trinh.html) · [Tài liệu tham khảo](docs/tai-lieu-tham-khao.html) · [Thư viện Three.js](assets/vendor/Three-LICENSE.txt) · [Biểu tượng Lucide](assets/vendor/Lucide-LICENSE.txt) · [Phông chữ](assets/fonts/OFL.txt) · [Giọng Anh Khôi và giấy phép của VieNeu-TTS v3 Turbo](media/voice-credit.txt?v=m1nam).
+[Hành trình phát triển](docs/hanh-trinh.html) · [Tài liệu tham khảo](docs/tai-lieu-tham-khao.html) · [Thư viện Three.js](assets/vendor/Three-LICENSE.txt) · [Biểu tượng Lucide](assets/vendor/Lucide-LICENSE.txt) · [Phông chữ](assets/fonts/OFL.txt) · [Giọng Anh Khôi và giấy phép của VieNeu-TTS v3 Turbo](media/voice-credit.txt?v=m1credits).
 
 ## Trình chiếu tại hội thi
 
 [Mở 14 slide](https://giakhanh22102004abcd-cmyk.github.io/tn03/#thuyet-trinh) hoặc bấm **S**. Slide 1–10 dành cho phần trình bày 5 phút và 11–14 dành cho phản biện. Dùng mũi tên trái, phải hoặc vuốt ngang để chuyển trang. Bấm **N** để xem lời nói, **F** để bật toàn màn hình nếu trình duyệt hỗ trợ. Khi dùng máy chiếu ở chế độ nhân đôi, hãy ẩn lời nói trước khi trình bày. Bấm đồng hồ để bắt đầu hoặc tạm dừng. Bấm **H** hoặc biểu tượng mắt để ẩn các thanh công cụ. Chạm bên trái hoặc bên phải để chuyển slide, bấm **H** lần nữa để hiện thanh công cụ. **Thử mic** hiển thị mức âm đầu vào trên máy, không phát qua loa hay lưu âm thanh. Trang dừng thử mic khi chuyển công cụ hoặc ẩn thẻ.
 
-Từ thanh công cụ của bài nói, chuyển sang phim, mô hình hoặc trạm đo rồi dùng nút **Slide** để quay lại. Trong **Bu lông M5**, bấm **Tách chốt** để xem bu lông, vòng đệm, đai ốc, hai lát mica và ống chặn của bản tháng 11. Hình 4a và mục 3.1.1 trong BC-TN03 là nguồn của góc cận cảnh. Chọn **Phim** để xem [chuyển động tháo và ráp chốt](media/chot.mp4?v=m1nam) khi không dùng thao tác xoay trực tiếp. Ren, vòng đệm và khe minh họa cần kiểm tra trước khi gia công.
+Từ thanh công cụ của bài nói, chuyển sang phim, mô hình hoặc trạm đo rồi dùng nút **Slide** để quay lại. Trong **Bu lông M5**, bấm **Tách chốt** để xem bu lông, vòng đệm, đai ốc, hai lát mica và ống chặn của bản tháng 11. Hình 4a và mục 3.1.1 trong BC-TN03 là nguồn của góc cận cảnh. Chọn **Phim** để xem [chuyển động tháo và ráp chốt](media/chot.mp4?v=m1credits) khi không dùng thao tác xoay trực tiếp. Ren, vòng đệm và khe minh họa cần kiểm tra trước khi gia công.
 
 Trong phần Cấu tạo, **Lực 3D** dùng hai mũi tên cùng thang tỉ lệ để so sánh 17 đỉnh trong Bảng 6 của Phụ lục IIIa tháng 12. Chọn R03 và R10 để thấy phía chịu tải lớn hơn thay đổi. Bài chiếu và mô hình ở Cấu tạo lưu nguyên số liệu báo cáo. Để xem số đo mới, dùng **Theo dõi** hoặc nhập tệp Excel ở mục **Thực nghiệm**. Trình duyệt thiếu WebGL hiển thị hình dựng tĩnh thay cho các chuyển động tương tác.
 

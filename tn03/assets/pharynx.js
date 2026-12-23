@@ -91,7 +91,7 @@
   function pose(i){
    state=i;
    const [image,bodyTime,title,rows]=views[i],time=bodyTime+7;
-   $('slice').src=media+(image.includes('/')?image:'hau-'+image)+'.webp?v=m1atlas15';
+   $('slice').src=media+(image.includes('/')?image:'hau-'+image)+'.webp?v=m1credits';
    $('slice').alt='Mặt cắt dọc vùng họng. '+title+'.';
    $('phaseTitle').textContent=title;
    const clock=String(Math.floor(time/60)).padStart(2,'0')+':'+(time%60).toFixed(2).padStart(5,'0').replace('.',',').replace(/,00$/,'').replace(/(,\d)0$/,'$1');

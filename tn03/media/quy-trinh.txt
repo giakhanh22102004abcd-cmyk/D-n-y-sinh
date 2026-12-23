@@ -14,9 +14,9 @@ TN03   /   M1     ·     Gắn máy, trừ bì và đo lực   ·   01:00
 
 [00:00:30.170 – 00:00:34.325]  Các số đo tại đỉnh lấy từ lần thử trên nộm. Chuyển động và thời gian chỉ để minh họa.
 
-[00:00:35.330 – 00:00:37.860]  Lần đầu lệch phải, lần sau lệch trái.
+[00:00:35.330 – 00:00:37.640]  Lần đầu lệch phải, lần sau lệch trái.
 
-[00:00:39.255 – 00:00:41.148]  M1 chỉ ghi lực và vùng chạm.
+[00:00:37.660 – 00:00:41.900]  Cảnh dị vật ra ngoài chỉ là minh họa. M1 đo lực và vùng chạm.
 
 [00:00:42.815 – 00:00:45.657]  Cùng xem lại hai nhịp ép, để thấy lực dồn về bên nào.
 

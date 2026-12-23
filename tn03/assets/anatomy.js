@@ -73,17 +73,17 @@
   root.classList.add('m1Plate');
   root.innerHTML=(doc?'<h2>15 mốc trên cùng một mặt cắt</h2>':'')+
   '<div class="plColumns"><div class="plDiagram"><div class="plField">'+
-  '<img src="'+media+'hau-mieng.webp?v=m1atlas15" width="1040" height="1120" alt="Mặt cắt dọc, mặt hướng sang trái. Viên thức ăn tím ở trên lưỡi. Khí quản ở trước thực quản.">'+
+  '<img src="'+media+'hau-mieng.webp?v=m1credits" width="1040" height="1120" alt="Mặt cắt dọc, mặt hướng sang trái. Viên thức ăn tím ở trên lưỡi. Khí quản ở trước thực quản.">'+
   '<svg viewBox="0 0 520 560" preserveAspectRatio="none" aria-hidden="true"></svg></div>'+
   '<div class="plTools"><span>Trước ← &nbsp; Mặt cắt dọc &nbsp; → Sau</span><button type="button" class="plZoom" aria-pressed="false">Phóng to 2×</button></div></div>'+
   '<div class="plAside"><div class="plGroups" role="group" aria-label="Chọn vùng">'+groups.map((n,i)=>'<button type="button"><span>0'+(i+1)+'</span>'+n+'</button>').join('')+'</div>'+
   '<div class="plRows" role="group" aria-label="Chọn cấu trúc"></div>'+
   '<div class="plDesc" aria-live="polite"><h3></h3><p></p></div>'+
-  '<div class="plFoot"><span>Viên thức ăn</span><a href="'+media+'3d/mat-cat-co.svg?v=m1atlas15" target="_blank" rel="noopener">Hình đủ 15 mốc ↗</a><a href="'+(doc?'':'docs/giai-phau-m1.html')+'#moc" '+(doc?'':'target="_blank" rel="noopener"')+'>Đọc chi tiết</a></div></div></div>';
+  '<div class="plFoot"><span>Viên thức ăn</span><a href="'+media+'3d/mat-cat-co.svg?v=m1credits" target="_blank" rel="noopener">Hình đủ 15 mốc ↗</a><a href="'+(doc?'':'docs/giai-phau-m1.html')+'#moc" '+(doc?'':'target="_blank" rel="noopener"')+'>Đọc chi tiết</a></div></div></div>';
   const all=document.createElement('div');
   all.className='goldAtlas';
-  all.innerHTML='<div class="goldScroll"><div class="goldImage"><img width="2048" height="1540" src="'+media+'3d/mat-cat-co.svg?v=m1atlas15" alt="Miệng, hầu và thanh quản. Mặt cắt dọc giữa hướng sang trái, có 15 mốc. Lưỡi đỡ khối thức ăn màu tím. Khí quản ở trước thực quản."></div></div>'+
-    '<div class="goldTools"><span>Chọn tên trên hình để xem gần.</span><button type="button" class="goldEnlarge" aria-pressed="false">Phóng to</button><a target="_blank" rel="noopener" href="'+media+'3d/mat-cat-co.svg?v=m1atlas15">Mở hình gốc ↗</a></div>';
+  all.innerHTML='<div class="goldScroll"><div class="goldImage"><img width="2048" height="1540" src="'+media+'3d/mat-cat-co.svg?v=m1credits" alt="Miệng, hầu và thanh quản. Mặt cắt dọc giữa hướng sang trái, có 15 mốc. Lưỡi đỡ khối thức ăn màu tím. Khí quản ở trước thực quản."></div></div>'+
+    '<div class="goldTools"><span>Chọn tên trên hình để xem gần.</span><button type="button" class="goldEnlarge" aria-pressed="false">Phóng to</button><a target="_blank" rel="noopener" href="'+media+'3d/mat-cat-co.svg?v=m1credits">Mở hình gốc ↗</a></div>';
   root.prepend(all);
   const diagram=root.querySelector('.plColumns');
   const goBack=document.createElement('button');goBack.type='button';goBack.className='goldBack';goBack.textContent='← Hình đủ 15 mốc';

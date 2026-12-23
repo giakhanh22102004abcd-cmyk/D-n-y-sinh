@@ -181,27 +181,23 @@ window.makeRescuer=function makeRescuer(T,scene,hands,standing){
  }
  const hip=new V(0,-143,-430),offset=new V();
  let last;
- return time=>{
-  const active=time>=10.30&&time<=24.45,example=time>=28&&time<=41;
-  body.visible=hands.visible=active||example;
-  if(!body.visible)return;
-  // Clamp the approach to an anatomically reachable distance while
-  // preserving the timing and position of the glove's contact with M1.
+ return (time,pressure,plateShift)=>{
+  body.visible=hands.visible=time>=10.30&&time<=24.45;
+  if(!body.visible)return 0;
   const t=time>=17?time-17:time-11;
-  const pressure=example?ramp(time,29.12,29.90)-ramp(time,30.36,31):
-   ramp(t,1.42,2.62)-ramp(t,3.39,4.55);
-  const reach=example?1-ramp(time,28.2,29.38)+ramp(time,30.56,31.9):1-ramp(t,.65,1.94)+ramp(t,4.25,5.66);
-  const shift=example?ramp(time,28,29)-ramp(time,30.8,31.95):ramp(t,.32,1.64)-ramp(t,4.62,5.88);
-  const pull=example?ramp(time,29,29.94)-ramp(time,30.46,31.28):ramp(t,1.38,2.68)-ramp(t,3.47,4.77);
-  const look=example?ramp(time,30.05,30.96):0;
+  const reach=1-ramp(t,.24,1.42)+ramp(t,4.55,5.74);
+  const shift=ramp(t,.32,1.64)-ramp(t,4.62,5.88);
+  const pull=ramp(t,1.38,2.68)-ramp(t,3.47,4.77);
   const breath=Math.sin(1.62*time),balance=Math.sin(1.03*time+.75);
-  // The two hands meet before contact. Both stay locked to the pad
-  // throughout compression, then open independently as the arms relax.
-  hands.position.set(5*balance*reach,-20+6*pressure-9*reach,73+43*reach-17*pressure);
-  hands.rotation.set(.045*reach,.048*reach,-.055*reach);
-  hands.children[0].position.x=22*reach;
-  hands.children[1].position.set(-31*reach,5*reach,3*(1-pressure)+10*reach);
-  if(time===last)return;
+  // One assembled grip from the approach through release. The folded
+  // index finger seats on the front FSR below the upper support bracket.
+  // This is a model-space contact anchor, not an inferred hand position.
+  hands.position.set(17+1.4*balance*reach,-24-.7*reach,55.55+plateShift+3*reach);
+  hands.rotation.set(.017*reach,.012*reach,-.024*reach);
+  hands.children[0].position.set(0,0,0);
+  hands.children[1].position.set(1.5*reach,1,.4-.62*pressure);
+  hands.flex(.12*reach,pressure);
+  if(time===last)return reach;
   last=time;
   // Rotate about the hips rather than the centre of the model. The upper
   // body leads the reach and rocks back with the pull. Let the head follow
@@ -212,9 +208,10 @@ window.makeRescuer=function makeRescuer(T,scene,hands,standing){
   body.position.x+=3*balance-5*shift;
   body.position.y+=2*breath-7*shift+10*pull;
   body.position.z-=10;
-  head.rotation.set(.25+.12*shift+.032*pressure-.165*look+.011*Math.sin(time*1.62-.45),
-   .074+.054*shift+.057*look+.022*balance,.116+.066*shift-.061*look);
+  head.rotation.set(.25+.12*shift+.032*pressure+.011*Math.sin(time*1.62-.45),
+   .074+.054*shift+.022*balance,.116+.066*shift);
   body.updateMatrix();hands.updateMatrix();
-  for(const pose of sides)pose(reach,pull)
+  for(const pose of sides)pose(reach,pull);
+  return reach
  }
 };

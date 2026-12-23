@@ -23,7 +23,7 @@
 .nvChoices button{justify-content:flex-start}
 .nvTools{position:absolute;top:47%;right:var(--nv-gap);transform:translateY(-50%);flex-direction:column;padding:3px;gap:3px}
 .nvStage{position:relative;margin-inline:var(--nv-rail);min-height:0;min-width:0;overflow:hidden;border-radius:14px}
-.nvStage canvas,.nvStage .nvStill,.nvFilm{width:100%;height:100%;display:block;object-fit:contain}
+.nvStage canvas,.nvStage .nvStill,.nvStage video{width:100%;height:100%;display:block;object-fit:contain}
 .nvStage canvas{cursor:grab;touch-action:none}
 .nvStage canvas:active{cursor:grabbing}
 .nvStage canvas:focus-visible{outline-offset:-2px;border-radius:14px}
@@ -49,6 +49,11 @@
 .nvFallback .nvTop,.nvFallback .nvTools [data-nv]:not([data-nv="full"]){display:none}
 .nvFallback .nvStage{grid-row:1/3}
 .nvFallback .nvControls{grid-row:3}
+.nvCut .nvTop,.nvCut .nvTools [data-nv]:not([data-nv="full"]){display:none}
+.nvCutInfo{grid-row:1;align-self:center;justify-self:center;color:var(--nv-mint);font-weight:600;text-align:center}
+.nvCut .nvStage{grid-row:2}
+.nvCut .nvControls{grid-row:3}
+.nvClipError{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;background:#10283f;border-radius:10px;padding:12px 16px;text-align:center}
 #popup.nvDialog.nvWide{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;padding:0;overflow:hidden}
 #popup.nvWide .modalbar,#popup.nvWide .nvFooter{display:none}
 .nv:fullscreen,.nvWide .nv{width:100%;height:100dvh;max-height:none;border-radius:0}
@@ -108,6 +113,7 @@
  .nv button,.nvTools button,.nv [data-nv="play"]{font-size:11px;min-height:30px;min-width:30px;padding:4px 7px;white-space:nowrap}
  .nvModes .icon,.nvPhase,.nv [data-nv="angles"] span{display:none}
  .nvTools{top:46%;padding:1px;gap:0}
+ .nvCut .nvPhase{display:inline}
  .nvFooter{display:none}
  .nvLabels b{font-size:11px}
 }
