@@ -170,7 +170,8 @@
  function makeMountedViewer(canvas,lesson,annotate){
   const T=window.THREE,scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,1,4000);
   const ren=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
-  ren.outputColorSpace=T.SRGBColorSpace;ren.setPixelRatio(Math.min(devicePixelRatio,lesson?1.45:1.7));
+  ren.outputColorSpace=T.SRGBColorSpace;const section=!!canvas.closest?.('.neckBox');
+  ren.setPixelRatio(section?Math.min(2,Math.max(1.7,devicePixelRatio)):Math.min(devicePixelRatio,lesson?1.45:1.7));
   ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.shadowMap.autoUpdate=false;ren.shadowMap.needsUpdate=true;
   const pm=new T.PMREMGenerator(ren),room=new T.RoomEnvironment(),env=pm.fromScene(room,.036);
   scene.environment=env.texture;pm.dispose();room.dispose?.();

@@ -1,0 +1,53 @@
+.m1Plate{color:#112e46;container-type:inline-size}
+.m1Plate *{box-sizing:border-box}
+.m1Plate [hidden]{display:none!important}
+.m1Plate button{font:inherit;color:inherit;cursor:pointer;margin:0;border:0;background:transparent;box-shadow:none;padding:0;min-height:0}
+.m1Plate button:focus-visible{outline:3px solid #1a65bc;outline-offset:2px}
+.plColumns{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(16px,2.4cqw,34px);align-items:center}
+.plDiagram{width:100%;max-width:clamp(386px,59vh,570px);margin:auto}
+.plField{position:relative;aspect-ratio:13/14;overflow:hidden;border-radius:18px;background:#e2eef5}
+.plField>img,.plField>svg{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none;transform-origin:0 0;max-width:none}
+.plField>svg{fill:none;stroke:#102c40;stroke-linejoin:round;stroke-width:3}
+.plField .quiet{opacity:.92}
+.plField path+path{stroke:#fffeee;stroke-width:1.4}
+.plField circle{fill:white;stroke-width:2}
+.plField .chosen path:first-child{stroke-width:5}
+.plField .chosen path+path{stroke:#69ffe0;stroke-width:2.8}
+.plField .chosen circle{fill:#71ffdd;stroke-width:2.8}
+.m1Plate button.plPin{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);padding:0;min-width:0;width:clamp(28px,3.5cqw,38px);aspect-ratio:1;border-radius:50%;background:#132e45;color:white;border:2px solid white;box-shadow:0 1px 4px #0c253e72;font-weight:750;font-size:clamp(13px,1.65cqw,16px);line-height:1}
+.m1Plate button.plPin[aria-pressed=true]{background:#86fce4;color:#062e35;border-color:#07394a}
+.plAside{min-width:0;display:grid;gap:14px}
+.plGroups{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.m1Plate .plGroups button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;line-height:1.28;padding:11px 12px;background:#edf3f7;font-size:clamp(13px,1.6cqw,15px);text-align:left;font-weight:650;border-radius:10px}
+.plGroups button span{color:#047469;font-weight:700;font-size:12px}
+.plGroups button[aria-pressed=true]{background:#10344a;color:#fff}
+.plGroups button[aria-pressed=true] span{color:#83f4df}
+.plRows{display:grid;gap:2px}
+.m1Plate .plRows button{border-radius:10px;padding:7px 11px;display:flex;gap:13px;align-items:center;text-align:left;justify-content:flex-start;font-size:clamp(14px,1.62cqw,17px);font-weight:600;line-height:1.4}
+.plRows button:hover,.plGroups button[aria-pressed=false]:hover{background:#f1f7fa}
+.plRows b{display:grid;place-items:center;width:28px;height:28px;background:#edf3f7;flex-shrink:0;border-radius:50%;font-size:14px;color:#284c66;font-variant-numeric:tabular-nums}
+.m1Plate .plRows [aria-pressed=true]{background:#def5f1;color:#005e59}
+.plRows [aria-pressed=true] b{color:white;background:#00766c}
+.plDesc{background:#f1f6fa;border-radius:13px;align-self:start;padding:17px 19px;min-height:148px}
+.plDesc h3{font-size:clamp(17px,2cqw,21px);color:#102f47;margin:0;line-height:1.35}
+.plDesc p{font-size:clamp(14px,1.52cqw,16px);margin:7px 0 0;line-height:1.58;color:#2b475e}
+.plFoot,.plTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;line-height:1.4;gap:6px 12px;color:#475e72;font-size:clamp(12px,1.44cqw,14px);font-weight:550}
+.plTools{margin-top:10px}
+.plFoot span:before{content:'';display:inline-block;width:13px;height:9px;border-radius:60%;background:#7330cd;margin-right:7px}
+.m1Plate button.plZoom{border-radius:9px;background:#e6f1f4;padding:8px 11px;color:#0c495f;font-weight:650}
+.plFoot a{color:#006b67;text-underline-offset:4px;font-weight:650}
+@container(max-width:740px){
+ .plColumns{grid-template-columns:1fr;gap:12px}
+ .plDiagram{max-width:390px}
+ .plAside{gap:10px}
+ .m1Plate .plGroups button{padding:8px;font-size:12px;gap:3px}
+ .m1Plate .plRows button{padding:5px 6px;gap:7px}
+ .plRows{display:flex;flex-wrap:wrap;gap:4px 9px}
+ .plRows b{width:22px;height:22px;font-size:12px}
+ .plDesc{min-height:0;padding:13px 14px}
+ .plTools{margin-top:6px;font-size:11px}
+ .m1Plate button.plZoom{padding:7px 8px}
+ .plField{border-radius:12px}
+ .m1Plate button.plPin{width:8.8%;max-width:35px}
+}
+@media print{.plTools button,.m1Plate button{print-color-adjust:exact}.m1Plate{break-inside:avoid}}

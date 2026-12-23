@@ -59,7 +59,7 @@
     <div class="epRight"><span>Phải</span><b></b><i><i></i></i></div>
    </div>
    <div class="epTransport"><button type="button" data-ep="go"></button><input type="range" min="0" max="7" step=".01" value="0" aria-label="Tua cảnh ép nộm"></div>
-   <p class="epFine">Số thay đổi là minh họa. Đỉnh từ <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>. Nút xốp minh họa dị vật.</p>
+   <p class="epFine">Số thay đổi là minh họa. Đỉnh từ <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>. Nút xốp minh họa dị vật. <a href="docs/giai-phau-m1.html#atlas15" target="_blank" rel="noopener">Xem 15 mốc</a></p>
   </div>`;
   stage.classList.add('epActive');
   stage.append(root);
@@ -74,7 +74,7 @@
    t=Math.max(0,Math.min(duration,time));
    slider.value=t;
    const r=reading(index,t);
-   const phase=t===0?'M1 trên nộm':t<.75?'Đặt tay':t<2.45?'Ép tấm M1':t<3.45?'Mặt cắt họng':t<5.52?'Nút xốp qua họng':'Nút xốp ra khỏi miệng';
+   const phase=t===0?'M1 trên nộm':t<.75?'Đặt tay':t<2.45?'Ép tấm M1':t<3.45?'Giải phẫu họng':t<5.52?'Nút xốp qua họng':'Nút xốp ra khỏi miệng';
    tell('.epStatus',phase);
    tell('.epTotal span',r.peak?'Đỉnh '+r.id:'Tổng lực');
    tell('.epTotal strong',format(r.total)+' N');
@@ -114,7 +114,7 @@
    }
   }
   function loadFilm(){
-   const src='media/ep-nom'+(index?'-r10':'')+'.mp4?v=epnom23';
+   const src='media/ep-nom'+(index?'-r10':'')+'.mp4?v=hong15';
    if(film.getAttribute('src')===src)return;
    q('.epError a').href=src;q('.epError').hidden=true;
    film.muted=true;film.src=src;

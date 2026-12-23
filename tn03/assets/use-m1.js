@@ -109,6 +109,8 @@
  function simulation(T,models){
   const {scene,plate,straps,display}=models;
   const foam=window.foamDemo(T,models);
+  // Use the same section, plug clearance and mouth path in all lessons.
+  models.practiceCutaway?.(true);
   const hands=gloves(T),arrow=new T.Group(),ink=new T.MeshBasicMaterial({color:0xff7424});
   scene.add(hands,arrow);
   const demonstrate=window.makeRescuer(T,scene,hands);
@@ -351,7 +353,7 @@
     clip.setAttribute('aria-label','Minh họa tay ép và nút xốp bật ra trên nộm');
     clip.onloadeddata=()=>{if(!closed)videoPose()};
     clip.onerror=()=>{clip.hidden=true;get('.muDiagram').hidden=index!==5};
-    clip.src='media/nut-xop.mp4?v=tn03-bio76';
+    clip.src='media/nut-xop.mp4?v=hong15';
     get('.muDiagram').before(clip);
    }
    if(!clip)return;

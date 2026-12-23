@@ -213,8 +213,8 @@ function videoRoom(){
    ${projectClips()}
    <div class="videoPractice">
      <div><h2>Thử trên nộm 3D</h2><p>Quan sát cách gắn thiết bị. Cảnh nút xốp bật ra trên nộm minh họa cơ cấu của áo tập.</p></div>
-     <div class="actions"><button class="btn blue" data-use-m1="plug">${icon('Orbit')} Nút xốp</button><a class="btn" href="?epnom=1#cau-tao">Ép nộm và xem lực</a><button class="btn" data-use-m1="throat">So sánh 6 mặt cắt</button><button class="btn" data-mount="lung">Ba điểm sau lưng</button>
-       <a class="videoBack" href="docs/giai-phau-m1.html">Giải thích từng cảnh</a><a class="videoBack" href="media/gan-m1.mp4?v=tn03-bio76">Gắn M1 · 10 giây</a><a class="videoBack" href="media/nut-xop.mp4?v=tn03-bio76" target="_blank" rel="noopener">${icon('Play')} Xem đoạn phim 5 giây</a></div>
+     <div class="actions"><button class="btn blue" data-use-m1="plug">${icon('Orbit')} Nút xốp</button><a class="btn" href="?epnom=1#cau-tao">Ép nộm và xem lực</a><button class="btn" data-use-m1="throat">15 mốc giải phẫu</button><button class="btn" data-mount="lung">Ba điểm sau lưng</button>
+       <a class="videoBack" href="docs/giai-phau-m1.html">Giải thích từng cảnh</a><a class="videoBack" href="media/gan-m1.mp4?v=tn03-bio76">Gắn M1 · 10 giây</a><a class="videoBack" href="media/nut-xop.mp4?v=hong15" target="_blank" rel="noopener">${icon('Play')} Xem đoạn phim 5 giây</a></div>
    </div>
  </section>`;
 }
@@ -279,7 +279,7 @@ function docs(){
      link('Xem từng bộ phận của M1','3D','#cau-tao')+
      item('Xoay nộm đã gắn máy','3D','data-mount')+
      item('Ba điểm chạm sau lưng · A08','3D','data-mount="lung"')+
-     item('Sáu mặt cắt họng','3D','data-use-m1="throat"')+
+     item('15 mốc giải phẫu','3D','data-use-m1="throat"')+
      item('Gắn dụng cụ M1 lên nộm','3D','data-nom-view="gan"')+
      link('Tải mô hình M1 và hộp điều khiển','GLB','assets/M1.glb?v=m1nam',true)+
      link('Kết nối máy qua USB','PDF','docs/ket-noi-m1.pdf')+
@@ -393,7 +393,7 @@ function render(reset=true){
      <h1>Đo lực ép bụng<br>trên nộm với <em>M1</em></h1>
      <p>Khi luyện sơ cứu hóc dị vật, làm sao biết tay ép lệch bên nào? M1 dùng hai cảm biến để đo lực bên trái và bên phải trên bụng nộm.</p>
      <div class="actions"><button class="btn blue" data-film="4">${icon('Play')} Thở, nuốt và ho · 1:16</button><button class="btn" data-epnom>${icon('Hand')} Thử ép trên nộm</button></div>
-     <div class="firstLinks"><button data-use-m1="throat">${icon('Layers')}Mặt cắt họng</button><a href="docs/huong-dan.html">Lần đầu xem M1? ${icon('ArrowRight')}</a><button data-live="usb">${icon('usb')}Kết nối USB</button><a href="${$('.cloudStation').href}" target="_blank" rel="noopener noreferrer" title="Mở trạm kiểm tra ở thẻ mới">${icon('Focus')}Kiểm tra máy</a></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
+     <div class="firstLinks"><button data-use-m1="throat">${icon('Layers')}Giải phẫu họng</button><a href="docs/huong-dan.html">Lần đầu xem M1? ${icon('ArrowRight')}</a><button data-live="usb">${icon('usb')}Kết nối USB</button><a href="${$('.cloudStation').href}" target="_blank" rel="noopener noreferrer" title="Mở trạm kiểm tra ở thẻ mới">${icon('Focus')}Kiểm tra máy</a></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
    if(index===1){
      intro.querySelector('h1').innerHTML=nov?'Cụm ép và <em>SideDock 05</em>':'Cấu tạo mô-đun <em>M1</em>';
      intro.querySelector('.eyebrow').innerHTML=nov?'<span></span>BC-TN03 <b>/</b> MỤC 3.1':'<span></span>PHỤ LỤC IIIa <b>/</b> MỤC 2.2';

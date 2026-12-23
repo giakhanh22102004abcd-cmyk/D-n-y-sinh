@@ -40,12 +40,10 @@ li:target{background:#e8f6f3}
 .alert strong{color:#822d11}
 .note{background:#e8f6f3;color:#17483e}
 .note strong{color:#005346}
-.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
-.zones h3{font-size:1.02rem;margin-bottom:.48rem;color:var(--sea)}
-.zones div{border-top:3px solid #66b6aa;padding-top:12px}
-.zones p,.landmarks{font-size:.96rem}
-.landmarks{margin-top:1.3rem}
-.landmarks p{margin-top:.68rem}
+#moc .region{display:grid;grid-template-columns:minmax(8rem,1fr) minmax(0,3fr);gap:1.3rem;padding-block:1.1rem;border-top:1px solid var(--line)}
+#moc h3{font-size:1.06rem;color:var(--ink)}
+#moc h3 span{display:block;font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--sea);margin-bottom:.35rem}
+#moc .region p+p{margin-top:.6rem}
 table{width:100%;border-spacing:0;font-size:.95rem;margin-block:1rem;font-variant-numeric:tabular-nums}
 caption{text-align:left;color:var(--ink);font-weight:600;margin-bottom:.55rem}
 td,th{padding:.62rem .75rem;border-bottom:1px solid var(--line);text-align:right}
@@ -60,8 +58,8 @@ footer{padding-block:22px}
 footer p+p{margin-top:.7em}
 @media(max-width:670px){
 main{margin:0;border:0;border-radius:0}
-.cue,.zones{grid-template-columns:1fr;gap:.3rem}
-.zones{gap:1rem}
+.cue,#moc .region{grid-template-columns:1fr;gap:.5rem}
+#moc h3 span{display:inline-block;margin:0 .6rem 0 0}
 nav{gap:.58rem 1.1rem;font-size:.9rem}
 td,th{padding:.58rem .3rem}
 table{font-size:.86rem}
@@ -73,10 +71,12 @@ main{border:0;margin:0;max-width:none}
 header,section,footer{padding-inline:0;padding-block:11px;background:white}
 header,header h1,.mark{color:var(--ink)}
 nav,footer a[href="#dau"]{display:none}
-.zones{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+#moc .region{display:block;padding-block:.7rem}
+#moc h3{margin-bottom:.35rem}
+#moc h3 span{display:inline;margin-right:.75rem}
 .cue{grid-template-columns:8rem 1fr;gap:.5rem;padding-block:.45rem}
 h2,h3,caption{break-after:avoid}
-.cue,li,p,table,.zones,.alert,.note{break-inside:avoid}
+.cue,li,p,table,.alert,.note{break-inside:avoid}
 a{color:inherit}
 }
 
@@ -176,17 +176,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,video:focus-visibl
 @media print{.viewer,.jumpLink::before{display:none}.jumpLink{font-size:.92rem;font-weight:700;padding:0;color:inherit}}
 
 </style>
-<link rel="stylesheet" href="../assets/pharynx.css?v=m1syn22">
+<link rel="stylesheet" href="../assets/pharynx.css?v=hong15">
+<link rel="stylesheet" href="../assets/anatomy.css?v=hong15">
 </head>
 <body>
 <main id="dau">
 <header>
 <div class="mark">TN03 &nbsp; / &nbsp; M1 &nbsp; · &nbsp; GIẢI PHẪU 3D</div>
 <h1>Đường thở và đường nuốt</h1>
-<p>Không khí và thức ăn cùng đi qua một phần của họng. Khi ta nuốt, nhiều cấu trúc phối hợp để thức ăn đi vào thực quản và đường thở được bảo vệ.</p>
+<p>Hãy nhìn từ môi vào sâu trong họng. Đường thở và đường nuốt có chung một đoạn, rồi tách ra ở cổ. Khí đi qua thanh quản ở phía trước. Thức ăn đi xuống thực quản ở phía sau.</p>
 </header>
 <div class="viewer" id="xem-phim">
-<video aria-label="Cơ chế thở, nuốt và ho ở người lớn. M1 đo lực trên nộm." id="bioFilm" src="../media/giai-phau-m1.mp4?v=m1hau2" poster="../media/giai-phau-m1.jpg?v=m1hau2" controls playsinline preload="metadata"><track kind="captions" label="Tiếng Việt" srclang="vi" src="../media/giai-phau-m1.vtt"></video>
+<video aria-label="Cơ chế thở, nuốt và ho ở người lớn. M1 đo lực trên nộm." id="bioFilm" src="../media/giai-phau-m1.mp4?v=hong15" poster="../media/giai-phau-m1.jpg?v=hong15" controls playsinline preload="metadata"><track kind="captions" label="Tiếng Việt" srclang="vi" src="../media/giai-phau-m1.vtt"></video>
 <div id="study" class="study" hidden role="region" aria-label="Quan sát từng khung hình">
 <div class="transport">
 <div class="frames" role="group" aria-label="Dừng hình và di chuyển từng khung">
@@ -224,16 +225,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,video:focus-visibl
 <p id="message" class="info" role="status"></p>
 </div>
 
-<nav aria-label="Nội dung"><a href="../#giai-phau-m1">Xem phim 01:16</a><a href="de-do-mach.html">Đế đỡ hai bo</a><a href="#doi-chieu">So sánh mặt cắt</a><a href="#phim">Theo từng cảnh</a><a href="#moc">Mốc giải phẫu</a><a href="#luc">Số đo M1</a><a href="#nguon">Nguồn đối chiếu</a></nav>
+<nav aria-label="Nội dung"><a href="../#giai-phau-m1">Xem phim 01:16</a><a href="de-do-mach.html">Đế đỡ hai bo</a><a href="#atlas15">Chọn cấu trúc</a><a href="#doi-chieu">So sánh mặt cắt</a><a href="#phim">Theo từng cảnh</a><a href="#moc">15 mốc giải phẫu</a><a href="#luc">Số đo M1</a><a href="#nguon">Nguồn đối chiếu</a></nav>
 
+<section id="atlas15" hidden aria-label="Mặt cắt dọc có 15 mốc"></section>
 <section id="doi-chieu" hidden aria-label="So sánh sáu thời điểm trên cùng một mặt cắt"></section>
 
 <section id="phim">
 <h2>Điều gì diễn ra trong họng?</h2>
 <dl>
 <div class="cue"><dt>00:00 – 00:14</dt><dd><strong>Hít vào và thở ra.</strong> Không khí đi từ mũi hoặc miệng qua họng, thanh quản, khí quản rồi theo hai phế quản chính vào phổi. Khi thở ra, luồng khí đi theo chiều ngược lại. <sup><a href="#n1">[1]</a></sup></dd></div>
-<div class="cue"><dt>00:14 – 00:23</dt><dd><strong class="violet">Khối thức ăn màu tím.</strong> Lưỡi ép thức ăn vào vòm miệng rồi đẩy về phía họng. Phần sau của vòm miệng (khẩu cái mềm) nâng lên, đóng lối lên hầu mũi. Gốc lưỡi lùi ra sau, phối hợp với các cơ họng đẩy thức ăn xuống. <sup><a href="#n2">[2]</a></sup></dd></div>
-<div class="cue"><dt>00:23 – 00:29</dt><dd><strong>Bảo vệ đường thở.</strong> Hô hấp tạm dừng trong chốc lát. Hai dây thanh thật khép lại. Xương móng và thanh quản di chuyển lên trên, ra trước. Nắp thanh quản gập ra sau và xuống dưới, góp phần che lối vào thanh quản. Những chuyển động này diễn ra đan xen. <sup><a href="#n2">[2]</a></sup></dd></div>
+<div class="cue"><dt>00:14 – 00:23</dt><dd><strong class="violet">Khối thức ăn màu tím.</strong> Lưỡi ép thức ăn vào vòm miệng rồi đẩy về phía họng. Phần sau của vòm miệng (khẩu cái mềm) nâng lên, đóng lối lên hầu mũi. Rễ lưỡi lùi ra sau, phối hợp với các cơ họng đẩy thức ăn xuống. <sup><a href="#n2">[2]</a></sup></dd></div>
+<div class="cue"><dt>00:23 – 00:29</dt><dd><strong>Bảo vệ đường thở.</strong> Hô hấp tạm dừng trong chốc lát. Hai dây thanh thật khép lại. Xương móng và thanh quản di chuyển lên trên, ra trước. Nắp thanh môn (còn gọi là nắp thanh quản) gập ra sau và xuống dưới, góp phần che cửa vào thanh quản. Những chuyển động này diễn ra đan xen. <sup><a href="#n2">[2]</a></sup></dd></div>
 <div class="cue"><dt>00:29 – 00:37</dt><dd><strong>Thức ăn đi vào thực quản.</strong> Cơ nhẫn hầu giãn ra. Chuyển động kéo ra trước của thanh quản và áp lực của khối thức ăn cùng giúp mở cơ thắt thực quản trên. Khi thức ăn qua, vùng này khép lại, đường thở mở lại. Sau một lần nuốt, ta thường thở ra trước. <sup><a href="#n2">[2]</a></sup></dd></div>
 <div class="cue"><dt>00:37 – 00:46</dt><dd><strong class="blue">Dị vật màu cam.</strong> Đây là tình huống riêng. Dị vật mắc gần cửa vào thanh quản có thể làm hẹp hoặc bít kín đường thở. Khi đường thở bị bít kín, người bị hóc không thể tạo luồng khí để ho hiệu quả. <sup><a href="#n8">[8]</a></sup></dd></div>
 <div class="cue"><dt>00:46 – 00:58</dt><dd><strong>Khi vẫn còn khe cho khí đi qua.</strong> Trong một cơn ho điển hình, sau khi hít vào, hai dây thanh khép trong thoáng chốc. Các cơ thở ra co lại, làm tăng áp suất dưới thanh môn. Khi thanh môn mở nhanh, luồng khí mạnh <strong>có thể</strong> đẩy dị vật qua họng và ra khỏi miệng. Kết quả này không được bảo đảm. <sup><a href="#n7">[7]</a> <a href="#n8">[8]</a></sup></dd></div>
@@ -242,16 +244,35 @@ button:focus-visible,input:focus-visible,select:focus-visible,video:focus-visibl
 </section>
 
 <section id="moc">
-<h2>Ba phần của họng, từ trên xuống <sup><a href="#n3">[3]</a> <a href="#n4">[4]</a></sup></h2>
-<div class="zones">
-<div><h3>Hầu mũi · Tỵ hầu</h3><p>Nằm sau hốc mũi, từ nền sọ đến khẩu cái mềm. Ở hai thành bên có các lỗ vòi tai (vòi Eustache), thông với tai giữa và giúp cân bằng áp suất.</p></div>
-<div><h3>Hầu miệng · Khẩu hầu</h3><p>Nằm sau khoang miệng, từ khẩu cái mềm tới bờ trên nắp thanh quản. Gốc lưỡi tạo một phần thành trước. Cả không khí và thức ăn đều đi qua vùng này.</p></div>
-<div><h3>Hạ họng · Hầu thanh quản</h3><p>Nằm sau và hai bên thanh quản, từ bờ trên nắp thanh quản đến bờ dưới sụn nhẫn. Phía trước thông với thanh quản, phía dưới tiếp nối thực quản. Hai ngách lê nằm hai bên cửa vào thanh quản.</p></div>
+<h2>15 mốc giải phẫu từ miệng xuống cổ</h2>
+<div class="region">
+<h3><span>01 – 05</span>Từ vòm miệng đến họng</h3>
+<div>
+<p>Ngay sau răng cửa trên là <strong>khẩu cái cứng</strong>. Đây là phần trước của vòm miệng, có xương nâng đỡ. Liền sau đó là <strong>khẩu cái mềm</strong>, phần có cơ và có thể nâng lên khi nuốt để khép lối lên hầu mũi. <sup><a href="#n4">[4]</a> <a href="#n2">[2]</a></sup></p>
+<p>Dưới vòm là <strong>ổ miệng</strong>. Khi nuốt, <strong>lưỡi</strong> ép thức ăn lên vòm rồi đẩy qua eo họng vào <strong>hầu miệng</strong>. Đây là đoạn chung của đường thở và đường nuốt, nằm sau ổ miệng, từ khẩu cái mềm tới bờ trên nắp thanh môn. <sup><a href="#n2">[2]</a> <a href="#n3">[3]</a> <a href="#n4">[4]</a></sup></p>
 </div>
-<div class="landmarks">
-<p><strong>Xương móng và nắp thanh quản.</strong> Xương móng nằm dưới gốc lưỡi và phía trên thanh quản. Các cơ kéo xương móng và thanh quản lên, ra trước khi nuốt. Nắp thanh quản là mảnh sụn hình lá phía sau gốc lưỡi. Nó phối hợp với các nếp trong thanh quản để bảo vệ đường thở. <sup><a href="#n2">[2]</a> <a href="#n5">[5]</a></sup></p>
-<p><strong>Hai cặp nếp trong thanh quản.</strong> Nếp tiền đình (dây thanh giả) nằm trên nếp thanh âm (dây thanh thật). Cặp nếp phía trên góp phần bảo vệ đường thở. Cặp phía dưới có thể rung để tạo tiếng và khép lại khi nuốt. Khoảng giữa hai dây thanh thật gọi là khe thanh môn. Nhìn ngang khó thấy rõ chuyển động khép từ hai bên. <sup><a href="#n5">[5]</a></sup></p>
-<p><strong>Hai đường đi ở cổ.</strong> Sụn nhẫn tạo vòng sụn hoàn chỉnh ở đáy thanh quản. Bên dưới là khí quản với các vòng sụn hình chữ C, hở phía sau. Thực quản nằm sau khí quản. Ở chỗ nối hạ họng và thực quản, cơ thắt thực quản trên (UES) thường đóng khi nghỉ. Cơ nhẫn hầu là một thành phần của vùng cơ thắt này. <sup><a href="#n2">[2]</a> <a href="#n5">[5]</a></sup></p>
+</div>
+<div class="region">
+<h3><span>06 – 09</span>Từ cằm đến nắp thanh môn</h3>
+<div>
+<p><strong>Cơ cằm lưỡi</strong> xòe như chiếc quạt từ mặt trong xương hàm dưới vào lưỡi. Các thớ dưới bám vào thân xương móng. Khi cả hai bên cùng co, cơ giúp đưa lưỡi ra trước và hạ phần giữa lưỡi. <sup><a href="#n10">[10]</a></sup></p>
+<p>Ở phía sau, <strong>rễ lưỡi</strong> (gốc lưỡi) tạo một phần thành trước của hầu miệng. Khi nuốt, rễ lưỡi lùi về phía thành sau hầu, giúp đẩy thức ăn xuống. Ngay sau rễ lưỡi là <strong>nắp thanh môn</strong>, một lá sụn đàn hồi. <sup><a href="#n2">[2]</a> <a href="#n3">[3]</a> <a href="#n11">[11]</a></sup></p>
+<p><strong>Dây chằng móng – nắp thanh môn</strong> nối thân xương móng với mặt nắp hướng về lưỡi. Thấp hơn, một dây chằng khác nối cuống nắp với mặt trong sụn giáp. Khi nuốt, xương móng và thanh quản đi lên, ra trước, còn nắp gập ra sau, xuống dưới. <sup><a href="#n11">[11]</a> <a href="#n5">[5]</a> <a href="#n2">[2]</a></sup></p>
+</div>
+</div>
+<div class="region">
+<h3><span>10 – 11</span>Nơi hai đường tách ra</h3>
+<div>
+<p><strong>Hầu thanh quản</strong> (hạ họng) nằm sau và hai bên thanh quản, từ bờ trên nắp thanh môn đến bờ dưới sụn nhẫn. Từ đây, khí đi qua <strong>cửa vào thanh quản</strong> ở phía trước. Thức ăn có thể men theo hai rãnh bên cửa này, gọi là ngách lê, rồi xuống thực quản. <sup><a href="#n3">[3]</a> <a href="#n6">[6]</a></sup></p>
+<p>Đi sâu qua cửa vào thanh quản sẽ gặp nếp tiền đình (dây thanh giả), rồi đến nếp thanh âm (dây thanh thật). Khoảng giữa hai dây thanh thật là <strong>khe thanh môn</strong>. Khi nuốt, hai dây thanh thật khép vào nhau từ hai bên. Góc nhìn từ trên cho thấy chuyển động này rõ hơn mặt cắt dọc. <sup><a href="#n5">[5]</a> <a href="#n2">[2]</a></sup></p>
+</div>
+</div>
+<div class="region">
+<h3><span>12 – 15</span>Hai ống ở cổ</h3>
+<div>
+<p><strong>Sụn giáp</strong> gồm hai lá sụn gặp nhau phía trước như một tấm chắn. Dưới sụn giáp, <strong>sụn nhẫn</strong> tạo một vòng kín ở đáy thanh quản. Vòng này có cung hẹp phía trước, bản rộng phía sau và nối với vòng sụn đầu tiên của <strong>khí quản</strong>. Các vòng sụn khí quản hình chữ C, hở phía sau. <sup><a href="#n5">[5]</a></sup></p>
+<p>Ngay sau khí quản là <strong>thực quản</strong>, ống cơ dẫn thức ăn từ họng xuống dạ dày. Ở chỗ nối với hầu thanh quản, cơ thắt thực quản trên thường đóng khi nghỉ và mở khi nuốt. Cơ nhẫn hầu là một phần của vùng cơ thắt này. <sup><a href="#n12">[12]</a> <a href="#n2">[2]</a> <a href="#n5">[5]</a></sup></p>
+</div>
 </div>
 <p class="note"><strong>Cách đọc mặt cắt dọc giữa.</strong> Phim 3D chiếu các cấu trúc lên một góc nhìn nghiêng và làm chậm chuyển động. Khối thức ăn trông như đi ở giữa hình. Trong thực tế, thức ăn có thể đi vòng qua hai bên cửa thanh quản, qua vùng ngách lê và lệch về một bên. Các mốc thời gian chỉ dùng để tìm cảnh. <sup><a href="#n6">[6]</a></sup></p>
 </section>
@@ -278,12 +299,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,video:focus-visibl
 <li id="n1"><a href="https://www.nhlbi.nih.gov/health/lungs/respiratory-system" lang="en">NHLBI · How the Lungs Work — The Respiratory System</a>. Đường đi của không khí từ mũi hoặc miệng đến phổi.</li>
 <li id="n2">Matsuo K, Palmer JB (2008). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2597750/" lang="en">Anatomy and Physiology of Feeding and Swallowing – Normal and Abnormal</a>. Hình 5, mục <i lang="en">Pharyngeal stage</i> và <i lang="en">Coordination among Eating, Swallowing and Breathing</i> giải thích chuyển động lưỡi, khẩu cái, xương móng, thanh quản, cơ thắt thực quản trên và nhịp thở. DOI 10.1016/j.pmr.2008.06.001.</li>
 <li id="n3">TeachMeAnatomy. <a href="https://teachmeanatomy.info/neck/viscera/pharynx/" lang="en">The Pharynx</a>. Ranh giới ba phần của họng, gốc lưỡi, cửa vào thanh quản và ngách lê.</li>
-<li id="n4">Kenhub. <a href="https://www.kenhub.com/en/library/anatomy/nasopharynx" lang="en">Nasopharynx</a>. Vị trí lỗ vòi tai ở thành bên hầu mũi. <a href="https://teachmeanatomy.info/head/organs/ear/eustachian-tube/" lang="en">TeachMeAnatomy · The Eustachian Tube</a> giải thích mối liên hệ với tai giữa.</li>
-<li id="n5"><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system" lang="en">OpenStax · Anatomy and Physiology 2e, §22.1</a> và <a href="https://www.kenhub.com/en/library/anatomy/larynx" lang="en">Kenhub · Larynx</a>. Nắp thanh quản, nếp tiền đình, nếp thanh âm và sụn nhẫn. <a href="https://training.seer.cancer.gov/anatomy/respiratory/passages/larynx.html" lang="en">NCI SEER · Larynx &amp; Trachea</a> mô tả chức năng các nếp và vị trí thực quản sau khí quản.</li>
+<li id="n4"><a href="https://training.seer.cancer.gov/anatomy/digestive/regions/mouth.html" lang="en">NCI SEER · Mouth</a> mô tả hai phần của khẩu cái và chuyển động khi nuốt. <a href="https://www.kenhub.com/en/library/anatomy/the-oral-cavity" lang="en">Kenhub · Oral cavity</a> xác định giới hạn ổ miệng và eo họng thông với hầu miệng.</li>
+<li id="n5"><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system" lang="en">OpenStax · Anatomy and Physiology 2e, §22.1</a> và <a href="https://www.kenhub.com/en/library/anatomy/larynx" lang="en">Kenhub · Larynx</a>. Các nếp trong thanh quản, cấu tạo sụn giáp, sụn nhẫn và chỗ nối với khí quản. Mục <i lang="en">Cartilaginous framework and ligaments</i> của Kenhub phân biệt hai dây chằng của nắp thanh môn. <a href="https://training.seer.cancer.gov/anatomy/respiratory/passages/larynx.html" lang="en">NCI SEER · Larynx &amp; Trachea</a> mô tả chức năng các nếp và vị trí thực quản sau khí quản.</li>
 <li id="n6">Garand KL, Thomas T, Dey R (2020). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7946333/" lang="en">Factors Influencing Presence or Absence of Laterality During Pharyngeal Bolus Clearance</a>. Đường đi hai bên thanh quản và sự khác biệt giữa hai bên ở người lớn khỏe mạnh.</li>
 <li id="n7">Lee KK và cộng sự. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8640837/#fig2" lang="en">Global Physiology and Pathophysiology of Cough, Part 1</a>. Báo cáo hội đồng chuyên gia CHEST, Hình 2A về các pha của cơn ho điển hình. DOI 10.1016/j.chest.2020.08.2086.</li>
 <li id="n8"><a href="https://medlineplus.gov/ency/article/000049.htm" lang="en">MedlinePlus · Choking — adult or child over 1 year</a> và <a href="https://www.redcross.org/take-a-class/resources/learn-first-aid/adult-child-choking" lang="en">American Red Cross · Adult &amp; Child Choking</a>. Khả năng tống dị vật khi ho mạnh và dấu hiệu tắc đường thở nghiêm trọng.</li>
 <li id="n9">Nhóm học sinh TN03. <cite>Phụ lục IIIa · Báo cáo kết quả thực hiện dự án, tháng 12/2026</cite>. Mục 2.2 và 2.3 về các kênh đo, Bảng 1 về phạm vi kiểm chứng, Bảng 6 ở trang 11 của tệp PDF, hai hàng R03 và R10.</li>
+<li id="n10">Kenhub. <a href="https://www.kenhub.com/en/library/anatomy/genioglossus" lang="en">Genioglossus muscle</a> và <a href="https://www.kenhub.com/en/library/anatomy/tongue" lang="en">Tongue</a>. Điểm bám, hướng thớ và động tác của cơ cằm lưỡi, vị trí rễ lưỡi.</li>
+<li id="n11">Kenhub. <a href="https://www.kenhub.com/en/library/anatomy/epiglottis" lang="en">Epiglottis</a>. Vị trí của nắp so với rễ lưỡi, dây chằng móng – nắp thanh môn và dây chằng giáp – nắp thanh môn.</li>
+<li id="n12"><a href="https://training.seer.cancer.gov/anatomy/digestive/regions/pharynx.html" lang="en">NCI SEER · Pharynx &amp; Esophagus</a>. Đường đi từ hầu qua thực quản đến dạ dày và vị trí các cơ thắt.</li>
 </ol>
 </section>
 <footer class="small">
@@ -291,7 +315,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,video:focus-visibl
 <p>Các liên kết đến nguồn bên ngoài cần kết nối mạng. <a href="#dau">Về đầu trang ↑</a></p>
 </footer>
 </main>
-<script src="../assets/pharynx.js?v=m1syn22"></script>
+<script src="../assets/anatomy.js?v=hong15"></script>
+<script src="../assets/pharynx.js?v=hong15"></script>
 <script>
 (()=>{
  'use strict';
@@ -300,14 +325,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,video:focus-visibl
  const fps=30,total=76*fps;
  // A chapter timestamp can fall between two frames. Use the first complete frame in the chapter.
  const chapters=[
-  [0,'Thở, nuốt và ho','Tìm khoang miệng và vùng họng ở phía sau. Từ đây, không khí và thức ăn đi theo hai đường khác nhau.'],
+  [0,'Thở, nuốt và ho','Tìm ổ miệng và vùng họng ở phía sau. Từ đây, không khí và thức ăn đi theo hai đường khác nhau.'],
   [5,'Hít vào','Theo mũi tên từ mũi hoặc miệng xuống họng. Không khí đi qua thanh quản rồi vào khí quản có các vòng sụn.'],
   [10.6,'Thở ra','Lần theo mũi tên hướng lên. Khí từ phổi đi ngược lên khí quản và qua họng để ra ngoài.'],
   [14.2,'Lưỡi và thức ăn','Tìm viên màu tím trên lưỡi, dưới phần cứng của vòm miệng. Quan sát lưỡi nâng lên và đẩy viên về phía họng.'],
   [19.9,'Khẩu cái mềm','Nhìn phía sau vòm miệng. Khẩu cái mềm nâng lên để ngăn thức ăn đi vào vùng họng phía sau mũi.'],
   [23.3,'Hai dây thanh khép lại','Ở hình nhìn từ trên, hai nếp trắng là dây thanh thật. Khoảng giữa chúng là khe thanh môn. Hãy xem khe này hẹp dần khi nuốt.'],
-  [25.8,'Thanh quản nâng lên','Tìm xương móng dưới gốc lưỡi. Khi nuốt, xương móng và thanh quản cùng đi lên và ra trước.'],
-  [27,'Nắp thanh quản gập xuống','Theo dõi mảnh sụn hình lá phía sau gốc lưỡi. Khi gập xuống, nắp này cùng các nếp thanh quản bảo vệ đường thở.'],
+  [25.8,'Thanh quản nâng lên','Tìm xương móng dưới rễ lưỡi. Khi nuốt, xương móng và thanh quản cùng đi lên và ra trước.'],
+  [27,'Nắp thanh môn gập xuống','Theo dõi mảnh sụn hình lá phía sau rễ lưỡi. Khi gập xuống, nắp này cùng các nếp thanh quản bảo vệ đường thở.'],
   [28.65,'Cơ thắt thực quản trên','Nhìn vùng nối họng với thực quản, phía sau sụn nhẫn. Vùng cơ thắt mở để thức ăn đi qua.'],
   [30.54,'Thức ăn vào thực quản','Viên tím đi xuống ống phía trước cột sống cổ. Đó là thực quản. Ống có vòng sụn nằm phía trước là khí quản.'],
   [33.45,'Thở lại sau nuốt','Theo dõi khe thanh môn mở lại và mũi tên đi lên. Sau khi nuốt, ta thường thở ra trước.'],
@@ -456,10 +481,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,video:focus-visibl
   b.onclick=()=>jump([0,14.2,23.3,28.65,36.8,46.1][i],true);
   dt.replaceChildren(b);
  });
+ window.M1Anatomy.mount($('atlas15'),{media:'../media/',doc:true});
  window.M1Atlas.mount($('doi-chieu'),{
   media:'../media/', documentMode:true,
   onTime(time){if(!video.error){seek(Math.round(time*fps));video.scrollIntoView({block:'start'})}}
  });
+ if(location.hash==='#atlas15')requestAnimationFrame(()=>$('atlas15').scrollIntoView({block:'start'}));
  if(location.hash==='#doi-chieu')requestAnimationFrame(()=>$('doi-chieu').scrollIntoView({block:'start'}));
 
  if(video.error)return onError();

@@ -273,7 +273,10 @@ window.foamDemo=function foamDemo(T,models){
 
  const route=[[0,299,-88],[0,316,-88],[0,331,-86],[0,341,-76],[0,349,-55],[0,349,-32],[0,347,-9],[0,346,10],[0,350,25]];
  const track=path(route);
- models.orientAirway=cam=>{cavity.scale.x=cam.position.x>0?-1:1};
+ models.orientAirway=cam=>{
+  cavity.scale.x=cam.position.x>0?-1:1;
+  if(clinicalObjects)clinicalObjects.relief.scale.x=-cavity.scale.x
+ };
  const rays=[];
  for(let i=0;i<3;i++){
   const m=new T.MeshBasicMaterial({color:0xe3fffe,transparent:true,depthWrite:false});
@@ -282,38 +285,24 @@ window.foamDemo=function foamDemo(T,models){
  }
  cut.add(plug);plug.traverse(m=>{m.castShadow=m.receiveShadow=false});
  const up=v(0,1,0),axis=v(0,Math.cos(angle),Math.sin(angle));
- // Both sections use the film palette. The standalone mechanical trainer
- // retains its own colours and the unmodified foam animation.
- const clinicalPalette=[
-  [core,0xa85847],[arc,0xf6c7a6],[cricoid,0xedb997],
-  [wall,0xde987d],[leaf,0xe58c72],[lining,0x7e4037],
-  [mucosa,0xd58973],[tongue,0xca7367],[palate,0xe49879],
-  [nasal,0x784036],[edge,0xf9c4a5],[turbinate,0xdc9377],
-  [oesophagus,0xae5b50],[fibre,0xe99580],[posterior,0xb96758]
- ].map(([material,hex])=>[material,material.color.clone(),new T.Color(hex)]);
+ // Swap the entire airway to avoid overlap with the legacy foam trainer.
+ const legacy=cut.children.filter(o=>o!==plug&&!rays.includes(o));
  let clinicalObjects,clinicalActive=false,practiceActive=false;
  // The plug follows the centre of the open mouth. Its flexible rim
  // compresses through the narrowing between the front teeth.
  const practiceTrack=path([[0,299,-88],[0,316,-88],[0,329,-85],[0,339,-75],
   [0,346,-58],[0,349,-39],[0,347,-19],[0,345,-3],[0,345.5,9],[0,347,19],[0,348.1,25]]);
- let sectionMaterials,sectionOpacity=1,airwayOpacity=1;
- function revealSection(section,airway=section){
-  if(section===sectionOpacity&&airway===airwayOpacity)return;
-  sectionOpacity=section;airwayOpacity=airway;
-  for(const [m,opacity,transparent,write,isAirway] of sectionMaterials){
-   const a=isAirway?airway:section,blend=transparent||a<1;
-   if(m.transparent!==blend){m.transparent=blend;m.needsUpdate=true}
-   m.depthWrite=write&&a===1;
-   m.opacity=opacity*a
-  }
+ function showSection(value){
+  const {anatomy,dye}=clinicalObjects,blend=value<1;
+  anatomy.visible=value>.002;
+  dye.opacity=value;
+  if(dye.transparent!==blend){dye.transparent=blend;dye.needsUpdate=true}
  }
  function buildCutaway(){
   // Optional static anatomical display. It uses the trainer coordinate
   // system, with a separate foreign-body model and no link to USB values.
   const anatomy=new T.Group();anatomy.name='Giải phẫu đầu cổ · minh họa';anatomy.visible=false;cut.add(anatomy);
-  const clinical=shell(0xfb7a12,.47),ivory=shell(0xffefd6,.64),disk=shell(0xe7cbbe,.73),
-    cortical=shell(0xeac4a0,.78),dentin=shell(0xfff4da,.48),cartilage=shell(0xf5b198,.65),
-    fibreRed=shell(0xbc7864,.76),thickWall=shell(0xd8876c,.72),fold=shell(0xffcaa2,.81);
+  const clinical=shell(0xfb7a12,.47);
   function ellipsoid(name,m,x,y,z,w,h,d,host=anatomy){
    const shape=new T.Group();
    const profile=Array.from({length:33},(_,i)=>{
@@ -327,92 +316,178 @@ window.foamDemo=function foamDemo(T,models){
   // mechanical plug and the violet food bolus shown only in the film.
   const particle=ellipsoid('Dị vật màu cam ở lối vào thanh quản',clinical,0,298,-88,12.9,14.4,12.6);
   particle.rotation.x=-.32;
-  const spine=new T.Group();spine.name='Cột sống cổ';anatomy.add(spine);
-  const vertebra=(name,m,x,y,z,w,h,d,r,tilt=.04)=>{
-   const obj=new T.Mesh(new T.RoundedBoxGeometry(w,h,d,3,r),m);obj.name=name;
-   obj.position.set(x,y,z);obj.rotation.x=tilt;spine.add(obj);return obj
-  };
-  for(let i=0;i<7;i++){
-   const y=380-23*i,z=-126-1.8*Math.max(0,i-2),a=i<2?-.035:.082;
-   if(i===0){
-    vertebra('Cung trước đốt đội',ivory,0,y,z+8,22,13,7,2);
-    vertebra('Cung sau đốt đội',ivory,0,y+1,z-23,28,12,9,3)
-   }else{
-    vertebra('Thân đốt cổ C'+(i+1),ivory,0,y,z,22,19,21,3,a);
-    vertebra('Xương xốp C'+(i+1),cortical,0,y,z,22.4,14,16,2.4,a);
-    if(i===1)ellipsoid('Mỏm nha đốt trục',ivory,0,y+15,z,6,13,5,spine);
-    if(i<6)vertebra('Đĩa đệm cổ',disk,0,y-11.5,z-1,20,4,19,1.8,a);
-    vertebra('Cung đốt sống cổ',ivory,0,y-6,z-28,16,9,20,2.6,-.46);
-    for(let j=0;j<17;j++){
-     const yy=y+5*Math.sin(4.1*j+i),zz=z+6.5*Math.sin(2.19*j+i);
-     for(const x of [-11.14,11.14])vertebra("Bè xương",j%2?ivory:fibreRed,x,yy,zz,.47,1.25,1.01,.15)
-    }
+  // Draw a continuous sagittal relief. Each section follows two splines,
+  // with real surface depth and interpolated tissue colour across the span.
+  // Only the relief is mirrored to face the camera, never the foam.
+  const relief=new T.Group(),spine=new T.Group();
+  relief.name='Mặt cắt dọc liên tục';spine.name='Cột sống cổ';
+  anatomy.add(relief);relief.add(spine);
+  const dye=shell(0xffffff,.77);dye.vertexColors=true;dye.side=T.DoubleSide;
+  dye.forceSinglePass=true;
+  const Attr=new T.BoxGeometry().attributes.position.constructor;
+  const ribbon=(name,a,b,col,d,h=1,n=34,k=12,host=relief)=>{
+   const spline=pts=>new T.CatmullRomCurve3(pts.map(([z,y,x=0])=>v(x,y,z))).getPoints(n);
+   const l=spline(a),r=spline(b),colors=col.map(c=>new T.Color(c)),pos=[],rgb=[],index=[];
+   const geo=new T.BoxGeometry();geo.clearGroups();geo.deleteAttribute('uv');geo.deleteAttribute('normal');
+   for(let i=0;i<=n;i++)for(let j=0;j<=k;j++){
+    const u=i/n,t=j/k,w=t*(col.length-1),s=Math.min(col.length-2,Math.floor(w));
+    const p=l[i].clone().lerp(r[i],t),arc=Math.sin(t*pi);
+    const round=.38+.62*Math.sin(u*pi);
+    pos.push(p.x+d+arc*h*round,p.y,p.z);
+    const c=colors[s].clone().lerp(colors[s+1],w-s);
+    c.multiplyScalar(.87+.13*round+.012*Math.sin(p.y*3.1)*Math.sin(2*p.z+1.2*p.y));
+    rgb.push(c.r,c.g,c.b);
+    const q=i*(k+1)+j;if(i&&j)index.push(q-k-2,q-k-1,q,q-k-2,q,q-1)
    }
+   geo.setAttribute('position',new Attr(new Float32Array(pos),3));
+   geo.setAttribute('color',new Attr(new Float32Array(rgb),3));geo.setIndex(index);geo.computeVertexNormals();
+   const mesh=new T.Mesh(geo,dye);mesh.name=name;host.add(mesh)
+  };
+  const flesh=[0xb36752,0xe79a7d,0xf2ad8b,0xe18c73,0x994737],
+   foldTone=[0x874032,0xc7745d,0xf2ab8f,0xd48567,0x82372d],
+   muscle=[0x974533,0xc56e55,0xdb8969,0xbf614e,0x884036],
+   bone=[0xac7357,0xf4d0af,0xffefd6,0xe9be94,0xa46956],
+   cart=[0xad715b,0xe2a686,0xffdbb6,0xf4c3a0,0xc28064],
+   air=[0x6a3026,0x74342a,0x7b392e,0x713128,0x662c23];
+  // A continuous deep fascial sheet joins the base of the skull to the
+  // prevertebral muscles, the floor of the mouth and the lower neck.
+  ribbon('Tổ chức mềm vùng cổ',
+   [[5,360],[-12,373],[-50,377],[-85,382],[-111,389],[-137,383],[-142,361],[-142,320],[-145,272],[-155,216],[-151,166],[-146,122],[-127,115]],
+   [[5,360],[8,328],[2,317],[-14,305],[-33,297],[-47,290],[-57,279],[-60,253],[-65,230],[-71,195],[-81,162],[-92,124],[-127,115]],
+   [0xd38670,0xf3b195,0xd18c74,0xe69e7e,0xc87565,0xebb095],-29,2,90,22);
+  const posteriorWall=[[-103,377],[-106,354],[-107,331],[-108,306],[-109,287],[-110,267],[-111,243],[-114,217],[-120,189],[-127,160],[-135,126]];
+  const shift=(p,a,b=0)=>p.map(([z,y])=>[z+a,y+b]);
+  ribbon('Fascia trước cột sống',shift(posteriorWall,-16),shift(posteriorWall,-1),muscle,-24,4,62);
+  ribbon('Cơ co thắt hầu',shift(posteriorWall,-6),posteriorWall,flesh,-13,2,60);
+  ribbon('Cơ sâu sau cột sống',[[-130,376],[-132,330],[-135,274],[-140,225],[-143,200]],
+   [[-140,376],[-141,330],[-145,274],[-151,225],[-148,194]],muscle,-20,1.4);
+  // A continuous ligament and intervertebral discs bind the vertebral
+  // bodies. No detached posterior projections or marker pins.
+  ribbon('Dây chằng dọc trước',[[-112,379],[-114,324],[-116,271],[-120,223],[-125,197]],
+   [[-136,379],[-137,324],[-139,271],[-143,223],[-145,197]],cart,-18,2,42,12,spine);
+  for(let i=0;i<7;i++){
+   const y=365-i*25,z=-123-.48*i-.18*i*i;
+   const line=(sy,dy,w)=>[[z+w,y+sy-1],[z,y+sy+dy],[z-w,y+sy+1]];
+   const margin=a=>[[z+7*a,y+11],[z+9*a,y+9],[z+8*a,y+1],[z+9*a,y-9],[z+7*a,y-11]];
+   ribbon('Thân đốt cổ C'+(i+1),margin(1),margin(-1),bone,-14,1.6,19,12,spine);
+   ribbon('Xương xốp',line(8,-.6,7),line(-8,.6,7),[0xf2cda8,0xe0ac86,0xf1c79f],-11,1,12,9,spine);
+   if(i<6)ribbon('Đĩa đệm cổ',line(-10,.2,9),line(-15,-.2,9),[0xb77f68,0xf3d3b5,0xc09378],-10,.7,14,7,spine)
   }
-  // The spinal cord is posterior to the vertebral bodies. Never tie the
-  // orange marker or the animation path to the posterior food passage.
-  function band(name,m,points,r){
-   const b=pipe(name,points,r,m,32,12);anatomy.add(b);return b
+  // Air and food share the pharynx above the larynx. The food path
+  // then continues behind the larynx and through a narrow oesophagus.
+  ribbon('Ổ miệng và hầu miệng',
+   [[11,355],[-3,360],[-27,365],[-51,366],[-71,358],[-85,357],[-95,373],[-104,373],[-107,347],[-108,319],[-108,300],[-109,280]],
+   [[10,337],[-1,332],[-20,331],[-39,330],[-54,325],[-62,315],[-65,306],[-68,295],[-70,290],[-73,285],[-81,279],[-99,272]],
+   air,-23,2,70,20);
+  ribbon('Đáy hầu',[[-108,320],[-108,306],[-106,292],[-104,282],[-99,270]],
+   [[-68,315],[-66,302],[-68,290],[-76,277],[-99,270]],air,-24,.5);
+  ribbon('Hầu thanh quản',[[-106,315],[-108,295],[-109,274],[-110,257],[-106,244]],
+   [[-106,315],[-94,295],[-98,274],[-99,257],[-106,244]],air,-20,2);
+  ribbon('Thành sau hầu',posteriorWall.slice(0,7),shift(posteriorWall.slice(0,7),2.1),foldTone,-7,1.2);
+  const oes=[[-105,251],[-106,237],[-109,213],[-113,193],[-120,166],[-126,143],[-131,124]];
+  ribbon('Miệng thực quản',[[-109,256],[-111,251],[-111,244],[-111,236]],
+   [[-102,256],[-101,251],[-101,244],[-101,236]],foldTone,-14,1);
+  ribbon('Thực quản',shift(oes,5),shift(oes,-5),foldTone,-13,2,51);
+  ribbon('Lòng thực quản xẹp',shift(oes,1),shift(oes,-1),air,-9,.24,42,6);
+  ribbon('Bờ trước thực quản',shift(oes,1),shift(oes,4),flesh,-7,.8,42,8);
+  const tr=[[-83,249],[-84,232],[-88,206],[-94,178],[-100,152],[-105,125]];
+  ribbon('Khí quản',shift(tr,12),shift(tr,-13),air,-17,1.35,53,16);
+  for(const s of [-1,1])ribbon('Thành khí quản',shift(tr,10*s),shift(tr,13*s),flesh,-9,1,43,7);
+  for(let i=0;i<16;i++){
+   const y=234-i*6.78,z=-71.7-.19*(234-y);
+   ribbon('Sụn khí quản',[ [z-1,y+2],[z+2,y+2],[z+3,y+.6] ],
+    [[z-1,y-2],[z+1,y-2],[z+3,y+.5]],cart,-5,.84,10,7)
   }
-  band('Tủy cổ',shell(0xeeb098,.71),[[0,390,-142],[0,351,-143],[0,300,-146],[0,240,-151]],5.5);
-  band('Thành sau hầu',thickWall,[[0,383,-105],[0,369,-108],[0,342,-109],[0,312,-111],[0,289,-111]],2.4);
-  band('Thành sau thực quản',fibreRed,[[0,294,-111],[0,253,-113],[0,209,-119],[0,164,-128]],2.8);
-  band('Khẩu cái cứng',ivory,[[0,370,-50],[0,371,-30],[0,370,-18],[0,366,-3],[0,360,5]],1.8);
-  band('Lợi hàm trên',thickWall,[[0,367,-1],[0,363,5],[0,359,6]],3);
-  band('Lợi hàm dưới',thickWall,[[0,325,-4],[0,327,3],[0,331,5]],3);
+  // The teeth seat in the gingiva and the mandibular symphysis closes
+  // the anterior floor of the mouth. The soft palate continues posteriorly.
+  ribbon('Khẩu cái cứng',[[5,365],[-8,371],[-30,372],[-48,372],[-57,370]],
+   [[5,355],[-9,359],[-30,362],[-48,362],[-57,362]],bone,-9,3);
+  ribbon('Khẩu cái mềm',[[-52,371],[-62,368],[-73,362],[-79,355],[-80,352]],
+   [[-52,362],[-60,361],[-68,356],[-76,351],[-80,352]],flesh,-5,2);
+  ribbon('Niêm mạc khẩu cái',[[5,361],[-17,365],[-42,367],[-61,364],[-73,357],[-79,352]],
+   [[5,356],[-17,360],[-42,361],[-61,359],[-73,353],[-79,352]],foldTone,-1,1.5);
+  ribbon('Xương hàm dưới',[[9,332],[10,324],[9,318],[2,312],[-8,311]],
+   [[3,333],[-3,328],[-5,323],[-8,317],[-8,311]],bone,-5,2);
+  ribbon('Răng cửa dưới',[[9,326],[10,334],[9,337]],[[3,326],[4,335],[9,337]],bone,-2,1);
+  ribbon('Răng cửa trên',[[11,365],[12,356],[10,354]],[[4,365],[5,355],[10,354]],bone,-2,1);
+  ribbon('Sàn miệng',[[-2,325],[-12,322],[-31,312],[-47,300],[-53,294]],
+   [[-1,314],[-13,306],[-30,299],[-45,293],[-53,294]],muscle,-11,3);
+  const dorsal=[[2,331],[-3,334],[-19,336],[-35,336],[-48,333],[-57,327],[-64,316],[-66,306],[-62,296],[-58,294]];
+  ribbon('Lưỡi và rễ lưỡi',dorsal,
+   [[2,331],[-1,326],[-6,322],[-13,317],[-21,312],[-32,305],[-43,301],[-52,297],[-57,294],[-58,294]],
+   [0xf3aa91,0xe48676,0xc96158,0xab5347,0xc97059],-7,6,63,22);
+  ribbon('Niêm mạc lưỡi',dorsal,dorsal.map(([z,y],j)=>[z+(j===0?-1:1),y-1.25]),[0xdd8d75,0xf6ba9d,0xcc7364],-.7,.62,47,6);
+  ribbon('Chỗ bám cơ cằm lưỡi',[[-3,322],[-7,324],[-11,325],[-18,326]],
+   [[-3,315],[-7,314],[-12,314],[-18,312]],muscle,-4.1,1.1);
+  // Fan fibres originate at the inner superior genial tubercle.
+  const fan=[[-8,329],[-19,333],[-31,333],[-43,331],[-53,326],[-59,318],[-61,309],[-58,302],[-50,297]];
+  const fanCurve=new T.CatmullRomCurve3(fan.map(([z,y])=>v(0,y,z)));
+  for(let j=0;j<19;j++){
+   const u=j/18,p=fanCurve.getPointAt(u),z=p.z,y=p.y;
+   const fiber=(w)=>[[-4,318+w*.27],[-4+.22*(z+4),318+(y-318)*.24+w*.3],[-4+.55*(z+4),318+.62*(y-318)+w*.62],[z,y+w]];
+   ribbon('Cơ cằm lưỡi',fiber(-.28),fiber(.34),[0xa85342,0xf4ae8a,0xd48870],.36+j*.015,.16,19,4)
+  }
+  ribbon('Củ cằm trên',[[-3,320],[-5,320],[-6,318]],[[-3,316],[-5,316],[-6,318]],bone,1,.8,11,7);
+  ribbon('Xương móng',[[-46,294],[-50,296],[-55,295],[-56,291]],
+   [[-46,294],[-49,289],[-54,289],[-56,291]],bone,-1,1.4);
+  ribbon('Dây chằng móng – nắp thanh môn',[[-54,294],[-58,293],[-65,292]],
+   [[-54,290],[-59,289],[-65,288]],cart,.65,.71,25,8);
+  ribbon('Hố lưỡi nắp thanh môn',[[-65,309],[-64,300],[-66,299],[-69,305]],
+   [[-61,307],[-60,296],[-65,295],[-69,305]],muscle,-4,1.5);
+  // The open inlet lies behind the leaf and in front of the arytenoids.
+  ribbon('Cửa vào thanh quản',[[-81,297],[-67,289],[-68,274],[-70,260],[-72,242]],
+   [[-81,297],[-98,289],[-98,274],[-97,260],[-96,242]],air,-19,1.2);
+  ribbon('Nếp phễu nắp thanh môn',[[-68,301],[-75,290],[-86,284],[-96,283]],
+   [[-68,292],[-75,284],[-86,280],[-96,280]],foldTone,-16,.83);
+  ribbon('Bờ sau thanh quản',[[-96,283],[-93,272],[-93,258],[-94,246],[-94,237]],
+   [[-96,283],[-101,272],[-101,258],[-100,246],[-99,237]],foldTone,-12,1.2);
+  ribbon('Tiền đình thanh quản',[[-70,301],[-76,289],[-86,283],[-96,284]],
+   [[-69,284],[-76,277],[-86,276],[-96,283]],air,-17,1);
+  ribbon('Sụn phễu',[[-95,285],[-91,280],[-91,273],[-90,268]],
+   [[-95,285],[-99,280],[-100,273],[-99,268]],cart,-8,2);
+  ribbon('Nắp thanh môn',[[-71,311],[-67,306],[-63,296],[-63,286],[-66,278],[-70,273]],
+   [[-71,311],[-73,305],[-71,296],[-69,286],[-70,278],[-70,273]],foldTone,-3,2.3,42,14);
+  ribbon('Bờ trước thanh quản',[[-62,288],[-63,272],[-68,250],[-73,228]],
+   [[-69,288],[-72,272],[-75,250],[-76,228]],foldTone,-12,1);
+  ribbon('Sụn giáp',[[-65,280],[-62,274],[-62,263],[-66,254],[-70,248]],
+   [[-65,280],[-70,272],[-71,263],[-72,254],[-70,248]],cart,-3,2);
   for(const side of [-1,1]){
-   const front=new T.Mesh(new T.RoundedBoxGeometry(8.4,8.4,5.1,4,1.6),dentin);
-   front.name='Răng cửa hàm trên';front.position.set(4.25*side,357.6,8.3);
-   front.rotation.x=-.19;front.rotation.y=.26*side;anatomy.add(front);
-   const lower=front.clone();lower.name='Răng cửa hàm dưới';lower.scale.set(.85,.79,.89);
-   lower.position.set(3.8*side,333.7,6.3);lower.rotation.x=.14;anatomy.add(lower);
-   band('Xương móng',ivory,[[0,293,-52],[side*9,294,-55],[side*12,299,-61]],2);
-   band('Nếp thanh âm',fold,[[0,269,-71],[side*3,271,-82],[side*7,274,-91]],1.15);
+   const z=side<0?-94:-70;
+   for(const y of [263,272])ribbon(y===263?'Nếp thanh âm':'Nếp tiền đình',
+    [[z,y+3],[z-6*side,y+1],[z-9*side,y]],[[z,y-3],[z-6*side,y-1],[z-9*side,y]],flesh,-7,1,18,7);
   }
-  band('Bờ nắp thanh quản',cartilage,[[0,277,-70],[0,294,-66],[0,306,-71],[0,311,-75]],1.36);
+  ribbon('Cung sụn nhẫn',[[-70,249],[-68,245],[-69,239],[-72,237]],
+   [[-70,249],[-74,245],[-75,239],[-72,237]],cart,-4,1.5);
+  ribbon('Mảnh sụn nhẫn',[[-95,259],[-91,252],[-92,241],[-96,237]],
+   [[-95,259],[-99,252],[-100,241],[-96,237]],cart,-5,1.7);
   anatomy.traverse(m=>{if(m.isMesh){m.layers.set(1);m.castShadow=m.receiveShadow=false}});
-  return {anatomy,spine,particle}
+  return {anatomy,spine,particle,relief,dye}
  }
- // Fade only the anatomical overlay. The orange plug and the original
- // head are separate meshes and remain visible across the transition.
- function palette(natural){
-  for(const [m,original,warm] of clinicalPalette)m.color.copy(natural?warm:original)
+ function setMode(){
+  const section=clinicalActive||practiceActive;
+  for(const o of legacy)o.visible=!section;
+  if(!section)cavity.visible=lining.opacity>.002;
+  for(const ray of rays)ray.visible=!section&&ray.material.opacity>.01;
+  plug.visible=!clinicalActive;
+  if(section&&!clinicalObjects)clinicalObjects=buildCutaway();
+  if(clinicalObjects){
+   showSection(1);
+   clinicalObjects.anatomy.visible=section;
+   clinicalObjects.particle.visible=clinicalActive
+  }
  }
  models.practiceCutaway=enabled=>{
-  enabled=!!enabled;
-  if(enabled===practiceActive)return;
-  if(enabled){
-   if(clinicalActive)models.clinicalMode(false);
-   if(!clinicalObjects)clinicalObjects=buildCutaway();
-   const {anatomy,spine,particle}=clinicalObjects;
-   anatomy.visible=spine.visible=true;particle.visible=false;
-   tint.forEach((m,i)=>m.opacity=alpha[i]);
-   if(!sectionMaterials){
-    const materials=new Set(clinicalPalette.map(([m])=>m));
-    anatomy.traverse(o=>{if(o.isMesh)materials.add(o.material)});
-    const tract=new Set([core,arc,cricoid,wall,leaf]);
-    sectionMaterials=Array.from(materials,m=>[m,m.opacity,m.transparent,m.depthWrite,tract.has(m)])
-   }
-   for(const ray of rays)ray.visible=false
-  }else{
-   revealSection(1);
-   clinicalObjects.anatomy.visible=false
-  }
-  practiceActive=enabled;palette(enabled);plug.visible=true
+  if(!!enabled===practiceActive)return;
+  practiceActive=!!enabled;clinicalActive=false;
+  setMode();
+  if(enabled)clinicalObjects.spine.visible=true
  };
  models.clinicalMode=(active,showBones=true,obstruction=true)=>{
-  if(practiceActive)models.practiceCutaway(false);
-  if(active&&!clinicalObjects)clinicalObjects=buildCutaway();
-  if(clinicalObjects){
-   const {anatomy,spine,particle}=clinicalObjects;
-   anatomy.visible=active;spine.visible=showBones;particle.visible=obstruction;
+  practiceActive=false;clinicalActive=!!active;setMode();
+  if(active){
+   clinicalObjects.spine.visible=showBones;
+   clinicalObjects.particle.visible=obstruction
   }
-  if(clinicalActive!==!!active){
-   clinicalActive=!!active;
-   palette(active);
-   for(const ray of rays)ray.visible=!active&&ray.material.opacity>.01
-  }
-  plug.visible=!active
  };
  cut.traverse(m=>{if(m.isMesh){m.layers.set(1);m.castShadow=m.receiveShadow=false}});
  
@@ -440,11 +515,7 @@ window.foamDemo=function foamDemo(T,models){
    const lips=ease((t-31.20)/.27)*(1-ease((t-31.70)/.18));
    plug.scale.y*=1-.2*turn-.12*lips;
    plug.scale.z*=1-.34*turn-.52*lips;
-   // The inlet is already visible in the establishing shot. Reveal the
-   // sagittal layers once the camera is close enough to read them.
-   const tract=1-ease((t-31.85)/.68),reveal=ease((t-29.50)/.67)*tract;
-   revealSection(reveal,tract);
-   cavity.visible=clinicalObjects.anatomy.visible=reveal>.002;
+   showSection((.68+.32*ease((t-29.5)/.67))*(1-ease((t-31.85)/.68)));
    // A stationary sagittal view during the turn avoids foreshortening.
    // Only the camera target follows the plug until it clears the lips.
    const close=ease((t-29.15)/1.15),follow=ease((t-30.62)/1.12),
@@ -455,7 +526,7 @@ window.foamDemo=function foamDemo(T,models){
    return {camera,shadow:100+Math.round(46*f+3*squash),pin}
   }
   const show=ease((t-29.52)/.72)*(1-ease((t-31.44)/.59));
-  cavity.visible=show>.002;
+  cavity.visible=!clinicalActive&&show>.002;
   tint.forEach((m,i)=>m.opacity=alpha[i]*(m===leaf?1:show));
   const pulse=ease((t-29.63)/.23)*(1-ease((t-30.36)/.63));
   rays.forEach((b,i)=>{

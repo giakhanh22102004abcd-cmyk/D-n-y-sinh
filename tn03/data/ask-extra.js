@@ -7,7 +7,7 @@ window.M1_EXTRA = [
     why:'Trong cảnh tắc một phần, không khí vẫn đi qua khe cạnh dị vật. Ho mạnh có thể đẩy dị vật ra ngoài. Ở áo tập trên nộm, túi khí đẩy nút xốp. Hai cảnh minh họa hai cơ chế khác nhau.',
     fact:'Từ 00:58, phim chuyển sang M1. Máy đo lực ép trên nộm, không phát hiện dị vật hoặc đo áp suất đường thở.',
     source:['So sánh mặt cắt vùng họng','docs/giai-phau-m1.html#doi-chieu'],
-    refs:[['Thở, nuốt và ho · 21 cảnh','#giai-phau-m1'],['Vùng họng 3D','?use=throat#cau-tao'],['Nút xốp của áo tập','docs/tai-lieu-tham-khao.html#duong-tho'],['Bảng 6 · IIIa','docs/bao-cao.pdf#page=11']],
+    refs:[['Thở, nuốt và ho · 21 cảnh','#giai-phau-m1'],['15 mốc giải phẫu','?use=throat#cau-tao'],['Liên hệ giữa các cấu trúc','docs/giai-phau-m1.html#moc'],['Nút xốp của áo tập','docs/tai-lieu-tham-khao.html#duong-tho'],['Bảng 6 · IIIa','docs/bao-cao.pdf#page=11']],
     next:['learn','pair','limits']
   },
   {
