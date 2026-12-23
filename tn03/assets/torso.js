@@ -134,6 +134,88 @@
     seam('Gấu áo',loop(a=>window.bustPoint(-134,a)),1.3,piping,true);
     seam('Bo cổ',loop(a=>neckPoint(collar[2],a)),1.85,piping,true);
     seam('Viền cổ',loop(a=>[54*sin(a),297,-109+47*cos(a)]),1.45,piping,true);
+    // A08, photo and caption on p. 9 of the equipment album. Patch size and
+    // centre spacing were not measured. Geometry shows routing, not live data.
+    function rearContacts(){
+      const fabric=cloth(0x191e28),edge=cloth(0x343b47);
+      const coat=(color,roughness=.63,metalness=.03)=>new T.MeshStandardMaterial({color,roughness,metalness});
+      const dark=coat(0x171e26),silver=coat(0xd7e0e5,.38,.42),flex=coat(0xaebeb7);
+      const rim=coat(0x8e9692,.67),sensor=coat(0x272d36,.89),amber=coat(0xbb7532,.45,.28);
+      // Back-facing points use the same cross-section and folds as the shirt.
+      // At the shoulder compensate for the lateral displacement of each fold.
+      function rear(x,y,h){
+        const sec=section(y);
+        let u=x,p;
+        for(let j=0;j<3;j++){
+          p=sample(y,pi-Math.asin(u/sec[0]),sec);
+          if(Math.abs(p[0]-x)<.01)break;
+          u+=x-p[0];
+        }
+        return [x,y,p[2]-h];
+      }
+      // Bend each part in place. Recalculate normals after forming the curved
+      // textile, rather than leaving a flat rectangle spanning the back.
+      function form(geo,mat,name,point){
+        const pos=geo.attributes.position;
+        for(let j=0;j<pos.count;j++)pos.setXYZ(j,...point(pos.getX(j),pos.getY(j),pos.getZ(j)));
+        geo.computeVertexNormals();
+        return put(geo,mat,name);
+      }
+      const stations=[
+        ['trên',190,-.15,[0xb17aff,0x7042c4],[[69,181.5],[76,186],[79,200],[83,219],[102,235]]],
+        ['giữa',146,.09,[0x38c9bd,0x4497c1],[[71,155],[82,166],[85,185],[88,211],[104,232]]],
+        ['dưới',102,.36,[0xeeeede,0x18222f],[[71,135],[82,149],[90,172],[94,204],[106,229]]]
+      ];
+      for(const [zone,y0,theta,colors,route] of stations){
+        const local=(x,y,h)=>rear(x,y0+y,h);
+        const label='lưng '+zone;
+        form(new T.BoxGeometry(39,32,2.6,12,10,1),fabric,'Miếng nền đen '+label,(x,y,z)=>{
+          const round=ramp(15,19.5,Math.abs(x))*ramp(12,16,Math.abs(y));
+          const lip=Math.min(19.5-Math.abs(x),16-Math.abs(y));
+          return local(x-Math.sign(x)*round,y-Math.sign(y)*round,1.02-z-.36*gauss(lip/1.75));
+        });
+        // Follow the selvedge with an inset bound edge, leaving the pad soft.
+        const border=[];
+        for(let j=0;j<4;j++){
+          const a=pi*j/2;
+          for(let k=0;k<6;k++){
+            const b=a+k*pi/10;
+            border.push(local((j===0||j===3?15:-15)+2.6*cos(b),(j<2?11.5:-11.5)+2.6*sin(b),2.29));
+          }
+        }
+        seam('Viền vải '+label,border,.36,edge,true);
+        const tongue=(x,y,h)=>{
+          const u=x*cos(theta)-y*sin(theta),v=x*sin(theta)+y*cos(theta);
+          return local(u,v,h-1.33*ramp(16,30,u));
+        };
+        const strip=(x,y,h,w,d,t,m,n)=>form(new T.BoxGeometry(w,d,t,8,1,1),m,n+' '+label,
+          (a,b,c)=>tongue(x+a,y+b,h-c));
+        strip(24,0,2.88,41,6.6,1.12,flex,'Đuôi màng cảm biến');
+        for(const s of [-1,1])strip(25,s*1.48,3.47,38,.87,.15,silver,'Đường dẫn trên màng');
+        for(const [radius,h,t,mat,name] of [[9.2,3.1,1.6,rim,'Vành FSR'],[8.2,4.08,.56,sensor,'Mặt chạm']]){
+          form(new T.CylinderGeometry(radius,radius,t,36),mat,name+' '+label,(x,y,z)=>local(x,z,h+y));
+        }
+        strip(44,0,3,8,6.55,3.22,amber,'Bọc mối nối');
+        strip(52,0,3,10,5.8,3.64,dark,'Ống co cách điện');
+        // Each pair follows its own path. It disappears beneath the shoulder
+        // strap, the last visible section in A08. No inferred board pinout.
+        for(const side of [-1,1]){
+          const points=[tongue(55,side*1.17,3),tongue(60,side*1.17,3)];
+          route.forEach(([x,y],i)=>{
+            const turn=ramp(0,2,i);
+            points.push(rear(x-side*turn*1.17,y+side*(1-turn)*1.17,1.26+.53*sin(pi*i/4)));
+          });
+          // Project intermediate samples too. A long chord can otherwise
+          // cut through the curved shoulder even when both ends touch it.
+          const path=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
+          const curve=new T.CatmullRomCurve3(path.getPoints(24).map(p=>{
+            p.z=Math.min(p.z,rear(p.x,p.y,1.21)[2]);return p;
+          }));
+          put(new T.TubeGeometry(curve,44,1.04,7,false),coat(colors[(side+1)/2]),'Dây tín hiệu '+label);
+        }
+      }
+    }
+    rearContacts();
     g.add(window.trainingHead(T));
     window.trainingLimbs(T,g);
     return g;

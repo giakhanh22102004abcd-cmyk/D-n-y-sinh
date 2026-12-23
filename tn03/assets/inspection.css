@@ -335,3 +335,57 @@ dialog.mountedView{width:min(1170px,96vw);padding:18px 22px;max-height:96dvh}
  #stage.monitor3D .loadTag:after{display:none}
  #stage.monitor3D .scene{top:47px}
 }
+
+/* Rear readout and the two supplementary views of the same trainer. */
+.nomStage [hidden],.mountedView .nomNote[hidden]{display:none!important}
+.nomField>img{width:100%;height:100%;max-height:none}
+.nomStage.hasBack aside{gap:8px;padding-top:0}
+.hasBack .nomRef:not(.peek) img{max-height:clamp(95px,18dvh,172px)}
+.hasBack .nomRef:not(.peek):after{padding:4px}
+.hasBack .nomField{height:clamp(430px,68dvh,710px)}
+.hasBack aside p{line-height:1.5}
+.backTag{position:absolute;transform:translateY(-50%);height:32px;width:62px;display:flex;align-items:center;justify-content:center;border:1px solid #b7e9f4;border-radius:8px;background:#112d46;color:white;font-size:14px;font-weight:650;box-shadow:0 2px 6px #07203730}
+.backTag:before,.backTag:after{position:absolute;top:50%;content:'';pointer-events:none;background:#c1edf6}
+.backTag:before{left:calc(-1 * var(--leader));width:var(--leader);height:1.5px;box-shadow:0 0 2px #103250}
+.backTag:after{height:8px;width:8px;left:calc(-1 * var(--leader));border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px #052f47}
+.backTag[aria-pressed=true]{color:#003e38;border-color:#96ffe7;background:#87f4d6}
+.backTag[aria-pressed=true]:before,.backTag[aria-pressed=true]:after{background:#87f4d6;height:2px}
+.backTag[aria-pressed=true]:after{height:12px;width:12px}
+.backRead{width:100%;grid-column:1/-1;font-size:14px;line-height:1.4}
+.backRead a{color:#125ebc;font-size:13px;font-weight:650}
+.backTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#edf3f9;padding:4px;border-radius:11px}
+.backTabs button{border-radius:8px;justify-content:center;font-weight:650;min-height:34px;color:#254566;font-size:14px}
+.backTabs [aria-pressed=true]{background:#006e65;color:white}
+.backPlot{margin:11px 0;font-variant-numeric:tabular-nums}
+.backPlot strong{display:block;margin-bottom:8px}
+.backRow{display:grid;grid-template-columns:42px minmax(35px,1fr) 49px;gap:6px;align-items:center;height:24px;color:#36506b}
+.backRow b{text-align:right}
+.backRow i{display:block;height:7px;border-radius:6px;background:#ecf1f6}
+.backRow i i{background:#4978b6}
+.backRow.main{color:#006e65;font-weight:650}
+.backRow.main i i{background:#008b77}
+.backPlot small{display:block;color:#516478;margin:4px 0 7px}
+.backPlot p{padding:8px 10px;border-radius:9px;background:#ebf7f6}
+.nomExplore{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 20px}
+.nomExplore button{background:#f4f8fc;border:1px solid #cfdeec;border-radius:15px;display:flex;gap:16px;text-align:left;align-items:center;padding:10px 16px 10px 10px;color:#112e4a;min-width:0}
+.nomExplore button:hover,.backTag:hover{border-color:#087f7c}
+.nomExplore img{width:clamp(85px,10vw,144px);height:102px;object-fit:cover;border-radius:10px}
+.nomExplore b,.nomExplore small{display:block;line-height:1.45}
+.nomExplore b{font-size:17px;letter-spacing:-.02em}
+.nomExplore small{font-size:13px;color:#41627e;font-weight:500;margin-top:4px}
+.nomExplore svg{margin-left:auto;flex:none;color:#037568}
+@media(max-width:880px){
+ .nomExplore{grid-template-columns:1fr;gap:9px}
+ .nomExplore button{gap:11px}
+ .nomExplore b{font-size:15px}
+ .nomExplore img{height:84px}
+ .nomExplore small{font-size:12px}
+}
+@media(max-width:800px){
+ .mountedView .nomNav{display:flex;gap:4px}
+ .mountedView .nomNav button{flex:1 0 auto;font-size:12px;padding:8px}
+ .hasBack .nomField{height:clamp(240px,39dvh,410px)}
+ .nomStage.hasBack aside{padding-top:10px}
+ .hasBack .nomRef:not(.peek) img{max-height:105px}
+ .backTag{width:55px;font-size:12px;height:29px}
+}

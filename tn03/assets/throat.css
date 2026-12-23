@@ -1,0 +1,49 @@
+dialog.neckView{width:min(1180px,96vw);max-height:96dvh;padding:20px 24px}
+.neckView .modalbar{margin-bottom:14px}
+.neckGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(296px,30%);gap:22px;align-items:center}
+.neckGrid [hidden],.neckFlat .neckStill{display:none!important}
+.neckGrid section{min-width:0}
+.neckTabs,.neckTools,.neckSwitch,.neckList{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.neckGrid button:not(.btn){padding:9px 13px;background:#edf3f8;color:#203f5c;font-size:14px;font-weight:600;justify-content:center;border-radius:10px;min-height:36px}
+.neckTabs button[aria-pressed=true]{color:white;background:#12344c}
+.neckList button[aria-pressed=true]{background:#00716c;color:white}
+.neckBox{margin-top:10px;position:relative;isolation:isolate;border-radius:16px;overflow:hidden;height:clamp(375px,61dvh,662px);background:linear-gradient(130deg,#d7e6ed,#f3f7fc)}
+.neckBox canvas,.neckBox img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.neckBox canvas{cursor:grab;touch-action:none}
+.neckBox canvas:active{cursor:grabbing}
+.neckGrid .neckTools{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:4px;border-radius:13px;background:#0b233de8;flex-wrap:nowrap}
+.neckTools button[data-neck]{background:transparent;color:white;white-space:nowrap;min-width:36px;padding:6px 9px;font-size:14px}
+.neckTools button:is([data-neck=plus],[data-neck=minus]){font-size:20px}
+.neckTools button:hover{background:#34516e}
+.neckSwitch,.neckChartLinks{justify-content:center;margin-top:10px;gap:8px 20px;font-size:14px}
+.neckSwitch label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.neckSwitch input{accent-color:#00716c;width:16px;height:16px;margin:0}
+.neckPin{position:absolute;top:0;left:0;pointer-events:none}
+.neckPin i,.neckPin b,.neckPin:after{position:absolute;left:0;top:0}
+.neckPin i{background:#f8ffff;box-shadow:0 0 0 1px #0b3044aa;height:2px;transform-origin:0 50%}
+.neckPin b{border-radius:8px;color:white;background:#102f48;padding:7px 11px;white-space:nowrap;font-size:14px}
+.neckPin:after{content:"";width:9px;height:9px;background:#0d5270;box-shadow:0 0 0 2px white;border-radius:50%;transform:translate(-50%,-50%)}
+.neckGrid aside{display:grid;gap:12px}
+.neckList{gap:6px}
+.neckGrid .neckList button{padding:8px 12px}
+.neckInfo{background:#ecf7f6;border-radius:14px;padding:17px;color:#0b4850}
+.neckInfo h3{font-size:21px;margin:0 0 6px}
+.neckInfo p,.neckGrid .neckLimit{margin:0;line-height:1.56;font-size:15px}
+.neckGrid .neckLimit{color:#455e73;font-size:13px}
+.neckGrid a{color:#1258ad;font-size:14px;font-weight:600}
+.neckGrid .btn{justify-content:center}
+.neckFlat .neckBox{height:auto;aspect-ratio:980/680}
+.neckFlat .neckBox img{background:#f3f8fb}
+@media(max-width:800px){
+ dialog.neckView{padding:15px}
+ .neckView .modalbar h3{font-size:20px}
+ .neckGrid{grid-template-columns:minmax(0,1fr);gap:14px}
+ .neckBox{height:clamp(276px,44dvh,458px)}
+ .neckGrid aside{gap:9px}
+ .neckGrid .neckList button,.neckGrid .neckTabs button{font-size:13px;padding:7px 9px}
+ .neckPin b,.neckSwitch{font-size:12px}
+ .neckSwitch{gap:7px 11px}
+ .neckInfo{padding:12px}
+ .neckGrid aside .eyebrow{display:none}
+ .neckInfo p{font-size:14px}
+}

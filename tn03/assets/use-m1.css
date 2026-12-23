@@ -170,3 +170,13 @@ dialog.muDialog{width:min(1160px,96vw);padding:18px 22px;max-height:96dvh;oversc
 
 .mu .muScene .muVoice{z-index:3}
 .mu .muScene .muVoice[hidden]{display:none}
+
+.muFoam .muPin:after{display:none}
+.muFoam .muPin i{clip-path:inset(-2px 0 -2px var(--tip,20px))}
+.muFoam .muPin b{color:#642c00;background:#ffe1b7}
+.muFoam .muShots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.muFoam .muShots button{justify-content:center}
+.muFoam .muTitle p{line-height:1.55}
+.muFoam .muDetails{gap:10px}
+.muFoam .muScene .muBadge{background:#10374a}
+.muFoam .muPin{pointer-events:none}

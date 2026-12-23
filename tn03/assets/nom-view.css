@@ -1,0 +1,118 @@
+/* Matching the exploded assembly viewer. Reserve separate bands for controls,
+   including when mobile browsers resize their address bar. */
+#popup.nvDialog{width:min(1330px,97vw);max-height:97dvh;overscroll-behavior:contain;padding:15px 18px 12px}
+.nvDialog .modalbar{margin:0 0 12px}
+.nv{--nv-mint:#85efe5;--nv-line:#c0ddfb45;--nv-bg:#11273deb;--nv-gap:14px;--nv-rail:46px;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:var(--nv-gap);background:radial-gradient(ellipse at 50% 41%,#35586e 0%,#172f46 54%,#081729 96%);color:#f3faff;border-radius:18px;overflow:hidden;height:clamp(434px,calc(94dvh - 104px),815px);font-size:13px}
+.nv:before{position:absolute;content:'';inset:0;z-index:-1;background:radial-gradient(#c1e9ff36 1px,transparent 1.2px) center / 21px 21px;mask-image:radial-gradient(ellipse,#000 12%,#0006 74%,transparent)}
+.nv [hidden]{display:none!important}
+.nv button{color:#edf6ff;min-height:36px;min-width:36px;border-radius:9px;gap:7px;font-size:13px;font-weight:600;padding:7px 11px;line-height:1.25}
+.nv .icon{width:17px;height:17px;flex:none}
+.nv button:not(:disabled):hover,.nv button:focus-visible{color:#b8fff4;background:#27516d}
+.nv button:focus-visible,.nv input:focus-visible,.nv canvas:focus-visible{outline:2px solid var(--nv-mint);outline-offset:1px}
+.nvTop,.nvTools,.nvDegrees,.nvRow,.nvModes,.nvControls{display:flex;align-items:center;gap:7px}
+.nvTop,.nvTools,.nvControls{position:relative;z-index:2}
+.nvTop>button,.nvAnglePicker>button,.nvChoices,.nvDegrees,.nvTools,.nvRow,.nvModes{background:var(--nv-bg);border:1px solid var(--nv-line);border-radius:12px;box-shadow:0 4px 14px #04142c23}
+.nvTop .icon,.nvTools .icon,.nv [data-nv="replay"] .icon{color:var(--nv-mint)}
+.nvTop [data-nv="spin"][aria-pressed="true"]{color:var(--nv-mint);border-color:#55e6d7aa}
+.nvTop [data-nv="labels"][aria-pressed="false"] .icon{color:#96a8bb}
+.nvTop [data-nv="labels"],.nvTools button,.nvDegrees button,.nv [data-nv="replay"]{padding:8px}
+.nvDegrees{margin-left:auto;gap:2px;font-weight:600;font-variant-numeric:tabular-nums}
+.nvDegrees span{min-width:42px;text-align:center}
+.nvAnglePicker{position:relative}
+.nvChoices{position:absolute;top:calc(100% + 6px);left:0;display:grid;min-width:110px;padding:4px;background:#10283f}
+.nvChoices button{justify-content:flex-start}
+.nvTools{position:absolute;top:47%;right:var(--nv-gap);transform:translateY(-50%);flex-direction:column;padding:3px;gap:3px}
+.nvStage{position:relative;margin-inline:var(--nv-rail);min-height:0;min-width:0;overflow:hidden;border-radius:14px}
+.nvStage canvas,.nvStage .nvStill,.nvFilm{width:100%;height:100%;display:block;object-fit:contain}
+.nvStage canvas{cursor:grab;touch-action:none}
+.nvStage canvas:active{cursor:grabbing}
+.nvStage canvas:focus-visible{outline-offset:-2px;border-radius:14px}
+.nvLabels{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#b2fcf2}
+.nvLabels span{position:absolute;height:0;width:0}
+.nvLabels i{position:absolute;background:#80e4de;width:var(--run);height:1px;box-shadow:0 1px 1px #0c2036a6}
+.nvLabels b{position:absolute;left:var(--run);top:0;transform:translateY(-50%);padding:4px 9px;border-radius:8px;border:1px solid #96f5ef80;background:#092034f0;white-space:nowrap;font-weight:600;line-height:1.45}
+.nvLabels .nvLeft b{left:auto;right:var(--run)}
+.nvLabels .nvLeft i{right:0}
+.nvLabels span:after{content:'';position:absolute;left:-4px;top:-4px;height:7px;width:7px;background:#80f4e1;border:1px solid #12263a;box-shadow:0 0 0 2px #fff9;border-radius:50%}
+.nvControls{flex-direction:column;gap:9px}
+.nvRow,.nvModes{max-width:100%;justify-content:center;padding:4px;gap:3px}
+.nvRow{gap:9px;flex-wrap:wrap}
+.nvModes button[aria-pressed="true"],.nv [data-nv="play"]{color:#082e41;background:#b5f3f4}
+.nvModes button[aria-pressed="true"]:hover,.nv [data-nv="play"]:hover{background:#87e8e9;color:#0d273e}
+.nv [data-nv="play"]{min-width:137px}
+.nvPhase{font-weight:500;padding-inline:6px;color:#ebf4ff}
+.nvRow input{width:clamp(95px,21vw,325px);min-width:64px;flex:1 1 auto;accent-color:#6deade;margin:0;cursor:pointer}
+.nvTime{font-size:12px;color:#ceecfe;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nvRow .nvMore{color:var(--nv-mint);background:#1d4156}
+.nvFooter{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:#506479;padding:10px 4px 0}
+.nvFooter a{color:#00695e;font-weight:600}
+.nvFallback .nvTop,.nvFallback .nvTools [data-nv]:not([data-nv="full"]){display:none}
+.nvFallback .nvStage{grid-row:1/3}
+.nvFallback .nvControls{grid-row:3}
+#popup.nvDialog.nvWide{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;padding:0;overflow:hidden}
+#popup.nvWide .modalbar,#popup.nvWide .nvFooter{display:none}
+.nv:fullscreen,.nvWide .nv{width:100%;height:100dvh;max-height:none;border-radius:0}
+@media(max-width:850px){
+ .nv{--nv-gap:10px;--nv-rail:40px;gap:7px}
+ .nvModes button{padding-inline:9px}
+ .nvModes .icon{display:none}
+ .nvRow{gap:6px}
+ .nvRow input{width:15vw}
+ .nvLabels b{padding:4px 7px;font-size:12px}
+}
+@media(max-width:670px){
+ #popup.nvDialog{padding:10px 8px;border-radius:14px}
+ .nvDialog .modalbar{padding-left:6px;margin-bottom:8px}
+ .nvDialog .modalbar h3{font-size:16px}
+ .nv{--nv-gap:8px;--nv-rail:0px;height:clamp(490px,calc(96dvh - 113px),760px);font-size:12px;border-radius:12px}
+ .nv button{padding-inline:8px;font-size:12px;gap:5px}
+ .nvStage{margin-right:41px}
+ .nvTop{gap:4px}
+ .nvTop button span{display:none}
+ .nvDegrees button,.nvTools button,.nvTop [data-nv="labels"],.nv [data-nv="replay"]{padding:7px;min-width:33px}
+ .nvDegrees span{min-width:33px}
+ .nvTools{gap:0;padding:2px;top:42%}
+ .nvControls{gap:6px}
+ .nvRow{flex-wrap:wrap;gap:5px;width:100%}
+ .nv [data-nv="play"]{min-width:103px;padding-inline:6px}
+ .nvPhase{padding:0 3px}
+ .nvRow:has(input:not([hidden])){display:grid;grid-template-columns:auto minmax(56px,1fr) auto auto}
+ .nvRow:has(input:not([hidden])) .nvPhase{grid-column:1/-1;grid-row:1;justify-self:center}
+ .nvRow:has(.nvMore:not([hidden])):has(input:not([hidden])) .nvPhase{grid-column:1/3;justify-self:start}
+ .nvRow:has(input:not([hidden])) .nvMore{grid-column:3/5;grid-row:1;justify-self:end;white-space:nowrap}
+ .nvRow input{width:100%;min-width:56px}
+ .nv .nvMore{min-height:32px}
+ .nvTime{font-size:11px}
+ .nvModes{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .nvModes button{padding:5px 2px;min-height:32px}
+ .nvFooter{font-size:12px;gap:3px;padding:7px 2px 0}
+}
+@media(max-width:374px){
+ .nv [data-nv="play"]{min-width:34px}
+ .nv [data-nv="play"] span{display:none}
+ .nvModes button{font-size:11px}
+}
+@media(max-height:535px) and (orientation:landscape){
+ #popup.nvDialog{padding:6px 9px}
+ .nvDialog .modalbar{margin-bottom:5px}
+ .nvDialog .modalbar h3{font-size:15px}
+ .nv{height:calc(96dvh - 55px);min-height:246px;gap:3px;--nv-gap:5px;--nv-rail:38px;font-size:11px}
+ .nvTop{position:absolute;top:6px;left:6px;right:6px;pointer-events:none}
+ .nvTop>*{pointer-events:auto}
+ .nvStage{grid-row:1/3;margin-inline:var(--nv-rail)}
+ .nvControls{grid-row:3;gap:3px}
+ .nvModes{display:flex}
+ .nvRow,.nvModes,.nvRow:has(input:not([hidden])){display:flex;padding:2px;gap:3px;width:auto;flex-wrap:wrap}
+ .nvRow input{width:15vw}
+ .nv button,.nvTools button,.nv [data-nv="play"]{font-size:11px;min-height:30px;min-width:30px;padding:4px 7px;white-space:nowrap}
+ .nvModes .icon,.nvPhase,.nv [data-nv="angles"] span{display:none}
+ .nvTools{top:46%;padding:1px;gap:0}
+ .nvFooter{display:none}
+ .nvLabels b{font-size:11px}
+}
+@media(max-width:575px) and (orientation:landscape){
+ .nv button{font-size:10px;padding-inline:4px}
+ .nv [data-nv="play"] span{display:none}
+}
+
+.nvFooter{flex-wrap:wrap;row-gap:6px}

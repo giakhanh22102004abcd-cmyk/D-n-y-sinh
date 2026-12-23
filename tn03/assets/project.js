@@ -18,8 +18,8 @@ const mediaM1=[
   source:'<a href="docs/bc-tn03.pdf#page=6" target="_blank" rel="noopener">Hình 4a · BC-TN03 ↗</a>',
   steps:[[0, "Điều gì giữ tấm ép?"], [3, "Cấu tạo chốt"], [6.16, "Bu lông M5"], [9.27, "Ống chặn PETG"], [12.11, "Giới hạn hành trình"], [15, "Tổng kết và cảm ơn"]]},
  {id:'hoc-di-vat',route:'#hoc-di-vat',title:'M1 trên nộm tập sơ cứu',format:'Thực hành 3D',time:'00:19',
-  desc:'Nhịp R03 trên nộm có tổng lực 64,62 N. Gối phải chịu 45,14 N, gối trái chịu 19,48 N. Màn hình 3D dựng lại số liệu Bảng 6. Cảnh nút xốp bật ra là minh họa riêng.',
-  source:'<button type="button" class="link" data-press>Thử ép với M1 3D</button><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 ↗</a><a href="assets/photos/setup.webp" target="_blank" rel="noopener">Ảnh gá M1 ↗</a>',
+  desc:'Nhịp R03 trên nộm có tổng lực 64,62 N. Gối phải chịu 45,14 N, gối trái chịu 19,48 N. Màn hình 3D dựng lại số liệu Bảng 6. Màu xanh chỉ đường thở. Đường đi của nút xốp màu cam là minh họa riêng.',
+  source:'<button type="button" class="link" data-press>Thử ép với M1 3D</button><button type="button" class="link" data-use-m1="throat">Giải phẫu 3D</button><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 ↗</a><a href="assets/photos/setup.webp" target="_blank" rel="noopener">Ảnh gá M1 ↗</a>',
   steps:[[0,'M1 trên nộm'],[3.5,'Vị trí hai tay'],[5.3,'Tấm ép'],[7.65,'Màn hình · Nhịp R03'],[11.4,'Nút xốp · Minh họa riêng'],[15,'Lời cảm ơn']]}
 ];
 const filmClock=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
@@ -138,7 +138,7 @@ function filmSound(video,voiceURL){
 function watchM1(id,start=0,playNow=false){
  const f=mediaM1[id];if(!f)return;
  document.querySelectorAll('.studyView video').forEach(v=>v.pause());
- const src='media/'+f.id, key='?v=tn03-film24', voiceURL='media/thuyet-minh/'+f.id+'.mp3?v=m1audio1';
+ const src='media/'+f.id, key='?v=tn03-airway1', voiceURL='media/thuyet-minh/'+f.id+'.mp3?v=m1audio1';
  const previous=document.getElementById('filmPlayer');
  if(previous){previous.pause();previous.removeAttribute('src');previous.load()}
  const initial=Number.isFinite(start)?Math.max(0,start):0;
@@ -193,7 +193,11 @@ function watchM1(id,start=0,playNow=false){
  captions();
  for(const b of chips)b.onclick=()=>{sync(+b.dataset.seek);jump(+b.dataset.seek)};
  if(mediaM1.some(x=>x.route===location.hash))history.replaceState(null,'',f.route);
- const stop=()=>{sound.dispose();if(v.hasAttribute('src')){v.pause();v.removeAttribute('src');v.load()}};
+ const stop=()=>{movieWatch.disconnect();sound.dispose();if(v.hasAttribute('src')){v.pause();v.removeAttribute('src');v.load()}};
+ const movieWatch=new MutationObserver(()=>{
+   if(!v.isConnected){dialog.removeEventListener('close',onFilmClosed);stop()}
+ });
+ movieWatch.observe(dialog,{childList:true});
  dialog.querySelector('[data-do="close"]').addEventListener('click',stop,{once:true});
  // A slow 3D redraw can delay a previous modal's close event past a new play request.
  function onFilmClosed(){
@@ -217,7 +221,9 @@ window.addEventListener('DOMContentLoaded',()=>{
 function manikinPanel(){
  const photo=(file,caption)=>'<button data-photo="'+ph(file)+'" class="nomPhoto"><img alt="'+caption+'" src="assets/photos/'+file+'.webp"><span>'+caption+icon('ZoomIn')+'</span></button>';
  return '<section id="nomM1" class="panel nomPanel" aria-labelledby="nomTitle">'+
- '<div class="nomHead"><div><div class="eyebrow">ẢNH THỰC NGHIỆM</div><h2 id="nomTitle">M1 trên nộm</h2></div><button class="btn" data-mount>'+icon('Box')+'Xoay nộm 3D</button><button class="btn blue" data-film="0" data-start="69">'+icon('Play')+'Ảnh thật · 01:09</button><button class="btn" data-use-m1>Học cách dùng M1</button></div>'+
+ '<div class="nomHead"><div><div class="eyebrow">ẢNH THỰC NGHIỆM</div><h2 id="nomTitle">M1 trên nộm</h2></div><button class="btn blue" data-nom-view="studio">'+icon('Orbit')+'Nộm 3D</button><button class="btn" data-nom-view="gan">'+icon('Layers')+'Gắn M1</button><button class="btn" data-mount>'+icon('Box')+'Đối chiếu ảnh</button><button class="btn" data-film="0" data-start="69">'+icon('Play')+'Ảnh thật · 01:09</button><button class="btn" data-use-m1>Học cách dùng M1</button></div>'+
+ '<div class="nomExplore"><button data-mount="lung"><img loading="lazy" src="media/3d/m1-lung.webp" alt=""><span><b>Ba điểm chạm sau lưng</b><small>Ảnh A08 và tín hiệu từng vùng</small></span>'+icon('ArrowRight')+'</button>'+
+ '<button data-use-m1="throat"><img loading="lazy" src="media/3d/m1-giai-phau.webp" alt=""><span><b>Giải phẫu vùng họng</b><small>Xoay mô hình và xem vị trí dị vật</small></span>'+icon('ArrowRight')+'</button></div>'+
  '<div class="nomGrid"><div>'+photo('setup','Gá cụm ép bằng dây đai và nối hộp hiển thị')+
  '<a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Phụ lục IIIa · Hình 2 ↗</a></div>'+
  '<div><div class="nomPair">'+photo('hinh-8a','8a · Dải xanh')+photo('hinh-8b','8b · Dải đỏ')+'</div>'+
@@ -225,7 +231,7 @@ function manikinPanel(){
  '<p>Chọn ảnh để phóng to. Hai ảnh thao tác cho thấy phản hồi trên màn hình trong lần thử tháng 11. Bảng 17 nhịp ép dùng dữ liệu đo tháng 12.</p></section>'
 }
 function projectClips(){
- return '<div class="clipGrid">'+mediaM1.map((f,i)=>'<button class="clip" data-film="'+i+'"><div class="clipPic"><img src="media/'+f.id+'.jpg?v=tn03-film24" alt=""><span>'+icon('Play')+'</span></div><div class="clipLabel"><small>'+f.format+' &nbsp; · &nbsp; '+f.time+'</small><h3>'+f.title+'</h3></div>'+icon('ArrowUpRight')+'</button>').join('')+'</div>'
+ return '<div class="clipGrid">'+mediaM1.map((f,i)=>'<button class="clip" data-film="'+i+'"><div class="clipPic"><img src="media/'+f.id+'.jpg?v=tn03-airway1" alt=""><span>'+icon('Play')+'</span></div><div class="clipLabel"><small>'+f.format+' &nbsp; · &nbsp; '+f.time+'</small><h3>'+f.title+'</h3></div>'+icon('ArrowUpRight')+'</button>').join('')+'</div>'
 }
 function fileLinks(){
  return '<div class="recordGrid">'+[['bc-tn03','Đề tài gốc','Tháng 11 · 13 trang'],['bao-cao','Báo cáo kết quả','IIIa · Tháng 12 · 15 trang'],['poster','Poster dự án','Tổng quan và số đo'],['poster-in','Poster in','Ba tấm'],['thuyet-trinh','Bài thuyết trình','14 trang trình chiếu']].map(([file,name,desc])=>'<a class="record" href="docs/'+file+'.pdf" target="_blank" rel="noopener">'+icon('FileText')+'<div><b>'+name+'</b><small>'+desc+' · PDF</small></div>'+icon('ArrowUpRight')+'</a>').join('')+'</div>';

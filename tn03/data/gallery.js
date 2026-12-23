@@ -64,7 +64,7 @@ PHOTOS_TN03.push(...[
  {
   "file": "a06.jpeg",
   "title": "A06 · Đường dây qua vai",
-  "note": "Dây từ phía lưng đi qua vai. Cần kiểm tra độ chùng khi xoay nộm.",
+  "note": "Băng vàng giữ bó dây dọc cổ và qua vai về hộp hiển thị. Dây có thể bị kéo căng khi xoay nộm.",
   "source": "docs/anh-thiet-bi.pdf#page=7"
  },
  {
@@ -76,7 +76,7 @@ PHOTOS_TN03.push(...[
  {
   "file": "a08.jpeg",
   "title": "A08 · Ba điểm chạm sau lưng",
-  "note": "Ba vùng trên, giữa và dưới ghi nhận vị trí chạm. Tín hiệu ở các vùng gần nhau có thể ảnh hưởng lẫn nhau.",
+  "note": "Ba màng cảm biến (FSR) dán trên nền đen, xếp dọc lưng nộm. Mỗi màng có một dây riêng đi lên vai.",
   "source": "docs/anh-thiet-bi.pdf#page=9"
  },
  {

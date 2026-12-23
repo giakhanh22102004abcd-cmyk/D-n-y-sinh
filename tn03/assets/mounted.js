@@ -6,7 +6,8 @@
   ['Toàn cảnh','M1 được gắn ở đâu?','Hai đai ngang ôm thân nộm. Hai dây qua vai giữ cụm ép ở phía trước. Cáp dẹt nối mạch đọc bên dưới với hộp hiển thị trên bàn.','setup',[-.51,.22,53,119,-5,967]],
   ['Cụm ép','Quan sát từ phía trước','Hai vùng tròn trên tấm ép là màng cảm biến tiếp xúc. Xoay ngang để thấy khoảng hở giữa hai tấm mica và các bu lông ở bốn góc.','z02',[-.31,.18,0,-7,27,233]],
   ['Đường dây','Từ mạch đọc đến hộp hiển thị','Các dây nhỏ đi từ cụm ép đến mạch đọc. Theo cáp dẹt màu xám qua bo nối màu xanh trên bàn đến khe của hộp.','z14',[-.28,1.03,63,-113,141,387]],
-  ['Màn hình','Hộp hiển thị trên bàn','Ảnh A03 cho thấy nút kim loại dưới màn hình và giá đỡ nghiêng. Mặt hiển thị trong mô hình lấy từ Hình 2. Góc nghiêng và đường dây là minh họa.','a03',[.45,.69,132,-93,247,177]]
+  ['Màn hình','Hộp hiển thị trên bàn','Ảnh A03 cho thấy nút kim loại dưới màn hình và giá đỡ nghiêng. Mặt hiển thị trong mô hình lấy từ Hình 2. Góc nghiêng và đường dây là minh họa.','a03',[.45,.69,132,-93,247,177]],
+  ['Sau lưng','Ba điểm chạm sau lưng','Mỗi miếng đen giữ một cảm biến FSR. Ba dây đi riêng lên vai. Chọn vùng để xem lại số đo ngày 19/12.','a08',[Math.PI,.03,19,135,-215,285]]
  ];
  function withManikin(T,scene,redraw,lesson){
   const v=(...args)=>new T.Vector3(...args), bust=window.trainingBust(T);
@@ -191,6 +192,7 @@
   sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(lesson?1024:1536,lesson?1024:1536);sun.shadow.normalBias=.32;sun.shadow.bias=-.00021;
   scene.add(sun);
   const rim=new T.DirectionalLight(0xc0e2ff,1.44);rim.position.set(135,180,-345);scene.add(rim);
+  for(const light of scene.children)if(light.isLight)light.layers.enable(1);
   let frame=0,stopped=false,drag=null,move=null,current=views[0][4].slice(),size=1;
   function queue(){if(!stopped&&!frame)frame=requestAnimationFrame(draw)}
   function draw(t){
@@ -199,11 +201,20 @@
    if(move){
     const a=Math.min(1,Math.max(0,(t-move.at)/650)),s=a*a*(3-2*a);
     current=move.from.map((b,i)=>b+(move.to[i]-b)*s);
+    if(Math.abs(move.to[0]-move.from[0])>1.6)current[5]+=260*Math.sin(s*Math.PI);
     if(a<1)queue();else move=null
    }
    const [yaw,pitch,x,y,z,span]=current,dist=span*1.635*size;
    camera.position.set(x+Math.sin(yaw)*Math.cos(pitch)*dist,y+Math.sin(pitch)*dist,z+Math.cos(yaw)*Math.cos(pitch)*dist);
    camera.lookAt(x,y,z);ren.render(scene,camera);
+   // Keep the anatomy depth-tested internally, independent of the clothing.
+   if(models.airwayView?.visible){
+    models.orientAirway?.(camera);
+    const mask=camera.layers.mask,auto=ren.autoClear;
+    try{
+     camera.layers.set(1);ren.autoClear=false;ren.clearDepth?.();ren.render(scene,camera)
+    }finally{camera.layers.mask=mask;ren.autoClear=auto}
+   }
    if(annotate)annotate(camera,models)
   }
   const models=withManikin(T,scene,queue,lesson);
@@ -213,7 +224,7 @@
    if(stopped||!guide)return;
    if(reset)manual=false;
    const state=guide(at);
-   if(!manual)current=state.camera;
+   if(!manual){move=null;current=state.camera.slice()}
    if(shadowKey!==state.shadow){shadowKey=state.shadow;ren.shadowMap.needsUpdate=true}
    queue()
   }
@@ -240,13 +251,22 @@
     queue()
    }
   };
-  return {zoom,pose,focus(i){
-   const to=views[i][4].slice();
+  function view(values,instant=false){
+   if(stopped)return;
+   const to=values.slice();
    const diff=to[0]-current[0];to[0]=current[0]+Math.atan2(Math.sin(diff),Math.cos(diff));
    move={from:current.slice(),to,at:performance.now()};
-   if(matchMedia('(prefers-reduced-motion: reduce)').matches){move=null;current=to}
+   if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){move=null;current=to}
    queue()
-  },close(){
+  }
+  return {zoom,pose,view,clinical(...values){models.clinicalMode?.(...values);queue()},
+   angle:()=>current[0],
+   orbit(yaw){
+    if(stopped||!Number.isFinite(yaw))return;
+    manual=true;move=null;current[0]=yaw;queue()
+   },
+   focus(i,instant=false){view(views[i][4],instant)},
+   close(){
    if(stopped)return;
    stopped=true;cancelAnimationFrame(frame);resize.disconnect();
    canvas.onwheel=canvas.onkeydown=canvas.onpointerdown=canvas.onpointermove=canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=null;
@@ -255,37 +275,91 @@
   }}
  }
  window.makeM1UsageViewer=makeMountedViewer;
- function openMounted(){
+ // R56, Table 4, Appendix IIIa p. 9. One simultaneous sample per selected
+ // peak. Never copy these rows to live USB state or turn them into newtons.
+ const backNames=['Trên','Giữa','Dưới'];
+ const backPeaks=[['30,02',[2096,43,0]],['26,34',[0,2593,267]],['28,93',[0,0,1906]]];
+ function backPanel(){
+  return '<section class="backRead" hidden><div class="backTabs" role="group" aria-label="Xem số đọc khi từng vùng đạt đỉnh">'+
+    backNames.map((n,i)=>'<button type="button" data-zone="'+i+'">'+n+'</button>').join('')+'</div>'+
+    '<div class="backPlot" aria-live="polite" aria-atomic="true"></div>'+
+    '<a href="docs/thiet-bi.html#lung" target="_blank" rel="noopener">Cách lắp, chân GPIO và giới hạn ↗</a></section>'
+ }
+ function openMounted(initial=0){
   if(typeof viewer!=='undefined')viewer?.spin?.(false);
+  const tags=backNames.map((name,i)=>'<button class="backTag" data-zone="'+i+'" aria-label="Xem đỉnh lưng '+name.toLowerCase()+'" hidden>'+name+'</button>').join('');
   modal('M1 trên nộm · Bản tháng 12',
-   '<div class="nomNav">'+views.map(([label],i)=>'<button data-pov="'+i+'" aria-pressed="'+(i===0)+'">'+label+'</button>').join('')+'</div>'+
-   '<div class="nomStage"><div class="nomField"><canvas tabindex="0" aria-label="Kéo hoặc dùng phím mũi tên để xoay M1 trên nộm"></canvas><div class="nomHint">Kéo để xoay 360°</div><div class="nomZoom"><button aria-label="Phóng to" data-factor=".8">+</button><button aria-label="Thu nhỏ" data-factor="1.25">−</button></div></div>'+
-   '<aside><div class="eyebrow">ẢNH THỰC TẾ</div><button class="nomRef" title="Phóng to ảnh"><img></button><h3></h3><p></p><button data-film="0" data-start="69" class="btn blue">'+icon('Play')+'Ảnh gá máy · 01:09</button></aside></div>'+
-   '<div class="nomNote"><a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Phụ lục IIIa · Hình 2 ↗</a> · <a href="docs/thiet-bi.html#hop" target="_blank" rel="noopener">Hộp và dây ↗</a> · Cụm M1 và dây đai dựa trên ảnh gá thử. Đầu và tay được dựng thêm. Màn hình dùng ảnh tĩnh. <a href="docs/tai-lieu-tham-khao.html?v=oc6#mo-phong" target="_blank" rel="noopener">Nguồn đối chiếu ↗</a></div>','wide mountedView');
+   '<div class="nomNav">'+views.map(([label],i)=>'<button data-pov="'+i+'" aria-pressed="'+(i===initial)+'">'+label+'</button>').join('')+'</div>'+
+   '<div class="nomStage"><div class="nomField"><canvas tabindex="0" aria-label="Kéo hoặc dùng phím mũi tên để xoay M1 trên nộm"></canvas>'+tags+'<div class="nomHint">Kéo để xoay 360°</div><div class="nomZoom"><button aria-label="Phóng to" data-factor=".8">+</button><button aria-label="Thu nhỏ" data-factor="1.25">−</button></div></div>'+
+   '<aside><div class="eyebrow">ẢNH THỰC TẾ</div><button class="nomRef" title="Phóng to ảnh"><img></button><h3></h3><p></p>'+backPanel()+'<button data-film="0" data-start="69" class="btn blue">'+icon('Play')+'Ảnh gá máy · 01:09</button></aside></div>'+
+   '<div class="nomNote"><a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Phụ lục IIIa · Hình 2 ↗</a> · <a href="docs/thiet-bi.html#hop" target="_blank" rel="noopener">Hộp và dây ↗</a> · Cụm M1 và dây đai dựa trên ảnh gá thử. Đầu và tay được dựng thêm. Màn hình dùng ảnh tĩnh. <a href="docs/tai-lieu-tham-khao.html?v=tn03-airway1#mo-phong" target="_blank" rel="noopener">Nguồn đối chiếu ↗</a></div>'+
+   '<div class="nomNote backSource" hidden><a href="docs/anh-thiet-bi.pdf#page=9" target="_blank" rel="noopener">Ảnh A08 ↗</a> · <a href="docs/bao-cao.pdf#page=9" target="_blank" rel="noopener">R56 · Bảng 4, trang 9 ↗</a> · Kích thước và khoảng cách ba miếng dán được ước dựng theo ảnh. Mã ADC cho biết tín hiệu tiếp xúc, chưa quy đổi ra lực vỗ.</div>','wide mountedView');
   const el=dialog.querySelector('.nomStage'),ref=el.querySelector('.nomRef'),cv=el.querySelector('canvas');
-  let stage=null;
-  try{stage=makeMountedViewer(cv)}catch(err){
-   console.warn('WebGL',err);el.querySelector('.nomField').innerHTML='<img alt="Ảnh thực tế M1 trên nộm" src="assets/photos/setup.webp"><div class="nomHint">Thiết bị chưa hiển thị được 3D. Đang xem ảnh thật.</div>'
+  const labels=[...el.querySelectorAll('.backTag')],field=el.querySelector('.nomField');
+  let stage=null,isBack=false,first=true;
+  function projectTags(camera){
+   const w=cv.clientWidth,h=cv.clientHeight;
+   const anchor=[190,146,102].map(y=>{
+    const p=new window.THREE.Vector3(...window.bustPoint(y,Math.PI));
+    p.z-=4.5;p.project(camera);
+    return [(1+p.x)*w/2,(1-p.y)*h/2,p.z]
+   });
+   const spaced=anchor[1][1]-anchor[0][1]>35&&anchor[2][1]-anchor[1][1]>35;
+   const show=isBack&&spaced&&camera.position.z<-257&&Math.abs(camera.position.x)<(-camera.position.z-215)*1.22;
+   for(const [i,tag] of labels.entries()){
+    const [x,y,z]=anchor[i],length=Math.min(100,w-x-77,w*.155);
+    tag.hidden=!show||x<15||y<22||y>h-70||Math.abs(z)>1||length<36;
+    if(tag.hidden)continue;
+    tag.style.left=x+length+'px';tag.style.top=y+'px';
+    tag.style.setProperty('--leader',length+'px')
+   }
+  }
+  function selectZone(i){
+   const [at,readings]=backPeaks[i];
+   el.querySelectorAll('[data-zone]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.zone===i)));
+   const note=['Vùng giữa cũng có tín hiệu nhỏ.','Cùng lúc, vùng dưới cũng ghi 267. Một lần chạm có thể ảnh hưởng hai vùng.','Hai vùng còn lại đều ghi 0 tại thời điểm này.'][i];
+   el.querySelector('.backPlot').innerHTML='<strong>Đỉnh lưng '+backNames[i].toLowerCase()+' · '+at+' giây</strong>'+
+    readings.map((n,j)=>'<div class="backRow'+(i===j?' main':'')+'"><span>'+backNames[j]+'</span><i><i style="width:'+(100*n/2593)+'%"></i></i><b>'+n.toLocaleString('vi-VN')+'</b></div>').join('')+
+    '<small>Mã ADC · Cùng thang 0 – 2.593</small><p>'+note+'</p>'
+  }
+  try{stage=makeMountedViewer(cv,null,projectTags)}catch(err){
+   console.warn('WebGL',err);field.innerHTML='<img><div class="nomHint"></div>'
   }
   function select(i){
    const row=views[i],pic=photos[ph(row[3])];
+   isBack=row[3]==='a08';
+   el.classList.toggle('hasBack',isBack);
+   el.querySelector('.backRead').hidden=!isBack;
+   el.querySelector('[data-film]').hidden=isBack;
+   el.querySelector('.eyebrow').textContent=isBack?'ẢNH A08 · NHÌN TỪ SAU':'ẢNH THỰC TẾ';
+   dialog.querySelector('.nomNote').hidden=isBack;dialog.querySelector('.backSource').hidden=!isBack;
+   if(!isBack)labels.forEach(t=>t.hidden=true);
    ref.querySelector('img').src='assets/photos/'+pic.file;ref.querySelector('img').alt=pic.title;
    el.querySelector('aside h3').textContent=row[1];el.querySelector('aside p').textContent=row[2];
    dialog.querySelectorAll('[data-pov]').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
    ref.classList.remove('peek');ref.setAttribute('aria-expanded','false');
-   stage?.focus(i)
+   if(!stage){
+    field.querySelector('img').src=isBack?'media/3d/m1-lung.webp':'assets/photos/'+pic.file;
+    field.querySelector('img').alt=isBack?'Ba miếng FSR xếp dọc lưng và ba cặp dây lên vai':pic.title;
+    field.querySelector('.nomHint').textContent=isBack?'Minh họa tĩnh · Nhìn từ sau':'Ảnh thực tế · Chưa bật được 3D'
+   }
+   stage?.focus(i,first);first=false
   }
   ref.onclick=()=>ref.setAttribute('aria-expanded',String(ref.classList.toggle('peek')));
   dialog.querySelectorAll('[data-pov]').forEach(b=>b.onclick=()=>select(+b.dataset.pov));
+  el.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>selectZone(+b.dataset.zone));
   el.querySelectorAll('[data-factor]').forEach(b=>b.onclick=()=>stage?.zoom(+b.dataset.factor));
-  select(0);
+  selectZone(1);select(initial);
   const mo=new MutationObserver(()=>{if(!cv.isConnected)clean()});
   function clean(){mo.disconnect();stage?.close();stage=null;dialog.removeEventListener('close',clean)}
   mo.observe(dialog,{childList:true});dialog.addEventListener('close',clean,{once:true})
  }
- document.addEventListener('click',e=>{if(e.target.closest('[data-mount]'))openMounted()});
- if(new URLSearchParams(location.search).get('nom')==='3d'){
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-mount]');if(b)openMounted(b.dataset.mount==='lung'?4:0)
+ });
+ const mode=new URLSearchParams(location.search).get('nom');
+ if(['3d','lung'].includes(mode)){
   const next=new URL(location.href);next.searchParams.delete('nom');history.replaceState(history.state,'',next);
-  openMounted()
+  openMounted(mode==='lung'?4:0)
  }
 })();

@@ -2,6 +2,12 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 23/12/2026 · Vùng cổ và ba điểm chạm sau lưng
+
+- [Nộm 3D](index.html?nom=studio#cau-tao) có sáu góc quan sát, gồm [trình tự gắn M1](index.html?nom=gan#cau-tao) và [phim gắn máy 10 giây có chú thích](media/gan-m1.mp4).
+- [Mặt cắt dọc vùng cổ](index.html?use=throat#cau-tao) phân biệt đường thở với đường tiêu hóa. Mô phỏng và phim 19 giây, 88 giây có cảnh nút xốp của áo tập qua họng rồi ra khỏi miệng nộm. Hai phim giữ lời đọc và các mốc chuyển cảnh.
+- [Góc nhìn sau lưng](index.html?nom=lung#cau-tao) có ba cảm biến và ba đường dây lên vai. [Ảnh và số đo](docs/thiet-bi.html#lung) đối chiếu A06, A08 và Bảng 4 của R56. Hình học mặt lưng là minh họa theo ảnh.
+
 ## 23/12/2026 · Thể lệ và phim minh họa
 
 - [Bảng kiểm](docs/the-le.html) đối chiếu văn bản cấp tỉnh với Thông tư 84. Phần kiểm tra có thể lưu trên máy, lọc và tải CSV. Tách kế hoạch nội bộ khỏi lịch nộp, dữ liệu trên nộm khỏi thông tin P1–P3 đang chờ xác minh.

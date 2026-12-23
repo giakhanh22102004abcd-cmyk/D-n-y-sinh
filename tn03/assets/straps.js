@@ -43,9 +43,13 @@ window.trainingStraps=function trainingStraps(T,bust){
      side.addScaledVector(t,-side.dot(t)).normalize();
      frames.push([v,side,new V().crossVectors(t,side).normalize()]);
    }
+   // Sort by distance along each woven band, not by box face. A changing
+   // draw range can then follow the sewn end around the shoulder and back.
+   const station=new Uint16Array(p.count);
    const a=new V();
    for(let i=0;i<p.count;i++){
      const k=Math.round((p.getZ(i)+.5)*n),x=p.getX(i),j=Math.round((x/width+.5)*cols);
+     station[i]=k;
      const edge=Math.min(j,cols-j),b=p.getY(i),[at,right,up]=frames[k];
      const lane=edge===1?Math.sign(x)*(width/2-.75):x;
      const rib=(k%2)*.078+((k+j)%3===0?.029:0)+(edge===1?.16:0);
@@ -54,6 +58,12 @@ window.trainingStraps=function trainingStraps(T,bust){
      const c=edge===0?.003:edge===1?(k%4===0?.011:.025):(.005+(k%2)*.007+((k+j)%3===0?.005:0));
      colors.setXYZ(i,c,c*1.08,c*1.22);
    }
+   const idx=g.index.array,triangles=Array.from({length:idx.length/3},(_,i)=>3*i);
+   const along=i=>station[idx[i]]+station[idx[i+1]]+station[idx[i+2]];
+   triangles.sort((a,b)=>along(a)-along(b));
+   const reordered=new idx.constructor(idx.length);
+   triangles.forEach((i,j)=>{reordered[3*j]=idx[i];reordered[3*j+1]=idx[i+1];reordered[3*j+2]=idx[i+2]});
+   idx.set(reordered);
    g.setAttribute('color',colors);g.computeVertexNormals();mesh(group,g,weave,name);
  }
  const boxes=new Map();

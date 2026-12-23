@@ -8,7 +8,7 @@
   [3.5,3.78,'Vị trí hai tay','Đặt tay','Người tập đứng sau nộm, đặt tay vào tấm ép của M1.'],
   [5.30,6.02,'Ép lên tấm mica','Ép','Tấm mica truyền lực xuống hai gối đo. Mũi tên minh họa chiều ép và nhả.'],
   [7.65,9.55,'Màn hình M1','Số đo','Ở đỉnh nhịp thứ ba, gối phải chịu lực lớn hơn gấp đôi gối trái.'],
-  [11.4,13.62,'Nút xốp bật ra','Nút xốp','Áo tập dùng luồng khí đẩy nút xốp. Cảnh này minh họa riêng, độc lập với nhịp R03.']
+  [11.4,12.35,'Cổ và nút xốp','Nút xốp','Nút xốp màu cam đi từ cửa vào thanh quản qua họng ra miệng nộm. Màu xanh chỉ đường thở. Cảnh minh họa độc lập với nhịp R03.']
  ];
  const fmt=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
  const N=v=>v.toFixed(2).replace('.',',')+' N';
