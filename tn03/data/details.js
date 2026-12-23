@@ -238,10 +238,10 @@ window.M1_DETAILS=[
   [
     {
       "label": "Bo mạch đọc",
-      "match": "^(Mạch đọc|Cổ hàn dây HX711, FSR và IMU|Vòng đệm vít mạch đọc|Đầu vít mạch đọc|Thân vít mạch đọc|Mặt dưới mạch đọc và chân hàn|Linh kiện dán|Thiếc hàn|Lục giác chìm|Mạch đọc và cáp tín hiệu|Mạch HX711, MPU6050 và cáp tín hiệu)$",
+      "match": "^(Mạch đọc|Trụ đỡ mạch đọc · minh họa|Cổ hàn dây HX711, FSR và IMU|Vòng đệm vít mạch đọc|Đầu vít mạch đọc|Thân vít mạch đọc|Mặt dưới mạch đọc và chân hàn|Linh kiện dán|Thiếc hàn|Lục giác chìm|Mạch đọc và cáp tín hiệu|Mạch HX711, MPU6050 và cáp tín hiệu)$",
       "photo": "z08",
       "role": "Bo mạch này nằm cạnh cụm ép. Các dây nhỏ từ cảm biến về đây, còn cáp dẹt đưa tín hiệu sang hộp điều khiển.",
-      "check": "Tìm tấm nền có nhiều lỗ tròn. Trên mô hình để bàn, bốn trụ đỡ giữ bo cách đế. Hình dạng trụ là minh họa vì ảnh chưa cho thấy rõ cách bắt bo.",
+      "check": "Tìm tấm nền có nhiều lỗ tròn. Trên mô hình, bốn trụ giữ bo cách mặt đế mica. Khi tách lớp, trụ nằm lại trên đế. Hình dạng trụ là minh họa vì ảnh chưa cho thấy rõ cách bắt bo.",
       "nov": "Hai dầm nối chung vào một bộ đọc HX711.",
       "dec": "Bản ghi có hai cột lực riêng. R57 khai báo hai kênh HX711. D19 xác nhận mua một mạch, cần đối chiếu số mạch thực lắp."
     },
@@ -321,10 +321,10 @@ window.M1_DETAILS=[
     },
     {
       "label": "Vỏ hộp và bo nền",
-      "match": "^(Đáy hộp|Thành hộp|Vành hộp|Trụ bắt nắp|Miệng ống ren và lỗ mồi ở bốn trụ|Bo mạch đục lỗ.*|Bo mạch điều khiển|Đỡ mạch|Vít mạch|Mặt hàn của bo điều khiển|Trạm hàn và ký hiệu trên bo điều khiển|Nắp màn hình|Vị trí vít nắp|Lỗ vít nắp)$",
+      "match": "^(Đáy hộp|Thành hộp|Vành hộp|Trụ bắt nắp|Miệng ống ren và lỗ mồi ở bốn trụ|Bo mạch đục lỗ.*|Bo mạch điều khiển|Đỡ mạch|Thân vít mạch|Vít mạch|Mặt hàn của bo điều khiển|Trạm hàn và ký hiệu trên bo điều khiển|Nắp màn hình|Vị trí vít nắp|Lỗ vít nắp)$",
       "photo": "z15",
       "role": "Bo nền giữ các linh kiện và các điểm hàn nối dây. Thân hộp giữ bo ở đáy, còn nắp giữ màn hình để người tập nhìn thấy từ bên ngoài.",
-      "check": "Nhìn vào hộp đang mở để phân biệt tấm nền đục lỗ với bo ESP32-S3 nhỏ hơn gắn bên trên.",
+      "check": "Trong hộp, bo ESP32-S3 nằm trên tấm nền đục lỗ. Khi tách lớp, bốn trụ đỡ tấm nền vẫn ở đáy hộp. Hình dạng trụ là minh họa.",
       "nov": "Hộp PETG SideDock 05 có kích thước 109 × 72 × 34 mm, bo nền 50 × 70 mm.",
       "dec": "Kích thước bao của từng tệp STL là 118 × 81 × 36 mm cho thân 05A và 118 × 81 × 12,5 mm cho nắp 05B. Hai phần lồng vào nhau nên không cộng hai chiều cao. Chưa đo hộp thực tế."
     },

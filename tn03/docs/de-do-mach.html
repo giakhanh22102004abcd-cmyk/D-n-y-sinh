@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đế đỡ hai bo mạch M1 · TN03</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="reader.css">
+<style>
+:root{--navy:#102b44;--ocean:#00695e;--sea:#007d70;--line:#d1e0ea;--ice:#e7f6f3;--muted:#4c6478}
+body{background:#f4f8fc}
+body.guide nav,body.guide main{max-width:1240px}
+header nav{min-height:68px}
+nav .brand{font-size:23px;gap:10px}
+nav .brand img{width:34px}
+main{margin-top:30px}
+h1{font-size:clamp(1.8rem,3.2vw,2.6rem);margin:0;letter-spacing:-.04em}
+h2{font-size:clamp(1.25rem,2vw,1.65rem)}
+button{font:600 15px/1.42 Be,Arial,sans-serif;border:none;cursor:pointer;background:none;color:var(--ink);padding:0;touch-action:manipulation}
+button:hover:not(:disabled){color:var(--teal)}
+button:disabled{opacity:.43;cursor:default}
+a:focus-visible,button:focus-visible,#viewport:focus-visible{outline:3px solid #1c81da;outline-offset:3px}
+svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.headline{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:23px}
+.headline p{margin:7px 0 0;line-height:1.6}
+.boards{display:inline-flex;align-items:stretch;border-radius:14px;padding:5px;background:#e1ebf3;gap:4px}
+.boards button{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font-size:15px}
+.boards button[aria-pressed=true]{background:var(--navy);color:white;box-shadow:0 2px 5px #1234511a}
+.boards button[aria-pressed=true] svg{color:#80f1d5}
+.explorer{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(290px,1fr);align-items:start;gap:clamp(16px,2.2vw,33px)}
+figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:white}
+#viewport{position:relative;display:block;width:100%;aspect-ratio:1.5;overflow:hidden;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:zoom-in;background:#e2eef6;outline-offset:-4px}
+#viewport.zoomed{cursor:grab;touch-action:none}
+#viewport.holding{cursor:grabbing}
+#viewport>img{width:100%;height:100%;object-fit:cover;transform-origin:0 0;border-radius:0;pointer-events:none}
+#pins{position:absolute;inset:0;pointer-events:none}
+.hotspot{position:absolute;transform:translate(-50%,-50%);border:2px solid white;background:#0b2a43;color:white;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 1px #0f253b50,0 2px 8px #10263c55;border-radius:50%;width:30px;height:30px;font-size:14px;pointer-events:auto}
+.hotspot::before{content:"";position:absolute;inset:-6px}
+.hotspot.hotspot:hover,.hotspot[aria-pressed=true]{background:#97f3de;border-color:#0f3542;color:#07394d}
+.hotspot[aria-pressed=true]{box-shadow:0 0 0 5px #71e7d073,0 0 0 6px #0d546166}
+.hotspot[hidden],#pins[hidden]{display:none}
+.bar,#tools,.ctl,.key,.focus{display:flex;align-items:center}
+.bar{justify-content:space-between;gap:7px;padding:10px 13px;border-top:1px solid var(--line)}
+.key{gap:8px;padding:0 5px;font-size:13px;font-weight:600;color:#476076}
+.key{min-width:0;line-height:1.35;overflow-wrap:anywhere}.key:before{flex:none;content:"";width:8px;height:8px;background:#007768;border-radius:50%}
+#tools{gap:5px}
+.ctl{height:40px;min-width:40px;justify-content:center;color:var(--navy);border-radius:10px;background:#eef4f8}
+.ctl:hover{background:var(--ice)}
+.ctl[aria-pressed=true]{background:#def3ef;color:var(--teal)}
+#zoomValue{font:600 14px Be,sans-serif;min-width:59px;text-align:center;color:var(--deep);font-variant-numeric:tabular-nums}
+.angles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.angles button{border:1px solid var(--line);border-radius:12px;padding:5px;display:flex;align-items:center;background:#fff;gap:10px;text-align:left;font-size:14px}
+.angles img{width:38%;aspect-ratio:1.28;object-fit:cover;border-radius:8px}
+.angles [aria-pressed=true]{border-color:var(--sea);color:var(--teal);background:#f6fffd;box-shadow:0 0 0 1px var(--sea)}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.2vw,30px);min-width:0}
+.card h2{margin:9px 0 10px;line-height:1.27;letter-spacing:-.03em;text-wrap:pretty}
+.eyebrow{display:flex;align-items:center;gap:11px;color:var(--teal);font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+.eyebrow:before{content:"";display:inline-block;width:23px;height:2px;background:var(--sea)}
+.card p{margin:0;font-size:15px;line-height:1.58}
+#parts{display:grid;gap:6px;margin:20px 0 16px}
+#parts button{border-radius:11px;min-height:45px;background:#f2f6fa;padding:8px 12px;display:flex;gap:10px;align-items:center;text-align:left}
+#parts span{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;color:#28475f;background:white;border:1px solid #cadae6;font-size:13px}
+#parts [aria-pressed=true]{background:var(--ice);color:#006a60}
+#parts [aria-pressed=true] span{background:#08766a;color:white;border-color:#08766a}
+#parts button svg{margin-left:auto}
+#note{min-height:3em;color:#344f65}
+.focus{width:100%;justify-content:center;gap:9px;background:var(--navy);color:white!important;min-height:45px;border-radius:11px;margin-top:17px}
+.focus:hover{background:#075161}
+.explain{display:flex;gap:12px;align-items:flex-start;margin:22px 0 0;padding:15px 21px;border-radius:13px;background:#e7f0f7;font-size:14px;color:var(--ink)}
+.explain svg{margin-top:2px;color:#365e7c}
+.explain p{margin:0}
+.discover{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:20px;gap:12px 22px;font-size:14px}
+.discover a{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:1060px){
+ .headline{gap:15px}
+ .angles button{flex-direction:column;justify-content:space-between;gap:5px;text-align:center;font-size:13px;padding:5px 4px 8px}
+ .angles img{width:100%;aspect-ratio:2.12}
+ .card p{font-size:14px}
+ #parts button{font-size:14px}
+}
+@media(max-width:805px){
+ main{margin-top:18px}
+ .explorer{grid-template-columns:auto;gap:16px}
+ .angles{margin-top:11px}
+ .angles button{font-size:14px}
+ #parts{display:flex;flex-wrap:wrap;gap:7px;margin-block:13px}
+ #parts button{padding:6px 10px;min-height:40px}
+ #parts button svg{display:none}
+ .card{padding:19px}
+ #note{min-height:0}
+ .explain{margin-top:16px}
+}
+@media(max-width:580px){
+ body.guide nav,body.guide main{width:94%}
+ h1{font-size:clamp(24px,7.3vw,31px)}
+ nav .brand{font-size:19px;gap:5px}
+ nav .brand img{width:27px}
+ header nav{gap:6px;min-height:55px}
+ nav a{font-size:12px}
+ .wideOnly{display:none}
+ .headline{margin-bottom:13px;gap:13px}
+ .headline p{font-size:14px;line-height:1.5}
+ .boards{width:100%;padding:4px}
+ .boards button{flex:1;font-size:13px;padding:11px 3px;gap:5px;white-space:nowrap}
+ .boards svg{width:16px}
+ .bar{padding:7px;gap:1px}
+ .key{font-size:11px;gap:4px;padding-inline:1px}
+ .key:before{width:6px;height:6px}
+ #tools{gap:3px}
+ .ctl{min-width:36px;height:36px}
+ #zoomValue{min-width:48px;font-size:12px}
+ .angles{gap:6px}
+ .angles button{font-size:12px;padding:4px 3px 6px;border-radius:10px}
+ .angles img{aspect-ratio:1.6}
+ .hotspot{width:24px;height:24px;font-size:12px}
+ #parts button{font-size:13px}
+ .card{border-radius:15px;padding:15px}
+ .eyebrow{font-size:11px}
+ .explain{padding:13px;font-size:13px}
+ .discover{display:grid}
+}
+@media(max-width:365px){
+ .boards svg,.key:before{display:none}
+ .angles button{font-size:11px}
+ .boards button{font-size:12px}
+ .key{font-size:10px}
+ .ctl{min-width:33px}
+ #zoomValue{min-width:42px}
+ nav a{font-size:11px}
+}
+.hotspot i{position:absolute;display:block;left:50%;top:calc(50% - 1px);height:2px;background:#074952;box-shadow:0 0 0 1px #ffffff90;transform-origin:0 50%;pointer-events:none;z-index:-1}
+.hotspot i::after{content:"";position:absolute;right:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#affae3;border:1px solid #0d3445}
+.hotspot{isolation:isolate}
+.hotspot i{clip-path:inset(-5px -5px -5px 14px)}
+@media(max-width:580px){.hotspot i{clip-path:inset(-5px -5px -5px 11px)}}
+</style>
+</head>
+<body class="guide">
+<header><nav aria-label="Dự án M1">
+<a class="brand" href="../"><img src="../assets/logo.svg" alt="">TN03</a>
+<a href="../#cau-tao">Cấu tạo M1</a><a href="../?nom=gan#cau-tao">Gá trên nộm</a><a class="wideOnly" href="../#giai-phau-m1">Phim mô phỏng</a>
+</nav></header>
+<main>
+<div class="headline"><div><h1>Hai bo mạch được đỡ thế nào?</h1>
+<p>Chọn bo mạch, đổi góc nhìn rồi chạm vào một số để xem chi tiết.</p></div>
+<div class="boards" role="group" aria-label="Chọn bo mạch">
+<button data-board="0" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M7 5h.01M7 19h.01M17 5h.01M17 19h.01"/></svg>Mạch đọc</button>
+<button data-board="1" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 15h10M8 19v2M16 19v2"/></svg>Bo điều khiển</button></div>
+</div>
+<div class="explorer">
+<div>
+<figure>
+<div id="viewport" tabindex="0" role="group" aria-label="Hình cắt lớp. Dùng phím cộng hoặc trừ để phóng to và thu nhỏ, phím mũi tên để di chuyển, phím 0 để đặt lại.">
+<img id="picture" src="../media/de-do/do-ngang.webp" alt="Bốn trụ đỡ mạch đọc trên tấm mica" width="2160" height="1440" draggable="false">
+<div id="pins" aria-label="Điểm chú thích"></div>
+</div>
+<figcaption class="bar" style="margin:0">
+<span class="key" aria-live="polite">Minh họa 3D</span>
+<div id="tools" role="group" aria-label="Điều khiển hình">
+<button class="ctl" id="toggle" aria-label="Hiện các điểm chú thích" aria-pressed="true" title="Ẩn hoặc hiện điểm chú thích"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12"/><circle cx="12" cy="12" r="3"/></svg></button>
+<button class="ctl" id="minus" title="Thu nhỏ" aria-label="Thu nhỏ"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<output id="zoomValue" aria-label="Độ phóng đại">100%</output>
+<button class="ctl" id="plus" title="Phóng to" aria-label="Phóng to"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button class="ctl" id="reset" title="Đặt lại góc nhìn" aria-label="Đặt lại góc nhìn"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+</div>
+</figcaption>
+</figure>
+<div class="angles" role="group" aria-label="Chọn góc nhìn">
+<button data-angle="0"><img alt="" src="../media/de-do/do-ngang.webp">Nhìn ngang</button>
+<button data-angle="1"><img alt="" src="../media/de-do/do-vit.webp">Tách vít</button>
+<button data-angle="2"><img alt="" src="../media/de-do/do-day.webp">Đường dây</button>
+<button data-angle="3"><img alt="" src="../media/de-do/do-day-duoi.webp">Mặt dưới</button>
+</div>
+</div>
+<section class="card" aria-labelledby="caption">
+<div class="eyebrow" id="where">Mạch đọc · HX711</div>
+<h2 id="caption">Trụ đỡ trên đế mica</h2>
+<p id="about">Bốn trụ kê mạch đọc cao hơn mặt đế. Khoảng trống giúp các mối hàn bên dưới tránh tì trực tiếp lên tấm mica.</p>
+<div id="parts" role="group" aria-label="Các chi tiết trong hình"></div>
+<p id="note" aria-live="polite"></p>
+<button class="focus" id="focusPart"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg><span>Xem gần chi tiết</span></button>
+</section>
+</div>
+<div class="explain"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg><p><strong>Đối chiếu với nguyên mẫu.</strong> <a href="bao-cao.pdf#page=5">Hình 3b–3e của Phụ lục IIIa</a> cho thấy mạch đọc, dây và hộp mở nắp. Số trụ, vật liệu, cách bắt vít và màu dây ở đây là minh họa. Ảnh chưa đủ để xác nhận cách cố định hoặc thứ tự chân cắm trên máy thật.</p></div>
+<div class="discover"><a href="thiet-bi.html#bung">Ảnh cụm đo thật ↗</a><a href="bao-cao.pdf#page=4">Cụm đo và hộp hiển thị ↗</a><a href="../?nom=gan#cau-tao">Gá M1 lên nộm →</a><a href="../#giai-phau-m1">Xem phim mô phỏng →</a></div>
+<noscript><p>Bật JavaScript để xem tám góc nhìn. <a href="../media/de-do/hop-ngang.webp">Mở ảnh bo điều khiển</a>.</p></noscript>
+</main>
+<script>
+'use strict';
+const points=[[[26.32, 67.09], [44.68, 53.3], [60.58, 69.92]], [[50, 22.34], [50, 37.43], [45.95, 60.96], [50, 71.72], [43.62, 85.05]], [[68.41, 57.82], [69.58, 45.13], [66.01, 70.74], [41.26, 80.94]], [[27.92, 17.38], [81.28, 60.86], [18.19, 44.69], [70.56, 85.88]], [[20.64, 69.54], [77.15, 57.59], [91.59, 68.18]], [[50, 23.43], [57.51, 62.24], [50, 70.6], [59.61, 87.63]], [[56.58, 43.49], [48.52, 68.16], [23.24, 48.79], [48.35, 79.1]], [[21.29, 13.97], [85.22, 29.74], [16.61, 71.83], [76.23, 85.5]]];
+const labels=[
+ ['Trụ đỡ trên đế mica','Bốn trụ kê mạch đọc cao hơn mặt đế. Khoảng trống giúp các mối hàn bên dưới tránh tì trực tiếp lên tấm mica.',[
+  ['Trụ lục giác','Phần màu vàng mô phỏng một trụ đồng có ren để bắt vít từ phía trên.'],
+  ['Mạch đọc','Bo màu xanh nhận dây tín hiệu từ cụm cảm biến. Chọn “Đường dây” để xem vị trí đầu nối.'],
+  ['Tấm đế mica','Bốn chân trụ tựa trên tấm đế. Kích thước tấm đế trong báo cáo tháng 12 là 140 × 140 mm.']
+ ]],
+ ['Vít, vòng đệm và trụ','Hình tách vít ra khỏi bo để thấy các lớp trên cùng một trục. Một số dây và giắc đã được ẩn.',[
+  ['Vít giữ bo','Thân vít đi qua lỗ trên bo và ăn vào ren của trụ trong mô hình.'],
+  ['Vòng đệm','Vòng mỏng nằm giữa đầu vít và mặt trên của bo, giúp phân bố lực kẹp.'],
+  ['Mép bo mạch','Lỗ trên bo nằm ngay phía trên trụ. Vành kê màu tối nằm sát mặt dưới của bo.'],
+  ['Thân trụ','Trụ màu vàng giữ khoảng cách giữa bo và đế mica. Các trụ đều có cùng chiều cao trong hình.'],
+  ['Đệm chân trụ','Vành tối minh họa lớp đệm ở chân trụ. Cần kiểm tra trên máy thật để xác nhận vật liệu và khả năng cách điện.']
+ ]],
+ ['Từ gối đo đến cáp dẹt','Tấm ép đã được ẩn để lộ hai gối đo. Dây từ gối đi dọc mép dưới, vòng lên mạch đọc ở bên phải.',[
+  ['Mạch đọc HX711','Mô hình dùng mạch HX711 để minh họa khâu đọc tín hiệu của cảm biến lực.'],
+  ['Cáp dẹt','Đầu cáp nằm ở mép trên của mạch đọc. Cáp đi qua bo nối trung gian rồi đến hộp điều khiển.'],
+  ['Dây từ hai gối đo','Các dây nhỏ uốn dọc theo mép đế trước khi đến giắc phía dưới mạch đọc.'],
+  ['Dây dọc mép đế','Trong hình, các dây tín hiệu đi bên trong mép tấm mica và tách khỏi cáp dẹt màu xám.']
+ ]],
+ ['Bốn điểm kê dưới bo','Tấm mica đã được ẩn. Bốn mặt tròn sẫm màu cho biết vị trí tiếp xúc giữa các chân trụ và tấm đế trong hình minh họa.',[]],
+ ['Chân đỡ trong hộp','Thành hộp được làm trong suốt để lộ khe giữa bo và đáy hộp. Bốn chân kê nằm ở bốn góc của bo màu xanh.',[
+  ['Chân đỡ','Phần lục giác màu vàng nằm giữa đệm chân và vành kê bên dưới bo.'],
+  ['Bo điều khiển','Bo nền màu xanh đỡ mô-đun ESP32-S3 màu đen. Hàng chân cắm giữ mô-đun phía trên bo nền.'],
+  ['Đáy hộp','Mặt phẳng màu xanh đậm đỡ các chân kê. Các mối hàn dưới bo cách mặt đáy một khoảng.']
+ ]],
+ ['Một chân đỡ nhìn gần','Vít được nâng lên trong hình để lộ chỗ bắt vít. Vành kê, trụ và đệm chân giữ bo cách mặt đáy.',[
+  ['Vít ở góc bo','Đầu vít màu bạc nằm trên bo khi lắp. Trong hình tách, vít đã được nhấc lên theo trục của chân đỡ.'],
+  ['Vành kê dưới bo','Vành màu tối nằm giữa bo và trụ. Đây là vị trí minh họa lớp đệm cách điện, chưa có phép đo xác nhận.'],
+  ['Trụ lục giác','Thân trụ kê bo phía trên đáy hộp. Vòng kim loại bên dưới tiếp giáp với đệm chân.'],
+  ['Đệm ở đáy hộp','Phần màu tối ở sát sàn hộp tạo mặt tì rộng hơn cho chân trụ trong mô hình.']
+ ]],
+ ['Đường tín hiệu trong hộp','Cáp dẹt nối cụm đo với hộp. ESP32-S3 thu nhận dữ liệu và chuyển bản ghi đến máy tính qua USB.',[
+  ['ESP32-S3','Nắp chắn kim loại nằm trên mô-đun ESP32-S3. Các chân cắm ở hai mép nối mô-đun với bo nền.'],
+  ['Giắc cáp dẹt','Đầu cáp nằm dọc một cạnh bo. Các dây màu minh họa phần nối từ giắc đến mô-đun.'],
+  ['Cổng USB','Cổng nằm ở cạnh ngắn của mô-đun. Hình chỉ minh họa vị trí, không xác định cổng cụ thể đang được dùng.'],
+  ['Cáp qua thành hộp','Cáp đi qua khe ở thành hộp rồi đến giắc trên bo. Chọn “Mạch đọc” để xem đầu còn lại.']
+ ]],
+ ['Mặt dưới bo điều khiển','Đáy và thành hộp đã được ẩn. Các chân nằm ở bốn góc, tách khỏi vùng mối hàn ở giữa bo.',[]]
+];
+const $=id=>document.getElementById(id);
+const viewport=$('viewport'),photo=$('picture'),pins=$('pins'),parts=$('parts');
+const angles=[...document.querySelectorAll('[data-angle]')],boards=[...document.querySelectorAll('[data-board]')];
+const filenames=['do-ngang','do-vit','do-day','do-day-duoi','hop-ngang','hop-vit','hop-day','hop-day-duoi'];
+const source=i=>'../media/de-do/'+filenames[i]+'.webp';
+let board=location.hash.startsWith('#hop')?1:0,angle=0,part=0,level=1,x=0,y=0,scene=0,items=[];
+const limit=(v,l,h)=>Math.min(h,Math.max(l,v));
+const pressed=(e,on)=>e.setAttribute('aria-pressed',String(on));
+const zoomButton=$('focusPart').querySelector('span');
+const numberLabel=(n,noun)=>noun+' '+(n+1);
+function caption(){
+ document.querySelector('.key').textContent=level>1&&!pins.hidden?items[part][0]:'Minh họa 3D';
+}
+function draw(){
+ const w=viewport.clientWidth,h=viewport.clientHeight;
+ x=limit(x,1-level,0);y=limit(y,1-level,0);
+ photo.style.transform='translate('+(x*100)+'%,'+(y*100)+'%) scale('+level+')';
+ viewport.classList.toggle('zoomed',level>1);caption();
+ $('zoomValue').textContent=Math.round(level*100)+'%';
+ $('plus').disabled=level>=4;$('minus').disabled=level<=1;
+ zoomButton.textContent=level>1?'Xem toàn hình':'Xem gần chi tiết';
+ const placed=[];
+ [...pins.children].forEach((p,j)=>{
+  const [u,v]=points[scene][j];
+  const a=(u/100*level+x)*w,b=(v/100*level+y)*h;
+  p.hidden=a<0||a>w||b<0||b>h;
+  if(p.hidden)return;
+  // Offset number badges so even tiny washers and screws stay unobstructed.
+  const side=(scene===1||scene===5)?(j%2===0?-1:1):u>71?-1:1;
+  const r=w<530?30:44;
+  let dx=side*r,dy=0;
+  for(const [q,l] of placed)if(Math.hypot(a+dx-q,b+dy-l)<36)dx=-dx;
+  if(a+dx<16||a+dx>w-16)dx=-dx;
+  const px=limit(a+dx,17,w-17),py=limit(b+dy,18,h-18);
+  placed.push([px,py]);p.style.left=px+'px';p.style.top=py+'px';
+  const line=p.firstElementChild;
+  line.style.width=Math.hypot(a-px,b-py)+'px';
+  line.style.transform='rotate('+Math.atan2(b-py,a-px)+'rad)';
+ });
+}
+function reveal(on){pins.hidden=!on;pressed($('toggle'),on);caption()}
+function home(){level=1;x=0;y=0;draw()}
+function magnify(){
+ const [u,v]=points[scene][part];level=2.45;
+ x=.5-level*u/100;y=.5-level*v/100;draw()
+}
+function select(j,move=false){
+ part=j;reveal(true);
+ for(const group of [pins,parts])[...group.children].forEach((e,i)=>pressed(e,j===i));
+ $('note').textContent=items[part][1];
+ if(move||level>1&&pins.children[j].hidden)magnify();
+}
+function choose(b,a){
+ contacts.clear();viewport.classList.remove("holding");
+ board=b;angle=a;scene=4*b+a;
+ const [title,summary,choices]=labels[scene];
+ photo.src=source(scene);photo.alt=title+'. '+summary;
+ $('where').textContent=board?'Bo điều khiển · ESP32-S3':'Mạch đọc · HX711';
+ $('caption').textContent=title;$('about').textContent=summary;
+ boards.forEach((e,j)=>pressed(e,j===b));
+ angles.forEach((e,j)=>{pressed(e,j===a);e.querySelector('img').src=source(4*b+j)});
+ items=choices.length?choices:['trên bên trái','trên bên phải','dưới bên trái','dưới bên phải'].map((s,i)=>[numberLabel(i,'Điểm kê'), 'Điểm số '+(i+1)+' nằm ở '+(b?s:['góc cao nhất','mép phải','mép trái','góc thấp nhất'][i])+' trong hình. Khi lắp, chân này tựa lên '+(b?'đáy hộp.':'tấm mica.')]);
+ parts.replaceChildren();pins.replaceChildren();
+ items.forEach(([name],j)=>{
+  const key=document.createElement('button'),mark=document.createElement('button');
+  const num=document.createElement('span');num.textContent=j+1;
+  key.append(num,document.createTextNode(name));
+  key.insertAdjacentHTML('beforeend','<svg width="16" height="16" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>');
+  key.addEventListener('click',()=>select(j,level>1));parts.append(key);
+  mark.className='hotspot';mark.append(document.createElement('i'),document.createTextNode(String(j+1)));mark.title=name;
+  mark.setAttribute('aria-label',(j+1)+' · '+name);
+  mark.onclick=()=>{select(j);magnify()};
+  pins.append(mark);
+ });
+ home();select(0);
+}
+boards.forEach((e,j)=>e.onclick=()=>choose(j,angle));
+angles.forEach((e,j)=>e.onclick=()=>choose(board,j));
+$('focusPart').onclick=()=>{if(level>1)home();else magnify();if(viewport.getBoundingClientRect().top<0)viewport.scrollIntoView({block:'center'})};
+$('toggle').onclick=()=>reveal(pins.hidden);
+$('reset').onclick=()=>{home();reveal(true)};
+function adjust(to,u=.5,v=.5){
+ const next=limit(to,1,4);
+ x=u-(u-x)*next/level;y=v-(v-y)*next/level;level=next;draw()
+}
+$('plus').onclick=()=>adjust(level+.5);
+$('minus').onclick=()=>adjust(level-.5);
+viewport.addEventListener('keydown',e=>{
+ if(e.target!==viewport)return;
+ switch(e.key){
+  case '+':case '=':adjust(level+.5);break;
+  case '-':adjust(level-.5);break;
+  case '0':case 'Escape':home();break;
+  case 'ArrowRight':x-=.12;break;
+  case 'ArrowLeft':x+=.12;break;
+  case 'ArrowDown':y-=.12;break;
+  case 'ArrowUp':y+=.12;break;
+  default:return;
+ }
+ e.preventDefault();draw();
+});
+const coord=e=>{
+ const r=viewport.getBoundingClientRect();
+ return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]
+};
+viewport.addEventListener('wheel',e=>{
+ if(e.ctrlKey||e.metaKey||(!viewport.matches(':focus-within')&&level===1))return;
+ e.preventDefault();adjust(level*Math.exp(-e.deltaY*.002),...coord(e));
+},{passive:false});
+const contacts=new Map();
+let moved=false;
+function pair(){
+ const [[a,b],[c,d]]=[...contacts.values()];
+ return [(a+c)/2,(b+d)/2,Math.max(.002,Math.hypot(a-c,(b-d)*2/3))]
+}
+viewport.onpointerdown=e=>{
+ if(e.target.closest('button')||e.button!==0)return;
+ viewport.setPointerCapture(e.pointerId);contacts.set(e.pointerId,coord(e));
+ moved=contacts.size>1;viewport.classList.add('holding');
+};
+viewport.onpointermove=e=>{
+ if(!contacts.has(e.pointerId))return;
+ const dest=coord(e),src=contacts.get(e.pointerId);
+ if(contacts.size===2){
+  const [u,v,t]=pair();contacts.set(e.pointerId,dest);
+  const [u2,v2,t2]=pair();adjust(level*t2/t,u,v);x+=u2-u;y+=v2-v;draw();return;
+ }
+ if(Math.hypot(dest[0]-src[0],dest[1]-src[1])<.007&&!moved)return;
+ moved=true;contacts.set(e.pointerId,dest);x+=dest[0]-src[0];y+=dest[1]-src[1];draw()
+};
+function finish(e){
+ if(!contacts.has(e.pointerId))return;
+ const pos=contacts.get(e.pointerId);
+ contacts.delete(e.pointerId);
+ if(!contacts.size)viewport.classList.remove('holding');
+ if(!moved&&e.type==='pointerup'){if(level===1)adjust(2,...pos);else home()}
+}
+viewport.onpointerup=finish;viewport.onpointercancel=finish;viewport.onlostpointercapture=finish;
+choose(board,angle);
+addEventListener('resize',draw);
+</script>
+</body></html>

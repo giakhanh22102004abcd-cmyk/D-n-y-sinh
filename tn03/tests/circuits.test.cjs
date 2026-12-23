@@ -64,3 +64,57 @@ for(const nov of [false,true])test('Soi mạch · hai đầu từng dây tháng 
    }
  }
 });
+
+// Verify contact in millimetres in the illustration, not dimensions of the prototype.
+for(const nov of [false,true])test('Trụ kê hai bo · đúng trục, đúng mặt tựa và ở lại khi nhấc bo · '+(nov?11:12),()=>{
+ const pieces=assembled(nov);
+ const supports=pieces.filter(p=>p.m.userData.boardSupport);
+ const posts=pieces.filter(p=>p.m.userData.readerSupport);
+ const bounds=({m})=>new T.Box3().setFromObject(m);
+ const near=(a,b)=>assert.ok(Math.abs(a-b)<.0001,a+' ≠ '+b);
+ const sameAxis=(p,q)=>Math.hypot(p.baseX-q.baseX,p.baseZ-q.baseZ)<.0001;
+ const find=re=>pieces.find(p=>re.test(p.m.name));
+ const floor=bounds(find(/^Đáy hộp$/)).max.y;
+ const deck=bounds(find(/^Đế mica/)).max.y;
+ const main=bounds(find(/^Bo mạch (điều khiển|đục lỗ)/)).min.y;
+ const reader=bounds(find(/^Mạch đọc$/)).min.y;
+ const screws=pieces.filter(p=>p.m.name==='Thân vít mạch');
+ assert.equal(screws.length,4);
+ assert.equal(supports.length,20);
+ assert.equal(posts.length,4);
+ for(const p of screws){
+   const stack=supports.filter(q=>sameAxis(p,q)).sort((a,b)=>a.baseY-b.baseY);
+   assert.equal(stack.length,5);
+   assert.equal(p.rig,'pcb');
+   let height=floor;
+   for(const q of stack){
+     assert.equal(q.rig,'case');
+     near(bounds(q).min.y,height);
+     height=bounds(q).max.y;
+   }
+   near(height,main);
+ }
+ for(const p of posts){
+   assert.equal(p.rig,'base');
+   near(bounds(p).min.y,deck);
+   near(bounds(p).max.y,reader-.12); // annular pad on the underside
+   assert.equal(pieces.filter(q=>q.rig==='readerScrew'&&sameAxis(p,q)).length,3);
+ }
+ for(const key of ['hx','fsr','imu','load','usb','esp','tft','idc','pressure']){
+   const selected=pieces.filter(p=>cfg.visible(key,p));
+   assert.equal(posts.filter(p=>selected.includes(p)).length,['hx','fsr','imu','load','idc'].includes(key)?4:0,key);
+   assert.equal(supports.filter(p=>selected.includes(p)).length,['usb','esp','tft','idc','pressure'].includes(key)?20:0,key);
+ }
+ for(const t of [0,.44,.916,1]){
+   const pose=api.m1Pose(t);
+   api.M1Motion.align(t,pose,nov);
+   if(!t)api.M1Motion.placeBoards(pose,1);
+   api.M1Motion.apply(pieces,pose,t,nov);
+   for(const p of [...supports,...posts]){
+     const parentDelta=pose[p.i===0?'base':'case'];
+     near(p.m.position.x,p.baseX+parentDelta[0]);
+     near(p.m.position.y,p.baseY+parentDelta[1]);
+     near(p.m.position.z,p.baseZ+parentDelta[2]);
+   }
+ }
+});

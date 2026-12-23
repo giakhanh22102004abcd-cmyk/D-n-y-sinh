@@ -308,7 +308,8 @@
    let label='Cụm ép';
    p.add(new window.THREE.Vector3(56,37,33));
    if(at>2.9&&at<5.35){label='Đai vai';p.set(71,141,14)}
-   if(at>=5.35&&at<8.45){label='Cáp dẹt';p.set(44,-142,99)}
+   if(at>=5.35&&at<6.17){label='Mạch đọc';p.set(53,-2,25)}
+   if(at>=6.17&&at<8.45){label='Cáp dẹt';p.set(53,-142,100)}
    if((at>9&&at<10.6)||(at>16.1&&at<17.48)||at>24.1){pin.hidden=true;return}
    if((at>=8.45&&at<=11.84)||at>=23.8){label='Màn hình';p.set(180,-74,263)}
    if((at>11.84&&at<23.8)){
@@ -348,7 +349,7 @@
     clip.setAttribute('aria-label','Minh họa tay ép và nút xốp bật ra trên nộm');
     clip.onloadeddata=()=>{if(!closed)videoPose()};
     clip.onerror=()=>{clip.hidden=true;get('.muDiagram').hidden=index!==5};
-    clip.src='media/nut-xop.mp4?v=tn03-airway1';
+    clip.src='media/nut-xop.mp4?v=tn03-bio76';
     get('.muDiagram').before(clip);
    }
    if(!clip)return;
@@ -361,13 +362,13 @@
    }
   }
   function events(id){
-   if(id==='0')return '<div class="muTip">'+icon('Info')+'<span>Mạch đọc nằm dưới đế. Hộp hiển thị đặt riêng trên bàn. Kéo mô hình để nhìn từ bên cạnh.</span></div>';
+   if(id==='0')return '<div class="muTip">'+icon('Info')+'<span>Mô hình đặt mạch đọc sát cạnh phải của đế. Hộp hiển thị đặt riêng trên bàn. Kéo mô hình để nhìn từ bên cạnh.</span></div>';
    if(id==='1')return '<div class="muTip">'+icon('Gauge')+'<span>Trừ bì lấy mốc không tải. Hai kênh vẫn cần hiệu chuẩn riêng. Mô hình ẩn áo phủ để thấy rõ linh kiện.</span></div>';
    if(id==='4')return gauge(rows[0],0)+gauge(rows[1],1)+'<p class="muDiff">Chênh <b>'+num(Math.abs(rows[0].total-rows[1].total))+' N</b> về tổng lực. Hai vị trí hợp lực cách nhau <b>'+num(Math.abs(rows[0].e-rows[1].e))+' mm</b>. <a href="docs/phuong-phap.html" target="_blank" rel="noopener">Cách làm tròn ở R10 ↗</a></p>';
    if(id==='5')return '<div class="muShots" role="group" aria-label="Dừng hình theo thao tác"><button data-pose="28.45">Tay ép</button><button data-pose="30.46">Ở cổ</button><button data-pose="31.32">Qua miệng</button><button data-pose="32.80">Ra ngoài</button></div>'+
      '<button class="muAction" data-op="again">'+icon('Play')+' Xem trọn cảnh</button><button class="muAction secondary" data-press>'+icon('Orbit')+' Xem nhịp ép với M1</button>'+
      '<div class="muTip">'+icon('Info')+'<span>Lưỡi và vòm miệng màu hồng. Khí quản màu xanh ngọc nằm trước thực quản. M1 chỉ ghi lực và vùng chạm. Đường đi của nút là minh họa riêng.</span></div>'+
-     '<div class="muRefs"><button class="muSource" data-use-m1="throat">Giải phẫu 3D</button><a class="muSource" href="docs/tai-lieu-tham-khao.html?v=tn03-airway1#duong-tho" target="_blank" rel="noopener">Cơ chế và nguồn ↗</a></div>';
+     '<div class="muRefs"><button class="muSource" data-use-m1="throat">Giải phẫu 3D</button><a class="muSource" href="docs/tai-lieu-tham-khao.html?v=tn03-bio76#duong-tho" target="_blank" rel="noopener">Cơ chế và nguồn ↗</a></div>';
    if(id==='6')return '<button class="muAction" data-op="reset">'+icon('RotateCcw')+' Xem lại từ đầu</button><a class="muAction secondary" href="#ban-tin">'+icon('Play')+' Xem bản tin M1</a>';
    if(id.length===1)return '<div class="muTip">'+icon('Hand')+'<span>Quan sát mũi tên khi ép và nhả. Số liệu sẽ hiện khi tay ép tới đỉnh.</span></div>';
    return gauge(rows[Number(id[0])-2],Number(id[0])-2)+'<p class="muDiff">Đỉnh lực trong Bảng 6. Độ lệch chỉ là ước tính, chưa xác định vị trí bàn tay.</p>'

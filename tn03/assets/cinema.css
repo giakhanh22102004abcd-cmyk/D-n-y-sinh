@@ -1,4 +1,4 @@
-/* TN03 — four narrated films with a shared chapter navigator. */
+/* TN03 — narrated films with a shared chapter navigator. */
 .clipGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .clipGrid .clip{gap:14px}.clipGrid .clip h3{font-size:16px;line-height:1.35}
 .clipGrid .clip>.icon{display:none}
@@ -85,7 +85,7 @@
 @media(prefers-reduced-motion:reduce){.filmContinue:not([hidden]){animation:none}}
 @media(max-width:550px){.filmUnder{flex-wrap:wrap;gap:6px}.filmUnder .filmMute{padding:5px 8px;font-size:11px}.filmContinue button{font-size:12px;padding:9px 10px}}
 
-/* Pair the four short films without narrowing their captions. */
+/* Pair the short films without narrowing their captions. */
 @media(min-width:771px){#view .clipGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:770px){#view .clipGrid{grid-template-columns:1fr}.cinema .filmTabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cinema .filmFoot [data-rescue]{font-size:inherit;line-height:1.4;color:#006b65}
@@ -108,3 +108,10 @@
  .filmUnder #filmRecover{padding:6px 8px;font-size:12px}
  .filmUnder label{margin-left:auto}
 }
+
+#view .clipGrid>a.clip{text-decoration:none;color:inherit}
+#view .clipGrid .clipPic img{object-fit:cover}
+.cinema .filmTabs{flex-wrap:wrap}
+@media(min-width:771px){.cinema .filmTabs button{flex:0 1 auto}}
+@media(max-width:770px){.cinema .filmTabs{display:flex;max-width:100%;overflow-x:auto;flex-wrap:nowrap}.cinema .filmTabs button{flex:none;white-space:nowrap;min-width:115px}}
+.nvFooter{flex-wrap:wrap}

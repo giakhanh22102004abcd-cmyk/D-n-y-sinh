@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Đọc hình cắt dọc vùng họng trong phim 3D của TN03. Phân biệt thở, nuốt, ho và số đo lực trên nộm M1.">
+<title>Đường thở và đường nuốt · TN03 M1</title>
+<style>
+:root{--ink:#132e44;--body:#2b465b;--sea:#006858;--line:#d4e1e7;--paper:#fff;--ground:#f1f6f8;font:100%/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--body);background:var(--ground);scroll-padding-top:1rem}
+*{box-sizing:border-box}
+body{margin:0}
+main{margin:clamp(0px,3vw,34px) auto;background:var(--paper);max-width:960px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+header,nav,section,footer{padding-inline:clamp(19px,5vw,60px)}
+header{padding-block:clamp(26px,4vw,43px);background:#102d43;color:#edf7ff}
+.mark{font-size:.82rem;color:#95f1db;font-weight:700;letter-spacing:.09em}
+h1,h2,h3,p,ol,dl,dt,dd{margin:0}
+h1,h2,h3{line-height:1.27;text-wrap:balance}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);margin:.34em 0 .32em;letter-spacing:-.035em;color:#fff}
+h2{font-size:clamp(1.25rem,3vw,1.7rem);margin-bottom:.65em;color:var(--ink);letter-spacing:-.021em}
+strong,dt{color:var(--ink);font-weight:700}
+p,dd,li{text-wrap:pretty;overflow-wrap:anywhere}
+header p{max-width:66ch}
+a{color:var(--sea);text-decoration:underline;text-decoration-color:#80b7ae;text-underline-offset:3px;font-weight:600}
+a:focus-visible{outline:3px solid #145cc4;outline-offset:3px}
+a:hover{color:#145293}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.65rem;padding-block:1rem;border-bottom:1px solid var(--line);font-size:.94rem}
+section{padding-block:clamp(23px,4vw,34px)}
+section+section,footer{border-top:1px solid var(--line)}
+section p+p{margin-top:.8rem}
+sup{line-height:0;white-space:nowrap;vertical-align:.3em;font-size:.76em}
+sup a{text-decoration:none}
+li:target{background:#e8f6f3}
+.cue{display:grid;grid-template-columns:8.3rem 1fr;align-items:baseline;gap:.75rem;padding-block:.75rem;border-top:1px solid var(--line)}
+.cue:first-of-type{border:0;padding-top:0}
+.cue dt{color:var(--sea);font-size:.93rem;font-variant-numeric:tabular-nums}
+.violet{color:#743db1}
+.blue{color:#984400}
+.alert,.note{padding:15px 18px;border-radius:10px;margin-top:12px}
+.alert{color:#632514;background:#fff1e7;border-left:4px solid #b33d16}
+.alert strong{color:#822d11}
+.note{background:#e8f6f3;color:#17483e}
+.note strong{color:#005346}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.zones h3{font-size:1.02rem;margin-bottom:.48rem;color:var(--sea)}
+.zones div{border-top:3px solid #66b6aa;padding-top:12px}
+.zones p,.landmarks{font-size:.96rem}
+.landmarks{margin-top:1.3rem}
+.landmarks p{margin-top:.68rem}
+table{width:100%;border-spacing:0;font-size:.95rem;margin-block:1rem;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--ink);font-weight:600;margin-bottom:.55rem}
+td,th{padding:.62rem .75rem;border-bottom:1px solid var(--line);text-align:right}
+thead th{background:#e8f1f6;color:var(--ink)}
+th:first-child{text-align:left}
+td strong{color:var(--sea)}
+.small,.refs{font-size:.91rem;color:#3f5a6e}
+.refs{padding-left:1.42rem;display:grid;gap:.65rem}
+.refs li{padding-left:.25rem}
+.refs li::marker{font-weight:700;color:var(--sea)}
+footer{padding-block:22px}
+footer p+p{margin-top:.7em}
+@media(max-width:670px){
+main{margin:0;border:0;border-radius:0}
+.cue,.zones{grid-template-columns:1fr;gap:.3rem}
+.zones{gap:1rem}
+nav{gap:.58rem 1.1rem;font-size:.9rem}
+td,th{padding:.58rem .3rem}
+table{font-size:.86rem}
+}
+@media print{
+@page{margin:15mm}
+:root{font-size:10.5pt;background:#fff;line-height:1.43}
+main{border:0;margin:0;max-width:none}
+header,section,footer{padding-inline:0;padding-block:11px;background:white}
+header,header h1,.mark{color:var(--ink)}
+nav,footer a[href="#dau"]{display:none}
+.zones{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.cue{grid-template-columns:8rem 1fr;gap:.5rem;padding-block:.45rem}
+h2,h3,caption{break-after:avoid}
+.cue,li,p,table,.zones,.alert,.note{break-inside:avoid}
+a{color:inherit}
+}
+</style>
+</head>
+<body>
+<main id="dau">
+<header>
+<div class="mark">TN03 &nbsp; / &nbsp; M1 &nbsp; · &nbsp; PHIM 3D TRÊN NỘM</div>
+<h1>Đường thở và đường nuốt</h1>
+<p>Không khí và thức ăn cùng đi qua một phần của họng. Khi ta nuốt, nhiều cấu trúc phối hợp để thức ăn đi vào thực quản và đường thở được bảo vệ.</p>
+</header>
+<div style="max-width:65rem;margin:1rem auto 0;padding:0 1.1rem">
+<video aria-label="Thở, nuốt và ho trên nộm M1" id="bioFilm" src="../media/giai-phau-m1.mp4" poster="../media/giai-phau-m1.jpg" controls playsinline preload="metadata" style="display:block;width:100%;border-radius:16px;aspect-ratio:16/9;object-fit:contain;background:#0c2135"><track kind="captions" label="Tiếng Việt" srclang="vi" src="../media/giai-phau-m1.vtt"></video>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:.8rem 0">
+<button data-jump="5" style="background:#e1f5f1;color:#075652;border:0;padding:10px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer">Thở</button><button data-jump="14.2" style="background:#e1f5f1;color:#075652;border:0;padding:10px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer">Nuốt</button><button data-jump="24" style="background:#e1f5f1;color:#075652;border:0;padding:10px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer">Dây thanh</button><button data-jump="37" style="background:#e1f5f1;color:#075652;border:0;padding:10px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer">Hóc dị vật</button><button data-jump="46.15" style="background:#e1f5f1;color:#075652;border:0;padding:10px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer">Ho</button><button data-jump="58" style="background:#e1f5f1;color:#075652;border:0;padding:10px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer">Gắn M1 trên nộm</button><button data-jump="65.8" style="background:#e1f5f1;color:#075652;border:0;padding:10px 14px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer">So sánh lực</button></div></div>
+<script>for(const btn of document.querySelectorAll('[data-jump]'))btn.onclick=()=>{const v=document.querySelector('#bioFilm');v.currentTime=+btn.dataset.jump;v.play().catch(()=>{});v.scrollIntoView({block:'center'})}</script>
+<nav aria-label="Nội dung"><a href="../#giai-phau-m1">Xem phim 01:16</a><a href="de-do-mach.html">Đế đỡ hai bo</a><a href="#phim">Theo từng cảnh</a><a href="#moc">Mốc giải phẫu</a><a href="#luc">Số đo M1</a><a href="#nguon">Nguồn đối chiếu</a></nav>
+
+<section id="phim">
+<h2>Điều gì diễn ra trong họng?</h2>
+<dl>
+<div class="cue"><dt>00:00 – 00:14</dt><dd><strong>Hít vào và thở ra.</strong> Không khí đi từ mũi hoặc miệng qua họng, thanh quản, khí quản rồi theo hai phế quản chính vào phổi. Khi thở ra, luồng khí đi theo chiều ngược lại. <sup><a href="#n1">[1]</a></sup></dd></div>
+<div class="cue"><dt>00:14 – 00:23</dt><dd><strong class="violet">Khối thức ăn màu tím.</strong> Lưỡi ép thức ăn vào vòm miệng rồi đẩy về phía họng. Phần sau của vòm miệng (khẩu cái mềm) nâng lên, đóng lối lên hầu mũi. Gốc lưỡi lùi ra sau, phối hợp với các cơ họng đẩy thức ăn xuống. <sup><a href="#n2">[2]</a></sup></dd></div>
+<div class="cue"><dt>00:23 – 00:29</dt><dd><strong>Bảo vệ đường thở.</strong> Hô hấp tạm dừng trong chốc lát. Hai dây thanh thật khép lại. Xương móng và thanh quản di chuyển lên trên, ra trước. Nắp thanh quản gập ra sau và xuống dưới, góp phần che lối vào thanh quản. Những chuyển động này diễn ra đan xen. <sup><a href="#n2">[2]</a></sup></dd></div>
+<div class="cue"><dt>00:29 – 00:37</dt><dd><strong>Thức ăn đi vào thực quản.</strong> Cơ nhẫn hầu giãn ra. Chuyển động kéo ra trước của thanh quản và áp lực của khối thức ăn cùng giúp mở cơ thắt thực quản trên. Khi thức ăn qua, vùng này khép lại, đường thở mở lại. Sau một lần nuốt, ta thường thở ra trước. <sup><a href="#n2">[2]</a></sup></dd></div>
+<div class="cue"><dt>00:37 – 00:46</dt><dd><strong class="blue">Dị vật màu cam.</strong> Đây là tình huống riêng. Dị vật mắc gần cửa vào thanh quản có thể làm hẹp hoặc bít kín đường thở. Khi đường thở bị bít kín, người bị hóc không thể tạo luồng khí để ho hiệu quả. <sup><a href="#n8">[8]</a></sup></dd></div>
+<div class="cue"><dt>00:46 – 00:58</dt><dd><strong>Khi vẫn còn khe cho khí đi qua.</strong> Trong một cơn ho điển hình, sau khi hít vào, hai dây thanh khép trong thoáng chốc. Các cơ thở ra co lại, làm tăng áp suất dưới thanh môn. Khi thanh môn mở nhanh, luồng khí mạnh <strong>có thể</strong> đẩy dị vật qua họng và ra khỏi miệng. Kết quả này không được bảo đảm. <sup><a href="#n7">[7]</a> <a href="#n8">[8]</a></sup></dd></div>
+</dl>
+<p class="alert"><strong>Dấu hiệu cấp cứu.</strong> Ho mạnh và còn nói được cho thấy khí vẫn đi qua. Hãy gọi cấp cứu ngay nếu người bị hóc đột ngột không nói được, không thở được, ho yếu hoặc không thể ho. Đừng chờ dị vật tự bật ra như trong phim. <sup><a href="#n8">[8]</a></sup></p>
+</section>
+
+<section id="moc">
+<h2>Ba phần của họng, từ trên xuống <sup><a href="#n3">[3]</a> <a href="#n4">[4]</a></sup></h2>
+<div class="zones">
+<div><h3>Hầu mũi · Tỵ hầu</h3><p>Nằm sau hốc mũi, từ nền sọ đến khẩu cái mềm. Ở hai thành bên có các lỗ vòi tai (vòi Eustache), thông với tai giữa và giúp cân bằng áp suất.</p></div>
+<div><h3>Hầu miệng · Khẩu hầu</h3><p>Nằm sau khoang miệng, từ khẩu cái mềm tới bờ trên nắp thanh quản. Gốc lưỡi tạo một phần thành trước. Cả không khí và thức ăn đều đi qua vùng này.</p></div>
+<div><h3>Hạ họng · Hầu thanh quản</h3><p>Nằm sau và hai bên thanh quản, từ bờ trên nắp thanh quản đến bờ dưới sụn nhẫn. Phía trước thông với thanh quản, phía dưới tiếp nối thực quản. Hai ngách lê nằm hai bên cửa vào thanh quản.</p></div>
+</div>
+<div class="landmarks">
+<p><strong>Xương móng và nắp thanh quản.</strong> Xương móng nằm dưới gốc lưỡi và phía trên thanh quản. Các cơ kéo xương móng và thanh quản lên, ra trước khi nuốt. Nắp thanh quản là mảnh sụn hình lá phía sau gốc lưỡi. Nó phối hợp với các nếp trong thanh quản để bảo vệ đường thở. <sup><a href="#n2">[2]</a> <a href="#n5">[5]</a></sup></p>
+<p><strong>Hai cặp nếp trong thanh quản.</strong> Nếp tiền đình (dây thanh giả) nằm trên nếp thanh âm (dây thanh thật). Cặp nếp phía trên góp phần bảo vệ đường thở. Cặp phía dưới có thể rung để tạo tiếng và khép lại khi nuốt. Khoảng giữa hai dây thanh thật gọi là khe thanh môn. Nhìn ngang khó thấy rõ chuyển động khép từ hai bên. <sup><a href="#n5">[5]</a></sup></p>
+<p><strong>Hai đường đi ở cổ.</strong> Sụn nhẫn tạo vòng sụn hoàn chỉnh ở đáy thanh quản. Bên dưới là khí quản với các vòng sụn hình chữ C, hở phía sau. Thực quản nằm sau khí quản. Ở chỗ nối hạ họng và thực quản, cơ thắt thực quản trên (UES) thường đóng khi nghỉ. Cơ nhẫn hầu là một thành phần của vùng cơ thắt này. <sup><a href="#n2">[2]</a> <a href="#n5">[5]</a></sup></p>
+</div>
+<p class="note"><strong>Cách đọc mặt cắt dọc giữa.</strong> Phim 3D chiếu các cấu trúc lên một góc nhìn nghiêng và làm chậm chuyển động. Khối thức ăn trông như đi ở giữa hình. Trong thực tế, thức ăn có thể đi vòng qua hai bên cửa thanh quản, qua vùng ngách lê và lệch về một bên. Các mốc thời gian chỉ dùng để tìm cảnh. <sup><a href="#n6">[6]</a></sup></p>
+</section>
+
+<section id="luc">
+<h2>Từ 00:58 · M1 đo được gì trên nộm?</h2>
+<p>Hai gối đo dưới tấm ép ghi lực ở hai bên. Các cảm biến chạm ghi vùng tiếp xúc. Bảng dưới lấy hai nhịp trong số 17 nhịp thử ngày 21/12/2026. Mỗi hàng ghi hai lực <strong>cùng lúc tổng lực đạt đỉnh</strong>. <sup><a href="#n9">[9]</a></sup></p>
+<table>
+<caption>Lực ở mỗi gối đo, tính bằng niutơn (N)</caption>
+<thead><tr><th scope="col">Nhịp</th><th scope="col">F₁ · Trái</th><th scope="col">F₂ · Phải</th><th scope="col">Tổng lực</th></tr></thead>
+<tbody>
+<tr><th scope="row">R03</th><td>19,48</td><td><strong>45,14</strong></td><td>64,62</td></tr>
+<tr><th scope="row">R10</th><td><strong>51,62</strong></td><td>17,95</td><td>69,56</td></tr>
+</tbody>
+</table>
+<p><strong>R03 dồn lực sang phải, R10 sang trái.</strong> Tổng lực chỉ chênh 4,94 N. Số in đậm là lực lớn hơn trong mỗi nhịp.</p>
+<p class="small">Các cột giữ nguyên số đã làm tròn riêng trong Bảng 6. Vì vậy, cộng hai giá trị hiển thị ở R10 cho 69,57 N, chênh 0,01 N so với tổng đã công bố. Cả hai kênh lực vẫn cần hiệu chuẩn riêng.</p>
+<p class="note"><strong>Giới hạn của phép đo.</strong> M1 không đo áp suất trong đường thở, không phát hiện dị vật và không chẩn đoán rối loạn nuốt. Các mũi tên mô tả luồng khí theo nguyên lý, không biểu diễn số đo. Hai nhịp này không cho biết dị vật có bật ra hay lực nào an toàn trên người. Cảnh giải phẫu mô tả cơ thể người lớn theo cách đơn giản hóa. Đó không phải hình ghi bên trong nộm hoặc kết quả thử nghiệm trên người.</p>
+</section>
+
+<section id="nguon">
+<h2>Nguồn đối chiếu</h2>
+<ol class="refs">
+<li id="n1"><a href="https://www.nhlbi.nih.gov/health/lungs/respiratory-system" lang="en">NHLBI · How the Lungs Work — The Respiratory System</a>. Đường đi của không khí từ mũi hoặc miệng đến phổi.</li>
+<li id="n2">Matsuo K, Palmer JB (2008). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2597750/" lang="en">Anatomy and Physiology of Feeding and Swallowing – Normal and Abnormal</a>. Hình 5, mục <i lang="en">Pharyngeal stage</i> và <i lang="en">Coordination among Eating, Swallowing and Breathing</i> giải thích chuyển động lưỡi, khẩu cái, xương móng, thanh quản, cơ thắt thực quản trên và nhịp thở. DOI 10.1016/j.pmr.2008.06.001.</li>
+<li id="n3">TeachMeAnatomy. <a href="https://teachmeanatomy.info/neck/viscera/pharynx/" lang="en">The Pharynx</a>. Ranh giới ba phần của họng, gốc lưỡi, cửa vào thanh quản và ngách lê.</li>
+<li id="n4">Kenhub. <a href="https://www.kenhub.com/en/library/anatomy/nasopharynx" lang="en">Nasopharynx</a>. Vị trí lỗ vòi tai ở thành bên hầu mũi. <a href="https://teachmeanatomy.info/head/organs/ear/eustachian-tube/" lang="en">TeachMeAnatomy · The Eustachian Tube</a> giải thích mối liên hệ với tai giữa.</li>
+<li id="n5"><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system" lang="en">OpenStax · Anatomy and Physiology 2e, §22.1</a> và <a href="https://www.kenhub.com/en/library/anatomy/larynx" lang="en">Kenhub · Larynx</a>. Nắp thanh quản, nếp tiền đình, nếp thanh âm và sụn nhẫn. <a href="https://training.seer.cancer.gov/anatomy/respiratory/passages/larynx.html" lang="en">NCI SEER · Larynx &amp; Trachea</a> mô tả chức năng các nếp và vị trí thực quản sau khí quản.</li>
+<li id="n6">Garand KL, Thomas T, Dey R (2020). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7946333/" lang="en">Factors Influencing Presence or Absence of Laterality During Pharyngeal Bolus Clearance</a>. Đường đi hai bên thanh quản và sự khác biệt giữa hai bên ở người lớn khỏe mạnh.</li>
+<li id="n7">Lee KK và cộng sự. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8640837/#fig2" lang="en">Global Physiology and Pathophysiology of Cough, Part 1</a>. Báo cáo hội đồng chuyên gia CHEST, Hình 2A về các pha của cơn ho điển hình. DOI 10.1016/j.chest.2020.08.2086.</li>
+<li id="n8"><a href="https://medlineplus.gov/ency/article/000049.htm" lang="en">MedlinePlus · Choking — adult or child over 1 year</a> và <a href="https://www.redcross.org/take-a-class/resources/learn-first-aid/adult-child-choking" lang="en">American Red Cross · Adult &amp; Child Choking</a>. Khả năng tống dị vật khi ho mạnh và dấu hiệu tắc đường thở nghiêm trọng.</li>
+<li id="n9">Nhóm học sinh TN03. <cite>Phụ lục IIIa · Báo cáo kết quả thực hiện dự án, tháng 12/2026</cite>. Mục 2.2 và 2.3 về các kênh đo, Bảng 1 về phạm vi kiểm chứng, Bảng 6 ở trang 11 của tệp PDF, hai hàng R03 và R10.</li>
+</ol>
+</section>
+<footer class="small">
+<p><strong>Phim tham khảo cho phần thở và nuốt</strong><br><cite lang="en">Normal Swallowing and Breathing Animation</cite> · Fauquier ENT · Christopher Chang, MD. Bản phim do người dùng cung cấp. <a href="https://www.fauquierent.net/swallow">Bài viết của tác giả về động tác nuốt</a>.</p>
+<p>Các liên kết đến nguồn bên ngoài cần kết nối mạng. <a href="#dau">Về đầu trang ↑</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -94,7 +94,10 @@ window.M1Circuits=(()=>{
  // Show the two connected ends together and suppress unrelated harnesses.
  function visible(key,{rig,m,i,branch}){
    const name=m.name;
-   const pcb=rig==='pcb',reader=rig==='reader'||rig==='readerScrew',imu=rig==='imu';
+   // Supports stay on the plate / housing during disassembly. Include
+   // them under the matching board when tracing an assembled circuit.
+   const pcb=rig==='pcb'||!!m.userData.boardSupport;
+   const reader=rig==='reader'||rig==='readerScrew'||!!m.userData.readerSupport,imu=rig==='imu';
    if(m.userData.sleeve&&key!=='tft')return false;
    const socket=branch===undefined;
    if(!socket){
@@ -112,7 +115,7 @@ window.M1Circuits=(()=>{
    if(key==='fsr')return reader||i===4;
    if(key==='load')return reader||i===2&&!/Screw/.test(rig);
    if(key==='imu')return reader||imu;
-   return reader||/^Trụ đỡ mạch đọc/.test(name);
+   return reader;
  }
  // Sample the centre of the first or last ring of the actual curved wire.
  function anchors(key,pieces,T,n){

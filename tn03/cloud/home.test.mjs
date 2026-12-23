@@ -133,7 +133,7 @@ test('Video hỗ trợ tua, yêu cầu HEAD và khoảng byte không hợp lệ'
  assert.equal(past.headers.get('Content-Range'),'bytes */'+size);
 });
 
-test('Âm thanh dự phòng theo cảnh, tốc độ và trạng thái tắt tiếng của cả bốn phim',async t=>{
+test('Âm thanh dự phòng theo cảnh, tốc độ và trạng thái tắt tiếng của cả năm phim',async t=>{
  const dom=new JSDOM('<dialog open></dialog>',{url:home,runScripts:'outside-only'});
  const w=dom.window,dialog=w.document.querySelector('dialog');
  t.after(()=>w.close());
@@ -148,7 +148,7 @@ test('Âm thanh dự phòng theo cảnh, tốc độ và trạng thái tắt ti�
  proto.load=function(){};
  const js=await (await load('/tn03/assets/project.js')).text();
  new vm.Script(js).runInContext(dom.getInternalVMContext());
- for(const id of ['m1-bantin','chot','nguyen-mau','hoc-di-vat']){
+ for(const id of ['m1-bantin','chot','nguyen-mau','hoc-di-vat','giai-phau-m1']){
   const url='media/thuyet-minh/'+id+'.mp3';
   const head=await load('/tn03/'+url,{method:'HEAD'});
   assert.equal(head.headers.get('content-type'),'audio/mpeg');

@@ -3,9 +3,9 @@
 // illustrative, as the photos do not establish how the PCB is retained.
 window.M1Mounts=function M1Mounts(T,model){
   const base=model.children[0],reader=model.children[5];
-  // The manikin view has no controller group. Its reader hangs below the
-  // plate, not in this bench position, so there are no posts on that base.
-  if(!model.children[6]||!reader||base.userData.readerMounts)return;
+  // In both the mounted and bench views, attach the reader at the
+  // same four screw axes when it is seated on the right of the plate.
+  if((!model.children[6]&&!model.userData.sideReader)||!reader||base.userData.readerMounts)return;
   const pcb=reader.children.find(m=>m.name==='Mạch đọc');
   if(!pcb)return;
   const {x,y,z}=pcb.position,half=.975,deck=5,top=y+half,seat=y-half-.12;
@@ -100,7 +100,7 @@ window.M1Mounts=function M1Mounts(T,model){
     const {x:px,z:pz}=cap.position,angle=Math.sin(px+pz)*.46;
     const standoff=new T.Mesh(post,metal);
     standoff.position.set(px,deck,pz);standoff.rotation.y=angle;
-    standoff.name='Trụ đỡ mạch đọc · minh họa';standoff.userData.rig='base';
+    standoff.name='Trụ đỡ mạch đọc · minh họa';standoff.userData.rig='base';standoff.userData.readerSupport=true;
     standoff.castShadow=standoff.receiveShadow=true;base.add(standoff);
     for(const [m,geometry,material,name] of [
       [lock,washer,metal,'Vòng đệm vít mạch đọc'],[cap,head,metal,'Đầu vít mạch đọc'],

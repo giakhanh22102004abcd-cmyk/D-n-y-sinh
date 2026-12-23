@@ -14,7 +14,7 @@ Bản tra cứu TN03 ghi dự án cá nhân, lĩnh vực Vật lý kỹ thuật.
 
 ## Trình diễn
 
-Bốn phim trong phòng video có thuyết minh tiếng Việt. Trong cảnh quay nguyên mẫu, lời đọc thay cho âm thanh hiện trường. Phần mô phỏng trên nộm và các phim về M1 dùng [giọng nam Anh Khôi, tổng hợp bằng VieNeu-TTS v3 Turbo](media/voice-credit.txt?v=m1nam).
+Năm phim trong phòng video có thuyết minh tiếng Việt. Trong cảnh quay nguyên mẫu, lời đọc thay cho âm thanh hiện trường. Phần mô phỏng trên nộm và các phim về M1 dùng [giọng nam Anh Khôi, tổng hợp bằng VieNeu-TTS v3 Turbo](media/voice-credit.txt?v=m1nam).
 
 [Bản tin y sinh · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [MP4](media/m1-bantin.mp4) · [Phụ đề](media/m1-bantin.vtt) · [Lời đọc](media/m1-bantin.txt)
 

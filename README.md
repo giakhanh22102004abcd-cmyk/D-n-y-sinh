@@ -6,6 +6,12 @@
 
 [**Thể lệ và hồ sơ**](docs/the-le.html#ho-so) · [Tiêu chí chấm](docs/the-le.html#tieu-chi) · [Poster điện tử · 4 trang](docs/poster.pdf) · [Bản nháp đối chiếu](docs/poster-doi-chieu.pdf) · [Bản in · 3 tấm](docs/poster-in.pdf)
 
+## Quan sát cơ chế thở, nuốt và ho
+
+[Phim 3D 01:16](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/#giai-phau-m1) · [Mặt cắt và nguồn y khoa](tn03/docs/giai-phau-m1.html) · [Đế đỡ hai bo mạch](tn03/docs/de-do-mach.html)
+
+Viên tím minh họa thức ăn đi vào thực quản. Dị vật màu cam xuất hiện ở hai tình huống khác nhau. Đoạn cuối giải thích giới hạn của phép đo trên nộm. Trụ kê và đường dây trong bản dựng là minh họa theo ảnh.
+
 ## Kiểm tra thiết bị
 
 [Phòng kỹ thuật riêng](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/phong-ky-thuat) · [Quét qua USB](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=1#theo-doi) · [Mất kết nối](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=usb#theo-doi) · [Dữ liệu và giới hạn](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/docs/du-lieu-kiem-tra.html)

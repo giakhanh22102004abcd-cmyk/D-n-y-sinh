@@ -2,6 +2,12 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 23/12/2026 · Từ giải phẫu vùng họng đến số đo M1
+
+- Phim [Thở, nuốt và ho](index.html#giai-phau-m1) dài 01:16, có giọng Anh Khôi, phụ đề, 21 cảnh và [chú giải](docs/giai-phau-m1.html).
+- Đồng bộ vị trí bo đọc bên phải và dây cáp trong mô hình gá trên nộm, phim và tệp GLB. [Tám góc nhìn](docs/de-do-mach.html) cho thấy các trụ minh họa bên dưới bo đọc và bo điều khiển.
+- Giữ nguyên ảnh lắp thực tế và số liệu gốc. M1 không đo áp suất đường thở, không phát hiện dị vật.
+
 ## 23/12/2026 · Vùng cổ và ba điểm chạm sau lưng
 
 - [Nộm 3D](index.html?nom=studio#cau-tao) có sáu góc quan sát, gồm [trình tự gắn M1](index.html?nom=gan#cau-tao) và [phim gắn máy 10 giây có chú thích](media/gan-m1.mp4).

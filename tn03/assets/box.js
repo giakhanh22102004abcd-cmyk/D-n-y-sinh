@@ -137,7 +137,19 @@ window.makeController = function makeController(T,nov=false) {
   box(base,green,-10,5.6,0,nov?70:72,1.8,nov?50:51,.75,pcb);
   for(const a of both)for(const b of both) {
     const x=-10+32*a,z=21*b;
-    pin(base,black,x,2.1,z,2.8,5.3,'Đỡ mạch');
+    // Illustrated locating feet run from the floor's upper face (-0.5)
+    // to the underside of the controller board (4.7). Leave the studs
+    // seated on the floor when the PCB is lifted in the assembly view.
+    const foot=(mat,y,r,height,n=24)=>{
+      const m=pin(base,mat,x,y,z,r,height,'Đỡ mạch',n);
+      m.userData.rig='case';m.userData.boardSupport=true;
+    };
+    foot(black,-.16,3.47,.68);
+    foot(steel,.37,3.25,.38);
+    foot(brass,2.36,2.68,3.6,6);
+    foot(black,4.32,2.84,.32);
+    foot(silver,4.59,2.65,.22);
+    pin(base,silver,x,5.59,z,1.04,1.82,'Thân vít mạch');
     pin(base,silver,x,6.95,z,2.1,1.05,'Vít mạch');
 
   }
@@ -619,7 +631,7 @@ window.enrichM1=function enrichM1(T,model,nov=false){
       for(let i=-2;i<=2;i++)bottom.solder(53+i*2.54,-2+a*21+b*1.27,.90);
       const x=53+9*a,z=-2+26*b;
       bottom.turn(x,z,0,[[2,-.02,0x778384],[1.9,.12,0xc8cea9],[1.5,.12,0x787f81]],16);
-      if(!window.M1Mounts || model.children.length<7)bottom.drive(x,z,0,1.55);
+      if(!window.M1Mounts || (model.children.length<7&&!model.userData.sideReader))bottom.drive(x,z,0,1.55);
     }
   }
   bottom.finish();
@@ -667,12 +679,12 @@ window.enrichM1=function enrichM1(T,model,nov=false){
   // force and contact sensors. Above the reader each lead drops onto its pad.
   for(let i=0;i<4;i++){
     const x=1.05+i*2.1,a=imu(x,2.23,58.7),out=3-i;
-    const z=66.1+out*1.68,tx=58.7+out*1.69,tz=14.7-i*2.54,ty=21.78+i*.47;
+    const z=model.userData.sideReader?63.90+out*1.48:66.1+out*1.68,tx=58.7+out*1.69,tz=14.7-i*2.54,ty=21.78+i*.47;
     gyro.collar(x,58.7,.90,.41,imuColours[i]);
     contacts.collar(47.6,tz,17.48,.41,imuColours[i]);
     wire([a,[a[0],a[1]+.12,59.65],[a[0]+.32,a[1]+.05,61.75],
       [a[0]+1.45,a[1]-.25,z-2.4],[a[0]+5.2,a[1]-3+i*.45,z],
-      [nov?16:0,(nov?14.2:16.2)+i*.64,z],[24,13.15+i*.68,z],[38,13.15+i*.68,z],[49,13.15+i*.68,z],
+      [nov?16:(model.userData.sideReader?13:0),(nov?14.2:16.2)+i*.64,z],[24,13.15+i*.68,z],[38,13.15+i*.68,z],[49,13.15+i*.68,z],
       [tx-2.4,14.46,z-3.12],[tx,16.8,56],
       top(tx,18.6+i*.22,48),top(tx,21.1+i*.31,38),
       top(tx-2.04,ty,29.35+i*1.56),top(54.25,ty,26.6+i*1.56),

@@ -68,3 +68,11 @@ test('IDC và FSR · một nhãn ở đúng đầu khi có mã từ bo',()=>{
  for(const z of ['all','power','hx','left','right','load','esp','imu','tft','alert','pressure'])assert.equal(a.render(z).length,2,z);
  a.view.destroy();
 });
+test('Khoanh vùng lỗi · hiện đủ chân đỡ của bo đang soi',()=>{
+ const a=scene(752,454);
+ for(const [zone,onReader,onController] of [['all',4,20],['usb',0,20],['hx',4,0],['left',4,0],['right',4,0],['tft',0,20],['pressure',0,20],['all',4,20]]){
+   a.render(zone);
+   assert.equal(a.meshes('Trụ đỡ mạch đọc · minh họa').length,onReader,zone);
+   assert.equal(a.meshes('Đỡ mạch').length,onController,zone);
+ }
+});

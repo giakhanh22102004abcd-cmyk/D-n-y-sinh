@@ -4,7 +4,7 @@
  'use strict';
  const film=3,slug='hoc-di-vat',duration=19;
  const steps=[
-  [0,2.97,'Gắn M1 lên nộm','Gá M1','Hai đai giữ M1 trên bụng nộm. Tấm ép ở phía trước, mạch đọc ở phía dưới.'],
+  [0,2.97,'Gắn M1 lên nộm','Gá M1','Hai đai giữ M1 trên bụng nộm. Tấm ép ở phía trước, mạch đọc ở cạnh phải của đế.'],
   [3.5,3.78,'Vị trí hai tay','Đặt tay','Người tập đứng sau nộm, đặt tay vào tấm ép của M1.'],
   [5.30,6.02,'Ép lên tấm mica','Ép','Tấm mica truyền lực xuống hai gối đo. Mũi tên minh họa chiều ép và nhả.'],
   [7.65,9.55,'Màn hình M1','Số đo','Ở đỉnh nhịp thứ ba, gối phải chịu lực lớn hơn gấp đôi gối trái.'],

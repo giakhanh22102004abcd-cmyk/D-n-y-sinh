@@ -310,7 +310,7 @@ window.initViewer=function(){
  // Highlight a small part in place, or fit only its matching meshes. Never
  // edit the shared materials. Restore both visibility and shadow state on exit.
  const dimmed=new T.MeshBasicMaterial({color:0x75afcd,opacity:.078,transparent:true,depthWrite:false,side:T.DoubleSide});
- let masking=[],soloDetail=false;
+ let masking=[],soloDetail=false,hiddenBase=[];
  function restoreDetail(){
    selectedDetail=-1;
    if(!masking.length)return;
@@ -322,7 +322,7 @@ window.initViewer=function(){
  function detail(j,alone=false){
    restoreDetail();
    if(isolated<0||boltMode)return false;
-   const list=groups[isolated].children;
+   const list=isolated===5?groups[5].children.concat(groups[0].children.filter(m=>m.userData.readerSupport)):groups[isolated].children;
    const item=window.M1_DETAILS?.[isolated]?.[j];
    if(item){
      const re=new RegExp(item.match,'i');
@@ -343,6 +343,8 @@ window.initViewer=function(){
    if(wireView>=0)focusCables(-1,false);
    rack.restore();lastLayout='';
    restoreDetail();
+   for(const m of hiddenBase)m.visible=true;
+   hiddenBase=[];
    setForceLabels(null);stationMode=false;previousPaint='';meter.hidden=true;meter.dataset.state='idle';meter.dataset.count='0';
    stage.classList.remove('monitor3D');
    for(const a of arrows)a.set(0);
@@ -855,7 +857,7 @@ window.initViewer=function(){
      const branch=pieces.find(p=>p.m===hit.object)?.branch;
      if(unplug>.999&&branch!==undefined){focusCables(branch);sync();update();return}
      if(wireView>=0&&wireView<7)return;
-     const i=groups.indexOf(hit.object.parent);if(i<0)return;
+     const i=isolated===5&&hit.object.userData.readerSupport?5:groups.indexOf(hit.object.parent);if(i<0)return;
      if(isolated<0&&(i===5||i===6)&&window.M1Circuits.pick(hit.object.name))return;
      if(wireView>=7&&window.M1Detail.pickPart(i,hit.object.name))return;
      if(isolated>=0){if(!window.M1Detail.pick(i,hit.object.name))window.showPart(i)}else isolate(i)}
@@ -875,6 +877,13 @@ window.initViewer=function(){
  function focus(i){
     leaveBolt();clearLayers();frameBox=null;isolated=i;moving=false;
     groups.forEach((g,id)=>g.visible=i<0?(id!==6||isWhole):id===i);
+    // In a seated close-up only, show the four feet with the reader.
+    // Never reparent them: they stay on the acrylic as the screws lift.
+    if(i===5){
+      groups[0].visible=true;
+      hiddenBase=groups[0].children.filter(m=>m.visible&&!m.userData.readerSupport);
+      for(const m of hiddenBase)m.visible=false;
+    }
     reset();resize()
  }
  new ResizeObserver(resize).observe(el);sync();resize();

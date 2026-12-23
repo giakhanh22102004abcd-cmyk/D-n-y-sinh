@@ -3,7 +3,7 @@
 // is a texture sampled from the right-hand photo, never a simulated measurement.
 (function(){
  const views=[
-  ['Toàn cảnh','M1 được gắn ở đâu?','Hai đai ngang ôm thân nộm. Hai dây qua vai giữ cụm ép ở phía trước. Cáp dẹt nối mạch đọc bên dưới với hộp hiển thị trên bàn.','setup',[-.51,.22,53,119,-5,967]],
+  ['Toàn cảnh','M1 được gắn ở đâu?','Hai đai ngang ôm thân nộm. Hai dây qua vai giữ cụm ép ở phía trước. Mô hình minh họa mạch đọc ở cạnh phải của đế. Cáp dẹt nối mạch đọc với hộp hiển thị trên bàn.','setup',[-.51,.22,53,119,-5,967]],
   ['Cụm ép','Quan sát từ phía trước','Hai vùng tròn trên tấm ép là màng cảm biến tiếp xúc. Xoay ngang để thấy khoảng hở giữa hai tấm mica và các bu lông ở bốn góc.','z02',[-.31,.18,0,-7,27,233]],
   ['Đường dây','Từ mạch đọc đến hộp hiển thị','Các dây nhỏ đi từ cụm ép đến mạch đọc. Theo cáp dẹt màu xám qua bo nối màu xanh trên bàn đến khe của hộp.','z14',[-.28,1.03,63,-113,141,387]],
   ['Màn hình','Hộp hiển thị trên bàn','Ảnh A03 cho thấy nút kim loại dưới màn hình và giá đỡ nghiêng. Mặt hiển thị trong mô hình lấy từ Hình 2. Góc nghiêng và đường dây là minh họa.','a03',[.45,.69,132,-93,247,177]],
@@ -13,39 +13,16 @@
   const v=(...args)=>new T.Vector3(...args), bust=window.trainingBust(T);
   const straps=window.trainingStraps(T,bust);
   scene.add(bust,straps);
-  const plate=window.makeM1(T);window.enrichM1(T,plate);
+  const plate=window.makeM1(T);plate.userData.sideReader=true;window.enrichM1(T,plate);
   const base=plate.children[0],board=plate.children[5];
   for(const p of base.children){
    if(/^(Đai dệt|Khoen luồn|Khóa cài|Gờ khóa|Lưỡi gài|Lẫy mở)/.test(p.name)||(p.name===base.name&&p.position.z>100))p.visible=false;
   }
-  // In the photograph the HX711 carrier hangs below the plate, in contrast
-  // to the bench view. Re-route each of the live meshes to this position.
-  const imuAt=board.children.findIndex(p=>p.name==='Bo quán tính');
-  const parts=board.children.map((m,j)=>{
-   const rig=j<imuAt||m.userData.rig==='reader'?'reader':'imu';
-   if(m.name==='Cáp dẹt')m.visible=false;
-   const {x:baseX,y:baseY,z:baseZ}=m.position;
-   return {m,rig,i:5,baseX,baseY,baseZ,corners:Array.from({length:8},()=>v())}
-  });
-  const pose={reader:[-61,7,106],beams:[0,0,0],imu:[0,0,0],fsr:[0,0,0]};
-  const wire=window.linkM1Wires(T,parts);
-  for(const p of parts)p.m.position.add(v(...pose[p.rig]));
-  wire(pose);
+  // Illustrative supported alternative. Keep the native HX711 carrier,
+  // standoffs and FSR / strain gauge / IMU leads together on the plate.
+  // Only the external IDC is re-routed from its keyed socket to the table.
+  for(const m of board.children)if(m.name==='Cáp dẹt')m.visible=false;
   plate.rotation.x=Math.PI/2;plate.position.set(0,0,7);
-  // Matte, dark fittings follow the machine in the photo. Keep metal and
-  // wire insulation distinct in the grazing light.
-  const seen=new Set();
-  plate.traverse(o=>{
-   for(const m of [].concat(o.material||[])){
-    if(seen.has(m)||!m.color)continue;seen.add(m);
-    const {r,g,b}=m.color;
-    if(m.color.getHex()===0xe32b32)m.color.setHex(0x305959);
-    if(m.color.getHex()===0x6a161f)m.color.setHex(0x373c43);
-    if(b>.12&&b>3*r&&b>1.6*g&&!m.transparent&&o.parent!==board){
-     m.color.setHex(0x202734);m.emissiveIntensity=0
-    }
-   }
-  });
   scene.add(plate);
   const mat=(n,r=.56,met=.04)=>new T.MeshStandardMaterial({color:n,roughness:r,metalness:met});
   const black=mat(0x10151f),slate=mat(0x252c37,.49),steel=mat(0xd4dde2,.29,.71),gold=mat(0xb7a264,.29,.6);
@@ -60,19 +37,30 @@
   }
   // The short and long stretches of ribbon include the two IDC sockets.
   const cable=mat(0x82888e,.72),red=mat(0xb92e4a);
-  function ribbon(nodes){
+  function ribbon(nodes,side=false){
    const curve=new T.CatmullRomCurve3(nodes.map(p=>v(...p)));
    for(let i=0;i<10;i++){
     const points=[];
     for(let j=0;j<=68;j++){
      const t=j/68,a=curve.getPointAt(t),d=curve.getTangentAt(t);
      const h=Math.min(1,t*4),dir=v(Math.max(.02,d.z),0,-d.x*h).normalize();
-     a.addScaledVector(dir,(4.5-i)*1.5);points.push(a.toArray())
+     if(side){
+      // Lay the ten conductors together from the reader socket, out
+      // around the upper right stop, and down to the first table jack.
+      const twist=Math.min(1,Math.max(0,(t-.65)/.27));
+      const axis=v(-d.y,d.x,0).normalize().lerp(v(1,0,0),twist*twist*(3-2*twist));
+      axis.addScaledVector(d,-axis.dot(d)).normalize();
+      a.addScaledVector(axis,(4.5-i)*(1.3+.2*h));
+     }else a.addScaledVector(dir,(4.5-i)*1.5);
+     points.push(a.toArray())
     }
     tube(points,.77,i?cable:red,'Dải cáp IDC',80)
    }
   }
-  ribbon([[-8,-129,31],[-8,-140,37],[1,-145,67],[39,-142,93],[53,-141,114]]);
+  ribbon([[53,21.25,24.65],[53,25.6,24.65],[56,32,25.8],[63,34,26.1],
+    [72,32.5,26.4],[78,26,26.4],[81,12,25.7],[81,-19,24.4],
+    [81,-53,22.7],[80,-82,22.9],[78,-107,25],[73,-128,32],
+    [63,-142,50],[53,-145,76],[53,-142,100],[53,-141,114]],true);
 
   box(53,-147,124,22,2,28,.8,mat(0x13724b),'Bo chuyển tiếp');
   for(const z of [114,134]){

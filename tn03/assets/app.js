@@ -209,12 +209,12 @@ function videoRoom(){
    <a class="videoBack" href="#tong-quan">${icon('ArrowLeft')} Trang chủ TN03</a>
    <div class="watchHeader"><h1 id="videoTitle">Phòng video</h1>
      <button data-do="gallery">${icon('Images')} Ảnh thực tế</button></div>
-   <p>Chọn phim để nghe thuyết minh, chuyển cảnh hoặc tải MP4. Đây là phim giới thiệu có ghi công hỗ trợ. <a href="docs/the-le.html#an-danh">Kiểm tra trước khi trình bày</a>.</p>
+   <p>Chọn phim để nghe thuyết minh hoặc bấm tên một cảnh để xem lại. <a href="docs/the-le.html#an-danh">Kiểm tra trước khi trình bày</a>.</p>
    ${projectClips()}
    <div class="videoPractice">
-     <div><h2>Thử trên nộm 3D</h2><p>M1 đo lực ép trên nộm. Cảnh nút xốp bật ra là minh họa riêng.</p></div>
+     <div><h2>Thử trên nộm 3D</h2><p>Quan sát cách gắn thiết bị. Cảnh nút xốp bật ra trên nộm minh họa cơ cấu của áo tập.</p></div>
      <div class="actions"><button class="btn blue" data-use-m1="plug">${icon('Orbit')} Mở mô phỏng</button><button class="btn" data-use-m1="throat">Giải phẫu 3D</button><button class="btn" data-mount="lung">Ba điểm sau lưng</button>
-       <a class="videoBack" href="media/nut-xop.mp4?v=tn03-airway1" target="_blank" rel="noopener">${icon('Play')} Xem đoạn phim 5 giây</a></div>
+       <a class="videoBack" href="docs/giai-phau-m1.html">Giải thích từng cảnh</a><a class="videoBack" href="media/gan-m1.mp4?v=tn03-bio76">Gắn M1 · 10 giây</a><a class="videoBack" href="media/nut-xop.mp4?v=tn03-bio76" target="_blank" rel="noopener">${icon('Play')} Xem đoạn phim 5 giây</a></div>
    </div>
  </section>`;
 }
@@ -257,6 +257,8 @@ function docs(){
    group('Images','Xem thiết bị và cách hoạt động',
      item('Ảnh thực tế của M1',photos.length+' ảnh','data-do="gallery"')+
      link('Phòng video','Tất cả phim','#phong-video')+
+     link('Giải phẫu vùng họng','Theo cảnh','docs/giai-phau-m1.html',false,'dây thanh nuốt ho đường thở dị vật')+
+     link('Đế đỡ hai bo mạch','8 góc nhìn','docs/de-do-mach.html',false,'ốc vít chân trụ đệm dây mạch đọc ESP32-S3')+
      mediaM1.map((_,i)=>movie(i)).join('')+item('Thử ép trên nộm','3D','data-press')+
      item('Nút xốp bật ra trên nộm','3D','data-use-m1="plug"')+
      '<p>Cảnh có bác sĩ là minh họa. M1 chỉ dùng để thử trên nộm.</p>'),

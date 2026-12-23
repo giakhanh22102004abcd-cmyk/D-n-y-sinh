@@ -6,13 +6,13 @@
   {id:'all',title:'Toàn cảnh',icon:'Boxes',at:8.25,view:[-.51,.22,53,119,-5,967],
    photo:'media/3d/m1-tren-nom.webp',hint:'Kéo để xoay nộm'},
   {id:'gan',title:'Gắn M1',icon:'Layers',at:0,start:0,end:9.4,
-   photo:'assets/photos/a05.jpeg',movie:'media/gan-m1.mp4?v=tn03-airway1'},
+   photo:'assets/photos/a05.jpeg',movie:'media/gan-m1.mp4?v=tn03-bio76'},
   {id:'press',title:'Ép bụng',icon:'Hand',at:11.5,start:11.5,end:16.96,
-   photo:'media/3d/mo-phong-r03.webp',movie:'media/hoc-di-vat.mp4?v=tn03-airway1'},
+   photo:'media/3d/mo-phong-r03.webp',movie:'media/hoc-di-vat.mp4?v=tn03-bio76'},
   {id:'lung',title:'Sau lưng',icon:'ScanLine',at:8.25,view:[Math.PI,.03,19,135,-215,285],
    photo:'media/3d/m1-lung.webp',hint:'Ba cảm biến chạm'},
   {id:'air',title:'Đường thở',icon:'Activity',at:30.46,start:28,end:34.88,
-   photo:'media/3d/m1-duong-tho.webp',movie:'media/nut-xop.mp4?v=tn03-airway1'},
+   photo:'media/3d/m1-duong-tho.webp',movie:'media/nut-xop.mp4?v=tn03-bio76'},
   {id:'lcd',title:'Hộp hiển thị',icon:'Monitor',at:16.9,view:[.33,.79,132,-93,247,186],
    photo:'assets/photos/a03.jpeg',hint:'Đỉnh lực R03 · Bảng 6'}
  ];
@@ -39,7 +39,7 @@
    '<button type="button" class="nvMore" '+throatLink+'>Hình cắt họng '+icon('ArrowUpRight')+'</button></div>'+
    '<div class="nvModes" role="group" aria-label="Chọn cảnh">'+modes.map(button).join('')+'</div>'+
    '</div></div>'+
-   '<div class="nvFooter"><span>Minh họa 3D trên nộm · M1 ghi lực và vùng chạm.</span><a href="media/gan-m1.mp4?v=tn03-airway1" target="_blank" rel="noopener">Phim gắn M1 · 00:10 ↗</a><a href="docs/thiet-bi.html" target="_blank" rel="noopener">Ảnh nguyên mẫu ↗</a></div>'
+   '<div class="nvFooter"><span>Minh họa 3D trên nộm · M1 ghi lực và vùng chạm.</span><a href="media/gan-m1.mp4?v=tn03-bio76" target="_blank" rel="noopener">Phim gắn M1 · 00:10 ↗</a><a href="docs/thiet-bi.html" target="_blank" rel="noopener">Ảnh nguyên mẫu ↗</a><a href="docs/de-do-mach.html" target="_blank" rel="noopener">Xem đế đỡ</a><a href="docs/giai-phau-m1.html" target="_blank" rel="noopener">Thở, nuốt và ho</a></div>'
  }
  function openStudio(initial){
   if(dialog.open&&dialog.querySelector('.nv'))return;
@@ -103,7 +103,8 @@
    }else if(mode.id==='lcd'){
     if(cam.position.z>215)add('Màn hình',168,-74,261)
    }else if(mode.id==='gan'&&at>=5){
-    if(at<8.15)add('Cáp dẹt',39,-142,93,-1);
+    if(at<6.17)add('Mạch đọc',53,-2,25);
+    else if(at<8.15)add('Cáp dẹt',53,-142,100,-1);
     else add('Hộp hiển thị',168,-74,261)
    }else if(mode.id==='press'&&at>15.75){
     add('Màn hình',168,-74,261)
