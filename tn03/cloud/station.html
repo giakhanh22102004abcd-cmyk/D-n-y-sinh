@@ -3,9 +3,6 @@
 <link rel="stylesheet" href="/assets/main.css"><link rel="stylesheet" href="/assets/live.css"><link rel="stylesheet" href="/assets/fault-ui.css">
 <style>
 body{font-family:system-ui,sans-serif}body,p,#faultDesk{font-size:16px}
-.top{display:flex;align-items:center;justify-content:space-between;min-height:62px;font-size:16px;gap:12px}
-.top a,.top b{display:flex;align-items:center;gap:9px;color:#076d67;font-weight:650}
-.top b{color:#12304a;font-weight:800;font-size:21px}.top img{width:33px}
 #faultDesk [data-fd=close]{display:none}#fd-hand #fd-room{color:#016457;background:#e8faf4}
 #fd-hand p{font-size:15px}.fdBottom a{font-size:14px}
 .modalbar{margin-bottom:12px}.modalbar button{font-size:18px}.realPhoto{width:100%;max-height:62vh;object-fit:contain;background:#f5f9fc}
@@ -16,9 +13,9 @@ body{font-family:system-ui,sans-serif}body,p,#faultDesk{font-size:16px}
 #popup{width:min(92vw,690px);max-height:88vh;padding:25px}#popup p{margin-block:12px}
 #popup .row{display:flex;align-items:center;justify-content:space-between}
 #save{align-items:center;justify-content:center;color:#016457;margin-top:10px}
-@media(max-width:610px){.top a{font-size:14px}.top b{font-size:17px}}
+
 </style>
-<header><div class="wrap top"><b><img src="assets/logo.svg" alt="">TN03</b><a href="/docs/du-lieu-kiem-tra.html" target="_blank" rel="noopener">Hướng dẫn</a><a href="/" target="_blank" rel="noopener">Phòng kỹ thuật</a></div></header>
+<!-- TN03_NAV -->
 <div id="faultSafety" role="alert" hidden></div>
 <main class="wrap"><section id="faultDesk" hidden></section>
 <button id="save" data-live="save" hidden>Lưu số đo USB dạng CSV</button></main>

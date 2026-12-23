@@ -1,4 +1,4 @@
-from static import allfiles
+from static import allfiles,with_nav
 from pathlib import Path
 import json
 root=Path(__file__).resolve().parents[1]
@@ -13,6 +13,6 @@ def assemble():
  result.append("const peaks="+json.dumps([[a[0],*map(float,a[1:5])] for l in (root/'data/bang-6.csv').read_text(encoding='utf-8-sig').splitlines()[1:] if (a:=l.split(','))])+";")
  result.append(allfiles())
  result.append((site/'api.js').read_text())
- result.append("const page="+json.dumps((site/'cloud.html').read_text(),ensure_ascii=False)+";")
+ result.append("const page="+json.dumps(with_nav((site/'cloud.html').read_text(),'room'),ensure_ascii=False)+";")
  (site/'worker/index.js').write_text('\n'.join(result))
 if __name__=='__main__':assemble()

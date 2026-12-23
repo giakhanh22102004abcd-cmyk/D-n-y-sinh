@@ -1,0 +1,98 @@
+// Exercise the published HTML and its keyboard bindings without leaving the test DOM.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {JSDOM,VirtualConsole} from 'jsdom';
+import worker from './worker/index.js';
+
+const home='https://m1.example/tn03/';
+const origin='https://m1.example';
+async function load(path,init){
+  const url=new URL(path,origin);
+  assert.equal(url.origin,origin);
+  const response=await worker.fetch(new Request(url,init));
+  assert.equal(response.status,200,url.pathname);
+  return response;
+}
+async function page(t,path){
+  const errors=[];
+  const dom=new JSDOM(await (await load(path)).text(),{
+    url:origin+path,pretendToBeVisual:true,runScripts:'outside-only',
+    virtualConsole:new VirtualConsole().on('jsdomError',err=>errors.push(err))
+  });
+  const w=dom.window,doc=w.document;
+  t.after(()=>w.close());
+  Object.assign(w,{fetch:load,opener:null,TextDecoder,ReadableStream,
+    ResizeObserver:class{observe(){}},scrollTo(){},M1FaultView:()=>null});
+  w.HTMLElement.prototype.scrollIntoView=function(){};
+  for(const script of doc.scripts){
+    if(/\/(three\.min|fault-view)\.js$/.test(script.src))continue;
+    const source=script.src?await (await load(script.src)).text():script.textContent;
+    new vm.Script(source,{filename:script.src||path}).runInContext(dom.getInternalVMContext());
+  }
+  await new Promise(r=>setImmediate(r));
+  return {w,doc,errors};
+}
+
+for(const path of ['/tram?kiemtra=1#theo-doi','/','/docs/kiem-tra-loi.html','/docs/du-lieu-kiem-tra.html','/tn03/']){
+  test('Trang chủ TN03 và phím Alt+H · '+path,async t=>{
+    const {w,doc,errors}=await page(t,path);
+    const links=[...doc.querySelectorAll('header a[data-home]')];
+    assert.equal(links.length,2);
+    for(const a of links)assert.equal(a.href,home);
+    const textLink=links.find(a=>a.textContent.includes('Trang chủ'));
+    assert.ok(textLink);
+    assert.ok(links.some(a=>a!==textLink&&a.querySelector('img,svg')));
+    assert.equal(links.filter(a=>a.getAttribute('aria-keyshortcuts')==='Alt+H').length,1);
+    let clicks=0;
+    for(const link of links)link.addEventListener('click',ev=>{ev.preventDefault();clicks++});
+    function press(options={},target=doc.body,expected=0,prevented=false){
+      const e=new w.KeyboardEvent('keydown',{
+        key:'h',code:'KeyH',altKey:true,bubbles:true,cancelable:true,...options
+      });
+      if(prevented)e.preventDefault();
+      const before=clicks;
+      target.dispatchEvent(e);
+      if(errors.length)throw errors[0];
+      const label=target.tagName+' '+JSON.stringify(options)+(prevented?' defaultPrevented':'');
+      assert.equal(clicks-before,expected,label);
+      assert.equal(e.defaultPrevented,prevented||expected===1,label);
+    }
+    press({},doc.body,1);
+    assert.equal(textLink.target,'_self');
+    press({key:'h',code:''},doc.body,1);
+    for(const opts of [{altKey:false},{key:'j',code:'KeyJ'},{repeat:true},{ctrlKey:true},
+        {metaKey:true},{shiftKey:true,key:'H'},{isComposing:true}])press(opts);
+    press({},doc.body,0,true);
+    const controls=doc.createElement('div');
+    controls.innerHTML='<input><textarea></textarea><select></select><div contenteditable="true"><span></span></div>';
+    doc.body.append(controls);
+    for(const field of controls.querySelectorAll('input,textarea,select,[contenteditable],span')){
+      field.focus();
+      press({},field);
+    }
+    controls.remove();
+    const modal=doc.createElement('dialog');
+    modal.open=true;
+    doc.body.append(modal);
+    press({},doc.body);
+    modal.remove();
+    press({},doc.body,1);
+  });
+}
+
+test('Trang chủ giữ thẻ trạm khi đang đo và sau khi ngắt USB',async t=>{
+ const {doc,w}=await page(t,'/tram?kiemtra=1#theo-doi');
+ const a=doc.querySelector('.m1Home'),logo=doc.querySelector('.m1Brand');
+ for(const link of [a,logo])link.addEventListener('click',e=>e.preventDefault());
+ a.click();
+ assert.equal(a.target,'_self');
+ const health=w.Live.health;
+ health.begin('usb');health.frame({t:5,f1:12,f2:3});
+ for(const link of [a,logo]){link.click();assert.equal(link.target,'_blank')}
+ assert.equal(health.snapshot().active,true);
+ health.stop('lost');
+ doc.dispatchEvent(new w.KeyboardEvent('keydown',{altKey:true,key:'h',code:'KeyH',bubbles:true,cancelable:true}));
+ assert.equal(a.target,'_blank');
+ assert.equal(health.snapshot().count,1);
+});

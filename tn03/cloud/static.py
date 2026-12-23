@@ -1,6 +1,16 @@
 from pathlib import Path
 import base64,json,re
 base=Path(__file__).resolve().parents[1]
+site=Path(__file__).resolve().parent
+
+def with_nav(html,section):
+ nav=(site/'navigation.html').read_text()
+ if section=='room':
+  nav=nav.replace('href="/" target="_blank" rel="noopener">Phòng kỹ thuật', 'href="/tram?kiemtra=1#theo-doi">Trạm 3D')
+ elif section=='guide':
+  nav=nav.replace('href="/docs/du-lieu-kiem-tra.html" target="_blank" rel="noopener">Hướng dẫn', 'href="/tram?kiemtra=1#theo-doi">Trạm 3D')
+ return html.replace('<!-- TN03_NAV -->',nav)
+
 def allfiles():
  assets={}
  def put(f,s,mime,b=False):
@@ -44,6 +54,8 @@ def allfiles():
    s=s.replace('href="'+old+'"','href="du-lieu-kiem-tra.html"')
   s=re.sub('href="(bao-cao|bc-tn03)\\.pdf[^"]*"','href="https://github.com/giakhanh22102004abcd-cmyk/D-n-y-sinh/blob/main/tn03/docs/\\1.pdf"',s)
   s=s.replace('<main id="dau">','<main id="dau"><p>Hai báo cáo PDF cần quyền truy cập kho riêng của dự án.</p>')
-  put(f,s,'text/html; charset=utf-8')
- put('tram',(base/'cloud/station.html').read_text(),'text/html; charset=utf-8')
+  s=re.sub(r'<header>.*?</header>', '<!-- TN03_NAV -->', s, count=1, flags=re.S)
+  put(f,with_nav(s,'guide' if f.endswith('du-lieu-kiem-tra.html') else 'reference'),'text/html; charset=utf-8')
+ put('tram',with_nav((site/'station.html').read_text(),'station'),'text/html; charset=utf-8')
+ put('tn03/',with_nav((site/'home.html').read_text(),'home'),'text/html; charset=utf-8')
  return 'const files='+json.dumps(assets,ensure_ascii=False)+';'

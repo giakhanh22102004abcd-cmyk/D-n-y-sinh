@@ -1,6 +1,8 @@
 # Phòng kỹ thuật M1
 
-[Phân tích phiếu](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/) · [Trạm đo 3D](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=1#theo-doi) · [Mô phỏng M1 ngừng truyền](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=dung) · [Dữ liệu kiểm tra](../docs/du-lieu-kiem-tra.html)
+[Trang chủ TN03](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/) · [Phân tích phiếu](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/) · [Trạm đo 3D](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=1#theo-doi) · [Mô phỏng M1 ngừng truyền](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=dung) · [Dữ liệu kiểm tra](../docs/du-lieu-kiem-tra.html)
+
+Bấm logo TN03, chọn **Trang chủ** hoặc nhấn **Alt + H** để về trang chính. Trạm mở trang chính ở thẻ mới khi đang đo hoặc còn dữ liệu USB. Phím tắt tạm ngừng trong các ô nhập liệu và hộp thoại.
 
 Phòng kỹ thuật dùng quyền truy cập của chủ dự án. Trạm chỉ đọc cổng trên máy tính nối với M1. Dữ liệu được chuyển giữa hai thẻ cùng nguồn trong trình duyệt khi chọn phân tích. Máy chủ chỉ nhận phiếu và các ca cùng dấu hiệu sau khi người dùng xác nhận gửi. Không ghi nội dung phiếu vào cơ sở dữ liệu. Các ca đã sửa được lưu trên trình duyệt đang dùng.
 

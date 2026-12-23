@@ -6,8 +6,7 @@
 <style>
 :root{--navy:#10273d;--teal:#006b62;--muted:#506375;--line:#d6e3eb;color:var(--navy);background:#f2f6fa;font:16px/1.55 system-ui,sans-serif}
 *{box-sizing:border-box}body,p,h1,h2,h3,ul,ol{margin:0}body{padding-bottom:48px}
-header{border-bottom:1px solid var(--line);background:white}
-main,.bar{width:min(1130px,92vw);margin:auto}.bar,.row,.badge,.brand,button,.button{display:flex;align-items:center;gap:10px}.bar{height:70px;justify-content:space-between}.brand{font-weight:800;font-size:1.33rem;letter-spacing:-.04em}.brand svg{width:34px}.bar span{font-size:.94rem;font-weight:600;color:var(--muted)}
+main{width:min(1130px,92vw);margin:auto}.row,.badge,button,.button{display:flex;align-items:center;gap:10px}
 a{color:var(--teal);font-weight:650;text-underline-offset:4px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin:38px 0 25px}
 h1{font-size:clamp(1.95rem,4vw,2.75rem);line-height:1.14;letter-spacing:-.045em;margin-bottom:8px}
@@ -33,11 +32,11 @@ summary{font-weight:650;cursor:pointer;color:var(--teal)}details[open] summary{m
 #log{display:grid;gap:10px}#log div{border-top:1px solid var(--line);padding-top:10px;font-size:.91rem}
 #feedback{border-top:1px solid var(--line);padding-top:16px}#error{white-space:pre-line;color:#9a3216}#error:empty{display:none}
 [hidden]{display:none!important}
-@media(max-width:770px){.hero,.grid{grid-template-columns:1fr}.hero{margin:24px 0 16px;gap:12px}.hero a{justify-self:start}.bar{height:60px}.bar span{font-size:.84rem}.brand{font-size:1.15rem}section{border-radius:16px}.row{gap:6px}}
+@media(max-width:770px){.hero,.grid{grid-template-columns:1fr}.hero{margin:24px 0 16px;gap:12px}.hero a{justify-self:start}section{border-radius:16px}.row{gap:6px}}
 </style>
-<header><div class="bar"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#112b8d" d="M0 22l16-8 16 8-16 9z"/><path fill="#235be7" stroke="white" d="M0 16l16-8 16 8-16 9z"/><path fill="#3979ff" stroke="white" d="M0 10l16-9 16 9-16 8z"/><path fill="white" d="M10 10l6-3 6 3-6 3z"/></svg>TN03</div><span>Phòng riêng của chủ dự án</span></div></header>
+<!-- TN03_NAV -->
 <main>
-<div class="hero"><div><h1>Phòng kỹ thuật M1</h1><p>Đọc phiếu từ trạm đo, kiểm tra đúng vị trí và ghi nhận kết quả sau sửa chữa.</p></div><a class="button" href="/tram?kiemtra=1#theo-doi" target="_blank" rel="noopener">Mở trạm đo 3D</a></div>
+<div class="hero"><div><small>Phòng riêng của chủ dự án</small><h1>Phòng kỹ thuật M1</h1><p>Đọc phiếu từ trạm đo, kiểm tra đúng vị trí và ghi nhận kết quả sau sửa chữa.</p></div><a class="button" href="/tram?kiemtra=1#theo-doi" target="_blank" rel="noopener">Mở trạm đo 3D</a></div>
 <div class="grid">
 <div class="stack">
 <section class="stack">

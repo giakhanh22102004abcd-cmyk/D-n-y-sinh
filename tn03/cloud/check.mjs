@@ -19,7 +19,7 @@ ticket.voltage={mv:3800,stale:false};
 const urgent=await read(ticket);
 assert.equal(urgent.hint,null);assert.equal(urgent.analysis.guide.level,'stop');
 console.log('OK',check.peaks,check.tested.length,check.history);
-for(const file of ['tram','docs/du-lieu-kiem-tra.html','docs/kiem-tra-loi.html']){
+for(const file of ['tn03/','tram','docs/du-lieu-kiem-tra.html','docs/kiem-tra-loi.html']){
  const page=await(await call(file)).text();
  for(const x of page.matchAll(/(?:src|href)="([^"]+)"/g)){
   if(x[1].includes("'")||x[1].startsWith('data:'))continue;const url=new URL(x[1],'https://m1.local/'+file);
