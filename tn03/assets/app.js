@@ -237,6 +237,7 @@ function docs(){
      item('Xoay nộm đã gắn máy','3D','data-mount')+
      link('Tải mô hình M1 và hộp điều khiển','GLB','assets/M1.glb?v=m1nam',true)+
      link('Kết nối máy qua USB','PDF','docs/ket-noi-m1.pdf')+
+     link('Kiểm tra lỗi và nguồn điện','Đọc trên web','docs/kiem-tra-loi.html')+
      link('Hướng dẫn dự án','Đọc trên web','docs/huong-dan.html')+
      link('Tải hướng dẫn dự án','Word','docs/huong-dan.docx',true),'cấu tạo lắp ráp'),
    group('Monitor','Chuẩn bị thuyết trình',
@@ -329,6 +330,7 @@ function pickVersion(value){
  nov=value;parts=nov?novemberParts:decemberParts;viewer?.revise?.(nov);
 }
 function render(reset=true){
+ window.M1FaultPanel?.close(false);
  const index=Math.max(0,sections.indexOf(location.hash.slice(1)));route=sections[index];
  $$('nav a').forEach((a,i)=>{a.classList.toggle('active',a.hash==='#'+route);if(a.hash==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(nov&&index!==1)pickVersion(false);
@@ -343,13 +345,13 @@ function render(reset=true){
      <h1>Đo lực ép bụng<br>trên nộm với <em>M1</em></h1>
      <p>Khi luyện sơ cứu hóc dị vật, làm sao biết tay ép lệch bên nào? M1 dùng hai cảm biến để đo lực bên trái và bên phải trên bụng nộm.</p>
      <div class="actions"><button class="btn blue" data-film="0">${icon('Play')} Xem phim · 1:28</button><button class="btn" data-press>${icon('Hand')} Thử ép trên nộm</button></div>
-     <div class="firstLinks"><a href="docs/huong-dan.html">Lần đầu xem M1? ${icon('ArrowRight')}</a><button data-live="usb">${icon('usb')}Kết nối USB</button></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
+     <div class="firstLinks"><a href="docs/huong-dan.html">Lần đầu xem M1? ${icon('ArrowRight')}</a><button data-live="usb">${icon('usb')}Kết nối USB</button><button data-fault>${icon('Focus')}Quét lỗi 3D</button></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
    if(index===1){
      intro.querySelector('h1').innerHTML=nov?'Cụm ép và <em>SideDock 05</em>':'Cấu tạo mô-đun <em>M1</em>';
      intro.querySelector('.eyebrow').innerHTML=nov?'<span></span>BC-TN03 <b>/</b> MỤC 3.1':'<span></span>PHỤ LỤC IIIa <b>/</b> MỤC 2.2';
      const f=nov?'Bản gốc dùng hai dầm chung một kênh, đế 145 mm. Màu, khoảng cách dầm và vị trí dây dùng để minh họa.':'Chọn một trong ba nhóm để phóng to. Mở Soi mạch để xem hai đầu dây, ảnh thật và thông số.';
      intro.querySelector('.actions').insertAdjacentHTML('beforebegin','<div class="editionPicker"><button data-rev="nov" aria-pressed="'+nov+'">Gốc · 11/2026</button><button data-rev="dec" aria-pressed="'+(!nov)+'">M1 · 12/2026</button></div><p class="revCaption">'+f+'</p>');
-     intro.insertAdjacentHTML('beforeend','<div class="extras"><button data-circuit="esp">'+icon('Focus')+'Soi mạch</button><button data-parts-index>'+icon('Layers')+'Chi tiết 7 cụm</button><button data-bolt="open">'+icon('Focus')+'Chốt M5</button><button data-use-m1>'+icon('Play')+'Cách dùng trên nộm</button><button data-press>'+icon('Orbit')+'Ép với M1 3D</button></div>');
+     intro.insertAdjacentHTML('beforeend','<div class="extras"><button data-circuit="esp">'+icon('Focus')+'Soi mạch</button><button data-fault>'+icon('Focus')+'Quét lỗi 3D</button><button data-parts-index>'+icon('Layers')+'Chi tiết 7 cụm</button><button data-bolt="open">'+icon('Focus')+'Chốt M5</button><button data-use-m1>'+icon('Play')+'Cách dùng trên nộm</button><button data-press>'+icon('Orbit')+'Ép với M1 3D</button></div>');
      intro.querySelector('.actions').insertAdjacentHTML('afterbegin','<button data-costs class="btn">'+icon('Table2')+'Dự toán</button>');
      if(nov)intro.querySelector('.actions a').outerHTML='<a href="docs/bc-tn03.pdf" class="btn" target="_blank" rel="noopener">'+icon('FileText')+'Bản gốc</a>'
    }
@@ -454,6 +456,7 @@ document.addEventListener('keydown',e=>{
  if(document.querySelector('dialog[open]')&&!dialog.open)return;
  if(dialog.open){if(dialog.querySelector('.photoframe')){if(e.key==='ArrowLeft')cmds.prev();if(e.key==='ArrowRight')cmds.next()}return}
  const k=e.key.toLowerCase();
+ if(window.M1FaultPanel?.visible()){if(k==='escape')M1FaultPanel.close();return}
  if(document.body.classList.contains('beam')){if(k==='escape'||k==='p'){if(stage.classList.contains('large'))full();else Live.exit()} if(k==='r')viewer?.toggle('spin');if(k==='t'&&isopart<0)viewer?.toggle('open');return}
  if(k==='p'&&['tong-quan','theo-doi'].includes(route)&&!stage.classList.contains('large')){toStation();Live.present();return}
  if(k==='b'&&!$('#hero').hidden){M1Inspect.costs();return}

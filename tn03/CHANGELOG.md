@@ -2,6 +2,12 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 23/12/2026 · Khoanh vùng lỗi trên M1
+
+- Tách phép kiểm tra dữ liệu USB khỏi các tình huống minh họa trên mô hình. Có thể xem hai đầu cáp, bo đọc, đường nguồn và ảnh thật.
+- Web nhận thông báo sụt áp của ESP32-S3. Điện áp, trạng thái hở mạch và quá nhiệt cần bản tin bổ sung từ phần cứng. [Căn cứ kiểm tra](docs/kiem-tra-loi.html).
+- Cảnh báo nguy hiểm dừng đọc cổng USB và khóa kết nối lại trong phiên. Thiết bị có thể vẫn còn điện.
+
 ## 23/12/2026 · Từ cảm biến đến màn hình
 
 - [Tách M1 thành ba nhóm](https://giakhanh22102004abcd-cmyk.github.io/tn03/?day=1&v=m1nam#cau-tao). Chọn cụm ép, dây mạch hoặc hộp điều khiển để xem chú thích. Khi ráp, theo dõi vít và đai ốc xoay tại vị trí ăn ren.

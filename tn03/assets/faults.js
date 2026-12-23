@@ -1,0 +1,156 @@
+// Local read-only diagnostic observations. Times below are monotonic browser ms.
+// A D5 sample never certifies continuity, power or temperature of a component.
+window.M1Faults=(()=>{
+ 'use strict';
+ const TIMEOUT=2000;
+ const locations={
+  USB:'usb',ESP:'esp',VDD33:'power',HX711:'hx',F1:'left',F2:'right',MPU6050:'imu',
+  FSR_IN:'fsr',FSR_UP:'fsr',IDC:'idc',IDC_IN:'idc',IDC_OUT:'idc',TFT:'tft',BUZZER:'alert',PRESSURE:'pressure'
+ };
+ const wires={USB:'đầu USB-C',ESP:'bo ESP32-S3',VDD33:'đường nguồn 3,3 V',HX711:'bo đọc HX711',F1:'dây gối trái F₁',F2:'dây gối phải F₂',MPU6050:'giắc bo quán tính',FSR_IN:'đuôi FSR trong',FSR_UP:'đuôi FSR lên',IDC:'cáp dẹt qua bo nối',IDC_IN:'giắc IDC phía mạch đọc',IDC_OUT:'giắc IDC phía hộp',TFT:'bó dây màn hình',BUZZER:'còi báo',PRESSURE:'bo áp suất'};
+ const fields={
+  left:['f1'],right:['f2'],total:['luc_N'],inside:['fsr_trong'],up:['fsr_len'],
+  imu:['ax','ay','az','gx','gy','gz'],idle:['f2']
+ };
+ const targets={left:'left',right:'right',total:'load',inside:'fsr',up:'fsr',imu:'imu',idle:'right'};
+ const names={left:'Gối trái F₁',right:'Gối phải F₂',total:'Tổng lực',inside:'FSR trong',up:'FSR lên',imu:'Bo quán tính',idle:'Không tải'};
+ const issue=(code,zone,summary,source='usb',level='check',extra={})=>({code,zone,summary,source,level,...extra});
+ const mvText=mv=>(mv/1000).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:3})+' V';
+ function inspectLine(raw){
+   if(typeof raw!=='string'||raw.length>192)return null;
+   const line=raw.trim();
+   if(/^(?:(?:E \(\d+\) )?(?:brownout: )?)Brownout detector was triggered[.!]?$/i.test(line))
+     return issue('BROWN','power','ESP32-S3 đã báo sụt áp.','esp');
+   if(!line.startsWith('#M1DIAG,'))return null;
+   const m=/^#M1DIAG,1,([A-Z_]+),([A-Z0-9_]+)$/.exec(line);
+   if(!m)return {unknown:true};
+   const [,tag,part]=m;
+   if(tag==='VDD_MV'&&/^(?:0|[1-9]\d{0,3})$/.test(part)){
+     const mv=Number(part);
+     return issue(mv<3000?'LOW':mv>3600?'HIGH':'VDD','power','Bo báo VDD33 ở mức '+mvText(mv)+'.','firmware',mv>3600?'danger':mv<3000?'check':'info',{mv})
+   }
+   if(!Object.hasOwn(locations,part))return {unknown:true};
+   const zone=locations[part],target=wires[part];
+   const info={part,target};
+   if(tag==='OPEN')return issue('OPEN',zone,'Bo báo hở mạch ở '+target+'.','firmware','check',info);
+   if(tag==='NO_ACK')return issue('NO_ACK',zone,'Không có phản hồi từ '+target+'.','firmware','check',info);
+   if(tag==='HOT'||tag==='OVER_CURRENT')return issue(tag,zone,'Bo cảnh báo '+(tag==='HOT'?'quá nhiệt':'quá dòng')+' tại '+target+'.','firmware','danger',info);
+   if(tag==='CLEAR')return {clear:part};
+   return {unknown:true}
+ }
+ function create(now=()=>performance.now()){
+   let s,probe,result,latched=null;
+   function begin(kind='idle',mono=false){
+     const t=now();
+     s={kind,mono,active:kind==='usb',started:t,last:null,count:0,bad:0,unknown:0,reason:'',zero:null,
+       badSince:null,reset:false,stuck:null,deviceTime:null,link:'',voltage:null,events:new Map(),seen:new Set()};
+     probe=result=null
+   }
+   begin();
+   function record(event,t){
+     if(!event)return;
+     if(event.unknown){s.unknown++;return}
+     if(event.clear){
+       for(const [k,e] of s.events)if(e.part===event.clear)s.events.delete(k);
+       return
+     }
+     const value={...event,at:t};
+     if(event.level==='danger'){latched=value;probe=null;result=null}
+     if('mv' in event){
+       s.voltage={mv:event.mv,at:t};
+       s.events.delete('VDD');
+       if(event.level==='check')s.events.set('VDD',value);
+     }else if(event.level!=='danger'){
+       s.events.set(event.code+':'+(event.part||''),value);
+       if(event.code==='BROWN'&&probe)probe.broken=true
+     }
+   }
+   function line(text){
+     if(!s.active)return false;
+     const event=inspectLine(text);
+     if(!event)return false;
+     record(event,now());return true
+   }
+   function invalid(){
+     if(!s.active)return;
+     s.bad++;s.badSince??=now()
+   }
+   function frame(row){
+     if(!s.active)return;
+     const t=now();
+     if(probe&&t-probe.start>5000)finish(t);
+     if(s.last!=null&&t-s.last>TIMEOUT){s.zero=s.stuck=null;if(probe)probe.broken=true}
+     if(s.deviceTime!=null&&row.t<s.deviceTime){s.reset=true;s.zero=null;if(probe)probe.broken=true}
+     if(s.deviceTime===row.t)s.stuck??=s.last;
+     else s.stuck=null;
+     s.deviceTime=row.t;
+     s.count++;s.last=t;s.badSince=null;
+     if(row.co_mau_moi===0)s.zero??=t;else s.zero=null;
+     for(const k of Object.keys(row))s.seen.add(k);
+     if(!probe)return;
+     const p=probe,keys=fields[p.key];
+     if((['left','right','total','idle'].includes(p.key)&&row.co_mau_moi===0)||!keys.every(k=>Number.isFinite(row[k])))return;
+     if(p.deviceTime===row.t)return;
+     if(p.last!=null&&(t-p.last>TIMEOUT||row.t-p.deviceTime>TIMEOUT))p.broken=true;
+     p.first??=t;p.deviceFirst??=row.t;p.deviceTime=row.t;p.last=t;p.count++;
+     if(!p.values)p.values=keys.map(k=>row[k]);
+     if(keys.some((k,i)=>p.values[i]!==row[k]))p.varied=true;
+     if(p.key==='idle'&&row.f2<-.9)p.dips++;
+   }
+   function start(key){
+     if(!s.active||latched||!Object.hasOwn(fields,key)||probe)return false;
+     if(s.mono&&key!=='total'||!s.mono&&key==='total')return false;
+     result=null;probe={start:now(),key,count:0,dips:0,broken:false,varied:false};return true
+   }
+   function finish(t,abort=false){
+     const p=probe;if(!p||!abort&&t-p.start<5000)return;
+     const zone=targets[p.key],props={key:p.key,count:p.count,dips:p.dips,at:t},
+       missing=abort||p.count<10||p.broken||p.last-p.first<4000||p.deviceTime-p.deviceFirst<4000;
+     const pass=p.key==='idle'?!p.dips:p.varied;
+     const state=missing?'SHORT':p.key==='idle'?(pass?'BASE':'DIP'):(pass?'VARIED':'STATIC');
+     const summary=missing?'Chưa đủ mẫu để đánh giá.':p.key==='idle'?(pass?'Chưa thấy F₂ dưới −0,9 N.':p.dips+' mẫu F₂ dưới −0,9 N.'):(pass?'Số đo có thay đổi.':'Số đo không đổi trong lần thử.');
+     result=issue(state,zone,names[p.key]+' · '+summary,'probe',missing?'info':pass?'info':'check',props);
+     probe=null
+   }
+   function stop(reason='stop'){
+     if(!s.active)return;
+     finish(now(),true);s.active=false;s.link=reason;
+   }
+   function failed(reason){
+     if(s.active)return;
+     begin();s.kind='usb';s.link=reason;
+   }
+   function snapshot(){
+     const t=now();finish(t);
+     const alerts=latched?[latched]:[],usb=s.kind==='usb';
+     if(usb){
+       for(const event of s.events.values())alerts.push(event);
+       if(s.link==='lost')alerts.push(issue('LINK','usb','Phiên USB bị ngắt ngoài dự kiến.'));
+       if(s.link==='failed')alerts.push(issue('PORT','usb','Không mở được cổng USB.'));
+       if(s.active){
+         const lost=t-(s.last??s.started)>=TIMEOUT;
+         if(s.badSince!=null)alerts.push(issue('FORMAT','esp','Chưa đọc được dòng dữ liệu mới nhất.'));
+         if(lost&&s.badSince==null)alerts.push(issue(s.count?'GAP':'EMPTY','usb',s.count?'Đã quá 2 giây không có số đo mới.':'Cổng đã mở nhưng chưa nhận được số đo.'));
+         if(!lost&&s.zero!=null&&s.last-s.zero>=TIMEOUT)alerts.push(issue('FRESH','hx','Không có cờ mẫu lực mới trong 2 giây.'));
+         if(!lost&&s.stuck!=null&&s.last-s.stuck>=TIMEOUT)alerts.push(issue('CLOCK','esp','Mốc thời gian không đổi trong 2 giây.'));
+         if(s.reset&&!s.events.has('BROWN:'))alerts.push(issue('RESET','esp','Mốc thời gian của máy đã lùi.'));
+       }
+       if(result?.level==='check')alerts.push(result);
+     }
+     return {kind:s.kind,active:s.active,mono:s.mono,count:s.count,bad:s.bad,unknown:s.unknown,link:s.link,
+       alerts,result,seen:[...s.seen],voltage:s.voltage&&{mv:s.voltage.mv,stale:!s.active||t-s.voltage.at>=TIMEOUT},
+       probe:probe&&{key:probe.key,count:probe.count,left:Math.max(0,5-Math.floor((t-probe.start)/1000))},
+       danger:latched,waiting:s.active&&s.last==null}
+   }
+   function rescan(){
+     // Only dismiss the transient clock history. A real hardware report
+     // stays visible until its matching CLEAR or a new USB session.
+     if(!probe)result=null;
+     s.reset=false
+   }
+   return {begin,frame,invalid,line,start,stop,failed,snapshot,rescan,
+     single(){s.mono=true;probe=null;result=null},cancel(){probe=null},manualStop(zone){record(issue('OBSERVED',zone,'Bạn báo có dấu hiệu nóng, khói hoặc mùi khét.','observer','danger'),now())},
+     acknowledge(){if(!s.active){latched=null;begin()}},locked:()=>!!latched}
+ }
+ return {create,inspectLine,fields,targets,names,locations,mvText}
+})();

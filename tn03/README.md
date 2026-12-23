@@ -39,6 +39,10 @@ Nộm mặc áo xanh lam và đặt hai tay trên bàn. Người thực hành m�
 | [**M1 trên nộm 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?nom=3d#cau-tao) | [**Mô phỏng nhịp ép**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=1#cau-tao) |
 | [![Nộm đeo mô-đun M1 và ảnh đối chiếu từ buổi thử](media/3d/m1-tren-nom.webp)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?nom=3d#cau-tao) | [![Mô phỏng tay ép trên nộm với hai kênh đo của nhịp R03, tổng lực 64,62 N](media/3d/mo-phong-r03.webp)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=1#cau-tao) |
 
+**Khoanh vùng lỗi trên M1** &nbsp; [Giắc IDC chưa cắm](https://giakhanh22102004abcd-cmyk.github.io/tn03/?kiemtra=idc#theo-doi) · [Sụt áp](https://giakhanh22102004abcd-cmyk.github.io/tn03/?kiemtra=power#theo-doi) · [Bo quá nóng](https://giakhanh22102004abcd-cmyk.github.io/tn03/?kiemtra=heat#theo-doi)
+
+Các tình huống 3D kèm ảnh thật giúp đối chiếu vị trí cần kiểm tra. [Quét qua USB](https://giakhanh22102004abcd-cmyk.github.io/tn03/?kiemtra=1#theo-doi) phân tích dữ liệu nhận được từ bo. Số đo lực riêng lẻ không xác nhận đứt dây, thiếu nguồn hay cháy chip. [Căn cứ và giới hạn](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/kiem-tra-loi.html)
+
 **Đường tín hiệu trên M1** &nbsp; [Mạch đọc HX711](https://giakhanh22102004abcd-cmyk.github.io/tn03/?mach=hx&v=m1nam#cau-tao) · [Cáp dẹt và bo nối IDC](https://giakhanh22102004abcd-cmyk.github.io/tn03/?mach=idc&v=m1nam#cau-tao) · [ESP32-S3](https://giakhanh22102004abcd-cmyk.github.io/tn03/?mach=esp&v=m1nam#cau-tao) · [Màn hình TFT](https://giakhanh22102004abcd-cmyk.github.io/tn03/?mach=tft&v=m1nam#cau-tao)
 
 Mỗi đường dây trên mô hình có hai góc nhìn cận cảnh và ảnh nguyên mẫu để đối chiếu. [Bảng 3 tháng 11](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/bc-tn03.pdf#page=7) ghi các chân GPIO. Màu dây, thứ tự lõi và trụ đỡ mạch được dựng để minh họa. Hồ sơ tháng 12 chưa xác nhận từng chân nối.

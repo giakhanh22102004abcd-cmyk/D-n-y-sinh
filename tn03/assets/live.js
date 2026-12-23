@@ -3,6 +3,7 @@
 ICONS.usb='<path d="M8 3v6m8-6v6M6 9h12v5a6 6 0 0 1-12 0zM12 20v2"/>';
 ICONS.phone='<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/>';
 window.Live=(()=>{
+ const health=window.M1Faults?.create?.();
  const beats=window.M1Beats?.attach?.();
  const get=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const limit=240000;
@@ -65,7 +66,7 @@ window.Live=(()=>{
  function panel(){
    return '<div id="station">'+
    '<div class="row livehead"><div><h2>Phiên đo <em>M1</em></h2><span id="signal" role="status">Chưa kết nối</span></div><div class="actions">'+
-   action('demo','Phát 17 nhịp','Play')+action('file','Mở CSV','FileUp')+action('save','Lưu CSV','Download')+
+   '<button type="button" class="small" data-fault id="faultHead">'+icon('Focus')+'Quét lỗi 3D</button>'+action('demo','Phát 17 nhịp','Play')+action('file','Mở CSV','FileUp')+action('save','Lưu CSV','Download')+
    action('usb','Kết nối USB','usb','small blue only-beam')+action('show','Thoát','Shrink','small only-beam')+
    '</div></div>'+
    '<article class="panel liveplot"><div class="row"><h3 id="traceTitle">Lực theo thời gian</h3><span id="elapsed"></span></div>'+
@@ -91,18 +92,18 @@ window.Live=(()=>{
     clearTimeout(tick);kind=source;active=true;frames=[];playback=[];dirty=false;peak=-Infinity;last=0;
     errors=0;reason='';notice='';gaps=0;seq=0;resetIndex=0;paused=false;position=0;cursor=0;needPlot=true;
     started=new Date().toISOString().replace(/[:.]/g,'-');
-    beats?.begin(kind,single);
+    beats?.begin(kind,single);health?.begin(kind,single);
  }
  function canReplace(){return !dirty||!frames.length||confirm('Phiên trước có dữ liệu chưa tải xuống. Bạn muốn thay bằng phiên mới?')}
  function push(r){
     if(!active)return;
-    if(!r||!Number.isFinite(single?r.luc_N:r.f1+r.f2)){if(kind==='usb')beats?.invalid();return}
+    if(!r||!Number.isFinite(single?r.luc_N:r.f1+r.f2)){if(kind==='usb'){beats?.invalid();health?.invalid()}return}
     const prev=frames.at(-1);
     if(prev&&r.t<prev.t){resetIndex=frames.length;notice='Đồng hồ máy đã khởi động lại. Đồ thị bắt đầu từ mốc mới.'}
     if(prev&&r.t-prev.t>7.5)gaps++;
     frames.push(r);last=performance.now();needPlot=true;
     peak=Math.max(peak,r.luc_N??(r.f1+r.f2));if(raw())dirty=true;
-    if(kind==='usb')beats?.frame(r);
+    if(kind==='usb'){beats?.frame(r);health?.frame(r)}
     if(frames.length>=limit&&raw()){notice='Đủ 240.000 bản tin. Hãy lưu CSV và bắt đầu phiên mới.';end()}
  }
  function exportData(){
@@ -122,6 +123,7 @@ window.Live=(()=>{
     '<p><b>6. Kết thúc.</b> Dừng phiên và lưu CSV. Mỗi phiên giữ tạm tối đa 240.000 bản tin. Đóng hoặc tải lại trang sẽ xóa dữ liệu chưa lưu.</p>')
  }
  function settings(){
+   if(health?.locked()){notify('Cảnh báo an toàn. Chưa kết nối lại M1.');window.M1FaultPanel?.open();return}
    if(!navigator.serial||!isSecureContext){
       modal('Thiết bị này chưa hỗ trợ Web Serial','<p>Mở trang bằng Chrome hoặc Edge trên máy tính có cáp USB nối M1. Điện thoại có thể nhận trực tiếp hai kênh trên cùng mạng hoặc mở tệp CSV chỉ có tổng lực.</p><div class="actions">'+action('phone','Ghép điện thoại','phone')+action('file','Mở bản ghi','FileUp')+'</div>');return
    }
@@ -150,8 +152,10 @@ window.Live=(()=>{
    let device,opened=false,stream,session=false;
    try{
      device=await navigator.serial.requestPort();
+     if(health?.locked())return;
      await device.open({baudRate,bufferSize:65536});
      opened=true;
+     if(health?.locked())return;
      if(!device.readable)throw Error('Cổng không có luồng dữ liệu đọc được.');
      stream=device.readable.getReader();
      const parser=streamParser(mode),dec=new TextDecoder();
@@ -163,29 +167,34 @@ window.Live=(()=>{
          recent.push(s.slice(0,265).replace(/[\x00-\x09\x0B-\x1F]/g,' '));
          if(recent.length>5)recent.shift()
        }
+       if(health?.line(s)){
+         if(health.locked()){notice='Cảnh báo an toàn. Đã dừng đọc USB, máy có thể còn điện.';end();window.M1FaultPanel?.tick()}
+         return
+       }
        try{
          const r=parser.parse(s);
          if(parser.single&&!single){
            single=true;needPlot=true;
-           beats?.single();
+           beats?.single();health?.single();
            if(peer.role==='host'){window.M1Peer?.stop();notify(totalOnly)}
          }
          if(r){push(r);if(!single&&window.M1Peer&&peer.connected&&peer.role==='host')M1Peer.send(r)}
        }
-       catch(err){errors++;reason=err.message;beats?.invalid()}
+       catch(err){errors++;reason=err.message;beats?.invalid();health?.invalid()}
      }
      while(active){
        const {done,value}=await stream.read();if(done||!active)break;
        const lines=(rest+dec.decode(value,{stream:true})).split(/\r?\n/);rest=lines.pop();
        for(const entry of lines){if(!active)break;take(entry)}
-       if(rest.length>8192){skip=true;rest='';errors++;reason='Bản tin quá dài. Kiểm tra baud và dấu xuống dòng.';beats?.invalid()}
+       if(rest.length>8192){skip=true;rest='';errors++;reason='Bản tin quá dài. Kiểm tra baud và dấu xuống dòng.';beats?.invalid();health?.invalid()}
      }
      if(active)notice='Thiết bị đã dừng truyền. Hãy kiểm tra cáp và kết nối lại.';
    }catch(e){
      const msg=e.name==='NotFoundError'?'Đã hủy chọn cổng.':'Không đọc được cổng USB. Đóng ứng dụng khác đang dùng cổng, kiểm tra cáp và tốc độ baud.';
+     if(!session&&e.name!=='NotFoundError')health?.failed('failed');
      if(session)notice=msg;else notify(msg)
    }finally{
-      if(session){finishing=true;active=false;connected=false;reader=null;port=null;beats?.stop();
+      if(session){if(active)health?.stop('lost');finishing=true;active=false;connected=false;reader=null;port=null;beats?.stop();
        if(peer.role==='host')window.M1Peer?.stop()}
       try{stream?.releaseLock()}catch{}
       if(opened)try{await device.close()}catch{}
@@ -193,7 +202,7 @@ window.Live=(()=>{
    }
  }
  function end(){
-   if(!active)return;active=false;clearTimeout(tick);paused=false;
+   if(!active)return;if(kind==='usb')health?.stop();active=false;clearTimeout(tick);paused=false;
    beats?.stop();
    if(connected&&reader){finishing=true;reader.cancel().catch(()=>{})}
    if(kind==='viewer'&&peer.role==='viewer')window.M1Peer?.stop();
@@ -285,7 +294,7 @@ window.Live=(()=>{
    const status=!active?(r?'stopped':'waiting'):stale?'stale':paused?'paused':r?'active':'waiting';
    const source=sample?'Phát lại · '+(r?.id||'17 đỉnh'):kind==='file'?'Phát lại · CSV':kind==='viewer'?'Máy đo':kind==='usb'?'USB · Trực tiếp':'M1';
    const showNow=showNext&&status==='active';
-   viewer?.telemetry?.({r,mono:single,status,source},showNow);
+   if(!window.M1FaultPanel?.visible())viewer?.telemetry?.({r,mono:single,status,source},showNow);
    if(showNow)showNext=false;
    const audit=get('recentUSB');audit.hidden=kind!=='usb'||!recent.length;
    if(!audit.hidden&&audit.open)line('recentText',recent.join('\n'));
@@ -374,7 +383,7 @@ window.Live=(()=>{
    },
    onFrame:r=>{if(active&&kind==='viewer')push(r)}
  });
- setInterval(()=>{if(!document.hidden)refresh()},120);
+ setInterval(()=>{if(!document.hidden){refresh();window.M1FaultPanel?.tick()}},120);
  // Unlike the toolbar toggle, this action never disconnects an ongoing session.
  function openUSB(){
    if(running()||peer.role==='viewer'){
@@ -383,5 +392,5 @@ window.Live=(()=>{
    }
    settings();refresh();
  }
- return {panel,mounted,present,exit,openUSB};
+ return {panel,mounted,present,exit,openUSB,health,end,running};
 })();

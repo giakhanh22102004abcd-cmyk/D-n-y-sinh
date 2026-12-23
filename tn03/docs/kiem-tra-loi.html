@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiểm tra lỗi M1 · Dấu hiệu, đầu nối và bằng chứng | TN03</title>
+<meta name="description" content="Đối chiếu dữ liệu USB của M1 với đầu nối thật, quy trình TN03 và tài liệu linh kiện. Cách xử lý an toàn khi thấy dấu hiệu quá nhiệt.">
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="reader.css?v=m1nam">
+<style>
+.danger{padding:16px 20px;background:#fff4ef;border:1px solid #f4c7ae;border-left:4px solid #b3360c;border-radius:12px;color:#643120;margin:24px 0;font-size:15px}
+.danger h2{margin:0 0 8px;color:#912b09;font-size:20px}
+.danger p{margin:6px 0}
+.danger strong,.danger a{color:#8a2607}
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-size:14px}
+.jump .play{margin-top:0}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:18px}
+.photos a{text-decoration:none;border-radius:12px;overflow:hidden;background:#edf5f8;font-size:14px}
+.photos img{width:100%;aspect-ratio:1.72;object-fit:cover;border-radius:0}
+.photos span{display:block;padding:10px 12px}
+.photos a:hover,.photos a:focus-visible{box-shadow:0 0 0 2px var(--teal)}
+tbody th{background:transparent;width:28%;font-weight:600}
+tbody td:last-child{width:26%}
+td a{display:inline-block}
+.muted{font-size:14px;color:#486175}
+details{margin:12px 0}
+details p{margin-block:11px}
+@media(max-width:620px){
+  .jump{gap:10px 14px}
+  .photos{grid-template-columns:1fr;gap:8px}
+  .photos a{display:flex;align-items:center}
+  .photos img{width:35%;aspect-ratio:1.7}
+  table,tbody,tr,tbody th,tbody td{display:block}
+  thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+  tbody th,tbody td,tbody td:last-child{width:100%;border:none;padding:3px 0}
+  tbody th{font-size:16px;color:var(--deep)}
+  tr{padding:12px 0;border-bottom:1px solid var(--rule)}
+  td:last-child::before{content:"Xem 3D · ";color:var(--teal)}
+  .danger{padding:14px}
+}
+@media print{.jump,.photos{display:none}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Tài liệu dự án">
+ <a class="brand" href="../"><img src="../assets/logo.svg" alt="">TN03</a>
+ <a href="huong-dan.html">Hướng dẫn</a>
+ <a href="gpt-usb.html">Kết nối USB</a>
+ <a href="minh-chung.html">Minh chứng</a>
+ <a href="../#tai-lieu">Tài liệu</a>
+</nav></header>
+<main id="dau">
+<div class="label">M1 · Kiểm tra trên nộm</div>
+<h1>M1 mất tín hiệu hay thiếu điện?</h1>
+<p>Web đọc dữ liệu USB để khoanh vùng cần kiểm tra trên mô hình 3D. Một kênh đứng số có thể liên quan đến giắc cắm. Khi cả máy ngừng gửi số đo, cần xem cả đường truyền lẫn đường cấp điện.</p>
+<section class="danger" id="an-toan" aria-labelledby="nguy-co">
+ <h2 id="nguy-co">Có khói, mùi khét hoặc nóng bất thường?</h2>
+ <p><strong>Dừng ngay. Đừng chờ quét.</strong> Không chạm vào bo, không mở hộp. Chỉ ngắt nguồn nếu làm được an toàn. Khi web dừng đọc USB, máy vẫn có thể còn điện.</p>
+ <p>Nếu có khói hoặc lửa, báo cho mọi người, rời nơi nguy hiểm và gọi <a href="https://www.gov.uk/foreign-travel-advice/vietnam/getting-help#emergency-services-in-vietnam">114 tại Việt Nam</a> từ nơi an toàn. Không quay lại tìm linh kiện cháy.</p>
+ <p>Không cấp điện thử lại cho đến khi người có chuyên môn đã kiểm tra và xác nhận an toàn. <a href="#nguon">Căn cứ an toàn</a></p>
+</section>
+<div class="jump">
+ <a class="play" href="../?kiemtra=1#theo-doi">Mở kiểm tra M1 <span>USB</span></a>
+ <a href="#nguon-dien">Dấu hiệu sụt áp</a>
+ <a href="#quy-tac">Cách đọc kết quả</a>
+ <a href="#nguon">Nguồn kiểm chứng</a>
+</div>
+<p class="muted">Nếu máy đang kết nối ở thẻ khác, hãy trở lại thẻ đó để xem phiên đo hiện tại.</p>
+
+<section id="doi-chieu">
+<h2>Chọn dấu hiệu bạn đang gặp</h2>
+<p>Chỉ xem đầu nối trên máy đã tắt và ngắt mọi nguồn điện. Bấm vào tên cụm để soi từng đường dây trên mô hình 3D.</p>
+<table aria-label="Dấu hiệu và cụm cần kiểm tra">
+ <thead><tr><th scope="col">Dấu hiệu</th><th scope="col">Cần đối chiếu gì?</th><th scope="col">Vị trí trên mô hình</th></tr></thead>
+ <tbody>
+  <tr><th scope="row">Không thấy cổng USB</th><td>Kiểm tra trình duyệt, quyền truy cập, cáp có truyền dữ liệu và cổng đang chọn. Đóng ứng dụng khác đang giữ cổng.</td><td><a href="../?mach=usb#cau-tao">USB-C trên hộp</a></td></tr>
+  <tr><th scope="row">Máy khởi động lại hoặc báo sụt áp</th><td>Tìm thông báo của ESP32-S3 hoặc số đo VDD33. <a href="#nguon-dien">Xem cách phân biệt</a> trước khi kết luận.</td><td><a href="../?kiemtra=power#theo-doi">Mô phỏng sụt áp</a></td></tr>
+  <tr><th scope="row">Có cổng nhưng thiếu bản tin hợp lệ</th><td>So tốc độ truyền và định dạng với chương trình trên bo. Một dòng thiếu cột chưa cho biết dây nào tuột.</td><td><a href="../?mach=esp#cau-tao">Bo ESP32-S3</a></td></tr>
+  <tr><th scope="row">Nhiều kênh cùng ngừng cập nhật</th><td>Kiểm tra đường chung từ mạch đọc qua hai giắc của bo nối tới hộp. Cũng cần xét nguồn và phần mềm trên bo.</td><td><a href="../?mach=idc#cau-tao">Cáp dẹt và bo nối IDC</a></td></tr>
+  <tr><th scope="row">Một bên đứng số khi thử ép</th><td>Đối chiếu F₁ bên trái hoặc F₂ bên phải. Kiểm tra đầu dây ở dầm, đầu cắm trên mạch đọc và vị trí gá dầm.</td><td><a href="../?mach=load#cau-tao">Hai gối đo</a> · <a href="../?mach=hx#cau-tao">Mạch đọc HX711</a></td></tr>
+  <tr><th scope="row">Chạm đúng vùng mà số vẫn đứng yên</th><td>Kiểm tra vị trí màng, đuôi dây và giắc FSR. Mã bằng 0 lúc không chạm có thể bình thường.</td><td><a href="../?mach=fsr#cau-tao">Màng chạm FSR</a></td></tr>
+  <tr><th scope="row">Cả sáu trục đứng yên khi tấm ép chuyển động</th><td>Đối chiếu giắc trên bo quán tính và đầu kia trên mạch đọc. Muốn biết cảm biến có trả lời qua I²C cần kết quả kiểm tra từ bo.</td><td><a href="../?mach=imu#cau-tao">Bo MPU-6050</a></td></tr>
+  <tr><th scope="row">Màn hình tối, USB vẫn có số</th><td>Kiểm tra hai đầu bó dây màn hình. Số đo qua USB chưa xác nhận nguồn màn hình, đèn nền hay lệnh hiển thị.</td><td><a href="../?mach=tft#cau-tao">Bo ESP32-S3 và mặt sau TFT</a></td></tr>
+  <tr><th scope="row">Còi im hoặc áp suất bằng 0</th><td>Kiểm tra phiên bản thiết bị. Thiết kế tháng 11 mặc định tắt còi khi khởi động. Dữ liệu D5 có thể ghi 0 khi chưa dùng kênh áp suất.</td><td><a href="../?mach=alert#cau-tao">Còi báo</a> · <a href="../?mach=pressure#cau-tao">Bo áp suất tháng 11</a></td></tr>
+ </tbody>
+</table>
+<div class="photos" aria-label="Ảnh nguyên mẫu, chọn ảnh để phóng to">
+ <a href="../assets/photos/z08.webp"><img loading="lazy" src="../assets/photos/z08.webp" alt="Mạch đọc, giắc cắm và các dây màu"><span>Mạch đọc ↗</span></a>
+ <a href="../assets/photos/z14.webp"><img loading="lazy" src="../assets/photos/z14.webp" alt="Hai đoạn cáp dẹt nối qua một bo nhỏ"><span>Bo nối cáp ↗</span></a>
+ <a href="../assets/photos/z18.webp"><img loading="lazy" src="../assets/photos/z18.webp" alt="Hộp điều khiển mở và mạch đỏ sau màn hình"><span>Sau màn hình ↗</span></a>
+</div>
+<p class="muted">Màu và thứ tự dây 3D chỉ để theo dõi đường đi. Luôn đối chiếu sơ đồ và phiên bản phần cứng thật trước khi sửa.</p>
+<a href="../?kiemtra=idc#theo-doi">Xem mô phỏng 3D khi giắc cáp dẹt chưa cắm →</a>
+</section>
+<section id="nguon-dien">
+<h2>Khi nào có căn cứ báo sụt áp?</h2>
+<p>Giắc tiếp xúc kém, dây hư hoặc nhu cầu dòng điện tăng có thể làm điện áp cấp cho bo giảm xuống. M1 cũng có thể mất liên lạc do cáp dữ liệu lỏng hoặc phần mềm khởi động lại.</p>
+<ul>
+ <li><strong>Chỉ mất USB hoặc đồng hồ máy quay về 0.</strong> Chưa đủ bằng chứng để xác định máy thiếu điện. Khi mất nguồn hoàn toàn, máy có thể không kịp gửi cảnh báo.</li>
+ <li><strong>ESP32-S3 báo sụt áp.</strong> Web nhận diện dòng <code>Brownout detector was triggered</code> nếu máy gửi trọn dòng qua cổng đang đọc. Thông báo này cho biết mạch giám sát điện áp đã kích hoạt, chưa chỉ ra dây nào hỏng. Điện áp giảm quá nhanh có thể làm dòng báo bị cắt giữa chừng.</li>
+ <li><strong>Bo có gửi số đo điện áp.</strong> Dữ liệu D5 thông thường không có trường này. Nếu được bổ sung, web so sánh điện áp tại chân cấp nguồn VDD33 của mô-đun ESP32-S3-WROOM-1/1U với dải khuyến nghị <strong>3,0–3,6 V</strong>, điển hình 3,3 V. Đây là thông số riêng của mô-đun. Không dùng dải này để đánh giá cổng USB hoặc suy ra ngưỡng khởi động lại của M1.</li>
+</ul>
+<p>Sau 2 giây không nhận số đo điện áp mới hoặc khi đã dừng đọc, giá trị hiển thị chỉ là số đo cũ. Nếu VDD33 vượt 3,6 V, dừng sử dụng và nhờ người có chuyên môn kiểm tra trước khi cấp điện lại.</p>
+<p><strong>Kiểm tra ở đâu?</strong> Nếu không có <a href="#an-toan">dấu hiệu nguy hiểm</a>, tắt máy và ngắt tất cả nguồn điện. Quan sát bên ngoài cáp, đầu USB-C và ổ cắm trên hộp xem có lỏng, gãy, đổi màu hay hở lớp cách điện. Để kỹ thuật viên xác minh đường cấp điện bên trong hộp đến mô-đun.</p>
+<div class="jump"><a class="play" href="../?kiemtra=power#theo-doi">Xem đường cấp điện <span>Mô phỏng 3D</span></a><a href="#nguon-esp">Tài liệu Espressif</a></div>
+</section>
+<section id="quy-tac">
+<h2>Web dựa vào đâu để cảnh báo?</h2>
+<p>Để kiểm tra máy đang dùng, cần đọc trực tiếp dữ liệu USB. Mẫu minh họa và dữ liệu cũ không thể kiểm tra hiện trạng máy. Các mốc thời gian dưới đây là quy tắc sàng lọc của trang web.</p>
+<details open>
+ <summary>Hai giây chờ dữ liệu</summary>
+ <p>Không có bản tin USB hợp lệ trong 2 giây là dấu hiệu cần kiểm tra đường truyền. Nếu vẫn có bản tin nhưng cờ <code>co_mau_moi</code> liên tục bằng 0 trong 2 giây, bo chưa báo mẫu HX711 mới. Một vài số 0 riêng lẻ có thể bình thường vì vòng ghi nhanh hơn bộ chuyển đổi.</p>
+ <p>Không có cột này thì web không xét cờ mẫu mới. Mốc 2 giây không phải ngưỡng hỏng của nhà sản xuất.</p>
+</details>
+<details>
+ <summary>Phép thử 5 giây trên nộm</summary>
+ <p>Khi máy đủ điều kiện an toàn, chọn kênh lực, FSR hoặc bo quán tính. Thực hiện đúng thao tác gợi ý trên nộm trong 5 giây. Web cần ít nhất 10 bản tin dùng được, trải trên ít nhất 4 giây, không có khoảng gián đoạn quá 2 giây.</p>
+ <p>Giá trị đứng yên có thể do chưa tác động đúng vùng. Thay đổi nhỏ cũng có thể do nhiễu. Phép thử chỉ ghi nhận có hay chưa có biến thiên, chưa xác định độ chính xác hoặc tình trạng từng dây.</p>
+</details>
+<details>
+ <summary>Vì sao phải chọn riêng “Không tải”?</summary>
+ <p>Khi chọn phép thử này, để trống tấm ép trên nộm suốt 5 giây. Mốc <strong>F₂ dưới −0,9 N</strong> xuất phát từ phép thử không tải ở <a href="bao-cao.pdf#page=9">Hình 8</a>. Nhóm ghi 48 lần sụt khi bật Wi-Fi và không ghi lần nào trong 5 giây sau khi tắt lại. Kết quả đó chưa đủ xác định nguyên nhân cho máy khác.</p>
+ <p>Ở <a href="bao-cao.pdf#page=11">nhịp R09</a>, F₂ tại đỉnh là 23,09 N và giảm xuống −1,02 N khi nhả. Pha nhả và phép thử không tải là hai tình huống khác nhau.</p>
+</details>
+<details>
+ <summary>Web có xác định được chip nào đã cháy?</summary>
+ <p>Không. Gói D5 không có kênh báo khói hay nhiệt độ từng bo. Ngay cả khi đọc được nhiệt độ bên trong ESP32-S3, số đó cũng không đo nhiệt ở giắc, dây, màn hình hay chip khác. Thiết bị mất điện hoàn toàn còn có thể ngừng gửi mọi cảnh báo.</p>
+ <p>Để khoanh vùng tốt hơn, chương trình trên bo cần kiểm tra từng mô-đun và gửi kết quả riêng. <a href="giao-thuc-loi.md">Đề xuất bản tin chẩn đoán M1</a> mô tả phần mở rộng này. Cần xác nhận máy đang dùng có hỗ trợ trước khi diễn giải.</p>
+</details>
+</section>
+<section id="nguon">
+<h2>Nguồn kiểm chứng</h2>
+<p class="muted">Số trang bên dưới tính từ trang đầu của tệp PDF, gồm cả trang bìa.</p>
+<details id="nguon-esp" open>
+ <summary>Giám sát điện áp trên ESP32-S3</summary>
+ <ul>
+  <li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/fatal-errors.html#brownout">ESP-IDF · Brownout</a> mô tả thông báo sụt áp, việc khởi động lại và trường hợp chỉ in được một phần thông báo.</li>
+  <li><a href="https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf#page=27">ESP32-S3-WROOM-1/1U · Bảng 6-2, trang 27</a> ghi dải điện áp hoạt động khuyến nghị của VDD33. <a href="https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#power-supply">Hướng dẫn thiết kế phần cứng ESP32-S3</a> giải thích yêu cầu đối với đường cấp điện.</li>
+ </ul>
+</details>
+<details>
+ <summary>Hồ sơ TN03 và giới hạn từng phiên bản</summary>
+ <ul>
+  <li><strong>Tháng 11.</strong> <a href="bc-tn03.pdf#page=6">Mục 3.1.2, trang 6</a> mô tả USB-C qua UART/COM ở 921600 bps, hai dầm chung một kênh HX711. <a href="bc-tn03.pdf#page=7">Bảng 3, trang 7</a> ghi phân chân của bản này. Máy chỉ gửi tổng lực sẽ không cho biết riêng bên trái và phải.</li>
+  <li><strong>Tháng 12.</strong> Phụ lục IIIa có <a href="bao-cao.pdf#page=5">ảnh đầu nối, trang 5</a>, <a href="bao-cao.pdf#page=6">cơ chế gắn cờ, trang 6</a> và <a href="bao-cao.pdf#page=9">năm vùng chạm, trang 9</a>. <a href="bao-cao.pdf#page=10">Mục 3.2.2, trang 10</a> ghi IMU đứng yên ở 266 trong 268 nhịp cũ. Nhật ký ghi nhận đầu cắm lỏng.</li>
+  <li><strong>Quy trình hoàn chỉnh TN03 v2.0</strong>, hồ sơ nội bộ. D5, dòng 12–19 mô tả cờ mẫu, hai trường FSR, sáu trục và trạng thái xét nhịp. <code>trang_thai</code> không phải mã hỏng chip. D7, dòng 8 và 10 liệt kê giắc lỏng và chập chân dưới dạng rủi ro. E4, dòng 13 và 17 ghi các hạng mục còn dự kiến.</li>
+  <li><a href="../assets/protocol.js">Bộ đọc USB của web</a> định nghĩa các trường D5. Chỉ có hai trường FSR chuẩn trong định dạng này. Không thể tự quy chúng thành đủ năm vùng chạm của bản tháng 12. Tốc độ truyền và định dạng phải khớp với chương trình trên bo.</li>
+ </ul>
+</details>
+<details>
+ <summary>Tài liệu của nhà sản xuất và trình duyệt</summary>
+ <ul>
+  <li><a href="https://developer.chrome.com/docs/capabilities/serial#read-port">Chrome Developers · Web Serial</a> mô tả lỗi đọc dữ liệu và mất thiết bị. <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/establish-serial-connection.html#usb-to-uart-bridge-on-development-board">Espressif · USB sang UART</a> giải thích vì sao thấy cổng USB chưa đủ chứng minh bo đang gửi số đo.</li>
+  <li><a href="https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf#page=4">AVIA Semiconductor · HX711, trang 2 và 4</a>, bản do SparkFun lưu. Tốc độ danh định 10 hoặc 80 mẫu/giây. Chân DOUT xuống thấp khi có số mới.</li>
+  <li><a href="https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/mpu-6000-datasheet1.pdf#page=34">InvenSense · MPU-6000/6050, bản 3.4, trang 25 và 34</a> mô tả giao tiếp I²C và tín hiệu xác nhận. <a href="https://www.interlinkelectronics.com/fsr-402">Interlink Electronics · FSR 402</a> mô tả cảm biến chạm một vùng.</li>
+  <li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/temp_sensor.html#introduction">Espressif · Cảm biến nhiệt ESP32-S3</a> nêu giới hạn phép đo bên trong chip.</li>
+ </ul>
+</details>
+<details open>
+ <summary>Xử lý thiết bị hỏng và tình huống cháy</summary>
+ <p>Tham khảo nguyên tắc ngừng dùng thiết bị hư hại theo <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.334#1910.334(a)(2)(ii)">OSHA 1910.334(a)(2)(ii)</a> và hướng dẫn <a href="https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version#what-to-do-if-there-is-a-fire">thoát khỏi nơi có cháy</a>. Số gọi cứu hỏa tại Việt Nam là <a href="https://www.gov.uk/foreign-travel-advice/vietnam/getting-help#emergency-services-in-vietnam">114</a>.</p>
+</details>
+</section>
+<footer><a href="#dau">Lên đầu trang ↑</a><a href="../?kiemtra=1#theo-doi">Kiểm tra M1</a><a href="../#tai-lieu">Tài liệu dự án</a></footer>
+</main>
+</body>
+</html>

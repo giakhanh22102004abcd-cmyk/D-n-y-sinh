@@ -222,6 +222,16 @@ window.mountM1Chat=({root,log,input,refLink,photoStrip,emphasize,reply,resetGuid
     if(/sk-(?:proj-)?[a-z0-9_-]{12,}/i.test(query)||remote&&query.includes(remote.code)){
       const m=create('Đã ẩn nội dung nhạy cảm');m.insertAdjacentHTML('beforeend','<p>Không gửi khóa hoặc mã kết nối vào cuộc trò chuyện. Hãy đặt lại câu hỏi.</p>');locate(m);return true;
     }
+    if(/\b(quet loi|kiem tra loi|thieu dien|khong du dien|dien ap|mat nguon|sut ap|dien yeu|nguon yeu|brownout|chay (chip|bo|mach)|mui khet|bo nong|qua nhiet|co khoi|thieu day|long giac|t(uo|o)t giac|chua cam|dut day|ho mach)\b/.test(q)){
+      const m=create(query),state=Live.health.snapshot(),hazard=state.danger||/chay|khet|nong|nhiet|khoi/.test(q);
+      const signal=state.alerts.map(a=>a.summary).join(' ');
+      const lead=signal||(!state.active?'Chưa có phiên USB trực tiếp.':'Chưa có cảnh báo trong dữ liệu nhận được.');
+      const power=state.voltage?'VDD33 '+M1Faults.mvText(state.voltage.mv)+(state.voltage.stale?' (số đo cũ).':'.'):'Chưa nhận được số đo VDD33.';
+      const note=hazard?'Nếu đang nóng bất thường, có khói hoặc mùi khét, dừng sử dụng ngay. Không chạm vào bo. Chỉ ngắt nguồn nếu an toàn. Nếu có khói hoặc lửa, rời nơi nguy hiểm và gọi 114 tại Việt Nam. Không cấp điện thử lại trước khi kỹ thuật viên xác nhận an toàn.':
+       power+' Mất dữ liệu USB có thể do cáp, nguồn hoặc chương trình. Dữ liệu lực không xác định được giắc nào tuột hay chip nào cháy. Xem vùng cần kiểm tra trên mô hình sau khi ngắt nguồn.';
+      resetGuide();lastScope='';lastIds=[];
+      m.insertAdjacentHTML('beforeend','<div class="askTag">Kiểm tra M1 · Trên máy</div><p>'+text(lead)+'</p><p>'+text(note)+'</p><div class="actions">'+box('fault','Khoanh vùng trên M1 3D')+'<a href="docs/kiem-tra-loi.html" target="_blank" rel="noopener">Xem căn cứ</a></div>');locate(m);return true
+    }
     if(!picked&&!remote){lastScope='archive';lastIds=[];return false}
     const m=create(query);
     if(picked){
@@ -253,6 +263,7 @@ window.mountM1Chat=({root,log,input,refLink,photoStrip,emphasize,reply,resetGuid
     const el=e.target.closest('[data-m1],[data-pick]');if(!el)return;
     e.stopPropagation();e.preventDefault();
     const k=el.dataset.m1;
+    if(k==='fault'){modal.close();root.close();M1FaultPanel.open();return}
     if(k==='history'){historyPanel();return}
     if(k==='setup'){optPanel();return}
     if(k==='close'){modal.close();return}
