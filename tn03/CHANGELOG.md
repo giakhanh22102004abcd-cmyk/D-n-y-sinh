@@ -2,6 +2,12 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 23/12/2026 · Thực hành với chính máy M1 trên nộm
+
+- [Phim 19 giây](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=m1demo#hoc-di-vat) đối chiếu ảnh gá thử với mô hình tấm ép, hai gối đo và màn hình của M1. Bảng 6, trang 11 ghi nhận nhịp R03 có tổng lực 64,62 N. Cảnh nút xốp được minh họa riêng.
+- [Thử ép với M1](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=press&v=m1demo#cau-tao) có năm điểm dừng để xoay thiết bị và xem lại kết quả. [Cảnh người lớn](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=adult&v=m1demo#cau-tao) được giữ riêng làm tài liệu tham khảo. M1 chỉ thử trên nộm.
+- Cả bốn phim và phần hướng dẫn 3D sử dụng giọng Ngọc Huyền tổng hợp, có phụ đề và lời đọc tương ứng.
+
 ## 23/12/2026 · Hành trình nghiên cứu và trình chiếu M1
 
 - [Hướng dẫn](docs/huong-dan.html) và [hành trình nghiên cứu](docs/cap-nhat.html) đi từ câu hỏi ngày 10/03/2026 đến 17 nhịp ép trên nộm ngày 21/12/2026. Ảnh, nhật ký và báo cáo giúp người đọc đối chiếu từng bước.

@@ -1,6 +1,6 @@
-TN03  •  Thông tin giọng đọc và âm nhạc
+TN03  •  Giọng đọc và âm nhạc
 
-Bốn video Bản tin y sinh, Nguyên mẫu M1, Chốt giới hạn hành trình, Hóc dị vật ở người lớn cùng phần hướng dẫn Cách dùng M1 trên nộm đều dùng giọng nữ tiếng Việt tổng hợp ngoại tuyến bằng VieNeu-TTS v3 Turbo với giọng có sẵn Trúc Ly. Phần lời được dựng riêng và căn theo từng cảnh. Không dùng giọng của người trong video tham khảo.
+Bản tin y sinh, Nguyên mẫu M1, Chốt giới hạn hành trình, M1 trên nộm tập sơ cứu và phần hướng dẫn Cách dùng M1 trên nộm đều dùng giọng nữ Ngọc Huyền có sẵn trong VieNeu-TTS v3 Turbo. Lời thuyết minh được tổng hợp ngoại tuyến và căn theo từng cảnh. Đoạn phim tham khảo chỉ dùng để đối chiếu nhịp đọc và cách ngắt câu.
 
 Mô hình VieNeu-TTS v3 Turbo
 https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo
@@ -11,4 +11,4 @@ https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano
 Giấy phép Apache 2.0
 https://www.apache.org/licenses/LICENSE-2.0
 
-Nhạc nền không lời được tổng hợp riêng cho dự án TN03. Âm thanh hiện trường trong cảnh quay nguyên mẫu đã được thay bằng lời thuyết minh và nhạc nền.
+Nhạc nền không lời và hiệu ứng âm thanh được tổng hợp riêng cho dự án TN03. Cảnh quay nguyên mẫu sử dụng lời thuyết minh và nhạc nền thay cho âm thanh hiện trường.

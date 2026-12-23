@@ -6,30 +6,30 @@
 
 ## Video · Lực dồn về bên nào?
 
-[![M1 · Lực dồn về bên nào? Hai nhịp ép R03 và R10 trên nộm. Video có thuyết minh tiếng Việt, dài 1 phút 28 giây.](media/m1-bantin.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#ban-tin)
+[![M1 · Lực dồn về bên nào? Hai nhịp ép R03 và R10 trên nộm. Video có thuyết minh tiếng Việt, dài 1 phút 28 giây.](media/m1-bantin.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=m1demo#ban-tin)
 
-[**▶ Xem video 01:28**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#ban-tin) · [MP4 gốc](https://giakhanh22102004abcd-cmyk.github.io/tn03/media/m1-bantin.mp4) · [Phụ đề tiếng Việt](media/m1-bantin.vtt) · [Lời thuyết minh](media/m1-bantin.txt)
+[**▶ Xem video 01:28**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=m1demo#ban-tin) · [MP4 gốc](https://giakhanh22102004abcd-cmyk.github.io/tn03/media/m1-bantin.mp4) · [Phụ đề tiếng Việt](media/m1-bantin.vtt) · [Lời thuyết minh](media/m1-bantin.txt)
 
 Bản tin đi từ **bảy cụm của M1** và đường tín hiệu đến cảnh lắp thử trên nộm. Đoạn phim đối chiếu ảnh gá máy ở **01:09** với cảnh **minh họa 3D** nút xốp bật ra ở **01:11**. Từ **01:16**, hai nhịp R03 và R10 cho thấy lực dồn về hai phía khác nhau. M1 ghi lực và vùng chạm. Số liệu không cho biết nút xốp có bật ra trong hai nhịp đó hay không.
 
-[Từ ý tưởng đến 17 nhịp ép](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/cap-nhat.html?v=oc6) · [Tách lớp và xem chú thích dây, ốc](https://giakhanh22102004abcd-cmyk.github.io/tn03/?day=1&v=oc6#cau-tao) · [So sánh lực hai bên](https://giakhanh22102004abcd-cmyk.github.io/tn03/?luc=1&v=oc6#cau-tao)
+[Từ ý tưởng đến 17 nhịp ép](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/cap-nhat.html?v=m1demo) · [Tách lớp và xem chú thích dây, ốc](https://giakhanh22102004abcd-cmyk.github.io/tn03/?day=1&v=m1demo#cau-tao) · [So sánh lực hai bên](https://giakhanh22102004abcd-cmyk.github.io/tn03/?luc=1&v=m1demo#cau-tao)
 
 ### Ba phim ngắn có thuyết minh
 
-| [Nguyên mẫu M1 · 00:24](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#phim-that) | [Chốt M5 · 00:19](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#chot-m5) | [Hóc dị vật ở người lớn · 00:19](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#hoc-di-vat) |
+| [Nguyên mẫu M1 · 00:24](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=m1demo#phim-that) | [Chốt M5 · 00:19](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=m1demo#chot-m5) | [M1 trên nộm tập sơ cứu · 00:19](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=m1demo#hoc-di-vat) |
 | :---: | :---: | :---: |
-| [![Hộp điều khiển và cụm đo](media/nguyen-mau.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#phim-that) | [![Bu lông xuyên qua hai tấm mica](media/chot.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#chot-m5) | [![Bác sĩ hỗ trợ người lớn bị hóc](media/hoc-di-vat.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#hoc-di-vat) |
+| [![Hộp điều khiển và cụm đo](media/nguyen-mau.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=m1demo#phim-that) | [![Bu lông xuyên qua hai tấm mica](media/chot.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=m1demo#chot-m5) | [![Người tập đặt hai tay lên tấm ép của M1 gắn trên bụng nộm](media/hoc-di-vat.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=m1demo#hoc-di-vat) |
 
-[**Xoay tình huống 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=adult&v=oc6#cau-tao) · [Nguồn đồ họa và tài liệu sơ cứu](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/tai-lieu-tham-khao.html#nguoi-lon)
+[**Ép với M1 trên nộm 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=press&v=m1demo#cau-tao) · [Ảnh lắp thử và nguồn số liệu](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/tai-lieu-tham-khao.html#mo-phong)
 
-Hai nhân vật và mẩu thức ăn là hình minh họa. Nhóm chỉ thử M1 trên nộm. Số liệu của M1 chưa cho biết hiệu quả tống dị vật ở người.
+M1 được gắn trên bụng nộm. Phim dựng lại số đo tại đỉnh R03 trong Bảng 6. Gối phải chịu 45,14 N và gối trái chịu 19,48 N. Cảnh nút xốp bật ra là minh họa riêng.
 
 **Mô phỏng ép trên nộm người lớn**  
-Nộm mặc áo xanh lam và đặt hai tay trên bàn. Người thực hành mặc áo xanh ngọc đứng phía sau. Khuôn mặt, tư thế và chuyển động được dựng để giải thích thao tác. [Đối chiếu hình 3D với hồ sơ TN03 và tài liệu tham khảo](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/tai-lieu-tham-khao.html?v=oc6#mo-phong).
+Nộm mặc áo xanh lam và đặt hai tay trên bàn. Người thực hành mặc áo xanh ngọc đứng phía sau. Khuôn mặt, tư thế và chuyển động được dựng để giải thích thao tác. [Đối chiếu hình 3D với hồ sơ TN03 và tài liệu tham khảo](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/tai-lieu-tham-khao.html?v=m1demo#mo-phong).
 
-[![Người thực hành đứng sau nộm, ép lên tấm M1. Nút xốp màu cam bật ra khỏi miệng nộm.](media/3d/m1-nut-xop.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=plug&v=oc6#cau-tao)
+[![Người thực hành đứng sau nộm, ép lên tấm M1. Nút xốp màu cam bật ra khỏi miệng nộm.](media/3d/m1-nut-xop.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=plug&v=m1demo#cau-tao)
 
-[**Thử ép trên nộm 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=plug&v=oc6#cau-tao) · [Cảnh quay chậm 00:05](media/nut-xop.mp4) · [Ảnh gá máy thực tế](assets/photos/setup.webp)
+[**Thử ép trên nộm 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=plug&v=m1demo#cau-tao) · [Cảnh quay chậm 00:05](media/nut-xop.mp4) · [Ảnh gá máy thực tế](assets/photos/setup.webp)
 
 ## M1 dưới bốn góc nhìn
 
@@ -77,6 +77,6 @@ Dự toán tháng 11 là **780.000 đồng**, chưa gồm thân nộm. Đây là
 
 - **Nhóm học sinh TN03** thực hiện đề tài và ghi nhận số liệu thử nghiệm trên nộm.
 - **[Đặng Gia Khánh](https://giakhanh22102004abcd-cmyk.github.io/)** hỗ trợ kỹ thuật về giao diện kết nối M1 qua USB, mô hình 3D và biểu đồ lực.
-- Giọng đọc tiếng Việt trong phim và mô phỏng được tổng hợp bằng [VieNeu-TTS v3 Turbo, giọng Trúc Ly](media/voice-credit.txt).
+- Giọng đọc tiếng Việt trong phim và mô phỏng được tổng hợp bằng [VieNeu-TTS v3 Turbo, giọng Ngọc Huyền](media/voice-credit.txt).
 
 [BC-TN03](docs/bc-tn03.pdf) · [Phụ lục IIIa](docs/bao-cao.pdf) · [Tài liệu tham khảo](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/tai-lieu-tham-khao.html) · [Ghi công](VAN-HANH.md#nguồn-và-ghi-công) · [Lịch sử cập nhật](CHANGELOG.md) · [Liên hệ](https://giakhanh22102004abcd-cmyk.github.io/#lien-he)

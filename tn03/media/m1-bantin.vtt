@@ -1,103 +1,103 @@
 WEBVTT
 
 1
-00:00:00.080 --> 00:00:05.910
+00:00:00.190 --> 00:00:04.947
 Kính chào Ban giám khảo và các bạn!
 Nhóm TN03 xin giới thiệu bộ đo lực ép bụng M1.
 
 2
-00:00:06.040 --> 00:00:09.910
+00:00:06.150 --> 00:00:09.576
 Hai nhịp ép trên nộm có tổng lực gần nhau.
 Vì sao hướng lệch lại khác nhau?
 
 3
-00:00:10.030 --> 00:00:14.952
+00:00:10.140 --> 00:00:14.608
 Bắt đầu từ tấm đế bằng mica.
 Dây đai luồn qua khe ở hai bên, giữ cụm đo sát vào bụng nộm.
 
 4
-00:00:15.030 --> 00:00:19.919
+00:00:15.140 --> 00:00:19.434
 Bốn ngàm giữ hai tấm song song khi chịu lực.
 Bốn bu lông ở góc chặn tấm ép đi xuống quá sâu.
 
 5
-00:00:20.030 --> 00:00:24.974
+00:00:20.140 --> 00:00:24.608
 Ở giữa là hai gối đo lực, cách nhau 26 mm.
 Mỗi gối đo riêng lực ở một bên.
 
 6
-00:00:25.030 --> 00:00:29.908
+00:00:25.140 --> 00:00:29.261
 Phía trên hai gối là tấm ép trong suốt.
 Khi tay ấn xuống, tấm này truyền lực đến cả hai gối.
 
 7
-00:00:30.030 --> 00:00:34.975
+00:00:30.041 --> 00:00:34.975
 Hai cảm biến màng FSR cho biết tay chạm vào vùng nào.
 Lực bên trái và bên phải do hai gối bên dưới đo.
 
 8
-00:00:35.030 --> 00:00:39.757
+00:00:35.140 --> 00:00:38.987
 Mạch đọc đặt bên cạnh khung nhận tín hiệu từ hai gối,
 rồi chuyển tín hiệu điện thành số đo.
 
 9
-00:00:40.030 --> 00:00:44.852
+00:00:40.140 --> 00:00:44.434
 Hộp điều khiển đặt rời bên ngoài để giảm tải trên nộm.
 Bo mạch trong hộp đưa kết quả lên màn hình.
 
 10
-00:00:45.040 --> 00:00:47.950
+00:00:45.150 --> 00:00:47.608
 Giờ hãy theo đường dây từ hai gối đo về mạch đọc.
 
 11
-00:00:48.030 --> 00:00:50.902
+00:00:48.123 --> 00:00:50.755
 Dây của hai màng chạm đi từ mặt tấm ép xuống bo mạch.
 
 12
-00:00:51.030 --> 00:00:53.975
+00:00:51.094 --> 00:00:53.900
 Hai đoạn cáp dẹt nối qua bo trung gian,
 dẫn tới hộp điều khiển.
 
 13
-00:00:54.030 --> 00:00:56.913
+00:00:54.127 --> 00:00:56.758
 Bó dây nhiều màu nối bo điều khiển với màn hình trên nắp.
 
 14
-00:00:57.030 --> 00:01:00.475
+00:00:57.138 --> 00:01:00.291
 Khi lắp ráp, luồn bu lông từ dưới, lắp ngàm,
 đặt hai gối và mạch đọc.
 
 15
-00:01:00.530 --> 00:01:03.975
+00:01:00.640 --> 00:01:03.627
 Tiếp đến, hạ tấm ép, lắp vòng đệm, siết đai ốc,
 rồi gắn cảm biến.
 
 16
-00:01:04.030 --> 00:01:07.335
+00:01:04.140 --> 00:01:06.946
 Đặt cụm ép lên bụng nộm, vòng dây đai quanh thân
 và cài khóa.
 
 17
-00:01:07.530 --> 00:01:10.824
+00:01:07.640 --> 00:01:10.619
 Nối cáp với hộp điều khiển, rồi kết nối máy tính
 để lưu dữ liệu.
 
 18
-00:01:11.050 --> 00:01:15.900
+00:01:11.185 --> 00:01:14.751
 Đây là cảnh minh họa nút xốp bật ra.
 M1 không đo việc đẩy dị vật.
 
 19
-00:01:16.040 --> 00:01:20.140
+00:01:16.137 --> 00:01:19.984
 Theo Bảng 6, trong 17 nhịp trên nộm,
 R03 lệch phải, còn R10 lệch trái.
 
 20
-00:01:20.280 --> 00:01:22.440
+00:01:20.390 --> 00:01:22.038
 Hai kênh lực vẫn cần hiệu chuẩn.
 
 21
-00:01:22.950 --> 00:01:26.780
+00:01:23.315 --> 00:01:26.239
 Mời bạn khám phá M1
 và tự so sánh từng nhịp ép.
 

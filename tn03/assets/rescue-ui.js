@@ -12,7 +12,7 @@
  const clock=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
  const defaults=()=>({full:false,yaw:0,pitch:0,zoom:1});
  const button=(action,key,title,label='')=>'<button type="button" data-rx="'+action+'" title="'+title+'" aria-label="'+title+'">'+icon(key)+label+'</button>';
- const film='<button type="button" class="rxFilm" data-film="3">'+icon('Play')+'Phim có lời · 0:19</button>';
+ const film='<button type="button" class="rxFilm" data-film="3">'+icon('Play')+'Phim M1 trên nộm · 0:19</button>';
  function open(){
   const keys=frames.map(([,t,label,short],i)=>'<button type="button" data-pose="'+t+'" aria-label="Dừng ở cảnh '+label+'"><b>0'+(i+1)+'</b><span>'+label+'</span><span>'+short+'</span><small>'+clock(t)+'</small></button>').join('');
   const prev=document.getElementById('filmPlayer');
@@ -37,7 +37,7 @@
   function onClose(){if(!dialog.open||!root.isConnected)close()}
   function fallback(){
    if(dead)return;close();
-   root.innerHTML='<div class="rxFallback"><p>Trình duyệt này chưa hiển thị được mô hình 3D. Bạn có thể xem cùng tình huống trong phim có lời thuyết minh.</p>'+film+'</div>'
+   root.innerHTML='<div class="rxFallback"><p>Trình duyệt này chưa hiển thị được mô hình 3D. Xem phim M1 trên nộm có lời thuyết minh.</p>'+film+'</div>'
   }
   try{v=window.adultRescue(THREE,canvas)}catch(err){console.warn(err);fallback();return}
   watch.observe(dialog,{childList:true});dialog.addEventListener('close',onClose);

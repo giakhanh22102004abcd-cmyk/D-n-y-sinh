@@ -17,25 +17,25 @@ const mediaM1=[
   desc:'Mô hình minh họa một trong bốn chốt của bản tháng 11/2026. Khoảng cách khi tách được phóng đại để thấy bu lông M5 × 35 mm và ống chặn PETG dài 14,5 mm.',
   source:'<a href="docs/bc-tn03.pdf#page=6" target="_blank" rel="noopener">Hình 4a · BC-TN03 ↗</a>',
   steps:[[0, "Điều gì giữ tấm ép?"], [3, "Cấu tạo chốt"], [6.16, "Bu lông M5"], [9.27, "Ống chặn PETG"], [12.11, "Giới hạn hành trình"], [15, "Tổng kết và cảm ơn"]]},
- {id:'hoc-di-vat',route:'#hoc-di-vat',title:'Hóc dị vật ở người lớn',format:'Tình huống 3D',time:'00:19',
-  desc:'Cảnh minh họa sau khi vỗ lưng không hiệu quả. M1 chỉ được thử trên nộm. Phim không thay thế khóa học sơ cứu.',
-  source:'<button type="button" class="link" data-rescue>Xoay cảnh 3D</button><a href="docs/tai-lieu-tham-khao.html?v=oc6#nguoi-lon" target="_blank" rel="noopener">Nguồn ↗</a>',
-  steps:[[0, "Dấu hiệu hóc dị vật"], [4, "Bác sĩ hỗ trợ"], [8, "Ép bụng"], [10.15, "Dị vật ra khỏi miệng"], [12, "Sau khi thở lại"], [15, "Lời cảm ơn"]]}
+ {id:'hoc-di-vat',route:'#hoc-di-vat',title:'M1 trên nộm tập sơ cứu',format:'Thực hành 3D',time:'00:19',
+  desc:'Nhịp R03 trên nộm có tổng lực 64,62 N. Gối phải chịu 45,14 N, gối trái chịu 19,48 N. Màn hình 3D dựng lại số liệu Bảng 6. Cảnh nút xốp bật ra là minh họa riêng.',
+  source:'<button type="button" class="link" data-press>Thử ép với M1 3D</button><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 ↗</a><a href="assets/photos/setup.webp" target="_blank" rel="noopener">Ảnh gá M1 ↗</a>',
+  steps:[[0,'M1 trên nộm'],[3.5,'Vị trí hai tay'],[5.3,'Tấm ép'],[7.65,'Màn hình · Nhịp R03'],[11.4,'Nút xốp · Minh họa riêng'],[15,'Lời cảm ơn']]}
 ];
 const filmClock=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
 function watchM1(id,start=0,playNow=false){
  const f=mediaM1[id];if(!f)return;
  document.querySelectorAll('.studyView video').forEach(v=>v.pause());
- const src='media/'+f.id, key='?v=oc6';
+ const src='media/'+f.id, key='?v=m1demo';
  const previous=document.getElementById('filmPlayer');
  if(previous){previous.pause();previous.removeAttribute('src');previous.load()}
  const initial=Number.isFinite(start)?Math.max(0,start):0;
  const tabs=mediaM1.map((item,t)=>'<button data-film="'+t+'" aria-pressed="'+(t===id)+'"><b>'+item.format+'</b> '+item.time+'</button>').join('');
  const chapters=f.steps.map(([s,t])=>'<button data-seek="'+s+'"><small>'+filmClock(s)+'</small><span>'+t+'</span></button>').join('');
- const resources=(f.source||'')+'<a href="'+src+'.txt'+key+'" download>Lời đọc</a><a href="'+src+'.vtt'+key+'" download>Phụ đề VTT</a><a href="media/voice-credit.txt?v=oc6" target="_blank" rel="noopener">Thông tin giọng đọc</a>';
+ const resources=(f.source||'')+'<a href="'+src+'.txt'+key+'" download>Lời đọc</a><a href="'+src+'.vtt'+key+'" download>Phụ đề VTT</a><a href="media/voice-credit.txt?v=m1demo" target="_blank" rel="noopener">Thông tin giọng đọc</a>';
  modal(f.title,'<div class="filmTabs" role="group" aria-label="Chọn phim">'+tabs+'</div>'+
  '<div class="filmTheater"><div class="filmStage"><div class="filmViewport"><video id="filmPlayer" aria-label="'+f.title+'" src="'+src+'.mp4'+key+'" poster="'+src+'.jpg'+key+'" preload="metadata" playsinline controls>'+filmTrack(f.id,true)+'</video>'+
- '<div class="filmContinue" hidden><span>NHÓM HỌC SINH TN03</span><strong>'+(id===0?'Tổng lực gần nhau.<br>Hướng lệch khác nhau.':'Cảm ơn bạn đã theo dõi!')+'</strong><div><button type="button" '+(id===3?'data-rescue>Xoay cảnh 3D':'data-use-m1>Thử trên nộm 3D')+'</button><button type="button" data-replay>Phát lại phim</button></div></div>'+'</div>'+
+ '<div class="filmContinue" hidden><span>NHÓM HỌC SINH TN03</span><strong>'+(id===0?'Tổng lực gần nhau.<br>Hướng lệch khác nhau.':'Cảm ơn bạn đã theo dõi!')+'</strong><div><button type="button" '+(id===3?'data-press>Thử ép với M1 3D':'data-use-m1>Thử trên nộm 3D')+'</button><button type="button" data-replay>Phát lại phim</button></div></div>'+'</div>'+
  '<div class="filmUnder"><b id="filmScene"></b><button type="button" class="filmMute" aria-pressed="false">Tắt tiếng</button><label>Tốc độ <select id="filmRate" aria-label="Tốc độ phát"><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option selected value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label></div><div class="spokenLine '+(id?'shortSpeech':'')+'" aria-label="Lời thuyết minh"></div></div>'+
  '<section class="filmIndex"><h4>Chọn cảnh <small>'+f.steps.length+' cảnh</small></h4><div class="chapters" aria-label="Các cảnh phim">'+chapters+'</div></section></div>'+
  '<p class="filmCaption">'+f.desc+'</p><div class="row filmFoot"><small>'+resources+'</small><a href="'+src+'.mp4'+key+'" download class="link">'+icon('Download')+' Tải MP4</a></div>','wide cinema');
@@ -74,10 +74,10 @@ function watchM1(id,start=0,playNow=false){
  if(finish){
    const hide=()=>{finish.hidden=true};
    v.addEventListener('ended',()=>{finish.hidden=false});
-   dialog.querySelectorAll('.filmFoot [data-rescue]').forEach(el=>el.onclick=()=>{stop();if(location.hash===f.route)history.replaceState(null,'','#tong-quan')});
+   dialog.querySelectorAll('.filmFoot [data-press]').forEach(el=>el.onclick=()=>{el.dataset.quiet=String(v.muted||!v.volume);stop();if(location.hash===f.route)history.replaceState(null,'','#tong-quan')});
    v.addEventListener('play',hide);v.addEventListener('seeking',hide);
    finish.querySelector('[data-replay]').onclick=()=>{hide();jump(0);v.play().catch(()=>{})};
-   finish.querySelector('[data-use-m1],[data-rescue]').onclick=event=>{
+   finish.querySelector('[data-use-m1],[data-press]').onclick=event=>{
      event.currentTarget.dataset.quiet=String(v.muted||!v.volume);
      stop();
      if(location.hash===f.route)history.replaceState(null,'','#cau-tao');
@@ -120,7 +120,7 @@ function manikinPanel(){
  '<p>Chọn ảnh để phóng to. Hai ảnh thao tác cho thấy phản hồi trên màn hình trong lần thử tháng 11. Bảng 17 nhịp ép dùng dữ liệu đo tháng 12.</p></section>'
 }
 function projectClips(){
- return '<div class="clipGrid">'+mediaM1.map((f,i)=>'<button class="clip" data-film="'+i+'"><div class="clipPic"><img src="media/'+f.id+'.jpg?v=oc6" alt=""><span>'+icon('Play')+'</span></div><div class="clipLabel"><small>'+f.format+' &nbsp; · &nbsp; '+f.time+'</small><h3>'+f.title+'</h3></div>'+icon('ArrowUpRight')+'</button>').join('')+'</div>'
+ return '<div class="clipGrid">'+mediaM1.map((f,i)=>'<button class="clip" data-film="'+i+'"><div class="clipPic"><img src="media/'+f.id+'.jpg?v=m1demo" alt=""><span>'+icon('Play')+'</span></div><div class="clipLabel"><small>'+f.format+' &nbsp; · &nbsp; '+f.time+'</small><h3>'+f.title+'</h3></div>'+icon('ArrowUpRight')+'</button>').join('')+'</div>'
 }
 function fileLinks(){
  return '<div class="recordGrid">'+[['bc-tn03','Đề tài gốc','Tháng 11 · 13 trang'],['bao-cao','Báo cáo kết quả','IIIa · Tháng 12 · 15 trang'],['poster','Poster dự án','Tổng quan và số đo'],['poster-in','Poster in','Ba tấm'],['thuyet-trinh','Bài thuyết trình','14 trang trình chiếu']].map(([file,name,desc])=>'<a class="record" href="docs/'+file+'.pdf" target="_blank" rel="noopener">'+icon('FileText')+'<div><b>'+name+'</b><small>'+desc+' · PDF</small></div>'+icon('ArrowUpRight')+'</a>').join('')+'</div>';
