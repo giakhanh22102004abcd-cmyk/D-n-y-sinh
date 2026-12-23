@@ -32,4 +32,11 @@ def bundle():
                     content=content.replace('https://giakhanh22102004abcd-cmyk.github.io/tn03/','https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/')
                     content=content.replace('github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/', 'github.com/giakhanh22102004abcd-cmyk/D-n-y-sinh/')
                 rows[key]=[TYPES[suffix]+'; charset=utf-8',content,0]
+    # Preserve the exact signed PDF. Its encoded size exceeds the source connector's limit.
+    parts = Path(__file__).resolve().parent / 'originals'
+    original = b''.join((parts / f'tt-84.part{i}').read_bytes() for i in (0, 1))
+    digest = hashlib.sha256(original).hexdigest()
+    if digest != '13a8c5087e952da6be98266678e7eff60b2ed56a2e27a29facf4c13b73290346':
+        raise ValueError('Thông tư 84 bị thiếu hoặc thay đổi nội dung')
+    rows['/tn03/docs/quy-dinh/tt-84-goc.pdf'] = ['application/pdf', digest, len(original)]
     return 'const projectFiles='+json.dumps(rows,ensure_ascii=False,separators=(',',':'))+';'

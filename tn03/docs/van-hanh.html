@@ -20,7 +20,7 @@
 <h1>Bạn trình chiếu bằng cách nào?</h1>
 <p><b>Có máy M1</b> · <a href="../#theo-doi">Mở trạm đo</a> trên Chrome hoặc Edge ở máy tính. Kết nối USB và kiểm tra nhãn nguồn trước khi ép thử trên nộm. <a href="../docs/gpt-usb.html">Xem cách nhận từng nhịp và hỏi GPT</a>.</p>
 <p><b>Chưa có máy</b> · Mở <a href="../#thuyet-trinh">14 trang trình chiếu</a> hoặc <a href="../#du-lieu">xem 17 nhịp đã lưu</a>. Thử tìm R03 và R10 để thấy hai nhịp có tổng lực gần nhau nhưng lực dồn về hai phía.</p>
-<p class="tip"><b>Nhìn vào mã nhịp</b> · U01, U02… thuộc phiên USB. R01–R17 là dữ liệu trên nộm ngày 21/12/2026. Nhóm chưa xác định mức lực an toàn trên người.</p>
+<p class="tip"><b>Nhìn vào mã nhịp</b> · U01, U02… thuộc phiên USB. R01–R17 là dữ liệu trên nộm ngày 21/12/2026. Các số đo chưa xác lập mức lực an toàn trên người.</p>
 <details>
 <summary>Điều khiển bài thuyết trình và chuyển cảnh</summary>
 
@@ -76,18 +76,19 @@
 </tr>
 </tbody>
 </table></div>
-<p>Trang nhận văn bản UTF-8, mỗi dòng một bản tin, dấu chấm thập phân. Một kênh dùng tiêu đề <code>t_ms,luc_N</code>. Hai kênh dùng <code>t_ms,luc1_N,luc2_N</code>, JSON từng dòng hoặc CSV D5 đầy đủ. Cần đối chiếu tốc độ, đơn vị, dấu phân cách và thứ tự cột với firmware đang nạp. Định dạng trên web là giao diện tiếp nhận, chưa được thử với máy M1 vật lý. Bảng trích đỉnh, tệp log thô có thời gian và <a href="../data/TN03.xlsx">Excel của poster</a> có mục đích khác nhau. Khi thay Excel, chọn <strong>Nhập Excel</strong> để phân tích bản mới trong trình duyệt.</p>
+<p>Trang nhận văn bản UTF-8, mỗi dòng một bản tin, dấu chấm thập phân. Một kênh dùng tiêu đề <code>t_ms,luc_N</code>. Hai kênh dùng <code>t_ms,luc1_N,luc2_N</code>, JSON từng dòng hoặc CSV D5 đầy đủ. Cần đối chiếu tốc độ, đơn vị, dấu phân cách và thứ tự cột với firmware đang nạp. Định dạng trên web là giao diện tiếp nhận, chưa được thử với máy M1 vật lý. Bảng trích đỉnh, tệp log thô có thời gian và <a href="../data/TN03.xlsx">Sổ Excel TN03</a> có mục đích khác nhau. Khi thay Excel, chọn <strong>Nhập Excel</strong> để phân tích bản mới trong trình duyệt.</p>
 
 </details>
 <details>
 <summary>Xem phim và tìm đúng cảnh</summary>
 
-<p>Các phim đều có lời thuyết minh tiếng Việt. Trong cảnh quay nguyên mẫu, lời đọc thay cho âm thanh hiện trường. Phần mô phỏng trên nộm và các phim về M1 dùng <a href="../media/voice-credit.txt?v=m1nam">giọng nam Anh Khôi, tổng hợp bằng VieNeu-TTS v3 Turbo</a>.</p>
-<p><a href="../#ban-tin">Bản tin y sinh · 01:28</a> · <a href="../media/m1-bantin.mp4?v=tn03-2312">MP4</a> · <a href="../media/m1-bantin.vtt?v=m1nam">Phụ đề</a> · <a href="../media/m1-bantin.txt?v=m1nam">Lời đọc</a></p>
+<p>Bốn phim trong phòng video có thuyết minh tiếng Việt. Trong cảnh quay nguyên mẫu, lời đọc thay cho âm thanh hiện trường. Phần mô phỏng trên nộm và các phim về M1 dùng <a href="../media/voice-credit.txt?v=m1nam">giọng nam Anh Khôi, tổng hợp bằng VieNeu-TTS v3 Turbo</a>.</p>
+<p><a href="../#ban-tin">Bản tin y sinh · 01:28</a> · <a href="../media/m1-bantin.mp4?v=tn03-film24">MP4</a> · <a href="../media/m1-bantin.vtt?v=m1nam">Phụ đề</a> · <a href="../media/m1-bantin.txt?v=m1nam">Lời đọc</a></p>
 <p><a href="../#phim-that">Phim nguyên mẫu · 00:24</a> · <a href="../media/nguyen-mau.mp4?v=m1nam">MP4</a> · <a href="../media/nguyen-mau.vtt?v=m1nam">Phụ đề</a> · <a href="../media/nguyen-mau.txt?v=m1nam">Lời đọc</a></p>
 <p><a href="../#chot-m5">Tháo và ráp chốt M5 · 00:19</a> · <a href="../media/chot.mp4?v=m1nam">MP4</a> · <a href="../media/chot.vtt?v=m1nam">Phụ đề</a> · <a href="../media/chot.txt?v=m1nam">Lời đọc</a></p>
-<p><a href="../#hoc-di-vat">M1 trên nộm tập sơ cứu · 00:19</a> · <a href="../media/hoc-di-vat.mp4?v=tn03-2312">MP4</a> · <a href="../media/hoc-di-vat.vtt?v=m1nam">Phụ đề</a> · <a href="../media/hoc-di-vat.txt?v=m1nam">Lời đọc</a></p>
-<p>Trong phim thứ tư, người tập ấn vào tấm ép của M1 gắn trên bụng nộm. Ở <a href="bao-cao.pdf#page=11">nhịp R03</a>, gối phải chịu lực lớn hơn. Phim dành một cảnh riêng để minh họa cơ chế bật nút xốp của áo tập rồi khép lại bằng lời cảm ơn của nhóm.</p>
+<p><a href="../#hoc-di-vat">M1 trên nộm tập sơ cứu · 00:19</a> · <a href="../media/hoc-di-vat.mp4?v=tn03-film24">MP4</a> · <a href="../media/hoc-di-vat.vtt?v=m1nam">Phụ đề</a> · <a href="../media/hoc-di-vat.txt?v=m1nam">Lời đọc</a></p>
+<p>Trong phim thực hành, người tập ấn vào tấm ép của M1 gắn trên bụng nộm. Ở <a href="bao-cao.pdf#page=11">nhịp R03</a>, gối phải chịu lực lớn hơn. Phim dành một cảnh riêng để minh họa cơ chế bật nút xốp của áo tập rồi khép lại bằng lời cảm ơn.</p>
+<p>Các cảnh trên nộm trong ba video đã được dựng lại. Động tác ép, nhả và cách đặt hộp hiển thị trên giá nghiêng khớp với mô phỏng 3D. Bản tin 01:28 và phim thực hành 00:19 giữ nguyên lời đọc, phụ đề và mốc chọn cảnh. <a href="../media/nut-xop.mp4?v=tn03-film24">Đoạn nút xốp 00:05</a> chỉ có hình.</p>
 <p><a href="../?use=press&amp;v=m1nam#cau-tao">Xem lại thao tác ép trên nộm 3D</a> · <a href="tai-lieu-tham-khao.html?v=m1nam#mo-phong">Nguồn và giới hạn</a></p>
 <p>Phim nguyên mẫu dài 24 giây. Từ 00:03 đến 00:20 là 17 giây quay máy thật ngày 02/12/2026 trước khi gá lên nộm. Dừng ở 00:10 để tìm cáp dẹt và 00:14 để xem tấm ép. Bảng sau ghi các mốc trong bản tin y sinh dài 88 giây.</p>
 <div class="wide"><table>
@@ -96,7 +97,7 @@
 <tr><td>Bảy cụm của M1</td><td>00:10</td><td>Đế và đai, ngàm, hai gối đo, tấm ép, màng FSR, mạch đọc và hộp điều khiển.</td></tr>
 <tr><td>Dây và đầu nối</td><td>00:45</td><td>Dây hai gối đo ở 00:45, dây màng chạm ở 00:48, cáp dẹt ở 00:51 và bó dây màn hình ở 00:54.</td></tr>
 <tr><td>Ráp máy</td><td>00:57</td><td>Bu lông và ngàm vào trước hai gối đo, mạch đọc và tấm ép.</td></tr>
-<tr><td>Gá lên nộm</td><td>01:04</td><td>Đai giữ cụm ép sát bụng nộm. Hộp điều khiển đặt ngoài.</td></tr>
+<tr><td>Gá lên nộm</td><td>01:04</td><td>Đai giữ cụm ép sát bụng nộm. Hộp hiển thị đặt nghiêng trên bàn.</td></tr>
 <tr><td>Ảnh thử nghiệm</td><td>01:09</td><td>Đối chiếu <a href="../docs/bao-cao.pdf#page=4">Hình 2 của Phụ lục IIIa</a> với <a href="../docs/bc-tn03.pdf#page=11">hai ảnh thao tác tháng 11</a>.</td></tr>
 <tr><td>Nút xốp bật ra</td><td>01:11</td><td>Cảnh 3D minh họa cơ chế của áo tập. M1 chỉ ghi lực và vùng chạm.</td></tr>
 <tr><td>So sánh hai nhịp</td><td>01:16</td><td>R03 lệch phải. Từ 01:19, R10 lệch trái. Kiểm tra hai dòng trong <a href="../docs/bao-cao.pdf#page=11">Bảng 6</a> của loạt đo tháng 12.</td></tr>
@@ -139,8 +140,14 @@
 
 </details>
 <details>
+<summary>Trước khi trình bày dự án</summary>
+<p>Bản tra cứu TN03 ghi dự án cá nhân, lĩnh vực Vật lý kỹ thuật. Nhà trường cần xác nhận đăng ký và phần việc thực tế của từng người. Đây là trang giới thiệu công khai có tên người hỗ trợ và đường dẫn. Lời đọc cũ trong bản tin và mô phỏng vẫn dùng cách xưng “nhóm”.</p>
+<p>So <a href="poster.pdf">poster điện tử 4 trang</a> với <a href="poster-doi-chieu.pdf">bản nháp đối chiếu</a>. <a href="poster-in.pdf">Bản in 3 tấm</a> dùng cho trưng bày. Rà <a href="the-le.html#an-danh">thông tin nhận diện</a> trong tệp dự thi và xem <a href="the-le.html#tieu-chi">tiêu chí phỏng vấn</a>.</p>
+</details>
+<details>
 <summary>Nguồn và ghi công</summary>
 <div id="nguon">
+<p>Đặng Gia Khánh (GK) hỗ trợ kỹ thuật cho giao diện USB, mô hình 3D và biểu đồ lực. Việc chuẩn bị mã và nội dung trang web có sử dụng ChatGPT/Codex. <a href="the-le.html#khai-bao">Đối chiếu hỗ trợ kỹ thuật và việc dùng AI</a>.</p>
 <p><a href="../docs/hanh-trinh.html">Hành trình phát triển</a> · <a href="../docs/tai-lieu-tham-khao.html">Tài liệu tham khảo</a> · <a href="../assets/vendor/Three-LICENSE.txt">Thư viện Three.js</a> · <a href="../assets/vendor/Lucide-LICENSE.txt">Biểu tượng Lucide</a> · <a href="../assets/fonts/OFL.txt">Phông chữ</a> · <a href="../media/voice-credit.txt?v=m1nam">Giọng Anh Khôi và giấy phép của VieNeu-TTS v3 Turbo</a>.</p>
 </div>
 </details>

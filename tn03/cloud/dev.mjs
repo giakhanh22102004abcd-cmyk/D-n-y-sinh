@@ -9,7 +9,9 @@ function localBucket(url){
  return {async get(key,{range}={}){
   const file=new URL('..'+url.pathname.slice('/tn03'.length),import.meta.url);
   if(!file.href.startsWith(new URL('../',import.meta.url).href))return null;
-  const data=await readFile(file);
+  const data=url.pathname==='/tn03/docs/quy-dinh/tt-84-goc.pdf'
+    ? Buffer.concat(await Promise.all([0,1].map(i=>readFile(new URL('./originals/tt-84.part'+i,import.meta.url)))))
+    : await readFile(file);
   if(key!=='tn03/'+createHash('sha256').update(data).digest('hex'))return null;
   return {body:range?data.subarray(range.offset,range.offset+range.length):data}
  }}

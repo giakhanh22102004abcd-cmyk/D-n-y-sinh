@@ -20,7 +20,7 @@ let nov=false;const decemberParts=[
  ['Tấm ép mica','120 × 120 × 5 mm','Tấm cứng truyền tải xuống hai cảm biến. Khi hệ gần cân bằng, chênh lệch giữa hai phản lực cho biết hợp lực lệch về phía nào.','z07','Hình 2, 3, 5'],
  ['Cảm biến tiếp xúc','2 vùng bụng · 3 vùng lưng','Hai đầu cảm biến màng (FSR) trên cụm ép ghi nhận tiếp xúc ở bụng. Ba đầu còn lại đặt trên lưng nộm, ngoài cụm 3D. Tín hiệu cho biết vùng chạm, chưa cho phép so sánh độ mạnh giữa các vùng.','z02','Hình 3, 10'],
  ['Mạch đọc và cáp dẹt','Đường tín hiệu đến hộp điều khiển','Dây từ cụm đo đi về mạch đọc. Cáp dẹt nối với hộp điều khiển qua bo trung gian. Đầu cắm lỏng có thể làm gián đoạn dữ liệu. Theo mục D5, cờ co_mau_moi cho biết khi nào HX711 có số đọc mới.','z08','Hình 3'],
- ['Hộp điều khiển ngoài','ESP32-S3 · Màn hình · USB','Hộp nằm ngoài cụm ép. Vị trí và kích thước trong mô hình được minh họa theo ảnh. Vi điều khiển ESP32-S3 nhận dữ liệu và chuyển bản ghi sang máy tính qua USB. Trong lần thử đối chứng, nhóm tắt Wi-Fi trên bo để hạn chế xung âm ở kênh 2.','z18','Hình 3, 4, 7']
+ ['Hộp điều khiển ngoài','ESP32-S3 · Màn hình · USB','Hộp nằm ngoài cụm ép. Vị trí và kích thước trong mô hình được minh họa theo ảnh. Vi điều khiển ESP32-S3 nhận dữ liệu và chuyển bản ghi sang máy tính qua USB. Trong lần thử đối chứng, thử tắt Wi-Fi trên bo để hạn chế xung âm ở kênh 2.','z18','Hình 3, 4, 7']
 ];
 let parts=decemberParts;
 let viewer,route,photo=0,photoBack=null,isopart=-1,data=SAMPLE_TN03,source='',graph='total',focusRow=null,chosen=data.pair.slice(),loading=false;
@@ -137,7 +137,7 @@ function hardware(){
  '<button class="panel photo" data-do="gallery"><img src="assets/photos/z01.webp" alt="Toàn bộ thiết bị"><span><b>Toàn bộ '+photos.length+' ảnh</b><small>Cụm ép, nộm và hộp điều khiển</small></span></button></div>'+
  '<details class="panel budgetInfo"><summary>'+icon('Table2')+' Chi phí mua hàng và dự toán</summary>'+M1Inspect.table()+'</details>'+
  (nov?'<article class="panel explainer"><h3>Cấu hình ngày 26/11/2026</h3><p>Hai dầm 50 kg dùng chung một kênh HX711. Tấm đế 145 × 145 × 5 mm và tấm ép 120 × 120 × 5 mm giữ cơ cấu. Bản dựng rút ngắn cáp 1 m. Khoảng cách hai dầm chưa có số đo riêng trong báo cáo gốc. Khoảng hở, lỗ và vị trí mạch chỉ minh họa, không dùng bản dựng để gia công.</p><a class="link" href="docs/bc-tn03.pdf" target="_blank" rel="noopener">Đối chiếu báo cáo gốc '+icon('ArrowUpRight')+'</a></article>':
- '<article class="panel explainer"><h3>Đường đi của một số đo</h3><p>Tấm ép truyền lực xuống hai gối cách tâm 13 mm. Mạch đọc đưa tín hiệu về ESP32-S3. M1 ghi theo chu kỳ thiết kế 5 ms, tương ứng 200 dòng mỗi giây. '+sourcesFor(5)+' hỗ trợ 10 hoặc 80 số đọc mới mỗi giây tùy cấu hình. Cờ <code>co_mau_moi</code> trong mục D5 giúp phân biệt bản tin mới với số đọc lặp.</p><p>MPU-6050 có gia tốc kế và con quay hồi chuyển, mỗi loại ba trục. Theo báo cáo, đầu nối tại cụm bụng còn chập chờn nên nhóm chưa dùng góc để chấm điểm. <a class="link" target="_blank" rel="noopener" href="'+REFS_TN03[3].url+'">Xem thông số InvenSense '+icon('ArrowUpRight')+'</a></p></article>'+
+ '<article class="panel explainer"><h3>Đường đi của một số đo</h3><p>Tấm ép truyền lực xuống hai gối cách tâm 13 mm. Mạch đọc đưa tín hiệu về ESP32-S3. M1 ghi theo chu kỳ thiết kế 5 ms, tương ứng 200 dòng mỗi giây. '+sourcesFor(5)+' hỗ trợ 10 hoặc 80 số đọc mới mỗi giây tùy cấu hình. Cờ <code>co_mau_moi</code> trong mục D5 giúp phân biệt bản tin mới với số đọc lặp.</p><p>MPU-6050 có gia tốc kế và con quay hồi chuyển, mỗi loại ba trục. Theo báo cáo, đầu nối tại cụm bụng còn chập chờn nên chưa thể dùng góc để chấm điểm. <a class="link" target="_blank" rel="noopener" href="'+REFS_TN03[3].url+'">Xem thông số InvenSense '+icon('ArrowUpRight')+'</a></p></article>'+
  '<article class="panel explainer"><h3>Kích thước nào có thể kiểm tra?</h3><p><a href="docs/thiet-bi.html">15 ảnh chú thích</a> · <a href="docs/thiet-bi.html#kich-thuoc">Kích thước tấm và 26 chi tiết in 3D</a></p><p>Mô hình dùng kích thước hai tấm mica và khoảng cách hai gối theo Phụ lục IIIa. Hình dáng ngàm, vị trí lỗ, dây dẫn, mạch và khoảng hở được dựng ước lệ từ ảnh. Khi tách lớp, khoảng cách theo chiều cao được tăng để nhìn rõ các chi tiết.</p><p>Đây là mô hình thuyết minh. Cần đo lại và có bản vẽ dung sai trước khi gia công. Chế độ Toàn bộ hiển thị thêm hộp điều khiển và đường cáp ước lệ. Tệp GLB tải về có bảy nhóm, gồm cả hộp điều khiển. Màu chú thích và khoảng cách khi tháo chỉ giúp nhận diện các cụm.</p></article>');
 }
 function compare(){
@@ -161,7 +161,7 @@ function historyPage(){
  let lines=HISTORY_TN03.map((m,i)=>'<article><time>'+m.date+'</time><div><h3>'+m.title+'</h3><p>'+m.text+'</p>'+(m.date==='22/12/2026'?'<a class="link" href="docs/tien-do-22-12.pdf">Báo cáo tiến độ ↗</a> · <a class="link" href="docs/chi-phi.html">Tra đơn hàng ↗</a>':i===4?'<button class="link" data-photo="0">Xem ảnh lắp thử '+icon('ArrowUpRight')+'</button>':'')+'</div></article>').join('');
  let notes=appState.entries.map((o,i)=>'<article><time>'+o.date.split('-').reverse().join('/')+'</time><div><h3>'+text(o.title)+'</h3><p style="white-space:pre-wrap">'+text(o.body)+'</p><button data-edit="'+i+'" class="link">Chỉnh sửa</button></div></article>').join('');
  return title('Hành trình nghiên cứu','Từ câu hỏi đầu tiên ngày 10/03 đến hồ sơ ngày 22/12/2026.','<a class="btn blue" href="docs/cap-nhat.html">Xem ảnh và minh chứng '+icon('ArrowRight')+'</a>')+
- '<div class="panel timeline">'+lines+'</div><details class="beginMore" '+(notes?'open':'')+'><summary>Ghi nhật ký trên máy này</summary>'+title('Ghi chép cá nhân','Ghi chép lưu trong trình duyệt này. Không nhập tên, thông tin cá nhân hay dữ liệu sức khỏe của người tham gia.',backupButtons())+(notes?button('add','Ghi nhật ký','Plus','btn blue'):'')+
+ '<div class="panel timeline">'+lines+'</div><details class="beginMore" '+(notes?'open':'')+'><summary>Ghi nhật ký trên máy này</summary>'+title('Ghi chép cá nhân','Ghi chép lưu trong trình duyệt này. Nhật ký nghiên cứu cần người hướng dẫn xác nhận định kỳ theo <a href="docs/the-le.html#khai-bao">Điều 14 và quy định chuyển tiếp</a>. Không nhập tên, thông tin cá nhân hay dữ liệu sức khỏe của người tham gia.',backupButtons())+(notes?button('add','Ghi nhật ký','Plus','btn blue'):'')+
  (notes?'<div class="panel timeline">'+notes+'</div>':'<button class="panel empty" data-do="add">'+icon('NotebookPen')+'Ghi lại thử nghiệm tiếp theo</button>')+'</details>'
 }
 function editNote(i){
@@ -183,16 +183,25 @@ function checklist(k,items){
  }).join('')
 }
 function progress(){
- const tasks=data.tasks?.length?data.tasks:SAMPLE_TN03.tasks;
+ const tasks=(data.tasks?.length?data.tasks:SAMPLE_TN03.tasks).map(item=>{
+   // Preserve workbook rows and saved check indices while clarifying the internal display deadlines.
+   const label={
+    'Chốt số liệu và hoàn thiện poster':'Đối chiếu poster với số liệu đã chốt trong thời gian nghiên cứu',
+    'Hoàn thiện sản phẩm và mô hình':'Chuẩn bị nguyên mẫu và mô hình để trưng bày',
+    'Gửi hồ sơ cho Sở trước hạn':'Đơn vị dự thi gửi hồ sơ cho Sở trước hạn',
+    'Dự thi cấp tỉnh':'Dự kiến kết thúc kỳ thi cấp tỉnh'
+   };
+   return Object.hasOwn(label,item.title)?{...item,title:label[item.title]}:item;
+ });
  const done=tasks.filter((_,i)=>appState.done[i]).length,total=tasks.length;
  const formItems=forms.map((title,i)=>({title:'0'+(i+1)+' · '+title,deadline:''}));
- return sourceTag()+title('Từ nghiên cứu đến dự thi','Nhóm bắt đầu ngày 10/03/2026. Kế hoạch dự thi kéo dài đến 10/01/2027.','<a class="small" href="docs/cap-nhat.html">Hành trình qua ảnh '+icon('ArrowRight')+'</a>')+
+ return sourceTag()+title('Từ nghiên cứu đến dự thi','Nhật ký từ 10/03/2026. Lịch thi cấp tỉnh từ 08 đến 10/01/2027 theo Công văn 5455.','<a class="small" href="docs/cap-nhat.html">Hành trình qua ảnh '+icon('ArrowRight')+'</a>')+
  '<div class="pastStrip"><a href="#nhat-ky"><b>Tháng 3–4</b>Thử hai cách đo</a><a href="#nhat-ky"><b>Tháng 5–10</b>Thiết kế khung và mạch</a><a href="docs/bc-tn03.pdf"><b>Tháng 11</b>Lắp máy lên nộm</a><a href="#du-lieu"><b>21/12/2026</b>Ghi 17 nhịp ép</a></div>'+
- '<section class="projectCheck panel"><div class="eyebrow">CẬP NHẬT NGÀY 22/12/2026</div><h2>Đã có gì, còn cần kiểm tra gì?</h2><div class="actions" style="margin:0 0 18px"><a class="small blue" href="docs/tien-do-22-12.pdf" target="_blank" rel="noopener">Báo cáo tiến độ · 3 trang</a><a class="small" href="docs/bang-kiem.pdf" target="_blank" rel="noopener">In bảng kiểm 17 việc</a><a class="link" href="docs/bang-kiem.pdf" download>Tải PDF có ô đánh dấu</a></div><div class="projectStates"><div><h3>Đã có bản để xem</h3><p><a href="docs/bao-cao.pdf" target="_blank" rel="noopener">Báo cáo IIIa</a>, <a href="docs/minh-chung.html">bảng minh chứng</a>, <a href="docs/poster-in.pdf" target="_blank" rel="noopener">poster ba tấm</a>, <a href="#thuyet-trinh">14 slide</a>, <a href="luyen-tap.html">36 câu phản biện</a> và <a href="#hoi-dap">trợ lý hỏi đáp</a>.</p></div><div><h3>Kết quả trên nộm</h3><p>Nhóm đã ghi <a href="#du-lieu">17 nhịp qua USB</a>. Cả 17 nhịp đều có cảnh báo cảm biến góc. Nhóm chưa dùng góc nghiêng hoặc độ lún để đánh giá thao tác.</p></div><div><h3>Chờ xác nhận của nhóm</h3><p>Đối chiếu <a href="docs/chi-phi.html#can-bo-sung">10 khoản thiếu chứng từ</a> với <a href="docs/thiet-bi.html">ảnh thiết bị</a>. Kiểm tra đủ bảy biểu mẫu, chữ ký và xác nhận nộp hồ sơ. Tổng duyệt, kiểm tra thiết bị và hậu cần theo lịch bên dưới.</p></div></div></section>'+
- '<details class="beginMore"><summary>Phần phát triển thêm và việc cần kiểm chứng</summary><article class="panel tasks"><h3>Kiểm tra máy trên web</h3><p>Trạm kiểm tra đã chạy thử tình huống mất kết nối với dữ liệu mô phỏng. Khi dùng M1 thật, cần <a href="docs/ket-noi-m1.pdf">đối chiếu cổng và hai kênh đo</a>. Vùng tô trên 3D chỉ gợi ý nơi kiểm tra. Nếu mất tín hiệu USB, web chưa thể kết luận dây nào đứt hay bo nào hỏng.</p><h3>Hiệu chuẩn và đánh giá</h3><p>Kiểm tra đầu nối cảm biến góc và đặt tải đã biết lên hai gối đo. Nhóm đã thử chạy một cây quyết định trên bo. Để đánh giá độ chính xác, cần thêm các lượt tập do người chấm độc lập đánh giá. <a href="docs/tien-do-22-12.pdf#page=3">Xem báo cáo trang 3</a>.</p><h3>Phương án Gen2</h3><p>Dự toán điện tử là 943.000 đ. Hồ sơ chưa ghi nhận đơn mua riêng cho Gen2. <a href="docs/chi-phi.html#gen2">Xem căn cứ chi phí</a>.</p></article></details>'+
- '<details class="beginMore" '+(done?'open':'')+'><summary>Kế hoạch dự thi và hồ sơ · 24/12 đến 10/01</summary>'+backupButtons()+'<article class="panel tasks"><div class="row"><h3>'+done+' / '+total+' việc đã đánh dấu</h3><b>'+Math.round(100*done/total)+'%</b></div><progress max="'+total+'" value="'+done+'"></progress><p>Đánh dấu khi hoàn thành. Thời điểm xác nhận ghi theo giờ Việt Nam. Trạng thái và nhật ký cá nhân lưu trên trình duyệt này. Bản sao JSON chứa cả hai phần.</p>'+checklist('done',tasks)+'</article>'+
- title('Hồ sơ cần đối chiếu','Chỉ đánh dấu sau khi đã kiểm tra bản gốc và chữ ký.')+
- '<article class="panel tasks">'+checklist('forms',formItems)+'<p>Trang chỉ lưu dấu xác nhận cá nhân. Lưu riêng bản có chữ ký và xác nhận nộp hồ sơ của Sở.</p></article></details>'
+ '<section class="projectCheck panel"><div class="eyebrow">HỒ SƠ CẤP TỈNH &nbsp; / &nbsp; CÔNG VĂN 5455</div><h2>Nộp trước 17 giờ ngày 24/12/2026</h2><div class="actions" style="margin:0 0 16px"><a class="btn blue" href="docs/the-le.html#ho-so">Kiểm tra hồ sơ</a><a class="small" href="docs/the-le.html#tieu-chi">20 tiêu chí chấm</a><a class="small" href="docs/the-le.html#khai-bao">Khai báo AI và hỗ trợ</a></div><p>Đơn vị dự thi nộp trên hệ thống của Sở. Cần xác nhận ngày duyệt, ngày kết thúc nghiên cứu và chữ ký. Lưu riêng biên nhận sau khi gửi. <a href="docs/the-le.html">Xem lịch, thể lệ và văn bản gốc ↗</a></p></section><section class="projectCheck panel"><div class="eyebrow">MINH CHỨNG NGÀY 22/12/2026</div><h2>Kết quả và việc còn thiếu</h2><div class="actions" style="margin:0 0 18px"><a class="small blue" href="docs/tien-do-22-12.pdf" target="_blank" rel="noopener">Báo cáo tiến độ · 3 trang</a><a class="small" href="docs/bang-kiem.pdf" target="_blank" rel="noopener">Kế hoạch nội bộ · 17 việc</a><a class="link" href="docs/bang-kiem.pdf" download>Tải bản kế hoạch</a></div><div class="projectStates"><div><h3>Đã có bản để xem</h3><p><a href="docs/bao-cao.pdf" target="_blank" rel="noopener">Báo cáo IIIa</a>, <a href="docs/minh-chung.html">bảng minh chứng</a>, <a href="docs/poster-in.pdf" target="_blank" rel="noopener">bộ in ba tấm</a>, <a href="docs/poster.pdf">poster điện tử 4 trang</a>, <a href="#thuyet-trinh">14 slide</a>, <a href="luyen-tap.html">36 câu phản biện</a> và <a href="#hoi-dap">trợ lý hỏi đáp</a>.</p></div><div><h3>Kết quả trên nộm</h3><p>M1 đã ghi <a href="#du-lieu">17 nhịp qua USB</a>. Cả 17 nhịp đều có cảnh báo cảm biến góc. Chưa dùng góc nghiêng hoặc độ lún để đánh giá thao tác.</p></div><div><h3>Cần trường đối chiếu</h3><p>Đối chiếu <a href="docs/chi-phi.html#can-bo-sung">10 khoản thiếu chứng từ</a> với <a href="docs/thiet-bi.html">ảnh thiết bị</a>. <a href="docs/the-le.html#tom-tat">Rà bản IIIb</a> vì số người tham gia trong bản cũ mâu thuẫn với IIIa. Không tính 17 nhịp thành 17 người.</p></div></div></section>'+
+ '<details class="beginMore"><summary>Phần phát triển thêm và việc cần kiểm chứng</summary><article class="panel tasks"><h3>Kiểm tra máy trên web</h3><p>Trạm kiểm tra đã chạy thử tình huống mất kết nối với dữ liệu mô phỏng. Khi dùng M1 thật, cần <a href="docs/ket-noi-m1.pdf">đối chiếu cổng và hai kênh đo</a>. Vùng tô trên 3D chỉ gợi ý nơi kiểm tra. Nếu mất tín hiệu USB, web chưa thể kết luận dây nào đứt hay bo nào hỏng.</p><h3>Hiệu chuẩn và đánh giá</h3><p>Kiểm tra đầu nối cảm biến góc và đặt tải đã biết lên hai gối đo. Dự án đã thử chạy một cây quyết định trên bo. Để đánh giá độ chính xác, cần thêm các lượt tập do người chấm độc lập đánh giá. <a href="docs/tien-do-22-12.pdf#page=3">Xem báo cáo trang 3</a>.</p><h3>Phương án Gen2</h3><p>Dự toán điện tử là 943.000 đ. Hồ sơ chưa ghi nhận đơn mua riêng cho Gen2. <a href="docs/chi-phi.html#gen2">Xem căn cứ chi phí</a>.</p></article></details>'+
+ '<details class="beginMore" '+(done?'open':'')+'><summary>Kế hoạch nội bộ và giấy tờ theo hoạt động</summary>'+backupButtons()+'<article class="panel tasks"><div class="row"><h3>'+done+' / '+total+' việc đã đánh dấu</h3><b>'+Math.round(100*done/total)+'%</b></div><progress max="'+total+'" value="'+done+'"></progress><p>Các mốc Excel dùng để phân công nội bộ. Chỉ dùng số liệu đến ngày kết thúc nghiên cứu đã được xác nhận. Tháng 1 dành cho trưng bày và tổng duyệt. <a href="docs/the-le.html#doi-chieu">Xem mốc chốt dữ liệu.</a> Thời điểm xác nhận ghi theo giờ Việt Nam. Trạng thái và nhật ký cá nhân lưu trên trình duyệt này. Bản sao JSON lưu nhật ký và kế hoạch nội bộ. Tải bảng kiểm cấp tỉnh riêng ở mục Thể lệ.</p>'+checklist('done',tasks)+'</article>'+
+ title('Giấy tờ theo hoạt động thực tế','Bảy mục dưới đây thuộc kế hoạch cũ. Chỉ kiểm tra khi có hoạt động tương ứng. Mẫu cần nộp xem tại bảng kiểm hồ sơ cấp tỉnh.')+
+ '<article class="panel tasks">'+checklist('forms',formItems)+'<p>Chỉ đánh dấu giấy tờ đã xem bản gốc. Trang lưu dấu tự kiểm trên máy. Lưu riêng bản có chữ ký và xác nhận nộp hồ sơ của Sở.</p></article></details>'
 }
 // Reuse the same film index, player and chapters as the project and slide deck.
 function videoRoom(){
@@ -200,12 +209,12 @@ function videoRoom(){
    <a class="videoBack" href="#tong-quan">${icon('ArrowLeft')} Trang chủ TN03</a>
    <div class="watchHeader"><h1 id="videoTitle">Phòng video</h1>
      <button data-do="gallery">${icon('Images')} Ảnh thực tế</button></div>
-   <p>Chọn một phim để xem lời thuyết minh, chuyển đến từng cảnh hoặc tải bản MP4.</p>
+   <p>Chọn phim để nghe thuyết minh, chuyển cảnh hoặc tải MP4. Đây là phim giới thiệu có ghi công hỗ trợ. <a href="docs/the-le.html#an-danh">Kiểm tra trước khi trình bày</a>.</p>
    ${projectClips()}
    <div class="videoPractice">
      <div><h2>Thử trên nộm 3D</h2><p>M1 đo lực ép trên nộm. Cảnh nút xốp bật ra là minh họa riêng.</p></div>
      <div class="actions"><button class="btn blue" data-use-m1="plug">${icon('Orbit')} Mở mô phỏng</button>
-       <a class="videoBack" href="media/nut-xop.mp4?v=tn03-2312" target="_blank" rel="noopener">${icon('Play')} Xem đoạn phim 5 giây</a></div>
+       <a class="videoBack" href="media/nut-xop.mp4?v=tn03-film24" target="_blank" rel="noopener">${icon('Play')} Xem đoạn phim 5 giây</a></div>
    </div>
  </section>`;
 }
@@ -230,6 +239,13 @@ function docs(){
     return '<a data-find="nguồn tham khảo '+text(ref.kind)+'" href="'+text(ref.url)+'" target="_blank" rel="noopener"><span><b>'+text(ref.title)+'</b><small>'+text(ref.note)+'</small></span>'+icon('ArrowUpRight')+'</a>';
    }).join('')+'</details>';
  const menus=[
+   group('FileText','Thể lệ và hồ sơ dự thi',
+     link('Bảng kiểm hồ sơ cấp tỉnh','16 mục','docs/the-le.html#ho-so',false,'hạn nộp phụ lục 24/12 17 giờ')+
+     link('Đối chiếu báo cáo và tóm tắt','IIIa · IIIb','docs/the-le.html#tom-tat',false,'17 người học P1 P2 P3')+
+     link('Khai báo AI và hỗ trợ','Nhật ký · V · VI','docs/the-le.html#khai-bao',false,'trí tuệ nhân tạo công nghệ số')+
+     link('Ẩn danh và phiên bản poster','Trình bày','docs/the-le.html#an-danh')+
+     link('Tiêu chí chấm dự án kỹ thuật','20 tiêu chí','docs/the-le.html#tieu-chi',false,'ban giám khảo chấm điểm')+
+     link('Văn bản và bảng tra cứu','6 tài liệu','docs/the-le.html#van-ban',false,'quy định quyết định 3195 công văn 5455 kế hoạch 1562 thông tư 84')),
    group('FileText','Hồ sơ bổ sung ngày 22/12/2026',
      link('Báo cáo tiến độ','3 trang PDF','docs/tien-do-22-12.pdf')+
      link('Ảnh và kích thước M1','Xem trên web','docs/thiet-bi.html',false,'A01 A02 A03 A04 A05 A06 A07 A08 A09 A10 A11 A12 A13 A14 A15 STL hộp màn hình tấm đế')+
@@ -239,11 +255,11 @@ function docs(){
      link('Ảnh đơn hàng','15 ảnh · PDF','docs/don-hang.pdf')+
      link('Chi tiết chi phí','Excel','data/chi-phi.xlsx',true)),
    group('Images','Xem thiết bị và cách hoạt động',
-     item('Ảnh thực tế của nhóm',photos.length+' ảnh','data-do="gallery"')+
+     item('Ảnh thực tế của M1',photos.length+' ảnh','data-do="gallery"')+
      link('Phòng video','Tất cả phim','#phong-video')+
      mediaM1.map((_,i)=>movie(i)).join('')+item('Thử ép trên nộm','3D','data-press')+
      item('Nút xốp bật ra trên nộm','3D','data-use-m1="plug"')+
-     '<p>Cảnh có bác sĩ là minh họa. Nhóm chỉ thử thiết bị M1 trên nộm.</p>'),
+     '<p>Cảnh có bác sĩ là minh họa. M1 chỉ dùng để thử trên nộm.</p>'),
    group('ChartColumn','Kiểm tra '+original.length+' nhịp ép',
      link('Bảng 6 trong báo cáo','Tr. 11','docs/bao-cao.pdf#page=11')+
      link('Đọc biểu đồ và so sánh hai nhịp','Trên web','#du-lieu')+
@@ -251,7 +267,7 @@ function docs(){
      link('Đối chiếu từng kết quả với nguồn','Minh chứng','docs/minh-chung.html')+
      link('Tải bảng số đo từng nhịp','CSV','data/bang-6.csv',true)+
      link('Tải bảng tính của dự án','Excel','data/TN03.xlsx',true)+
-     '<p>Mỗi dòng trong Bảng 6 ghi lại lúc lực ép đạt đỉnh. Nhóm cần hiệu chuẩn từng cảm biến trước khi đánh giá độ chính xác.</p>','dữ liệu số liệu thực nghiệm r03 r10'),
+     '<p>Mỗi dòng trong Bảng 6 ghi lại lúc lực ép đạt đỉnh. Cần hiệu chuẩn từng cảm biến trước khi đánh giá độ chính xác.</p>','dữ liệu số liệu thực nghiệm r03 r10'),
    group('BookOpen','Đọc báo cáo và quá trình nghiên cứu',
      link('Báo cáo kết quả tháng 12 · Phụ lục IIIa','PDF','docs/bao-cao.pdf')+
      link('Đề tài gốc tháng 11 · BC-TN03','PDF','docs/bc-tn03.pdf')+
@@ -264,18 +280,19 @@ function docs(){
      link('Kết nối máy qua USB','PDF','docs/ket-noi-m1.pdf')+
      link('Kiểm tra lỗi và nguồn điện','Đọc trên web','docs/kiem-tra-loi.html')+
      link('Hướng dẫn dự án','Đọc trên web','docs/huong-dan.html')+
-     link('Tải hướng dẫn dự án','Word','docs/huong-dan.docx',true),'cấu tạo lắp ráp'),
+     link('Hướng dẫn lưu trữ','Word','docs/huong-dan.docx',true),'cấu tạo lắp ráp'),
    group('Monitor','Chuẩn bị thuyết trình',
      item('Trình chiếu trên web','14 trang','data-talk="start"')+
      link('Bài thuyết trình','PDF','docs/thuyet-trinh.pdf')+
-     link('Poster tổng quan','PDF','docs/poster.pdf')+
+     link('Poster điện tử','PDF · 4 trang','docs/poster.pdf')+
+     link('Poster dự thảo có nguồn hình','PDF · 4 trang','docs/poster-doi-chieu.pdf')+
      link('Poster ba tấm để in','PDF','docs/poster-in.pdf')+
      link('Luyện trả lời phản biện','36 câu','luyen-tap.html'),'slide trình chiếu'),
    group('FileText','Tra cứu tài liệu tham khảo',
      link('Danh mục nguồn của dự án','Đọc trên web','docs/tai-lieu-tham-khao.html')+
      refs('Hướng dẫn sơ cứu và nghiên cứu',[0,1,2])+
      refs('Thông số linh kiện từ nhà sản xuất',[3,4,7])+
-     refs('Thư viện lập trình tham khảo',[5,6],'Đây là gợi ý cho thử nghiệm tiếp theo. Nhóm chưa xác nhận M1 sử dụng các thư viện này.'))
+     refs('Thư viện lập trình tham khảo',[5,6],'Đây là gợi ý cho thử nghiệm tiếp theo. Chưa có xác nhận M1 sử dụng các thư viện này.'))
  ];
  const bars=[['Trái',r.f1],['Phải',r.f2]].map(([side,n])=>
    '<div class="libBar"><span>'+side+'</span><i aria-hidden="true"><i style="width:'+100*n/r.total+'%"></i></i><b>'+fmt(n)+' N</b></div>').join('');
@@ -292,7 +309,7 @@ function docs(){
   '<div class="libFeedback"><span role="status" aria-live="polite"></span><button data-doc-clear hidden>Xóa tìm kiếm</button></div>'+
   '<div class="libGroups">'+menus.join('')+'</div></div>'+
   '<aside class="libExample" aria-labelledby="libEx"><div class="libKicker">Ví dụ từ Bảng 6</div><h2 id="libEx">Nhịp ép thứ 3</h2>'+
-  '<p>Trong '+original.length+' nhịp ép thử trên nộm, nhóm đặt mã <b>R03</b> cho nhịp thứ 3.</p>'+
+  '<p>Trong '+original.length+' nhịp ép thử trên nộm, bảng ghi mã <b>R03</b> cho nhịp thứ 3.</p>'+
   '<div class="libGauge">'+bars+'</div>'+
   '<p><b>Bên phải chịu lực nhiều hơn.</b> Tổng lực lúc này là '+fmt(r.total)+' N. Chữ N là ký hiệu của niutơn, đơn vị đo lực.</p>'+
   '<a class="libSource" href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Xem Bảng 6 gốc · Trang 11 '+icon('ArrowUpRight')+'</a>'+
@@ -366,7 +383,7 @@ function render(reset=true){
  if(index<2||index===6){
    const intro=$('.intro');if(!intro.dataset.home)intro.dataset.home=intro.innerHTML;
    intro.innerHTML=index===0?`
-     <div class="eyebrow"><span></span> NHÓM HỌC SINH TN03</div>
+     <div class="eyebrow"><span></span> TN03 &nbsp; / &nbsp; VẬT LÝ KỸ THUẬT</div>
      <h1>Đo lực ép bụng<br>trên nộm với <em>M1</em></h1>
      <p>Khi luyện sơ cứu hóc dị vật, làm sao biết tay ép lệch bên nào? M1 dùng hai cảm biến để đo lực bên trái và bên phải trên bụng nộm.</p>
      <div class="actions"><button class="btn blue" data-film="0">${icon('Play')} Xem phim · 1:28</button><button class="btn" data-press>${icon('Hand')} Thử ép trên nộm</button></div>

@@ -21,7 +21,7 @@ Số trang PDF tính cả bìa và mục lục.
 | Nhịp R09 | Khi tổng lực đạt đỉnh, kênh phải ghi 23,09 N. Lúc nhả tay, kênh này xuống −1,02 N và máy báo lỗi. | [Hình 13 và đoạn dưới Bảng 6](docs/bao-cao.pdf#page=11). CSV chỉ chứa số đo tại đỉnh. Cảnh báo nằm ở `Poster!D38:F38` trong Excel. |
 | Wi-Fi trên bo ngày 21/12/2026 | Trong bốn pha không tải, mỗi pha 5 giây, kênh phải sụt dưới −0,9 N 48 lần lúc bật Wi-Fi và 0 lần ở cả ba pha tắt. | [Hình 8–9, mục 3.1](docs/bao-cao.pdf#page=9). Chưa xác định cơ chế nhiễu. |
 | Tốc độ xử lý ngày 21/12/2026 | ESP32-S3 chạy cây quyết định mẫu 1.000 lần, trung vị 1 µs mỗi lần. | [Bảng 5](docs/bao-cao.pdf#page=10). Chưa đo độ trễ toàn hệ thống hay độ chính xác phân loại của AI. |
-| Cảm biến góc | Cả 17 nhịp ngày 21/12 đều có cảnh báo `MPU_FAULT`. | [Báo cáo tiến độ 22/12, trang 3](docs/tien-do-22-12.pdf#page=3). Nhóm chưa dùng góc nghiêng hay độ lún để đánh giá thao tác. |
+| Cảm biến góc | Cả 17 nhịp ngày 21/12 đều có cảnh báo `MPU_FAULT`. | [Báo cáo tiến độ 22/12, trang 3](docs/tien-do-22-12.pdf#page=3). Báo cáo chưa dùng góc nghiêng hay độ lún để đánh giá thao tác. |
 
 ## Phân biệt hai cấu hình
 
@@ -48,3 +48,9 @@ Mở [mô hình đã tách dây](https://giakhanh22102004abcd-cmyk.github.io/tn0
 **Phát 17 nhịp** dùng các đỉnh đã lưu. [Mã phát lại](assets/live.js) đặt khoảng cách 1,4 giây để trình diễn. CSV thiếu mốc thời gian nên không cho biết nhịp độ thực tế. [Giao diện USB](docs/ket-noi-m1.pdf#page=2) đã được thử bằng cổng mô phỏng, chưa xác minh với M1 vật lý.
 
 **Chỉ dùng trên nộm.** Ghi chú “Đủ lực & chạm” trong CSV không xác lập ngưỡng an toàn trên người. [Mục 4.4](docs/bao-cao.pdf#page=13) nêu các phép hiệu chuẩn còn thiếu. [Thử nghiệm trên người học](docs/bao-cao.pdf#page=7) mới là kế hoạch.
+
+## Đối chiếu hồ sơ dự thi
+
+- [IIIa · 15 trang](docs/bao-cao.pdf) ghi 17 nhịp đo trên nộm. Bản tóm tắt IIIb ghi 17 người tham gia, trong khi [IIIa, trang 7](docs/bao-cao.pdf#page=7) ghi chưa triển khai đánh giá trên người học. Tạm ngừng dùng bản IIIb này để nhà trường đối chiếu với dữ liệu gốc.
+- [Poster điện tử · 4 trang](docs/poster.pdf) đã ghi lĩnh vực Vật lý kỹ thuật. [Ba tấm in](docs/poster-in.pdf) dùng cho trưng bày. [Bản nháp đối chiếu](docs/poster-doi-chieu.pdf) còn chờ nhà trường xem xét.
+- [Danh mục hồ sơ](docs/the-le.html#ho-so) · [Ẩn danh](docs/the-le.html#an-danh) · [Công cụ và hỗ trợ](docs/the-le.html#khai-bao) · [Văn bản cuộc thi](docs/the-le.html#van-ban)

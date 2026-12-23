@@ -207,7 +207,7 @@
   if(typeof viewer!=='undefined')viewer?.spin?.(false);
   modal('Cách dùng M1 trên nộm',
    '<div class="mu"><div class="muSteps">'+steps.map(([label],i)=>'<button data-lesson="'+i+'"><b>'+(i+1)+'</b>'+label+'</button>').join('')+'</div>'+
-   '<div class="muScene"><canvas aria-label="Mô phỏng M1 trên nộm. Kéo để xoay hoặc dùng các phím mũi tên." tabindex="0"></canvas><div class="muPin" hidden><i></i><b></b></div><span class="muBadge">MINH HỌA 3D</span><div class="muShade"></div><div class="muEnd" hidden><div><small>NHÓM NGHIÊN CỨU</small><strong>Nhóm học sinh TN03</strong><p>Hai gối đo cho thấy lực dồn về bên nào.</p><div class="muBy"><img alt="GK" src="assets/logo-GK.svg"><b>Đặng Gia Khánh · Hỗ trợ kỹ thuật</b></div></div></div><strong class="muPhase"></strong><button class="muVoice" data-op="voice" type="button"></button><button class="muFocus" title="Về góc máy hướng dẫn" aria-label="Về góc máy hướng dẫn">'+icon('Focus')+'</button></div>'+
+   '<div class="muScene"><canvas aria-label="Mô phỏng M1 trên nộm. Kéo để xoay hoặc dùng các phím mũi tên." tabindex="0"></canvas><div class="muPin" hidden><i></i><b></b></div><span class="muBadge">MINH HỌA 3D</span><div class="muShade"></div><div class="muEnd" hidden><div><small>MÔ PHỎNG TRÊN NỘM</small><strong>TN03 · M1</strong><p>Hai gối đo cho thấy lực dồn về bên nào.</p><div class="muBy"><img alt="GK" src="assets/logo-GK.svg"><b>Đặng Gia Khánh · Hỗ trợ kỹ thuật</b></div></div></div><strong class="muPhase"></strong><button class="muVoice" data-op="voice" type="button"></button><button class="muFocus" title="Về góc máy hướng dẫn" aria-label="Về góc máy hướng dẫn">'+icon('Focus')+'</button></div>'+
    '<div class="muText"><div class="muTitle" aria-live="polite"><h3></h3><p></p></div><div class="muDetails"></div></div>'+
    '<div class="muBar"><button data-op="back" title="Bước trước" aria-label="Bước trước">'+icon('ChevronLeft')+'</button><button data-op="play"></button><button data-op="next" title="Bước tiếp" aria-label="Bước tiếp">'+icon('ChevronRight')+'</button><input type="range" min="0" max="'+end+'" value="0" step=".01" aria-label="Tua mô phỏng"><span class="muClock"></span><button data-op="reset" aria-label="Phát lại từ đầu" title="Phát lại từ đầu">'+icon('RotateCcw')+'</button></div>'+
    '<div class="muNote"><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 · Phụ lục IIIa ↗</a> · <a href="media/cach-dung.txt?v=m1nam" target="_blank" rel="noopener">Lời đọc ↗</a> · <a href="docs/thiet-bi.html#hop" target="_blank" rel="noopener">Ảnh hộp thật ↗</a> · Thử nghiệm trên nộm. Các đỉnh lực lấy từ hồ sơ. Người và chuyển động là minh họa 3D.</div></div>','wide muDialog');
@@ -325,7 +325,7 @@
     clip.setAttribute('aria-label','Minh họa tay ép và nút xốp bật ra trên nộm');
     clip.onloadeddata=()=>{if(!closed)videoPose()};
     clip.onerror=()=>{clip.hidden=true;get('.muDiagram').hidden=index!==5};
-    clip.src='media/nut-xop.mp4?v=tn03-2312';
+    clip.src='media/nut-xop.mp4?v=tn03-film24';
     get('.muDiagram').before(clip);
    }
    if(!clip)return;

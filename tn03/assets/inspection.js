@@ -26,7 +26,7 @@ window.M1Inspect=(()=>{
    const n=[2,1,2,1,1,1,1,1,1];
    const subtotal=(from,to)=>m.costs.slice(from,to).reduce((s,c)=>s+c.amount,0);
    return '<div class="costBox"><div class="costIntro"><div><small>DỰ TOÁN LINH KIỆN &nbsp; / &nbsp; 11.2026</small><h3>'+currency(subtotal(0,9))+'</h3></div><div>Cơ khí và cảm biến <b>'+currency(subtotal(0,6))+'</b></div><div>Điều khiển và hiển thị <b>'+currency(subtotal(6,9))+'</b></div></div>'+
-   '<p>Nhóm đã trả <b>1.569.362 đ</b> cho 23 đơn, gồm cả dụng cụ và vật tư mua theo gói. Cần kiểm đếm linh kiện đã lắp để tính giá một bộ M1. '+ref('docs/chi-phi.html','Xem chi phí và chứng từ')+'</p><p>Dưới đây là 9 khoản dự toán tháng 11, chưa gồm thân nộm.</p>'+
+   '<p>Tổng tiền đã trả là <b>1.569.362 đ</b> cho 23 đơn, gồm cả dụng cụ và vật tư mua theo gói. Cần kiểm đếm linh kiện đã lắp để tính giá một bộ M1. '+ref('docs/chi-phi.html','Xem chi phí và chứng từ')+'</p><p>Dưới đây là 9 khoản dự toán tháng 11, chưa gồm thân nộm.</p>'+
    '<div class="bom">'+m.costs.map((v,i)=>
     (i===0||i===6?'<h4>'+(i===0?'01 &nbsp; Cơ khí và cảm biến':'02 &nbsp; Điều khiển và hiển thị')+'</h4>':'')+
     '<div><span><b>'+text(v.label)+'</b><small>'+text(v.scope)+'</small></span><span class="priceQty">'+n[i]+' × '+currency(v.amount/n[i])+'</span><b>'+currency(v.amount)+'</b></div>').join('')+'</div>'+

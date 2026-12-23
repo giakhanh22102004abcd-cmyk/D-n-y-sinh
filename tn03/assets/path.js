@@ -4,17 +4,17 @@
     {
       label: 'Cách làm', photo: 'z04', caption: 'Hai gối đo dưới tấm ép',
       title: 'Vì sao phải đọc hai gối cùng lúc?',
-      text: 'Mỗi gối có thể đạt lực lớn nhất ở một thời điểm khác nhau. Nhóm tìm lúc tổng lực đạt đỉnh rồi đọc cả hai gối tại chính thời điểm đó.',
+      text: 'Mỗi gối có thể đạt lực lớn nhất ở một thời điểm khác nhau. Tìm lúc tổng lực đạt đỉnh rồi đọc cả hai gối tại chính thời điểm đó.',
       more: 'Cách xác định phía chịu lực',
-      detail: 'Sau khi gá lên nộm, nhóm trừ bì khi chưa ép. Hai gối cách tâm 13 mm về mỗi phía. Khi tấm ép gần cân bằng, gối nào chịu tải lớn hơn thì hợp lực lệch về phía đó. Lúc gần nhả hết lực, nhiễu nhỏ cũng có thể làm vị trí tính được dao động mạnh.',
+      detail: 'Sau khi gá lên nộm, trừ bì khi chưa ép. Hai gối cách tâm 13 mm về mỗi phía. Khi tấm ép gần cân bằng, gối nào chịu tải lớn hơn thì hợp lực lệch về phía đó. Lúc gần nhả hết lực, nhiễu nhỏ cũng có thể làm vị trí tính được dao động mạnh.',
       page: 6, ref: 'Hình 5', href: '#cau-tao', action: 'Tách lớp mô hình 3D'
     },
     {
       label: 'Lỗi đã gặp', photo: 'z15', caption: 'Bo điều khiển ESP32-S3',
       title: 'Chưa ép, vì sao kênh phải báo lực âm?',
-      text: 'Khi bật Wi-Fi trên bo, kênh phải sụt dưới −0,9 N <b>48 lần trong 5 giây</b>. Trong 5 giây kế tiếp, sau khi tắt Wi-Fi, nhóm ghi nhận <b>0 lần</b>.',
+      text: 'Khi bật Wi-Fi trên bo, kênh phải sụt dưới −0,9 N <b>48 lần trong 5 giây</b>. Trong 5 giây kế tiếp, sau khi tắt Wi-Fi, hệ thống ghi nhận <b>0 lần</b>.',
       more: 'Điều phép thử chưa giải thích được',
-      detail: 'Nhóm theo dõi bốn pha liên tiếp khi không tải. Ở hai pha trên, độ lệch chuẩn giảm từ 0,527 N xuống 0,236 N. Khi tắt Wi-Fi, cả ba lần trừ bì đều thành công. Nhóm chọn truyền qua USB, nhưng cần lặp thử nghiệm và đổi thứ tự bật, tắt để kiểm tra nguyên nhân.',
+      detail: 'Phép thử gồm bốn pha liên tiếp khi không tải. Ở hai pha trên, độ lệch chuẩn giảm từ 0,527 N xuống 0,236 N. Khi tắt Wi-Fi, cả ba lần trừ bì đều thành công. M1 chuyển sang truyền qua USB, nhưng cần lặp thử nghiệm và đổi thứ tự bật, tắt để kiểm tra nguyên nhân.',
       page: 9, ref: 'Hình 8', href: '#theo-doi', action: 'Mở trang theo dõi USB'
     },
     {
@@ -87,7 +87,7 @@ const studyParts = [
  {photos:['z07','z02','z03'],time:14.5,cue:'Tấm ép trên cụm bụng',ask:'Tại đỉnh tổng lực, cần cộng hai số đọc nào?',answers:['Hai số cùng thời điểm','Đỉnh riêng của từng gối'],ok:0,why:'Tấm ép truyền tải xuống cả hai gối. Mỗi gối có thể đạt đỉnh ở một thời điểm khác nên phải dùng hai giá trị cùng thời điểm.'},
  {photos:['z02','z07','z06'],time:14.5,cue:'Vùng cảm biến trên tấm ép',ask:'Màng FSR trên mặt tấm giúp nhận biết điều gì?',answers:['Vùng có tiếp xúc','Tổng lực chính xác theo N'],ok:0,why:'Hai vùng bụng và ba vùng lưng ghi nhận tiếp xúc. Cụm 3D chỉ hiển thị hai màng ở bụng. Tổng lực trên tấm được tính từ hai gối đo.'},
  {photos:['z08','z14','z09','z10'],time:11.8,cue:'Từ cáp dẹt đến mạch đọc',ask:'Gần 200 dòng ghi mỗi giây có nghĩa là mỗi kênh đo mới 200 lần mỗi giây?',answers:['Có','Chưa đủ căn cứ'],ok:1,why:'Tốc độ ghi bản tin và tốc độ chuyển đổi của cảm biến có thể khác nhau. Kiểm tra cờ co_mau_moi trong dữ liệu D5 để đếm số mẫu mới.'},
- {photos:['z15','z18','z12','z23'],time:3,cue:'Màn hình và bo ESP32-S3',ask:'Vì sao nhóm ưu tiên USB khi trình diễn?',answers:['Hạn chế nhiễu quan sát được','Tăng tải danh định'],ok:0,why:'Trong hai pha 5 giây không tải, số lần kênh phải dưới −0,9 N giảm từ 48 xuống 0 sau khi tắt Wi-Fi. Phép thử cần được lặp lại để kiểm tra nguyên nhân.'}
+ {photos:['z15','z18','z12','z23'],time:3,cue:'Màn hình và bo ESP32-S3',ask:'Vì sao ưu tiên USB khi trình diễn?',answers:['Hạn chế nhiễu quan sát được','Tăng tải danh định'],ok:0,why:'Trong hai pha 5 giây không tải, số lần kênh phải dưới −0,9 N giảm từ 48 xuống 0 sau khi tắt Wi-Fi. Phép thử cần được lặp lại để kiểm tra nguyên nhân.'}
 ];
 function studyEntry(){
  return '<section class="studyEntry panel"><div class="eyebrow">TỰ HỌC &nbsp; / &nbsp; M1 THÁNG 12</div><h2>Đối chiếu với máy thật</h2><p>Chọn một cụm để xoay mô hình, xem ảnh gốc và tìm chi tiết đó trong phim. Mỗi cụm có một câu hỏi tự kiểm tra.</p><div class="studyGrid">'+studyParts.map((v,i)=>'<button data-study="'+i+'"><img src="assets/photos/'+v.photos[0]+'.webp" loading="lazy" alt=""><span>'+componentNames[i]+'</span></button>').join('')+'</div></section>'

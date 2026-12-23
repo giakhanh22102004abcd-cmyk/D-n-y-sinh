@@ -54,7 +54,7 @@ window.M1_DETAILS=[
       "photo": "z03",
       "role": "Ngàm giữ hướng chuyển động của tấm ép so với đế. Ở kiểu dùng lá uốn, một đầu lá được kẹp cố định, đầu kia đi theo tấm ép.",
       "check": "Nhìn qua khe bên để phân biệt khung tối màu bao quanh với dầm kim loại nằm bên trong. Dầm tạo tín hiệu đo lực.",
-      "nov": "Hai lá PETG rộng 15 mm, nhịp 32 mm. Nhóm tăng độ dày từ 0,8 mm trên bản vẽ lên 1,4 mm khi gia công.",
+      "nov": "Hai lá PETG rộng 15 mm, nhịp 32 mm. Bản sau tăng độ dày từ 0,8 mm trên bản vẽ lên 1,4 mm khi gia công.",
       "dec": "Bốn ngàm in 3D giữ tấm ép song song với đế. Chưa có căn cứ áp độ dày lá uốn tháng 11 cho bốn ngàm này."
     },
     {
@@ -119,7 +119,7 @@ window.M1_DETAILS=[
       "photo": "z07",
       "role": "Dầm bên phải nhận phần lực còn lại qua tấm ép. Khi đo riêng hai bên, ta so sánh hai số đọc ở cùng thời điểm tổng lực đạt đỉnh.",
       "check": "Không cộng hai giá trị lớn nhất lấy ở hai thời điểm khác nhau. Chúng có thể thuộc hai lần ép khác nhau.",
-      "nov": "Khi tính toán, nhóm giả định mỗi dầm chịu một nửa tải. Máy chỉ đọc được tổng lực.",
+      "nov": "Khi tính toán, bản tính giả định mỗi dầm chịu một nửa tải. Máy chỉ đọc được tổng lực.",
       "dec": "Gối phải cách tâm 13 mm. Ở nhịp R03, bên phải nhận 45,14 N và bên trái nhận 19,48 N."
     },
     {
@@ -317,7 +317,7 @@ window.M1_DETAILS=[
       "role": "ESP32-S3 nhận các số đọc, ghép chúng với thời điểm ghi và gửi dữ liệu sang máy tính. Nó cũng điều khiển thông tin hiện trên màn hình.",
       "check": "Ảnh cận cho thấy chữ N16R8 trên miếng kim loại. Mũi tên cạnh dây xanh chưa đủ để xác định dây nối vào chân nào.",
       "nov": "ESP32-S3-N16R8 có hai lõi, xung tối đa 240 MHz, 16 MB Flash và 8 MB PSRAM. Bo nền đục lỗ có kích thước 50 × 70 mm.",
-      "dec": "Ảnh cận ghi N16R8, tương ứng 16 MB Flash và 8 MB PSRAM. Nhóm thử không tải trong bốn pha, mỗi pha 5 giây. F₂ xuống dưới −0,9 N 48 lần ở pha bật Wi-Fi và 0 lần trong cả ba pha tắt. Chưa xác định cơ chế nhiễu."
+      "dec": "Ảnh cận ghi N16R8, tương ứng 16 MB Flash và 8 MB PSRAM. Đã thử không tải trong bốn pha, mỗi pha 5 giây. F₂ xuống dưới −0,9 N 48 lần ở pha bật Wi-Fi và 0 lần trong cả ba pha tắt. Chưa xác định cơ chế nhiễu."
     },
     {
       "label": "Vỏ hộp và bo nền",

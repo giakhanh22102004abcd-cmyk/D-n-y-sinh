@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {gateway} from '../bridge/handler.mjs';
 import {readFileSync} from 'node:fs';
 import {table,sources} from '../bridge/evidence.mjs';
+import vm from 'node:vm';
 import {randomUUID} from 'node:crypto';
 const env={OPENAI_API_KEY:randomUUID(),M1_ACCESS_CODE:randomUUID()};
 const origin='https://giakhanh22102004abcd-cmyk.github.io';
@@ -12,10 +13,12 @@ const app=gateway({call:async(url,opts)=>{
   assert.equal(opts.headers.Authorization,'Bearer '+env.OPENAI_API_KEY);
   const body=JSON.parse(opts.body);assert(!opts.body.includes(env.M1_ACCESS_CODE));
   assert.strictEqual(body.store,false);assert.strictEqual(body.text.format.strict,true);
+  assert(body.instructions.includes('trước 17 giờ ngày 24/12/2026'));
+  assert(body.text.format.schema.properties.citations.items.enum.includes('S25'));
   seen.push(JSON.parse(body.input));
   if(sim==='fail')return Response.json({error:env.OPENAI_API_KEY},{status:401});
   if(sim==='bad')return Response.json({status:'incomplete'});
-  const response={answer:'Câu trả lời thử',citations:['S8','S8','https://invalid.example/'],next:'Hỏi tiếp?'};
+  const response={answer:'Câu trả lời thử',citations:sim==='rules'?['S20','S26']:['S8','S8','https://invalid.example/'],next:'Hỏi tiếp?'};
   return Response.json({status:'completed',output:[{type:'message',content:[{type:'output_text',text:JSON.stringify(response)}]}]});
 }});
 async function send(body={},status=200,path='/ask',extra={}){
@@ -30,7 +33,45 @@ for(const [i,row] of table.entries()){
  const [id,f1,f2,total,e,a,b]=csv[i].split(',');
  assert.deepEqual(row,{id,f1:+f1,f2:+f2,total:+total,e:+e,adc1:+a,adc2:+b});
 }
-assert.equal(new Set(sources.map(s=>s.id)).size,18);
+assert.deepEqual(sources.map(s=>s.id),Array.from({length:28},(_,i)=>'S'+(i+1)));
+const script=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const exercise=JSON.parse(script('luyen-tap.html').match(/id="bank">(.+?)<\/script>/)[1]);
+assert.equal(exercise.qa.length,36);
+assert.equal(exercise.kwords.length,exercise.qa.length);
+assert.match(exercise.qa[5][1],/Đặng Gia Khánh.*ChatGPT\/Codex/);
+assert.match(exercise.qa[5][2],/trường xác nhận/);
+const ctx={};ctx.window=ctx;
+vm.runInNewContext(script('assets/m1-chat.js'),ctx);
+for(const {title,link} of sources)assert(ctx.validM1Source([title,link]),link);
+for(const bad of ['https://example.org','docs/../another.html','docs/the-le.html#fake','docs/quy-dinh/unknown.pdf','docs/quy-dinh/cv-5455.pdf?redirect=x','docs/quy-dinh/../a.pdf'])assert(!ctx.validM1Source(['',bad]),bad);
+// Exercise the same local question index, evidence overrides and follow-ups as the website.
+for(const name of ['data/sample','data/parts','data/knowledge','data/ask-extra','data/ask-proof','assets/ask-engine'])vm.runInNewContext(script(name+'.js'),ctx);
+ctx.fmt=n=>String(n);ctx.signed=ctx.fmt;
+ctx.decemberParts=ctx.PART_FACTS.dec.map((_,i)=>['Bộ phận '+i]);
+ctx.studyParts=ctx.PART_FACTS.dec.map(()=>({photos:['setup']}));
+vm.runInNewContext(script('assets/ask.js').split('// CHAT UI')[0]+'Object.assign(window,{guide,topics,byid,complete});})();',ctx);
+for(const [,ids] of ctx.topics)for(const id of ids)assert(ctx.byid[id],id);
+for(const item of ctx.M1_EXTRA.filter(i=>i.contest)){
+  const answer=ctx.complete(ctx.guide.resolve(item.q));
+  assert.equal(answer.id,item.id);
+  assert.equal(answer.next.length,item.next.length);
+  assert(ctx.guide.recap(answer,'source').answer.includes(item.fact));
+  for(const ref of answer.refs)if(ref[1].startsWith('docs/'))assert(ctx.validM1Source(ref),ref[1]);
+}
+for(const [q,id] of [
+  ['Ai làm poster bằng AI có phải khai?','declaration'],['Tác giả là ai?','author'],['Báo cáo IIIa có bao nhiêu trang?','report'],
+  ['M1 đã đủ điều kiện thi chưa?','dossier'],['IIIb giới hạn gì?','report'],['xác nhận nhật ký bao nhiêu lần?','journal'],
+  ['Thể lệ cuộc thi ở đâu?','rules'],['Quyết định 3195','rules'],['khi nào thi?','schedule'],['Hạn nộp hồ sơ?','schedule'],
+  ['Khi nào kết thúc nghiên cứu?','cutoff'],['Có được đo thêm không?','cutoff'],['TN03 có đủ hồ sơ chưa?','dossier'],
+  ['Dùng ChatGPT có phải khai không?','declaration'],['AI phải khai báo không?','declaration'],['Nhật ký nghiên cứu','journal'],
+  ['Cá nhân hay nhóm?','author'],['Ai làm web?','support'],['Ai hỗ trợ kỹ thuật?','support'],['Poster có để QR không','anonymity'],
+  ['giám khảo chấm điểm thế nào?','grading'],['điều kiện dự thi','eligibility'],['AI trên máy','m18'],['Ai kiểm chứng?','proof'],
+  ['R03 và R10','rows'],['An toàn trên người?','limits'],['D14','d14'],['100 điểm trên đồ thị','x6'],
+])assert.equal(ctx.guide.resolve(q)?.id,id,q);
+assert.match(ctx.byid.author.answer,/cá nhân.*nhà trường/);
+assert.match(ctx.byid.schedule.answer,/trước 17 giờ ngày 24\/12\/2026.*08\/01 đến 10\/01\/2027/);
+assert.match(ctx.byid.declaration.fact,/trước 30\/09\/2026/);
+
 await send({},200,'/health');
 await send({},401,'/ask',{Authorization:'Bearer wrong'});
 await send({},403,'/ask',{Origin:'https://invalid.example'});
@@ -47,7 +88,10 @@ assert.deepEqual(second.usb,['U07']);assert.deepEqual(seen[1].previous,[]);
 assert.equal(seen[1].USB[0].exMm,4.33);assert(!seen[1].USB[0].raw);
 await send({...q,share:true,usb:[{id:1,t:420,peak:87,f1:null,f2:null,warnings:[]}]});
 assert(!('exMm' in seen[2].USB[0]));
+sim='rules';
+const rules=await send({question:'Hạn nộp và khai báo người hỗ trợ?'});
+assert.deepEqual(rules.refs.map(ref=>ref[1]),['docs/quy-dinh/cv-5455.pdf#page=1','docs/the-le.html#khai-bao']);
 sim='fail';await send(q,502);sim='bad';await send(q,502);
 sim='ok';while(seen.length<12)await send(q);await send(q,429);
-console.log('OK · archive, health, authentication, origins, consent, privacy, mono, dual, citations, failure handling and throttling.');
+console.log('OK · contest guidance, local questions, allowed links, archive, health, authentication, origins, consent, privacy, mono, dual, citations, failure handling and throttling.');
 

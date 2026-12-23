@@ -2,6 +2,12 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 23/12/2026 · Thể lệ và phim minh họa
+
+- [Bảng kiểm](docs/the-le.html) đối chiếu văn bản cấp tỉnh với Thông tư 84. Phần kiểm tra có thể lưu trên máy, lọc và tải CSV. Tách kế hoạch nội bộ khỏi lịch nộp, dữ liệu trên nộm khỏi thông tin P1–P3 đang chờ xác minh.
+- [Poster dự thảo](docs/poster-doi-chieu.pdf) ghi nguồn từng hình. Mục khai báo tập hợp công cụ, hỗ trợ kỹ thuật và phần việc cần xác nhận. Các tài liệu gốc vẫn được giữ để đối chiếu.
+- Bản tin 88 giây, thực hành 19 giây và đoạn nút xốp 5 giây dùng hình dựng mới. Hai phim có lời giữ nguyên âm thanh và mốc chọn cảnh. Đoạn 5 giây là hình thay thế trong mô phỏng.
+
 ## 23/12/2026 · Hồ sơ ngày 22/12 và mô phỏng trên nộm
 
 - [Báo cáo tiến độ](docs/tien-do-22-12.pdf) ghi nhận 17 nhịp ép qua USB. Cả 17 nhịp đều có cảnh báo cảm biến góc. Phần Tiến độ tách riêng các bước cần kiểm chứng trên máy và dự toán Gen2.

@@ -50,7 +50,7 @@ window.M1FaultPanel=(()=>{
   HOT:heatCause,OBSERVED:heatCause,OVER_CURRENT:'Tải vượt mức hoặc dây bị chập có thể làm nóng giắc và hỏng bo. Cảnh báo quá dòng chưa chứng minh chip đã cháy.',
   NO_ACK:'Có thể mất nguồn cục bộ, lỏng giắc, sai cấu hình giao tiếp hoặc bo chưa khởi động.',
   STATIC:'Nếu đã tác động đúng vị trí, kênh có thể bị kẹt, dây lỏng hoặc dữ liệu bị làm tròn. Số đo đứng yên khi không tác động là bình thường.',
-  DIP:'Có thể do nhiễu dây, lệch điểm không hoặc gối còn chịu tải. Mốc −0,9 N lấy từ thử nghiệm của nhóm, chỉ dùng khi không tải.',
+  DIP:'Có thể do nhiễu dây, lệch điểm không hoặc gối còn chịu tải. Mốc −0,9 N lấy từ loạt thử của M1, chỉ dùng khi không tải.',
   FRESH:'Máy vẫn gửi dữ liệu, nhưng chưa ghi nhận mẫu lực mới. Có thể mạch đọc bị gián đoạn hoặc chương trình chưa cập nhật cờ.',
   SCREEN:'Có thể thiếu nguồn ở màn hình, lỏng cáp hoặc chương trình chưa bật đèn nền.',
   PORT:'Cổng có thể đang được ứng dụng khác sử dụng hoặc chưa được cấp quyền. Đóng ứng dụng chiếm cổng và kiểm tra quyền Web Serial.',

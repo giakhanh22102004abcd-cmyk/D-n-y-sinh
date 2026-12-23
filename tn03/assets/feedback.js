@@ -14,7 +14,7 @@
     ratings.map((r,i)=>'<label><input type="radio" name="score" value="'+(i+1)+'" aria-label="'+(i+1)+' trên 5, '+r+'" required><span>'+(i+1)+'</span></label>').join('')+
     '</div><div class="ends"><span>Rất khó</span><span>Rất dễ</span></div></fieldset>'+
     '<label>Điều gì nên giữ lại hoặc cải thiện?<textarea name="note" rows="3" maxlength="450" placeholder="Ví dụ, tôi muốn nhìn rõ hơn đầu nối của cáp dẹt."></textarea></label>'+
-    '<p>Bạn có thể sao chép góp ý để gửi riêng cho Khánh. Nếu dùng GitHub, bạn cần đăng nhập và xác nhận trước khi đăng công khai. Vui lòng bỏ tên học sinh và dữ liệu cá nhân.</p>'+
+    '<p>Bạn có thể sao chép góp ý để gửi riêng cho Khánh. Nếu dùng GitHub, bạn cần đăng nhập và kiểm tra quyền xem của kho trước khi gửi. Vui lòng bỏ tên học sinh và dữ liệu cá nhân.</p>'+
     '<div class="actions"><button class="btn" name="copy" type="button">Sao chép góp ý</button><button class="btn blue" type="submit">Mở bản nháp GitHub ↗</button></div><output aria-live="polite"></output></form>', 'gkReview');
    const form=document.querySelector('#popup.gkReview form'),out=form.querySelector('output');
    const summary=()=>{
@@ -30,7 +30,7 @@
    });
    form.addEventListener('submit',e=>{
      e.preventDefault();
-     const url=new URL('https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/issues/new');
+     const url=new URL('https://github.com/giakhanh22102004abcd-cmyk/D-n-y-sinh/issues/new');
      url.searchParams.set('title','[M1] Góp ý về '+form.elements.topic.value.toLowerCase());
      url.searchParams.set('body',summary());
      window.open(url.href,'_blank','noopener,noreferrer');

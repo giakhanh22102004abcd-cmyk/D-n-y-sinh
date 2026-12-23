@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phương pháp đo và kiểm chứng của TN03 · TN03</title>
+<title>Phương pháp đo và kiểm chứng · TN03</title>
 <link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="../assets/main.css"><link rel="stylesheet" href="docs.css?v=oc6">
 <link rel="canonical" href="https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/phuong-phap.html"></head>
 <body style="background:white">
@@ -265,16 +265,17 @@ opposite = [(a, b) for a, b in near if a[3] * b[3] &lt; 0]
 print(&quot;Số cặp&quot;, len(pairs), len(near), len(opposite))
 print(&quot;Trái và phải&quot;, sum(r[3] &lt; 0 for r in rows), sum(r[3] &gt; 0 for r in rows))</code></pre>
 <p>Đoạn mã kiểm tra bảng giá trị tại đỉnh. Việc xác định lại đỉnh, kiểm tra mất mẫu và xác minh thời điểm cảnh báo cần chuỗi tín hiệu gốc theo thời gian.</p>
-<h2 id="6-vai-trò-của-ai-và-công-việc-còn-lại">6. Vai trò của AI và công việc còn lại</h2>
+<h2 id="6-vai-trò-của-ai-và-công-việc-còn-lại">6. M1 đã thử được gì với AI?</h2>
 <p><strong>Cảnh báo hiện tại do quy tắc phần mềm tạo ra.</strong> Trong 1.000 lượt chạy cây quyết định mẫu trên ESP32-S3, thời gian trung vị là 1 µs, phân vị 95% và 99% cùng bằng 2 µs, lớn nhất 10 µs. Bộ nhớ trống trước và sau khi chạy cùng là 211.344 byte. Kết quả cho biết thời gian xử lý của phép tính thử. Độ trễ từ cảm biến đến màn hình và độ chính xác nhận diện lỗi cần các phép thử riêng.</p>
-<h3 id="kế-hoạch-kiểm-chứng">Kế hoạch kiểm chứng</h3>
+<p><strong>AI dùng để trình bày.</strong> Việc đánh số trên <a href="anh-thiet-bi.pdf#page=1">ảnh nguyên mẫu</a> có AI hỗ trợ. Phim dùng <a href="../media/voice-credit.txt">giọng tổng hợp</a>. Khi <a href="the-le.html#khai-bao">khai báo công cụ</a>, tách những việc này khỏi thử nghiệm trên bo mạch.</p>
+<h3 id="kế-hoạch-kiểm-chứng">Các phép thử dự kiến</h3>
 <ol type="1">
 <li><strong>Hiệu chuẩn lực.</strong> Dùng sáu mức 0, 5, 10, 20, 30 và 40 kg, hai chiều tăng và giảm, ba vòng để có 36 điểm xác định hệ số. Kiểm tra lại độc lập ở 12 điểm. Mục tiêu sai số tối đa 5% áp dụng cho tám điểm từ 10 đến 40 kg. Kiểm tra điểm 0 riêng, dùng mức 5 kg để tham khảo. Quy trình D1 đặt mục tiêu hệ số biến thiên tối đa 2% khi lặp cùng tải.</li>
 <li><strong>Kiểm tra vị trí.</strong> Đặt cùng tải tại −10, 0 và +10 mm, đối chiếu với mục tiêu sai số ±2 mm. Lặp lại sau khi tháo và gá thiết bị. Kiểm tra đầu nối quán tính, độ trôi và ảnh hưởng của tải động.</li>
 <li><strong>So sánh đầu vào cho AI.</strong> C1 chỉ dùng tổng lực. C2 thêm eₓ. C3 bổ sung diễn biến theo thời gian và năm vùng chạm. Cần nhãn độc lập và tách theo người để một người không xuất hiện trong cả tập huấn luyện lẫn tập kiểm tra.</li>
-<li><strong>Đánh giá việc học.</strong> Sau khi có phê duyệt chuyên môn và đồng thuận phù hợp, kế hoạch dự kiến bốc thăm chia 52–60 sinh viên từ 18 tuổi thành hai nhóm. Mỗi người thực hiện 10 nhịp trước tập, ba lượt luyện mỗi lượt 10 nhịp, rồi 10 nhịp sau tập. Chỉ một nhóm nhận phản hồi khi luyện. Hai lần kiểm tra đều tắt phản hồi. Chỉ số chính là thay đổi số nhịp đạt trên 10 của từng người, sau đó so sánh giữa hai nhóm. Lần kiểm tra sau bảy ngày đánh giá mức duy trì.</li>
+<li><strong>Đánh giá việc học trên nộm, chưa triển khai.</strong> Sau khi có phê duyệt chuyên môn và đồng thuận phù hợp, kế hoạch dự kiến bốc thăm chia 52–60 sinh viên từ 18 tuổi thành hai nhóm. Mỗi người thực hiện 10 nhịp trước tập, ba lượt luyện mỗi lượt 10 nhịp, rồi 10 nhịp sau tập. Chỉ một nhóm nhận phản hồi khi luyện. Hai lần kiểm tra đều tắt phản hồi. Chỉ số chính là thay đổi số nhịp đạt trên 10 của từng người, sau đó so sánh giữa hai nhóm. Lần kiểm tra sau bảy ngày đánh giá mức duy trì.</li>
 </ol>
-<p>Các bước này chưa có kết quả xác nhận tại mốc báo cáo. Buồng thử Gen-2 ở Hình 14 cũng mới ở giai đoạn thiết kế.</p>
+<p>Theo <a href="bao-cao.pdf#page=7">IIIa, trang 7</a>, chưa có kết quả đánh giá trên người học. Chỉ đưa số liệu đã kiểm chứng vào <a href="the-le.html#ho-so">hồ sơ dự thi</a>. Buồng thử Gen-2 ở Hình 14 cũng mới ở giai đoạn thiết kế.</p>
 <h2 id="đối-chiếu-hồ-sơ">Đối chiếu hồ sơ</h2>
 <ul>
 <li><strong>Phụ lục IIIa, Báo cáo kết quả thực hiện dự án TN03</strong>, tháng 12/2026. Mục 2.1–2.4 trình bày cấu tạo và phương pháp. Hình 8–12 cùng Bảng 3–5 ghi các phép kiểm tra. Hình 13, 13a, Bảng 6–7 và mục 4.1–4.4 ghi dữ liệu, phân tích và giới hạn.</li>

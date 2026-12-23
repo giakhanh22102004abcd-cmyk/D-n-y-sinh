@@ -43,7 +43,7 @@
    '<div class="rx"><div class="rxView"><strong>3D · Kéo để xoay M1</strong>'+btn('voice','Volume2','Bật lời đọc')+'</div>'+
    '<div class="rxStage"><canvas tabindex="0" aria-label="M1 trên nộm. Kéo hoặc dùng phím mũi tên để xoay."></canvas>'+
    '<div class="rxTools">'+btn('in','ZoomIn','Phóng to')+btn('out','ZoomOut','Thu nhỏ')+btn('camera','Focus','Về góc nhìn của phim')+'</div>'+
-   '<div class="pressFoam" hidden>Minh họa riêng · Nút xốp</div><div class="pressThanks" hidden><small>NHÓM HỌC SINH TN03</small><strong>Cảm ơn bạn đã theo dõi.</strong><span>Thử xoay máy hoặc xem lại từng bước.</span><b><img alt="GK" src="assets/logo-GK.svg" width="30" height="30">Đặng Gia Khánh · Hỗ trợ kỹ thuật</b></div></div>'+
+   '<div class="pressFoam" hidden>Minh họa riêng · Nút xốp</div><div class="pressThanks" hidden><small>DỰ ÁN TN03</small><strong>Cảm ơn bạn đã theo dõi.</strong><span>Thử xoay máy hoặc xem lại từng bước.</span><b><img alt="GK" src="assets/logo-GK.svg" width="30" height="30">Đặng Gia Khánh · Hỗ trợ kỹ thuật</b></div></div>'+
    '<div class="rxPlaybar">'+btn('play','Play','Phát')+btn('restart','RotateCcw','Phát lại từ đầu')+'<input type="range" min="0" max="19" step=".01" aria-label="Tua mô phỏng M1" value="0"><span class="rxTime"></span></div>'+
    '<div class="rxAside"><strong>Chọn cảnh để dừng hình</strong><div class="rxKey">'+keys+'</div>'+
    '<p class="rxCaption" aria-live="polite"></p><div class="pressData" hidden><b>R03 · '+N(row.total)+'</b><div><span>Trái '+N(row.f1)+'</span><span>Phải '+N(row.f2)+'</span></div></div></div>'+

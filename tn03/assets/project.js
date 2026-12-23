@@ -138,7 +138,7 @@ function filmSound(video,voiceURL){
 function watchM1(id,start=0,playNow=false){
  const f=mediaM1[id];if(!f)return;
  document.querySelectorAll('.studyView video').forEach(v=>v.pause());
- const src='media/'+f.id, key='?v=tn03-2312', voiceURL='media/thuyet-minh/'+f.id+'.mp3?v=m1audio1';
+ const src='media/'+f.id, key='?v=tn03-film24', voiceURL='media/thuyet-minh/'+f.id+'.mp3?v=m1audio1';
  const previous=document.getElementById('filmPlayer');
  if(previous){previous.pause();previous.removeAttribute('src');previous.load()}
  const initial=Number.isFinite(start)?Math.max(0,start):0;
@@ -147,10 +147,10 @@ function watchM1(id,start=0,playNow=false){
  const resources=(f.source||'')+'<a data-voice-link href="'+voiceURL+'" target="_blank" rel="noopener">Nghe riêng MP3 ↗</a>'+'<a href="'+src+'.txt'+key+'" download>Lời đọc</a><a href="'+src+'.vtt'+key+'" download>Phụ đề VTT</a><a href="media/voice-credit.txt?v=m1nam" target="_blank" rel="noopener">Thông tin giọng đọc</a>';
  modal(f.title,'<div class="filmTabs" role="group" aria-label="Chọn phim">'+tabs+'</div>'+
  '<div class="filmTheater"><div class="filmStage"><div class="filmViewport"><video id="filmPlayer" aria-label="'+f.title+'" src="'+src+'.mp4'+key+'" poster="'+src+'.jpg'+key+'" preload="metadata" playsinline controls>'+filmTrack(f.id,true)+'</video>'+
- '<div class="filmContinue" hidden><span>NHÓM HỌC SINH TN03</span><strong>'+(id===0?'Tổng lực gần nhau.<br>Hướng lệch khác nhau.':'Cảm ơn bạn đã theo dõi!')+'</strong><div><button type="button" '+(id===3?'data-press>Thử ép với M1 3D':'data-use-m1>Thử trên nộm 3D')+'</button><button type="button" data-replay>Phát lại phim</button></div></div>'+'</div>'+
+ '<div class="filmContinue" hidden><span>DỰ ÁN TN03</span><strong>'+(id===0?'Tổng lực gần nhau.<br>Hướng lệch khác nhau.':'Cảm ơn bạn đã theo dõi!')+'</strong><div><button type="button" '+(id===3?'data-press>Thử ép với M1 3D':'data-use-m1>Thử trên nộm 3D')+'</button><button type="button" data-replay>Phát lại phim</button></div></div>'+'</div>'+
  '<div class="filmUnder"><b id="filmScene"></b><button type="button" id="filmRecover" aria-pressed="false">Khôi phục tiếng</button><button type="button" class="filmMute" aria-pressed="false">Tắt tiếng</button><label>Tốc độ <select id="filmRate" aria-label="Tốc độ phát"><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option selected value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label></div><audio hidden id="filmVoice" preload="none"></audio><p hidden id="filmSoundStatus" role="status"></p><div class="spokenLine '+(id?'shortSpeech':'')+'" aria-label="Lời thuyết minh"></div></div>'+
  '<section class="filmIndex"><h4>Chọn cảnh <small>'+f.steps.length+' cảnh</small></h4><div class="chapters" aria-label="Các cảnh phim">'+chapters+'</div></section></div>'+
- '<p class="filmCaption">'+f.desc+'</p><div class="row filmFoot"><small>'+resources+'</small><a href="'+src+'.mp4'+key+'" download class="link">'+icon('Download')+' Tải MP4</a></div>','wide cinema');
+ '<p class="filmCaption">'+f.desc+' <a href="docs/the-le.html#khai-bao">Nguồn dựng phim và hỗ trợ ↗</a></p><div class="row filmFoot"><small>'+resources+'</small><a href="'+src+'.mp4'+key+'" download class="link">'+icon('Download')+' Tải MP4</a></div>','wide cinema');
  const v=$('#filmPlayer'),chips=$$('.cinema .chapters button'),list=$('.cinema .chapters'),label=$('#filmScene'),rate=$('#filmRate');
  const finish=dialog.querySelector('.filmContinue');
  const sound=filmSound(v,voiceURL);
@@ -225,7 +225,7 @@ function manikinPanel(){
  '<p>Chọn ảnh để phóng to. Hai ảnh thao tác cho thấy phản hồi trên màn hình trong lần thử tháng 11. Bảng 17 nhịp ép dùng dữ liệu đo tháng 12.</p></section>'
 }
 function projectClips(){
- return '<div class="clipGrid">'+mediaM1.map((f,i)=>'<button class="clip" data-film="'+i+'"><div class="clipPic"><img src="media/'+f.id+'.jpg?v=m1nam" alt=""><span>'+icon('Play')+'</span></div><div class="clipLabel"><small>'+f.format+' &nbsp; · &nbsp; '+f.time+'</small><h3>'+f.title+'</h3></div>'+icon('ArrowUpRight')+'</button>').join('')+'</div>'
+ return '<div class="clipGrid">'+mediaM1.map((f,i)=>'<button class="clip" data-film="'+i+'"><div class="clipPic"><img src="media/'+f.id+'.jpg?v=tn03-film24" alt=""><span>'+icon('Play')+'</span></div><div class="clipLabel"><small>'+f.format+' &nbsp; · &nbsp; '+f.time+'</small><h3>'+f.title+'</h3></div>'+icon('ArrowUpRight')+'</button>').join('')+'</div>'
 }
 function fileLinks(){
  return '<div class="recordGrid">'+[['bc-tn03','Đề tài gốc','Tháng 11 · 13 trang'],['bao-cao','Báo cáo kết quả','IIIa · Tháng 12 · 15 trang'],['poster','Poster dự án','Tổng quan và số đo'],['poster-in','Poster in','Ba tấm'],['thuyet-trinh','Bài thuyết trình','14 trang trình chiếu']].map(([file,name,desc])=>'<a class="record" href="docs/'+file+'.pdf" target="_blank" rel="noopener">'+icon('FileText')+'<div><b>'+name+'</b><small>'+desc+' · PDF</small></div>'+icon('ArrowUpRight')+'</a>').join('')+'</div>';
@@ -233,25 +233,26 @@ function fileLinks(){
 function project(){
  const D=SAMPLE_TN03;
  return `<section class="tour" aria-label="Ba bước tìm hiểu dự án">
-   <a href="docs/cap-nhat.html"><img src="assets/photos/z01.webp" alt=""><span><small>01 &nbsp; Ý tưởng</small><b>Vì sao nhóm làm M1?</b></span>${icon('ArrowRight')}</a>
+   <a href="docs/cap-nhat.html"><img src="assets/photos/z01.webp" alt=""><span><small>01 &nbsp; Ý tưởng</small><b>Vì sao cần M1?</b></span>${icon('ArrowRight')}</a>
    <button data-use-m1><img src="assets/photos/setup.webp" alt=""><span><small>02 &nbsp; Thử nghiệm</small><b>Gắn máy lên nộm</b></span>${icon('ArrowRight')}</button>
    <a href="?luc=1#cau-tao"><img src="assets/photos/z04.webp" alt=""><span><small>03 &nbsp; Kết quả</small><b>So sánh lực hai bên</b></span>${icon('ArrowRight')}</a>
  </section>
  <div class="watchHeader"><h2><a href="#phong-video">Phòng video ${icon('ArrowRight')}</a></h2><button data-do="gallery">${icon('Images')} Ảnh thực tế</button></div>`+
  projectClips()+researchPath()+
+ '<details class="beginMore"><summary>Minh chứng và hồ sơ dự thi</summary><section class="method"><h3>Từ số đo đến báo cáo</h3><p>Đọc <a href="docs/bao-cao.pdf#page=11">Bảng 6</a> để kiểm tra 17 nhịp trên nộm. Xem <a href="docs/minh-chung.html">nguồn số liệu</a> và <a href="docs/poster-doi-chieu.pdf">poster dự thảo 4 trang</a> để đối chiếu hình ảnh, kết quả và giới hạn đo.</p><div class="actions"><a class="small blue" href="docs/the-le.html">Thể lệ và hồ sơ</a><a class="small" href="docs/the-le.html#tieu-chi">20 tiêu chí chấm</a><a class="small" href="docs/the-le.html#khai-bao">Khai báo AI và hỗ trợ</a></div></section></details>'+
  '<details class="beginMore"><summary>Ảnh lắp trên nộm và từng bộ phận</summary>'+manikinPanel()+studyEntry()+'</details>'+
  '<details class="beginMore"><summary>Hai gối đo hoạt động thế nào?</summary>'+
  designStory()+'<section class="method"><div class="eyebrow">THÁNG 12/2026 · CÁCH ĐO</div><h2>Từ hai gối đo đến vị trí hợp lực</h2><div class="buildSteps">'+[
- ['z03','Chọn cơ cấu','Cảm biến màng đơn dễ bão hòa. Thanh trượt bị kẹt khi lực xiên. Nhóm chuyển sang hai gối đo song song, mỗi gối cách tâm 13 mm.'],
+ ['z03','Chọn cơ cấu','Cảm biến màng đơn dễ bão hòa. Thanh trượt bị kẹt khi lực xiên. Thiết kế chuyển sang hai gối đo song song, mỗi gối cách tâm 13 mm.'],
  ['z07','Gá lên nộm','Dây đai giữ đế mica trên nộm. Phiếu cắt ghi đế 140 × 140 mm và tấm ép 120 × 120 mm, cùng dày 5 mm. Hai vùng chạm ở bụng và ba vùng ở lưng ghi trình tự tiếp xúc.'],
- ['z14','Ghi tín hiệu','Sau khi gá, nhóm trừ bì khi không tải. Mạch đọc đưa hai kênh về ESP32-S3. Nhóm chọn USB sau thử nghiệm bật và tắt Wi-Fi trên bo.'],
+ ['z14','Ghi tín hiệu','Sau khi gá, trừ bì khi không tải. Mạch đọc đưa hai kênh về ESP32-S3. Dự án chọn USB sau thử nghiệm bật và tắt Wi-Fi trên bo.'],
  ['z18','Đọc kết quả','Tại thời điểm tổng lực đạt đỉnh, lấy đồng thời lực trái F₁ và lực phải F₂. So sánh hai giá trị này để xác định phía chịu tải lớn hơn.']
  ].map(([img,name,desc],i)=>'<article><button data-photo="'+ph(img)+'"><img loading="lazy" src="assets/photos/'+img+'.webp" alt="'+name+'">'+icon('Expand')+'</button><h3><em>0'+(i+1)+'</em> '+name+'</h3><p>'+desc+'</p></article>').join('')+'</div>'+
  '<div class="mechanics"><b>F = F₁ + F₂</b><b>eₓ = 13 × (F₂ − F₁) / F</b><span>Với tấm gần cân bằng, eₓ tính bằng mm. Dấu âm chỉ phía trái, dấu dương chỉ phía phải.</span><a class="link" href="docs/phuong-phap.html">Phương pháp '+icon('ArrowUpRight')+'</a></div></section>'+
  '</details><section class="projectResults"><div><div class="eyebrow">THỰC NGHIỆM &nbsp; / &nbsp; 21.12.2026</div><h2>Hai nhịp ép, hai hướng lệch</h2><p>Ở nhịp thứ 3, lực dồn sang phải. Đến nhịp thứ 10, lực dồn sang trái. Tổng lực chỉ chênh 4,94 N. Vị trí hợp lực quy đổi của chúng cách nhau <b>11,45 mm</b>. Chỉ nhìn tổng lực sẽ bỏ qua sự khác biệt này.</p><button class="link forceJump" data-load-link>Xem lực trên 3D</button><a class="link" href="#du-lieu">Đối chiếu 17 nhịp '+icon('ArrowRight')+'</a></div><div class="peakCompare">'+
  [D.rows[2],D.rows[9]].map(r=>'<div><div class="row"><b>'+r.id+' &nbsp; '+fmt(r.total)+' N</b><strong>'+signed(r.e)+' mm</strong></div><div class="ratio"><i style="width:'+100*(1-r.share)+'%"></i></div><div class="row"><span>Trái '+fmt(r.f1)+' N</span><span>Phải '+fmt(r.f2)+' N</span></div></div>').join('')+'</div></section>'+
- '<p class="readScope"><a href="docs/bao-cao.pdf#page=11">Bảng 6 · Trang 11, Phụ lục IIIa ↗</a> Nhóm đo trên nộm. Hai cảm biến còn cần hiệu chuẩn. Số liệu này chưa xác định được mức lực an toàn cho người.</p>'+
- '<details class="beginMore"><summary>Cách đọc số đo và giới hạn của kết quả</summary>'+medicalReading()+'<section class="projectLimits"><h3>Điều nhóm đã kiểm tra và việc còn phải làm</h3><p>Trong hai pha liên tiếp, mỗi pha 5 giây, kênh phải có 48 lần sụt dưới −0,9 N khi bật Wi-Fi và 0 lần khi tắt lại. Nhóm cần lặp phép đối chứng, hiệu chuẩn riêng hai kênh bằng tải chuẩn và ổn định đầu nối cảm biến quán tính.</p><p>Nhóm đã thử thời gian xử lý một cây quyết định trên bo. Chưa có bộ nhãn độc lập để xác nhận độ chính xác phân loại AI hoặc hiệu quả học tập. Thử nghiệm chỉ áp dụng cho nộm.</p><div class="actions"><a class="link" href="#tai-lieu">Đọc tài liệu và nguồn '+icon('ArrowRight')+'</a><button class="link" data-do="gallery">'+icon('Images')+'Xem '+photos.length+' ảnh thực tế</button></div></section></details><details class="beginMore"><summary>Chi phí, hướng phát triển và hồ sơ gốc</summary>'+nextSteps()+fileLinks()+'</details>';
+ '<p class="readScope"><a href="docs/bao-cao.pdf#page=11">Bảng 6 · Trang 11, Phụ lục IIIa ↗</a> Dữ liệu đo trên nộm. Hai cảm biến còn cần hiệu chuẩn. Số liệu này chưa xác định được mức lực an toàn cho người.</p>'+
+ '<details class="beginMore"><summary>Cách đọc số đo và giới hạn của kết quả</summary>'+medicalReading()+'<section class="projectLimits"><h3>Điều đã kiểm tra và việc còn phải làm</h3><p>Trong hai pha liên tiếp, mỗi pha 5 giây, kênh phải có 48 lần sụt dưới −0,9 N khi bật Wi-Fi và 0 lần khi tắt lại. Cần lặp phép đối chứng, hiệu chuẩn riêng hai kênh bằng tải chuẩn và ổn định đầu nối cảm biến quán tính.</p><p>Đã thử thời gian xử lý một cây quyết định trên bo. Chưa có bộ nhãn độc lập để xác nhận độ chính xác phân loại AI hoặc hiệu quả học tập. Thử nghiệm chỉ áp dụng cho nộm.</p><div class="actions"><a class="link" href="#tai-lieu">Đọc tài liệu và nguồn '+icon('ArrowRight')+'</a><button class="link" data-do="gallery">'+icon('Images')+'Xem '+photos.length+' ảnh thực tế</button></div></section></details><details class="beginMore"><summary>Chi phí, hướng phát triển và hồ sơ gốc</summary>'+nextSteps()+fileLinks()+'</details>';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-film]');if(b)watchM1(+b.dataset.film,Number(b.dataset.start)||0,e.isTrusted)});
 const novemberParts=[
@@ -260,17 +261,17 @@ const novemberParts=[
  ['Hai dầm đo tải','2 × 50 kg · một kênh HX711','Hai dầm nối song song để đọc tổng lực. Cấu hình này chưa cung cấp F₁ và F₂ độc lập. Vị trí dầm trong bản dựng được ước lượng.','z04','§3.2.1'],
  ['Tấm ép mica','120 × 120 × 5 mm','Tấm ép truyền lực xuống cơ cấu đo. Cảm biến quán tính MPU6050 được bố trí phía dưới để theo dõi chuyển động.','z07','§3.1.1–3.1.2'],
  ['Hai màng FSR 402','Khoang chữ L · 90°','Hai màng đặt vuông góc, nhận lực qua hai đĩa tỳ đường kính 12 mm. Phương án này dùng tỷ số hai tín hiệu để ước lượng hướng đẩy. Chưa kiểm chuẩn góc.','z02','§3.1.1, Hình 4'],
- ['Mạch đọc và cáp','HX711 · 80 mẫu/giây danh định','Đường cáp giữa hai cụm dài 1 m theo báo cáo. Mô hình rút ngắn cáp để nhìn rõ cả hai đầu. Nhóm hạ tốc độ I²C còn 100 kHz để giảm nhiễu.','z14','Bảng 2–3'],
+ ['Mạch đọc và cáp','HX711 · 80 mẫu/giây danh định','Đường cáp giữa hai cụm dài 1 m theo báo cáo. Mô hình rút ngắn cáp để nhìn rõ cả hai đầu. Bản thử hạ tốc độ I²C còn 100 kHz để giảm nhiễu.','z14','Bảng 2–3'],
  ['Hộp SideDock 05','109 × 72 × 34 mm · TFT 3,5 inch','Bo 50 × 70 mm mang ESP32-S3-N16R8. Hệ thống còn có cảm biến áp suất tham chiếu MPS20N0040D với HX710B. Vị trí mô-đun đỏ chỉ để minh họa.','z15','§3.1.2, Hình 7']
 ];
 function designStory(){
  return '<section class="method origin"><div class="eyebrow">TỪ Ý TƯỞNG ĐẾN NGUYÊN MẪU</div><h2>Vì sao máy được tách thành hai cụm?</h2>'+
- '<p>Đề tài gốc tháng 11/2026 mang tên “Nghiên cứu, thiết kế thiết bị hỗ trợ rèn luyện và đánh giá kỹ năng ép bụng sơ cứu dị vật đường thở trên mô hình nộm”. Khi đặt cả mạch và màn hình cạnh tấm ép, cụm bụng quá dày. Nhóm đưa phần điều khiển ra hộp riêng và nối lại bằng cáp. Các mốc thiết kế dưới đây theo Bảng 2 của BC-TN03. Nhật ký ghi nhận thử thanh trượt từ tháng 4.</p>'+
+ '<p>Đề tài gốc tháng 11/2026 mang tên “Nghiên cứu, thiết kế thiết bị hỗ trợ rèn luyện và đánh giá kỹ năng ép bụng sơ cứu dị vật đường thở trên mô hình nộm”. Khi đặt cả mạch và màn hình cạnh tấm ép, cụm bụng quá dày. Thiết kế đưa phần điều khiển ra hộp riêng và nối lại bằng cáp. Các mốc thiết kế dưới đây theo Bảng 2 của BC-TN03. Nhật ký ghi nhận thử thanh trượt từ tháng 4.</p>'+
  '<div class="milestones">'+[
- ['03–04/2026','Một màng FSR','Tín hiệu bão hòa khi ép mạnh và bị trôi nền. Nhóm chuyển sang đo tải bằng dầm kim loại.'],
- ['05/2026','Một dầm trượt','Khi đẩy xiên, cơ cấu trượt dễ kẹt. Nhóm chọn hai dầm song song và lá uốn dẫn hướng.'],
- ['06–09/2026','Tích hợp một khối','Bản thiết kế dùng đế 140 × 140 × 6 mm và lá uốn 0,8 mm. Nhóm quyết định tách hộp để giảm độ dày cụm bụng.'],
- ['26/11/2026','Hai cụm rời','Đế gia công 145 × 145 × 5 mm, lá PETG 1,4 mm. Nhóm sửa dây FSR, đổi chân đặt lại màn hình và giảm tốc độ I²C.']
+ ['03–04/2026','Một màng FSR','Tín hiệu bão hòa khi ép mạnh và bị trôi nền. Thiết kế chuyển sang đo tải bằng dầm kim loại.'],
+ ['05/2026','Một dầm trượt','Khi đẩy xiên, cơ cấu trượt dễ kẹt. Thiết kế dùng hai dầm song song và lá uốn dẫn hướng.'],
+ ['06–09/2026','Tích hợp một khối','Bản thiết kế dùng đế 140 × 140 × 6 mm và lá uốn 0,8 mm. Phương án mới tách hộp để giảm độ dày cụm bụng.'],
+ ['26/11/2026','Hai cụm rời','Đế gia công 145 × 145 × 5 mm, lá PETG 1,4 mm. Đã sửa dây FSR, đổi chân đặt lại màn hình và giảm tốc độ I²C.']
  ].map(([t,h,p])=>'<div><time>'+t+'</time><h3>'+h+'</h3><p>'+p+'</p></div>').join('')+'</div>'+
  '<div class="fieldPics">'+['hinh-2','hinh-8a','hinh-8b'].map(src=>'<button class="fieldPic" data-photo="'+ph(src)+'"><img loading="lazy" src="assets/photos/'+src+'.webp" alt=""><span>'+PHOTOS_TN03[ph(src)].title+' '+icon('Expand')+'</span></button>').join('')+'</div>'+
  '<p class="fine">Ảnh từ Hình 2 và Hình 8, BC-TN03. Hình 8a ghi 160,9 N và dải xanh. Giá trị này thấp hơn ngưỡng mặc định nêu tại mục 3.2.3. Chưa xác minh cấu hình lúc chụp. Hình chỉ minh họa phản hồi của máy trên nộm.</p>'+
@@ -279,7 +280,7 @@ function designStory(){
  [['Đế đã mô tả','145 × 145 × 5 mm','140 × 140 × 5 mm'],['Phản lực','Hai dầm chung một kênh HX711','Bảng 6 ghi riêng F₁ và F₂'],['Tiếp xúc','Hai màng FSR đặt vuông góc','Hai vùng bụng và ba vùng lưng'],['Thông tin có thể đọc','Tổng lực và trạng thái hiển thị','Tổng lực và độ lệch trái, phải tại đỉnh']].map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>Theo <a href="docs/lap-rap.pdf#page=2" target="_blank" rel="noopener">phiếu cắt ngày 19/11</a>, đế 140 mm là phương án được chọn. Cần đo đế đang lắp để xác nhận. Phim 3D và phép tính độ lệch bên dưới theo bản tháng 12. Với máy chỉ xuất tổng lực, không thể suy ngược hai lực trái và phải.</p></section>';
 }
 function nextSteps(){
- return '<section class="method"><div class="eyebrow">ĐỊNH HƯỚNG ỨNG DỤNG</div><h2>Từ buổi trình diễn đến bàn giao thiết bị</h2><p><a href="docs/bc-tn03.pdf#page=8" target="_blank" rel="noopener">Dự toán tháng 11</a> là <b>780.000 đồng</b> cho linh kiện, chưa gồm thân nộm.</p><p>Nhóm đã trả <b>1.569.362 đồng</b> theo <a href="docs/chi-phi.html#don-hang">bảng kê 23 đơn</a>, gồm cả dụng cụ, vật tư mua theo gói và linh kiện có thể để dự phòng. Để tính giá một bộ M1, cần kiểm đếm phần đã lắp và <a href="docs/chi-phi.html#can-bo-sung">bổ sung các khoản còn thiếu</a>.</p>'+
+ return '<section class="method"><div class="eyebrow">ĐỊNH HƯỚNG ỨNG DỤNG</div><h2>Từ buổi trình diễn đến bàn giao thiết bị</h2><p><a href="docs/bc-tn03.pdf#page=8" target="_blank" rel="noopener">Dự toán tháng 11</a> là <b>780.000 đồng</b> cho linh kiện, chưa gồm thân nộm.</p><p>Tổng tiền đã trả là <b>1.569.362 đồng</b> theo <a href="docs/chi-phi.html#don-hang">bảng kê 23 đơn</a>, gồm cả dụng cụ, vật tư mua theo gói và linh kiện có thể để dự phòng. Để tính giá một bộ M1, cần kiểm đếm phần đã lắp và <a href="docs/chi-phi.html#can-bo-sung">bổ sung các khoản còn thiếu</a>.</p>'+
  '<div class="milestones roadmap">'+[
  ['01','Trình diễn trên nộm','Cho người xem xoay và tháo mô hình. Sau đó kết nối máy bằng USB hoặc phát lại loạt 17 nhịp có ghi nguồn.'],
  ['02','Thử tại nơi sử dụng','Thống nhất nhu cầu với cơ sở đào tạo. Kiểm tra tải chuẩn, độ lặp, độ bền dây đai, tình trạng đầu nối và chất lượng dữ liệu.'],

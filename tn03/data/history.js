@@ -8,5 +8,5 @@ window.HISTORY_TN03 = [
   {date:'19/12/2026',title:'Rà soát 268 nhịp cũ',text:'Giá trị quán tính đứng yên ở 266 nhịp. Có 47 nhịp thiếu tín hiệu bụng tại đỉnh lực. Dự án bổ sung cảnh báo khi cảm biến ngừng cập nhật.'},
   {date:'21/12/2026',title:'Đối chứng khi bật và tắt Wi-Fi',text:'Trong hai pha liên tiếp, mỗi pha 5 giây, kênh phải sụt dưới −0,9 N tới 48 lần khi bật Wi-Fi và 0 lần khi tắt lại. M1 chuyển sang truyền qua USB.'},
   {date:'21/12/2026',title:'Đo 17 nhịp trên nộm',text:'R03 và R10 chỉ chênh 4,94 N về tổng lực. Vị trí hợp lực quy đổi cách nhau 11,45 mm và nằm ở hai phía của tâm tấm ép. Hai kênh lực còn chờ hiệu chuẩn.'},
-  {date:'22/12/2026',title:'Đối chiếu chi phí và hồ sơ lắp ráp',text:'Nhóm tổng hợp 23 đơn hàng và 15 ảnh thiết bị có chú thích. Để tính giá một bộ M1, nhóm còn phải đếm linh kiện đã lắp và bổ sung các khoản gia công.'}
+  {date:'22/12/2026',title:'Đối chiếu chi phí và hồ sơ lắp ráp',text:'Hồ sơ tổng hợp 23 đơn hàng và 15 ảnh thiết bị có chú thích. Để tính giá một bộ M1, cần đếm linh kiện đã lắp và bổ sung các khoản gia công.'}
 ];

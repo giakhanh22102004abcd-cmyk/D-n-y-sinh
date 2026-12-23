@@ -1,4 +1,12 @@
 'use strict';
+// GPT citations can only point to local project files and known contest references.
+function validM1Source(ref){
+  if(!Array.isArray(ref)||typeof ref[0]!=='string'||typeof ref[1]!=='string')return false;
+  const url=ref[1];
+  return /^(?:docs|data)\/[a-z0-9_-][a-z0-9_.-]*(?:#page=\d+)?$/i.test(url)||
+    /^docs\/the-le\.html#(?:ho-so|khai-bao|an-danh|tieu-chi|van-ban)$/.test(url)||
+    /^docs\/quy-dinh\/(?:tra-cuu-tn03|cv-5455|kh-1562|quy-dinh-3195|qd-3195|tt-84)\.pdf(?:#page=\d+)?$/.test(url);
+}
 // Bridge between the read-only USB snapshots, the archive guide and opt-in GPT.
 window.mountM1Chat=({root,log,input,refLink,photoStrip,emphasize,reply,resetGuide})=>{
   const get=s=>root.querySelector(s), snap=()=>M1Beats.snapshot();
@@ -133,6 +141,7 @@ window.mountM1Chat=({root,log,input,refLink,photoStrip,emphasize,reply,resetGuid
   }
   function locate(m){log.scrollTop=m.offsetTop-10}
   function selected(q,s){
+    if(/\b(the le|quy che|du thi|khai bao|cong nghe so|ho so|han nop|giam khao|tieu chi cham|nhat ky nghien cuu|poster|an danh|thong tu|cong van)\b/.test(q))return null;
     if(/\br\s*\d+|bang 6|bang 7|17 nhip|bao cao|phu luc|lo do cu/.test(q))return null;
     const usb=/vua (nay|roi)|dang ep|nhip ep (nay|hien tai)|nhung nhip gan day|nhat ky usb|luc ep (nay|vua|gan nhat)|\bu\s*\d+\b|nhip (ep )?(vua|moi|nay|gan nhat|cuoi|dang|truoc|dau)|vua (do|ep|an|ghi|xong)|lan (ep |an |do )?(vua|nay|moi|truoc)|phien (usb|nay|do hien tai)|so lieu (hien tai|dang do|truc tiep)|luc (vua|hien tai|dang|bay gio)|du lieu (dang do|truc tiep|vua|hien tai)|phan tich (du lieu |luc )?usb|nhip usb/.test(q);
     const context=lastScope==='usb'&&/^(con |vay )?(vi sao|tai sao|giai thich|lay tu dau|minh chung|so nay|no |so voi|canh bao|tinh |ben |lech |bao nhieu|y nghia|nhip |so sanh|luc |trai hay|kenh |nhieu hon|dung hay|de hieu|noi ro|nguon|ket qua)/.test(q);
@@ -190,8 +199,7 @@ window.mountM1Chat=({root,log,input,refLink,photoStrip,emphasize,reply,resetGuid
       const r=await post(remote,'/ask',data,ticket.abort.signal);
       if(task!==ticket)return;
       if(!r.answer||typeof r.answer!=='string'||!Array.isArray(r.refs))throw Error('upstream');
-      const refs=r.refs.filter(ref=>Array.isArray(ref)&&typeof ref[0]==='string'&&typeof ref[1]==='string'&&
-        /^(?:docs|data)\/[a-z0-9_.-]+(?:#page=\d+)?$/i.test(ref[1])).slice(0,3);
+      const refs=r.refs.filter(validM1Source).slice(0,3);
       slot.innerHTML='<div class="askTag">GPT · '+text(remote.model)+(beats?' · '+beats.map(bname).join(' / '):' · Hồ sơ TN03')+'</div>'+
        '<p class="gptText">'+emphasize(r.answer)+'</p><div class="askRefs"><b>Đối chiếu</b>'+refs.map(x=>refLink(x)).join('')+(!refs.length?refLink(['Xem hồ sơ','#tai-lieu']):'')+'</div>'+
        (beats?photoStrip(['z04','z07']):archive?.images?photoStrip(archive.images):'')+

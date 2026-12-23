@@ -11,3 +11,5 @@ Mã nguồn dùng chung bộ phân tích, hướng dẫn và mô hình của TN0
 Khi chạy `npm run dev`, máy chủ đọc ảnh, phim, tài liệu và mô hình từ thư mục dự án. Trên đám mây, các tệp lớn nằm trong kho R2 riêng với binding `BUCKET`. Khóa mỗi tệp là `tn03/` ghép với SHA-256 dạng hex của nội dung. Khi thay các tệp này, cần đồng bộ kho trước khi triển khai Worker. Máy chủ hỗ trợ yêu cầu theo khoảng byte để tua phim.
 
 Đầu vào phân tích gồm mã phiếu, thời điểm gián đoạn hoặc thời điểm tạo phiếu, loại nguồn, số đếm, điện áp nếu có và dấu hiệu có cấu trúc. Mẫu minh họa, báo nguy hiểm, số đo nguồn đã cũ, ca thiếu dữ liệu hoặc nhiều dấu hiệu không tham gia học. Dữ liệu do người phụ trách xác nhận, không có chữ ký chứng thực từ máy. Kết quả chạy lại phản ánh nhãn mới nhất theo thứ tự ghi, không phải tỷ lệ chính xác ngoài thực địa.
+
+Bản xem nhanh của Thông tư 84 có đủ 27 trang, dùng để đọc. Bản có chữ ký số được lưu nguyên byte trong hai phần ở `originals`. Khi đóng gói, hệ thống ghép theo thứ tự 0, 1 và kiểm tra SHA-256 trước khi phục vụ bản gốc riêng. Giá trị băm kiểm tra tính toàn vẹn của tệp được cung cấp, không chứng nhận thẩm quyền người ký.

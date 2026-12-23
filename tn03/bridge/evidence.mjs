@@ -2,7 +2,7 @@
 export const sources = [
   {
     id:'S1', title:'IIIa · Mục 1.1 và 1.2 · Phạm vi nghiên cứu', link:'docs/bao-cao.pdf#page=3',
-    text:'TN03 nghiên cứu mô-đun M1 gắn ngoài nộm người lớn để quan sát lực khi luyện sơ cứu hóc dị vật. Nhóm muốn biết hai lần ép mạnh gần bằng nhau có thể dồn lực về hai phía khác nhau không. Lực trên nộm khác với áp suất đường thở. Chỉ thực hành trên nộm. Dữ liệu chưa xác lập ngưỡng an toàn hoặc hiệu quả sơ cứu trên người.'
+    text:'TN03 nghiên cứu mô-đun M1 gắn ngoài nộm người lớn để quan sát lực khi luyện sơ cứu hóc dị vật. TN03 muốn biết hai lần ép mạnh gần bằng nhau có thể dồn lực về hai phía khác nhau không. Lực trên nộm khác với áp suất đường thở. Chỉ thực hành trên nộm. Dữ liệu chưa xác lập ngưỡng an toàn hoặc hiệu quả sơ cứu trên người.'
   },
   {
     id:'S2', title:'IIIa · Hình 2 và 3 · Cấu tạo tháng 12/2026', link:'docs/bao-cao.pdf#page=4',
@@ -14,11 +14,11 @@ export const sources = [
   },
   {
     id:'S4', title:'IIIa · Bảng 1 và Hình 6 · Kế hoạch đánh giá', link:'docs/bao-cao.pdf#page=7',
-    text:'Chưa thử nghiệm trên người học. Sau khi có ý kiến chuyên môn và đồng thuận, nhóm dự kiến bốc thăm chia 52–60 sinh viên từ 18 tuổi vào hai nhóm. Mỗi người ép trên nộm 10 nhịp trước, 3 lượt × 10 nhịp luyện và 10 nhịp sau. Chỉ nhóm A nhận phản hồi lúc luyện. Dự kiến hai người chấm độc lập 200 đoạn phim và kiểm tra duy trì kỹ năng sau 7 ngày.'
+    text:'Chưa thử nghiệm trên người học. Sau khi có ý kiến chuyên môn và đồng thuận, TN03 dự kiến bốc thăm chia 52–60 sinh viên từ 18 tuổi vào hai nhóm. Mỗi người ép trên nộm 10 nhịp trước, 3 lượt × 10 nhịp luyện và 10 nhịp sau. Chỉ nhóm A nhận phản hồi lúc luyện. Dự kiến hai người chấm độc lập 200 đoạn phim và kiểm tra duy trì kỹ năng sau 7 ngày.'
   },
   {
     id:'S5', title:'IIIa · Nhật ký và Bảng 3 · Các đợt thử năm 2026', link:'docs/bao-cao.pdf#page=8',
-    text:'Nhóm lắp cụm ngày 16/11, rà dây ngày 24–25/11, thử trên nộm ngày 26/11. Video ngày 02/12 ghi phần cứng. Ngày 15/12 có 461 bản tin thử sớm. Ngày 19/12 có 386 mẫu nền, 735 bản tin chạm và 268 nhịp rà lỗi. Ngày 21/12 nhóm thử Wi-Fi qua 4 pha, mỗi pha 5 giây, rồi ghi 5.998 mẫu không tải trong 30 giây và 17 nhịp ép. Một nhịp gồm nhiều bản tin.'
+    text:'TN03 lắp cụm ngày 16/11, rà dây ngày 24–25/11, thử trên nộm ngày 26/11. Video ngày 02/12 ghi phần cứng. Ngày 15/12 có 461 bản tin thử sớm. Ngày 19/12 có 386 mẫu nền, 735 bản tin chạm và 268 nhịp rà lỗi. Ngày 21/12 TN03 thử Wi-Fi qua 4 pha, mỗi pha 5 giây, rồi ghi 5.998 mẫu không tải trong 30 giây và 17 nhịp ép. Một nhịp gồm nhiều bản tin.'
   },
   {
     id:'S6', title:'IIIa · Hình 8–10 và Bảng 4 · Kiểm tra tín hiệu', link:'docs/bao-cao.pdf#page=9',
@@ -30,7 +30,7 @@ export const sources = [
   },
   {
     id:'S8', title:'IIIa · Bảng 6 và Hình 13 · R01 đến R17', link:'docs/bao-cao.pdf#page=11',
-    text:'Ngày 21/12/2026, nhóm ép 17 nhịp liên tiếp trên nộm, tắt Wi-Fi trên bo. Mỗi dòng lấy đồng thời f1 trái, f2 phải, total (N), e (mm), adc1 và adc2 (mã chạm bụng, không phải N) tại đỉnh tổng lực. Các kênh dùng hệ số mặc định. Làm tròn riêng có thể làm tổng chênh 0,01 N. Cờ xét cả nhịp. R09 có f2 = 23,09 N tại đỉnh, sau đó giảm xuống −1,02 N khi nhả nên có cảnh báo.'
+    text:'Ngày 21/12/2026, TN03 ép 17 nhịp liên tiếp trên nộm, tắt Wi-Fi trên bo. Mỗi dòng lấy đồng thời f1 trái, f2 phải, total (N), e (mm), adc1 và adc2 (mã chạm bụng, không phải N) tại đỉnh tổng lực. Các kênh dùng hệ số mặc định. Làm tròn riêng có thể làm tổng chênh 0,01 N. Cờ xét cả nhịp. R09 có f2 = 23,09 N tại đỉnh, sau đó giảm xuống −1,02 N khi nhả nên có cảnh báo.'
   },
   {
     id:'S9', title:'IIIa · Hình 13a và Bảng 7 · So sánh 17 đỉnh', link:'docs/bao-cao.pdf#page=12',
@@ -54,7 +54,7 @@ export const sources = [
   },
   {
     id:'S14', title:'BC-TN03 · Hình 8 và Bảng 6 · Chạy thử trên nộm', link:'docs/bc-tn03.pdf#page=11',
-    text:'Ảnh ngày 26/11/2026 cho thấy màn hình chuyển giữa trạng thái xanh và đỏ khi thử trên nộm. Chú thích ảnh 8a ghi 160,9 N. Màu báo chỉ xác nhận thiết bị có phản hồi. Đến ngày đó nhóm chưa có tệp CSV hiệu chuẩn tĩnh bằng quả cân. Không dùng chữ “Đạt chuẩn” trên màn hình làm căn cứ xác nhận an toàn trên người.'
+    text:'Ảnh ngày 26/11/2026 cho thấy màn hình chuyển giữa trạng thái xanh và đỏ khi thử trên nộm. Chú thích ảnh 8a ghi 160,9 N. Màu báo chỉ xác nhận thiết bị có phản hồi. Đến ngày đó TN03 chưa có tệp CSV hiệu chuẩn tĩnh bằng quả cân. Không dùng chữ “Đạt chuẩn” trên màn hình làm căn cứ xác nhận an toàn trên người.'
   },
   {
     id:'S15', title:'Hướng dẫn USB · Trang 1 · Cổng COM và mốc 0', link:'docs/ket-noi-m1.pdf#page=1',
@@ -71,6 +71,46 @@ export const sources = [
   {
     id:'S18', title:'Hướng dẫn vận hành · Trình diễn và ghép điện thoại', link:'docs/van-hanh.html',
     text:'Trong “Cấu tạo”, chọn phiên bản, bấm “Tách lớp” để xem từng cụm rồi “Ráp lại”. Bấm S mở 14 trang chiếu, N bật hoặc ẩn lời nói. “Phát 17 nhịp” dùng đỉnh đã lưu, thời gian phát chỉ để minh họa. Dùng Chrome hoặc Edge trên máy tính nhận USB. Để xem hai kênh trên điện thoại, chọn “Ghép điện thoại” trên cả hai máy cùng mạng và trao đổi mã riêng. Giữ Wi-Fi trên bo M1 tắt.'
+  },
+  {
+    id:'S19', title:'Thể lệ cấp tỉnh · Văn bản gốc', link:'docs/the-le.html#van-ban',
+    text:'Cuộc thi khoa học kỹ thuật học sinh trung học tỉnh Quảng Ngãi năm học 2026–2027. Quy định kèm Quyết định 3195/QĐ-SGDĐT ngày 14/11/2026 dẫn chiếu Thông tư 84/2026/TT-BGDĐT ngày 30/09/2026. Kế hoạch 1562 ngày 20/10 là tiến độ chung, Công văn 5455 ngày 31/10 hướng dẫn cụ thể. Trang tra cứu không xác nhận tư cách dự thi.'
+  },
+  {
+    id:'S20', title:'CV 5455 · Mục 1 và 3.a · Lịch cấp tỉnh', link:'docs/quy-dinh/cv-5455.pdf#page=1',
+    text:'Đơn vị dự thi nộp hồ sơ trên hệ thống từ 20/12/2026 đến trước 17 giờ ngày 24/12/2026, theo hướng dẫn cụ thể của Sở dù Kế hoạch 1562 ghi trước 28/12. Thi từ 08/01 đến 10/01/2027. Địa điểm sẽ thông báo sau. Chưa có xác nhận nộp, lịch phỏng vấn cá nhân hoặc phê duyệt TN03 trong các nguồn này.'
+  },
+  {
+    id:'S21', title:'Quy định 3195 · Điều 3 và 4', link:'docs/quy-dinh/quy-dinh-3195.pdf#page=2',
+    text:'Dự án một học sinh hoặc hai học sinh cùng trường, một lĩnh vực. Mức đóng góp phải trung thực. Tóm tắt tối đa 300 chữ. Nghiên cứu không quá 12 tháng liên tục và kết thúc ít nhất 15 ngày trước khai mạc, tức muộn nhất 24/12/2026 với khai mạc 08/01/2027. Không dùng kết quả sau ngày kết thúc thực tế.'
+  },
+  {
+    id:'S22', title:'Bản tra cứu TN03 · Cần trường xác nhận', link:'docs/quy-dinh/tra-cuu-tn03.pdf#page=2',
+    text:'Bản tra cứu TN03 ghi dự án cá nhân do một học sinh thực hiện, lĩnh vực Vật lý kỹ thuật, có chỗ bản cũ dùng chữ “nhóm”. Cần đối chiếu hồ sơ trường xác nhận. Bản tra cứu ghi cột xác nhận nhật ký còn trống và giới hạn 15 trang của IIIa. Báo cáo IIIa trên web có 15 trang tính cả bìa, khác số 13 trang trong bản tra cứu. Chỉ nêu số liệu đã đối chiếu với dữ liệu gốc. Mã TN03, chủ tài khoản GitHub và tên người hỗ trợ không xác định danh tính thí sinh.'
+  },
+  {
+    id:'S23', title:'CV 5455 · Mục 3.b và 4 · Hồ sơ', link:'docs/quy-dinh/cv-5455.pdf#page=2',
+    text:'Học sinh lớp 8 đến 12, học tập và rèn luyện năm học 2025–2026 từ mức Khá. Cần quyết định cử dự án, đăng ký, xác nhận kết quả, thuyết minh chọn dự án, kế hoạch đã duyệt, báo cáo IIIa, tóm tắt IIIb, cam kết và các phiếu theo trường hợp, gồm đánh giá rủi ro, ý kiến chuyên môn, đồng thuận nếu có. Nhật ký và minh chứng dữ liệu gốc ở Phụ lục V, khai báo công nghệ số và AI ở VI theo điều khoản chuyển tiếp. Chuẩn bị poster theo VII.'
+  },
+  {
+    id:'S24', title:'TT 84 · Điều 3.1 · Chuyển tiếp', link:'docs/quy-dinh/tt-84.pdf#page=1',
+    text:'Nếu cơ sở giáo dục đã duyệt kế hoạch nghiên cứu trước ngày Thông tư có hiệu lực 30/09/2026, yêu cầu nhật ký, dữ liệu gốc, khai báo công nghệ số và AI chỉ áp dụng với phần nghiên cứu thực hiện từ 30/09/2026. Chưa xác nhận ngày phê duyệt TN03.'
+  },
+  {
+    id:'S25', title:'Quy chế kèm TT 84 · Điều 14 và 15', link:'docs/quy-dinh/tt-84.pdf#page=13',
+    text:'Điều 14, tr. 12–13, yêu cầu nhật ký liên tục, xác nhận của người hướng dẫn ít nhất mỗi tháng một lần và giữ dữ liệu, minh chứng gốc. Điều 15 cho tra cứu, kiểm tra chính tả, ngữ pháp không cần khai. Hỗ trợ xử lý hay phân tích dữ liệu, mô phỏng, lập trình, tạo hình, soạn hay dịch báo cáo hoặc poster phải khai trung thực mục đích, phạm vi, mức độ sử dụng, có người hướng dẫn xác nhận. Cấm che giấu, giả mạo, sao chép trái phép hay dùng AI làm thay nội dung nghiên cứu cốt lõi.'
+  },
+  {
+    id:'S26', title:'Website TN03 · Khai báo hỗ trợ và công cụ số', link:'docs/the-le.html#khai-bao',
+    text:'Đặng Gia Khánh hỗ trợ kỹ thuật cho giao diện USB, mô hình 3D và biểu đồ lực. Việc viết mã và nội dung web có dùng ChatGPT/Codex. Khai cụ thể ai làm gì với trang web, mô hình 3D, video và công cụ đã dùng. Tên gọi hỗ trợ không thay cho khai đầy đủ. Nếu có người làm thay, báo đúng với trường để rà soát. Theo Điều 16.2 Quy chế kèm TT 84, học sinh phải tự làm phần cốt lõi như thiết kế nghiên cứu, thu thập và xử lý dữ liệu gốc, chế tạo và kiểm tra nguyên mẫu kỹ thuật, kết luận.'
+  },
+  {
+    id:'S27', title:'Đối chiếu poster và ẩn danh', link:'docs/the-le.html#an-danh',
+    text:'Theo bản tra cứu TN03 tr. 2–3, cần đối chiếu quy cách chính thức với trường. Rà tên, trường, logo, QR, đường dẫn, mặt người và thuộc tính tệp ở bản dùng để chấm. Ghi nguồn hình và đồ thị. Vẫn khai đầy đủ trong biểu mẫu yêu cầu. Bản tra cứu nêu poster điện tử PDF đúng 4 trang, tối đa 20 MB. Web có PDF 4 trang, bản in riêng 3 tấm. Chưa xác nhận hồ sơ đã đạt.'
+  },
+  {
+    id:'S28', title:'Quy định 3195 · Điều 15 và 16 · Tiêu chí chấm', link:'docs/the-le.html#tieu-chi',
+    text:'Ít nhất ba giám khảo đánh giá độc lập qua báo cáo và phỏng vấn tại poster. Theo Phụ lục 2 Quy chế kèm Thông tư 84, dự án kỹ thuật có 20 tiêu chí, mỗi tiêu chí tối đa 5 điểm. Tự đánh giá không phải kết quả chấm. Chỉ dự án giải Nhất cấp tỉnh vào vòng chọn dự thi quốc gia.'
   }
 ];
 

@@ -33,7 +33,7 @@ window.M1Circuits=(()=>{
    line:'Bo nhỏ đi theo tấm ép. Cảm biến ghi gia tốc và tốc độ xoay để theo dõi chuyển động của tấm.',
    spec:[['Cảm biến','6 trục'],['Bus tháng 11','I²C · 100 kHz'],['Địa chỉ tháng 11','0x68']],
    pin:'SDA truyền dữ liệu qua GPIO 8. SCL cấp xung đồng hồ qua GPIO 9.',
-   check:'Nhóm ghi nhận đầu cắm lỏng và đề nghị sửa đầu nối IMU. Cần kiểm tra tín hiệu trước khi diễn giải chuyển động.',page:10,source:'Mục 3.2.2 · Kiểm tra tín hiệu',angle:[.22,1.05],
+   check:'Hồ sơ ghi nhận đầu cắm lỏng và đề nghị sửa đầu nối IMU. Cần kiểm tra tín hiệu trước khi diễn giải chuyển động.',page:10,source:'Mục 3.2.2 · Kiểm tra tín hiệu',angle:[.22,1.05],
    from:['Dây tín hiệu bo quán tính',0],to:['Dây tín hiệu bo quán tính',1]
   },
   hx:{
@@ -65,7 +65,7 @@ window.M1Circuits=(()=>{
    line:'Máy tính nhận bản ghi qua cáp USB. Hai ổ cắm có cùng hình dáng nên cần kiểm tra đúng cổng dữ liệu của bo.',
    spec:[['Tháng 11','UART/COM · 921600 bps'],['Nguồn hệ thống tháng 11','3,3–5,0 V DC'],['Tháng 12','Truyền qua USB']],
    pin:'BC-TN03 ghi dữ liệu đi qua UART/COM vì hai chân USB-OTG nội trùng GPIO 19 và 20. Báo cáo chưa chỉ rõ từng ổ trong ảnh.',
-   check:'Khi thử trên nộm, nhóm tắt Wi-Fi và truyền dữ liệu qua USB. Tốc độ cổng tháng 12 chưa được ghi trong phụ lục.',page:9,source:'Hình 8 · Thử Wi-Fi',angle:[-.66,.79],
+   check:'Khi thử trên nộm, tắt Wi-Fi và truyền dữ liệu qua USB. Tốc độ cổng tháng 12 chưa được ghi trong phụ lục.',page:9,source:'Hình 8 · Thử Wi-Fi',angle:[-.66,.79],
    from:['Ổ USB'],to:['Vỏ chắn nhiễu ESP32-S3']
   },
   pressure:{

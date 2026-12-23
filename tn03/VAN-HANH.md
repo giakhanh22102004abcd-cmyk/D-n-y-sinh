@@ -6,9 +6,15 @@
 
 TN03 nghiên cứu cách quan sát phân bố lực khi thực hành sơ cứu hóc dị vật trên nộm. Hai lần ép có thể có tổng lực gần nhau nhưng tải dồn về hai phía khác nhau. Trên 17 nhịp ngày 21/12/2026, R03 và R10 chênh tổng lực 4,94 N và cách nhau 11,45 mm về vị trí hợp lực quy đổi. Đây là phép đo tương đối trên nộm. Hai kênh lực cần được hiệu chuẩn riêng.
 
+## Chuẩn bị trình bày
+
+Bản tra cứu TN03 ghi dự án cá nhân, lĩnh vực Vật lý kỹ thuật. Nhà trường cần xác nhận đăng ký và phần việc thực tế của từng người. Xem [hồ sơ](docs/the-le.html#ho-so), [yêu cầu ẩn danh](docs/the-le.html#an-danh) và [tiêu chí chấm](docs/the-le.html#tieu-chi) trước khi chọn tài liệu. Trang web có tên người hỗ trợ, đường dẫn và mã QR.
+
+[Poster điện tử · 4 trang](docs/poster.pdf) · [Bản nháp đối chiếu](docs/poster-doi-chieu.pdf) · [Bản in trưng bày · 3 tấm](docs/poster-in.pdf)
+
 ## Trình diễn
 
-Các phim đều có lời thuyết minh tiếng Việt. Trong cảnh quay nguyên mẫu, lời đọc thay cho âm thanh hiện trường. Phần mô phỏng trên nộm và các phim về M1 dùng [giọng nam Anh Khôi, tổng hợp bằng VieNeu-TTS v3 Turbo](media/voice-credit.txt?v=m1nam).
+Bốn phim trong phòng video có thuyết minh tiếng Việt. Trong cảnh quay nguyên mẫu, lời đọc thay cho âm thanh hiện trường. Phần mô phỏng trên nộm và các phim về M1 dùng [giọng nam Anh Khôi, tổng hợp bằng VieNeu-TTS v3 Turbo](media/voice-credit.txt?v=m1nam).
 
 [Bản tin y sinh · 01:28](https://giakhanh22102004abcd-cmyk.github.io/tn03/#ban-tin) · [MP4](media/m1-bantin.mp4) · [Phụ đề](media/m1-bantin.vtt) · [Lời đọc](media/m1-bantin.txt)
 
@@ -18,6 +24,8 @@ Các phim đều có lời thuyết minh tiếng Việt. Trong cảnh quay nguy�
 
 [M1 trên nộm tập sơ cứu · 00:19](https://giakhanh22102004abcd-cmyk.github.io/tn03/#hoc-di-vat) · [Xoay cảnh 3D](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=press#cau-tao) · [Nguồn và giới hạn](docs/tai-lieu-tham-khao.html?v=m1nam#mo-phong). Chọn cảnh “Màn hình” để xem R03. Cảnh nút xốp minh họa cơ chế của áo tập, độc lập với số đo.
 
+Ba đoạn đã được dựng lại theo mô phỏng mới, với chuyển động tay và hộp hiển thị đặt nghiêng trên giá. Bản tin 01:28 và phim thực hành 00:19 giữ nguyên lời đọc, phụ đề và mốc chọn cảnh. [Đoạn nút xốp 00:05](media/nut-xop.mp4) chỉ có hình. Bản tin và mô phỏng vẫn giữ cách xưng “nhóm” trong lời đọc cũ. Thông tin người dự thi cần đối chiếu với đăng ký của nhà trường.
+
 Phim nguyên mẫu dài 24 giây. Từ 00:03 đến 00:20 là 17 giây quay máy thật ngày 02/12/2026 trước khi gá lên nộm. Dừng ở 00:10 để tìm cáp dẹt và 00:14 để xem tấm ép. Bảng sau ghi các mốc trong bản tin y sinh dài 88 giây.
 
 | Nội dung | Mốc | Điều cần quan sát |
@@ -25,7 +33,7 @@ Phim nguyên mẫu dài 24 giây. Từ 00:03 đến 00:20 là 17 giây quay máy
 | Bảy cụm của M1 | 00:10 | Đế và đai, ngàm, hai gối đo, tấm ép, màng FSR, mạch đọc và hộp điều khiển. |
 | Dây và đầu nối | 00:45 | Dây hai gối đo ở 00:45, dây màng chạm ở 00:48, cáp dẹt ở 00:51 và bó dây màn hình ở 00:54. |
 | Ráp máy | 00:57 | Bu lông và ngàm vào trước hai gối đo, mạch đọc và tấm ép. |
-| Gá lên nộm | 01:04 | Đai giữ cụm ép sát bụng nộm. Hộp điều khiển đặt ngoài. |
+| Gá lên nộm | 01:04 | Đai giữ cụm ép sát bụng nộm. Hộp hiển thị đặt nghiêng trên bàn. |
 | Ảnh thử nghiệm | 01:09 | Đối chiếu [Hình 2 của Phụ lục IIIa](docs/bao-cao.pdf#page=4) với [hai ảnh thao tác tháng 11](docs/bc-tn03.pdf#page=11). |
 | Nút xốp bật ra | 01:11 | Cảnh 3D mô tả cơ chế của áo tập. M1 ghi lực và vùng chạm, không xác định dị vật có bật ra hay không. |
 | So sánh hai nhịp | 01:16 | R03 lệch phải. Từ 01:19, R10 lệch trái. Kiểm tra hai dòng trong [Bảng 6](docs/bao-cao.pdf#page=11) của loạt đo tháng 12. |
@@ -56,7 +64,7 @@ Bấm **Tách dây** để xem riêng đường tín hiệu từ cụm ép tới
 | [Phụ lục IIIa tháng 12](docs/bao-cao.pdf) | Đế 140 × 140 × 5 mm. Hai gối cách tâm 13 mm. | [Bảng 6](data/bang-6.csv) ghi lực từng bên, tổng lực và độ lệch tại 17 đỉnh. |
 | [Quy trình và nguyên lý](docs/phuong-phap.html) | Chu kỳ thiết kế 5 ms cho bản tin. HX711 có tần suất chuyển đổi riêng. | Tốc độ bản tin chưa cho biết số lần chuyển đổi mới trên mỗi cảm biến. |
 
-Trang nhận văn bản UTF-8, mỗi dòng một bản tin, dấu chấm thập phân. Một kênh dùng tiêu đề `t_ms,luc_N`. Hai kênh dùng `t_ms,luc1_N,luc2_N`, JSON từng dòng hoặc CSV D5 đầy đủ. Cần đối chiếu tốc độ, đơn vị, dấu phân cách và thứ tự cột với firmware đang nạp. Định dạng trên web là giao diện tiếp nhận, chưa được thử với máy M1 vật lý. Bảng trích đỉnh, tệp log thô có thời gian và [Excel của poster](data/TN03.xlsx) có mục đích khác nhau. Khi thay Excel, chọn **Nhập Excel** để phân tích bản mới trong trình duyệt.
+Trang nhận văn bản UTF-8, mỗi dòng một bản tin, dấu chấm thập phân. Một kênh dùng tiêu đề `t_ms,luc_N`. Hai kênh dùng `t_ms,luc1_N,luc2_N`, JSON từng dòng hoặc CSV D5 đầy đủ. Cần đối chiếu tốc độ, đơn vị, dấu phân cách và thứ tự cột với firmware đang nạp. Định dạng trên web là giao diện tiếp nhận, chưa được thử với máy M1 vật lý. Bảng trích đỉnh, tệp log thô có thời gian và [sổ Excel TN03](data/TN03.xlsx) có mục đích khác nhau. Khi thay Excel, chọn **Nhập Excel** để phân tích bản mới trong trình duyệt.
 
 ## Giới hạn
 
@@ -67,6 +75,8 @@ Mô hình Three.js dựng lại theo báo cáo và ảnh. [GLB](assets/M1.glb) v
 Giải nén, vào thư mục chứa thư mục tn03 rồi chạy `python -m http.server 8080 --bind 127.0.0.1`. Mở [trang cục bộ](http://127.0.0.1:8080/tn03/) trên chính máy đó. Xem mô hình cần WebGL. Kết nối nối tiếp yêu cầu HTTPS hoặc localhost. Không đưa bản ghi cá nhân hay giấy tờ có chữ ký vào thư mục công khai.
 
 ## Nguồn và ghi công
+
+Đặng Gia Khánh (GK) hỗ trợ kỹ thuật cho giao diện USB, mô hình 3D và biểu đồ lực. Việc chuẩn bị mã và nội dung trang web có sử dụng ChatGPT/Codex. Xem [cách khai báo công cụ và hỗ trợ](docs/the-le.html#khai-bao).
 
 [Hành trình phát triển](docs/hanh-trinh.html) · [Tài liệu tham khảo](docs/tai-lieu-tham-khao.html) · [Thư viện Three.js](assets/vendor/Three-LICENSE.txt) · [Biểu tượng Lucide](assets/vendor/Lucide-LICENSE.txt) · [Phông chữ](assets/fonts/OFL.txt) · [Giọng Anh Khôi và giấy phép của VieNeu-TTS v3 Turbo](media/voice-credit.txt?v=m1nam).
 

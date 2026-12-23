@@ -364,7 +364,7 @@ window.M1_EXTRA = [
       "hai phần trăm và năm phần trăm"
     ],
     "answer": "Một chiếc cân có thể lần nào cũng báo cao hơn khối lượng thật. M1 cũng cần hai phép kiểm tra, một để xem các lần đo có gần nhau và một để xem chúng có gần giá trị chuẩn.",
-    "why": "Ví dụ minh họa, nếu lực chuẩn là 100 N mà máy luôn báo 104 N, các lần đo trùng nhau nhưng sai số là 4%. Với M1, nhóm dự kiến kiểm tra độ lặp lại ở cùng tải và dành riêng một vòng đối chiếu với chuẩn. Ví dụ 100 N này chỉ giải thích cách tính.",
+    "why": "Ví dụ minh họa, nếu lực chuẩn là 100 N mà máy luôn báo 104 N, các lần đo trùng nhau nhưng sai số là 4%. Với M1, TN03 dự kiến kiểm tra độ lặp lại ở cùng tải và dành riêng một vòng đối chiếu với chuẩn. Ví dụ 100 N này chỉ giải thích cách tính.",
     "refs": [
       [
         "Mục 4.4 · IIIa",
@@ -445,7 +445,7 @@ window.M1_EXTRA = [
       "phép thử tăng giảm tải",
       "vì sao phải hạ tải"
     ],
-    "answer": "Nhóm muốn biết máy có báo cùng một số khi đi đến cùng mức tải từ hai phía hay không. Điều này quan trọng vì mỗi nhịp đều có lúc tăng lực và lúc nhả.",
+    "answer": "TN03 muốn biết máy có báo cùng một số khi đi đến cùng mức tải từ hai phía hay không. Điều này quan trọng vì mỗi nhịp đều có lúc tăng lực và lúc nhả.",
     "why": "Chẳng hạn, khi tăng tải từ 10 lên 20 kg, ta ghi số đọc tại 20 kg. Lúc giảm từ 30 xuống 20 kg, ta ghi lại ở đúng mức đó để so sánh. Hai lượt có chênh nhau hay không vẫn cần đo thực tế.",
     "refs": [
       [
@@ -461,7 +461,7 @@ window.M1_EXTRA = [
       "z03",
       "z04"
     ],
-    "fact": "Sáu mức tải dự kiến là 0, 5, 10, 20, 30 và 40 kg. Nhóm sẽ thử cả chiều tăng lẫn chiều giảm.",
+    "fact": "Sáu mức tải dự kiến là 0, 5, 10, 20, 30 và 40 kg. TN03 sẽ thử cả chiều tăng lẫn chiều giảm.",
     "source": [
       "Mục 4.4 · IIIa",
       "docs/bao-cao.pdf#page=13"
@@ -532,7 +532,7 @@ window.M1_EXTRA = [
       "có đổi mm sang độ được không"
     ],
     "answer": "eₓ cho biết vị trí hợp lực lệch sang trái hay phải so với tâm. Độ lún lại là quãng đường tấm ép đi xuống. Cả hai có thể cùng dùng mm nhưng mô tả hai điều khác nhau.",
-    "why": "Ở R03, số +5,16 mm nghĩa là hợp lực nằm về phía gối phải. Từ số đó không thể suy ra tấm ép lún bao nhiêu hoặc người tập đẩy theo góc nào. Kênh theo dõi chuyển động còn gặp lỗi tiếp xúc nên nhóm chưa đủ dữ liệu đánh giá góc.",
+    "why": "Ở R03, số +5,16 mm nghĩa là hợp lực nằm về phía gối phải. Từ số đó không thể suy ra tấm ép lún bao nhiêu hoặc người tập đẩy theo góc nào. Kênh theo dõi chuyển động còn gặp lỗi tiếp xúc nên TN03 chưa đủ dữ liệu đánh giá góc.",
     "refs": [
       [
         "Hình 13a · IIIa",
@@ -603,3 +603,117 @@ window.M1_EXTRA = [
     ]
   }
 ];
+
+// Văn bản do trường cung cấp. Bản tra cứu mô tả TN03, không thay cho hồ sơ đã duyệt.
+(()=>{
+  const guide=(title,id)=>[title,'docs/the-le.html#'+id];
+  const pdf=(title,file,page)=>[title+' · tr. '+page,'docs/quy-dinh/'+file+'.pdf#page='+page];
+  const circular=n=>pdf('TT 84','tt-84',n);
+  const regulation=n=>pdf('Quy định 3195','quy-dinh-3195',n);
+  const notice=n=>pdf('CV 5455','cv-5455',n);
+  const review=n=>pdf('Bản tra cứu TN03','tra-cuu-tn03',n);
+  const list=guide('Hồ sơ cần đối chiếu','ho-so');
+  const disclose=guide('Khai báo và hỗ trợ','khai-bao');
+  const documents=guide('Văn bản gốc','van-ban');
+  const items=[
+    {
+      id:'rules',q:'Xem thể lệ cuộc thi ở đâu?',
+      keys:['thể lệ','quy chế cuộc thi','văn bản gốc','quy định 3195','thông tư 84','kế hoạch 1562','công văn 5455','thi khoa học kỹ thuật'],
+      answer:'Mở mục Thể lệ dự thi để xem các văn bản của cuộc thi khoa học kỹ thuật cấp tỉnh Quảng Ngãi năm học 2026–2027. Xem Công văn 5455 để biết lịch và hồ sơ, Quy định kèm Quyết định 3195 để biết điều kiện và cách chấm.',
+      why:'Kế hoạch 1562 nêu tiến độ chung. Thông tư 84/2026/TT-BGDĐT ban hành quy chế cấp quốc gia mà quy định của tỉnh dẫn chiếu.',
+      fact:'Bản tra cứu TN03 giúp tìm điều khoản. Việc dự án có đủ điều kiện dự thi hay không phải qua thẩm định.',
+      refs:[documents,pdf('Quyết định 3195','qd-3195',1),notice(1),regulation(7)],
+      next:['schedule','dossier','grading']
+    },
+    {
+      id:'schedule',q:'Khi nào nộp hồ sơ và khi nào thi?',
+      keys:['lịch thi','ngày thi','hạn nộp hồ sơ','hạn cuối','nộp bài','tổng duyệt','tiến độ','ngày khai mạc','thi ở đâu','24/12'],
+      answer:'Đơn vị dự thi nộp hồ sơ trên hệ thống từ 20/12/2026 đến trước 17 giờ ngày 24/12/2026. Cuộc thi cấp tỉnh diễn ra từ 08/01 đến 10/01/2027. Công văn 5455 chưa nêu địa điểm cụ thể.',
+      why:'Kế hoạch 1562 ghi mốc chung trước 28/12 và yêu cầu theo hướng dẫn của Sở. Hãy dùng hạn cụ thể trong Công văn 5455, mục 3.a. Nhờ trường kiểm tra xác nhận nộp trên hệ thống.',
+      fact:'Khoảng thời gian tổ chức cuộc thi chưa cho biết giờ phỏng vấn riêng của TN03. Dấu kiểm trên web chỉ lưu tiến độ cá nhân.',
+      refs:[notice(1),pdf('KH 1562','kh-1562',3),list,['Tiến độ','#tien-do']],
+      next:['dossier','cutoff','rules']
+    },
+    {
+      id:'dossier',q:'Hồ sơ dự thi gồm những gì và TN03 đã đủ chưa?',
+      keys:['hồ sơ dự thi','biểu mẫu','giấy tờ','phê duyệt','đủ điều kiện','đã nộp chưa','chữ ký','còn thiếu gì','cam kết','phụ lục IIIa','phụ lục IIIb'],
+      answer:'Chưa thể xác nhận TN03 đã đủ hồ sơ hay đã nộp. Cùng nhà trường kiểm tra quyết định cử dự án, đăng ký, xác nhận học tập và rèn luyện, thuyết minh tuyển chọn, kế hoạch đã duyệt, báo cáo IIIa, tóm tắt IIIb và các cam kết.',
+      why:'Đối chiếu phiếu, đánh giá rủi ro, ý kiến chuyên môn và đồng thuận theo trường hợp. Rà nhật ký, dữ liệu gốc và khai báo công nghệ số theo quy định chuyển tiếp. Chuẩn bị poster theo Phụ lục VII.',
+      fact:'Bản tóm tắt tối đa 300 chữ. Chỉ trình bày kết quả có minh chứng. Loạt 17 nhịp đo trên nộm chưa chứng minh hiệu quả trên người học.',
+      refs:[list,notice(2),regulation(6),regulation(2)],next:['schedule','journal','declaration']
+    },
+    {
+      id:'report',q:'Báo cáo IIIa và tóm tắt IIIb cần bao nhiêu trang hoặc chữ?',
+      keys:['báo cáo bao nhiêu trang','IIIa dài bao nhiêu','IIIb tối đa','300 chữ','15 trang','giới hạn báo cáo'],
+      answer:'Báo cáo tóm tắt IIIb dài tối đa 300 chữ theo Quy định 3195. Bản tra cứu TN03 nêu giới hạn 15 trang cho báo cáo IIIa. Hãy đối chiếu cách tính và định dạng trong Phụ lục III của trường.',
+      why:'Kiểm tra số trang và chữ trên tệp sẽ nộp. Cả hai bản phải thống nhất với dữ liệu gốc. Loạt 17 nhịp trên nộm minh họa phân bố lực. Chưa có kết quả chứng minh hiệu quả huấn luyện trên người.',
+      fact:'Tệp IIIa đang công khai có 15 trang tính cả bìa. Con số 13 trang trong bản tra cứu không phản ánh số trang của tệp PDF này.',
+      refs:[regulation(2),review(2),['Báo cáo trên web','docs/bao-cao.pdf'],list],next:['dossier','anonymity','origin']
+    },
+    {
+      id:'author',q:'TN03 là dự án cá nhân hay tập thể?',
+      keys:['ai thực hiện đề tài TN03','tên tác giả','nhóm tác giả','ai chế tạo','ai làm ra','dự án cá nhân','dự án tập thể','lĩnh vực dự thi','mấy học sinh','bao nhiêu thành viên'],
+      answer:'Bản tra cứu TN03 ghi dự án cá nhân, một học sinh, lĩnh vực Vật lý kỹ thuật. Cần đối chiếu đăng ký với nhà trường để xác nhận. Một số tài liệu và lời đọc cũ vẫn dùng chữ “nhóm”.',
+      why:'Quy định cấp tỉnh cho phép một học sinh hoặc hai học sinh cùng trường thực hiện một dự án. Mỗi dự án chỉ đăng ký một lĩnh vực. Không suy ra danh tính thí sinh từ tài khoản đăng mã nguồn.',
+      fact:'Website ghi nhận Đặng Gia Khánh hỗ trợ kỹ thuật. Hồ sơ cần nêu đúng phần việc của học sinh và của từng người hỗ trợ.',
+      refs:[review(2),regulation(2),disclose],next:['support','eligibility','declaration']
+    },
+    {
+      id:'support',q:'Ai hỗ trợ website và học sinh phải tự làm gì?',
+      keys:['ai làm web','đặng gia khánh','GK','hỗ trợ kỹ thuật','người hỗ trợ','làm thay','người hướng dẫn','liêm chính','phần cốt lõi','tự thực hiện'],
+      answer:'Đặng Gia Khánh hỗ trợ kỹ thuật cho giao diện USB, mô hình 3D và biểu đồ lực. Việc viết mã và nội dung web có dùng ChatGPT/Codex. Học sinh phải tự thực hiện phần nghiên cứu cốt lõi và giải thích được kết quả.',
+      why:'Với dự án kỹ thuật, phần cốt lõi gồm thiết kế nghiên cứu, thu thập và xử lý dữ liệu gốc, chế tạo, kiểm tra nguyên mẫu hoặc mô hình và kết luận. Nếu có người khác làm thay một phần, báo đúng việc đó với trường để rà soát trước khi nộp.',
+      fact:'Đối chiếu nhật ký và tệp gốc để khai rõ ai đã làm gì, kể cả với mô hình và video. Chỉ ghi “hỗ trợ” chưa đủ để xác định mức đóng góp.',
+      refs:[disclose,circular(14),regulation(3),review(2)],next:['declaration','journal','author']
+    },
+    {
+      id:'declaration',q:'Khi nào phải khai báo việc dùng AI hoặc công cụ số?',
+      keys:['khai báo AI','ChatGPT','Codex','trí tuệ nhân tạo dự thi','công nghệ số','phụ lục VI','dùng AI viết code','giấu AI','lời nhắc','câu lệnh','khai báo mô phỏng'],
+      answer:'Phải khai khi dùng công cụ số hoặc AI để hỗ trợ xử lý, phân tích dữ liệu, mô phỏng, lập trình, tạo hình, soạn hay dịch báo cáo và poster. Ghi trung thực công cụ, mục đích, phạm vi và mức sử dụng ở Phụ lục VI. Nhờ người hướng dẫn xác nhận.',
+      why:'Điều 15 cho phép tra cứu thông tin, tài liệu tham khảo hoặc kiểm tra chính tả, ngữ pháp mà không phải khai. Cấm che giấu, tạo số liệu hoặc minh chứng giả và dùng AI làm thay phần cốt lõi. Đối chiếu câu lệnh đã dùng với mẫu của trường.',
+      fact:'Nếu trường đã duyệt kế hoạch trước 30/09/2026, yêu cầu này áp dụng cho phần nghiên cứu thực hiện từ 30/09/2026. Cần xác nhận ngày duyệt thực tế.',
+      refs:[disclose,circular(13),circular(1),notice(2)],next:['support','journal','m18']
+    },
+    {
+      id:'journal',q:'Nhật ký nghiên cứu cần có gì?',
+      keys:['nhật ký nghiên cứu','xác nhận hàng tháng','minh chứng dữ liệu gốc','phụ lục V','ký lùi ngày','quy định chuyển tiếp'],
+      answer:'Ghi liên tục thời gian, việc đã làm, cách thực hiện và kết quả từng giai đoạn. Người hướng dẫn xác nhận ít nhất mỗi tháng một lần. Giữ dữ liệu gốc, tài liệu, ảnh và video để đối chiếu khi có yêu cầu.',
+      why:'Nếu kế hoạch được trường duyệt trước 30/09/2026, yêu cầu về nhật ký, dữ liệu gốc và khai báo công nghệ số áp dụng cho phần nghiên cứu từ ngày đó. Hãy kiểm tra bản duyệt và báo trường nếu thiếu xác nhận. Không ký lùi ngày.',
+      fact:'Bản tra cứu TN03 lưu ý cột xác nhận còn trống. Nhật ký trên web không chứng minh hồ sơ đã có chữ ký.',
+      refs:[circular(12),circular(1),review(2),disclose],next:['declaration','cutoff','dossier']
+    },
+    {
+      id:'cutoff',q:'Được dùng số liệu đến ngày nào?',
+      keys:['ngày kết thúc nghiên cứu','hạn chốt số liệu','dữ liệu sau khi kết thúc','đo thêm','12 tháng liên tục','15 ngày trước khai mạc'],
+      answer:'Chỉ dùng dữ liệu đến ngày kết thúc nghiên cứu thực tế. Thời gian nghiên cứu tối đa 12 tháng liên tục và phải kết thúc ít nhất 15 ngày trước khai mạc. Tính từ 08/01/2027, ngày muộn nhất là 24/12/2026.',
+      why:'Mốc 31/12 trong Công văn 5455 không cho phép đưa dữ liệu sau ngày kết thúc vào kết quả dự thi. Nếu hồ sơ ghi kết thúc ngày 21/12 thì kết quả đo sau ngày đó không thuộc đợt này.',
+      fact:'Bảng 6 ghi 17 nhịp ngày 21/12/2026. Ngày cập nhật website và hạn nộp hồ sơ không thay đổi ngày đo.',
+      refs:[regulation(2),notice(1),notice(2),['Bảng 6','docs/bao-cao.pdf#page=11']],next:['schedule','journal','origin']
+    },
+    {
+      id:'anonymity',q:'Poster và báo cáo cần ẩn danh thế nào?',
+      keys:['ẩn danh','logo','mã QR','đường dẫn web','poster điện tử','poster in','poster bao nhiêu trang','dẫn nguồn ảnh','tên trường','rõ mặt'],
+      answer:'Theo bản tra cứu TN03, hãy kiểm tra báo cáo và poster gửi chấm để tránh lộ tên trường, tên học sinh, logo, mã QR, đường dẫn và khuôn mặt. Kiểm tra cả thuộc tính tệp, ghi nguồn hình và đồ thị. Nhờ trường đối chiếu mẫu gốc trước khi nộp.',
+      why:'Bản tra cứu nêu poster điện tử PDF 4 trang, tối đa 20 MB. Website có thông tin kỹ thuật công khai. Các biểu mẫu khai báo đóng góp và người hỗ trợ vẫn cần ghi đầy đủ theo yêu cầu.',
+      fact:'Tệp poster điện tử trên web có 4 trang. Bản 3 tấm dành cho in. Số trang chưa chứng minh bản đã được duyệt.',
+      refs:[guide('Kiểm tra bản ẩn danh','an-danh'),review(2),review(3),['Poster điện tử','docs/poster.pdf'],notice(3)],next:['dossier','support','grading']
+    },
+    {
+      id:'grading',q:'Giám khảo chấm dự án kỹ thuật thế nào?',
+      keys:['tiêu chí chấm','chấm điểm','cách chấm thi','20 tiêu chí','thang điểm','phỏng vấn giám khảo','đi quốc gia'],
+      answer:'Ít nhất ba giám khảo đánh giá độc lập qua hồ sơ và phỏng vấn tại poster. Dự án kỹ thuật có 20 tiêu chí, mỗi tiêu chí tối đa 5 điểm. Khi tập trình bày, hãy chỉ rõ vấn đề, thiết kế, thử nghiệm, sáng tạo và minh chứng.',
+      why:'Với M1, có thể dùng R03 và R10 để giải thích vì sao hai lực tổng gần nhau lại dồn về hai phía. Nêu rõ giới hạn vì từng kênh vẫn cần hiệu chuẩn riêng.',
+      fact:'Phần tự đánh giá trong bản tra cứu không phải điểm chấm. Dự án đạt giải Nhất cấp tỉnh mới được tham gia vòng chọn dự án dự thi quốc gia.',
+      refs:[guide('Tiêu chí chấm','tieu-chi'),regulation(7),regulation(8),circular(25),['Luyện phản biện','luyen-tap.html']],next:['proof','m16','rules']
+    },
+    {
+      id:'eligibility',q:'Học sinh nào được dự thi cấp tỉnh?',
+      keys:['điều kiện dự thi','lớp mấy','đối tượng dự thi','học lực','rèn luyện','học sinh dự thi'],
+      answer:'Học sinh lớp 8 đến lớp 12 tự nguyện và được đơn vị chọn, mỗi em chỉ tham gia một dự án. Công văn 5455 yêu cầu học tập và rèn luyện năm học 2025–2026 từ mức Khá trở lên. Trường cần xác nhận kết quả và kỳ xét.',
+      why:'Mỗi dự án cần ít nhất một giáo viên hoặc nhân viên có chuyên môn phù hợp tại trường làm người hướng dẫn. Mỗi người hướng dẫn chỉ phụ trách một dự án trong kỳ thi.',
+      fact:'Hồ sơ TN03 còn cần đối chiếu với giấy xác nhận của trường và danh sách được phê duyệt.',
+      refs:[notice(2),regulation(3),review(2)],next:['author','dossier','schedule']
+    }
+  ];
+  window.M1_EXTRA.push(...items.map(item=>({...item,contest:true,source:item.refs[0]})));
+})();

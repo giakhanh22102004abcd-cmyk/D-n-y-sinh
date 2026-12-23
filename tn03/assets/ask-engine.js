@@ -84,7 +84,7 @@ window.makeM1Guide = function({all,byid,orig,readRows,fmt,adc}) {
     [/\b(do lap lai|do phan tan|sai so.*lap lai)\b/,'x9'],
     [/\b(ai (cua|du doan|dang|hoc|nhan|phan|tren|da|do)|tri tue nhan tao|huan luyen (ai|mo hinh)|cay quyet dinh|do tre|phan loai|micro ?giay|1000 luot|nhan dien loi|hoc may)\b|^ai$/,'m18'],
     [/\b(chia nhom|sinh vien.*tap|danh gia.*(ky nang|hieu qua|nguoi hoc|sinh vien|tien bo)|tien bo|hieu qua.*(dao tao|hoc|huan luyen)|huan luyen nguoi)\b/,'m19'],
-    [/\b(hoi thi|ngay thi|thi ngay nao|lich thi|han nop|tong duyet|ho so|chu ky|tien do|lich chuan bi)\b/,'schedule'],
+    [/\b(hoi thi|ngay thi|thi ngay nao|lich thi|han nop|tong duyet|tien do|lich chuan bi)\b/,'schedule'],
     [/\b(wifi.*usb|usb.*wifi)\b/,'c13'],
     [/\b(wifi|48 (lan|xuong|ve)|sut am|nhieu am|0_527|0_236|mat tin hieu.*wifi)\b/,'m10'],
     [/\b(200 hz|5_998|5998|200 (dong|mau|ban tin)|tan so lay mau|toc do.*(lay mau|cam bien)|5 ms)\b/,'m11'],
@@ -256,7 +256,7 @@ window.makeM1Guide = function({all,byid,orig,readRows,fmt,adc}) {
     const grouped=which===5||which===8;
     const title=grouped?'Dự toán cả nhóm '+line.label.toLowerCase()+' là '+money(line.amount)+'. Chưa có giá tách riêng cho chi tiết này.':
       line.label+' được dự toán '+money(line.amount)+' ('+line.scope+').';
-    return {...ref,id:'costLine',simple:grouped?'Bảng dự toán gộp nhiều món vào một khoản. Chưa thể biết riêng món này hết bao nhiêu.':'Nhóm tính '+money(line.amount)+' cho mục này trong bản dự toán. Để xem số đã trả, mở bảng kê đơn hàng.',q:'Dự toán tháng 11 · '+line.label,part,topic:ref.id,proofKey:which===3?'c9':which===4?'c10':part!=null?'pt'+part:ref.id,costName:which===3?'mpu6050':which===4?'ap suat':which===7?'tft':which===8?'phu kien':'',
+    return {...ref,id:'costLine',simple:grouped?'Bảng dự toán gộp nhiều món vào một khoản. Chưa thể biết riêng món này hết bao nhiêu.':'Dự toán ghi '+money(line.amount)+' cho mục này trong bản dự toán. Để xem số đã trả, mở bảng kê đơn hàng.',q:'Dự toán tháng 11 · '+line.label,part,topic:ref.id,proofKey:which===3?'c9':which===4?'c10':part!=null?'pt'+part:ref.id,costName:which===3?'mpu6050':which===4?'ap suat':which===7?'tft':which===8?'phu kien':'',
       answer:'Dự toán tháng 11. '+title,
       why: grouped?line.scope+'. Khoản này chỉ được cộng một lần vào tổng dự toán 780.000 đồng.':line.scope+'. Đây là chi phí dự kiến của cấu hình tháng 11.',
       fact:'Bảng 4, dòng '+(which+1)+'. Ảnh đơn hàng ghi tiền theo từng đơn và có thể bao gồm nhiều món.',
@@ -311,14 +311,14 @@ window.makeM1Guide = function({all,byid,orig,readRows,fmt,adc}) {
       answer='Bạn có thể đối chiếu ở '+src[0]+'. '+related.fact;
       why=related.why;
     }else if(kind==='photo'){
-      answer=related.images?.length?related.images.map(id=>PHOTOS_TN03[ph(id)]?.note||'').join(' '):'Mở '+src[0]+' để xem ảnh của '+related.q.toLowerCase()+'.';
+      answer=related.contest?'Mục này dẫn đến văn bản để đối chiếu. Chọn liên kết bên dưới để đọc trực tiếp.':related.images?.length?related.images.map(id=>PHOTOS_TN03[ph(id)]?.note||'').join(' '):'Mở '+src[0]+' để xem ảnh của '+related.q.toLowerCase()+'.';
       why=(related.id==='orderLine'||!related.images?.length)?related.fact:'Ảnh dùng để đối chiếu hình dạng và vị trí. Để kiểm tra số liệu, mở '+src[0]+'.';
     }else if(kind==='simple'){
       const simple={
         start:'Hãy hình dung một tấm ván đặt trên hai chiếc cân. Ép gần bên nào thì cân bên đó nhận nhiều lực hơn. M1 cho người học nhìn thấy sự chênh lệch đó khi tập trên nộm.',
         rows:'Đọc hai thanh màu như hai chiếc cân. Đoạn nào dài hơn thì bên đó nhận nhiều lực hơn. Độ lệch cho biết lực tổng hợp ở bên nào so với tâm.',
         calc:'Hai gối như hai đầu bập bênh. Nếu hai bên bằng nhau, điểm cân bằng ở giữa. Bên nào chịu nhiều lực hơn, vị trí hợp lực tiến về bên ấy.',
-        m10:'Khi chưa ai ấn, máy đáng lẽ đọc gần 0. Số lần xuất hiện giá trị âm bất thường giảm sau khi nhóm tắt Wi-Fi. Cần thử lại mới biết chắc vì sao.',
+        m10:'Khi chưa ai ấn, máy đáng lẽ đọc gần 0. Số lần xuất hiện giá trị âm bất thường giảm sau khi tắt Wi-Fi. Cần thử lại mới biết chắc vì sao.',
         result:'Hai lần ấn gần mạnh như nhau vẫn có thể dồn lực sang hai bên khác nhau. Chỉ nhìn tổng lực sẽ bỏ qua sự khác biệt đó.'};
       answer=simple[related.id]||related.simple||related.fact;why=related.why;
     }
@@ -331,6 +331,27 @@ window.makeM1Guide = function({all,byid,orig,readRows,fmt,adc}) {
      answer:chosen.length+' trong 17 nhịp lệch '+(side===1?'phải':'trái')+' theo quy ước dấu của báo cáo. Các mã là '+chosen.map(r=>r.id).join(', ')+'.',
      why:'Chọn các dòng có độ lệch '+(side===1?'dương':'âm')+' ở cột ex_mm trong Bảng 6. Chưa thể quy tất cả độ lệch cho tư thế tay vì đế và độ nhạy từng kênh có thể ảnh hưởng.',refs:[['Bảng 6 · IIIa','docs/bao-cao.pdf#page=11'],...byid.m8.refs]};
   }
+  // Prefer explicit contest questions over unrelated numbers and the on-device AI.
+  const contestTopics=[
+    [/\b(the le|quy che|quy dinh)( cuoc thi| du thi)?( (nam hoc|nam) [\d ]+)? (o dau|co o dau|xem o dau|tim o dau|dau)\b/,'rules'],
+    [/\b(ket qua sau (khi|ngay) ket thuc|do (them|tiep)|chot (du lieu|so lieu|nghien cuu)|ngay ket thuc|ket thuc nghien cuu|thoi gian nghien cuu|du lieu sau|so lieu sau|du lieu den|so lieu den|12 thang|15 ngay truoc)\b/,'cutoff'],
+    [/\b(da nop|da du (dieu kien|ho so)|co duoc (du )?thi|ho so (co |con )?thieu|rui ro.*(thi nghiem|phe duyet))\b/,'dossier'],
+    [/\b((han|ngay|khi nao|bao gio|may gio|lich) (cuoi |chot |phai |het |du |thi |de )?(nop|thi|to chuc|khai mac)|nop (bai|ho so|du an|truoc|ngay|luc|muon|khi|vao|o dau|den|bao gio)|thi (khi nao|bao gio|o dau|ngay nao|luc nao|tu ngay|vao ngay)|tong duyet|dia diem thi|24 12|28 12|0?8 0?1|10 0?1 2027|thoi gian dang ky|deadline)\b/,'schedule'],
+    [/\b(an danh|ma qr|logo|ro mat|dau ten|an ten|ten truong)\b/,'anonymity'],
+    [/\b(ai|cong cu so|phan mem).*(khai bao|lap trinh|tao anh|tao hinh|soan bao cao|lam poster)\b/,'declaration'],
+    [/\b(poster|bao cao).*(1 \w?s|microgiay|cay quyet dinh|thoi gian xu ly|do chinh xac ai|ai phat hien)\b/,'m18'],
+    [/\b(poster|duong dan (web|tren)|nguon (hinh|do thi))\b/,'anonymity'],
+    [/\b(iiia|iiib|300 chu|15 trang|bao cao (tom tat|dai|(?:co )?(?:may|bao nhieu) trang)|trang bao cao|gioi han bao cao)\b/,'report'],
+    [/\b(phu luc vi|chat ?gpt|codex|duoc (su )?dung ai|ai (co the |co duoc )?(su dung|tu lam|lam thay|lam do an)|(?:quy dinh|quy che|the le).* ai|cong nghe so|cau lenh ai|khai (bao )?(viec |su dung |dung )?(ai|cong cu|cong nghe)|khai bao|giau ai|dung ai.*(lap trinh|viet|tao hinh|mo phong|ho so|thi|duoc khong)|ai.*(co can khai|phai khai|can khai|duoc phep|bi cam))\b/,'declaration'],
+    [/\b(gia khanh|gk|ai (da )?(lam|dung|phat trien|thiet ke|viet) (trang |phan )?(web|website|video|mo hinh 3d)|ai ho tro|nguoi (giup|ho tro|viet code|viet phan mem)|nho nguoi khac|ghi ho tro|ho tro ky thuat|lam thay|tu thuc hien|cot loi|liem chinh|co duoc nho|chuyen gia ho tro)\b/,'support'],
+    [/\b(nhat ky nghien cuu|nhat ky du thi|xac nhan nhat ky|nhat ky.*\b(ky|xac nhan)|ky lui ngay|xac nhan (dinh ky|hang thang|moi thang)|phu luc v|chuyen tiep|30 0?9 2026)\b/,'journal'],
+    [/\b((du an |thi |de tai |lam |tn03 |thi theo )(ca nhan|tap the|nhom)|ca nhan hay|nhom hay (ca nhan|mot nguoi)|nhom (hay|hoac) (1 nguoi|1 hoc sinh|mot hoc sinh)|tn03 co (may|bao nhieu) (nguoi|hoc sinh)|linh vuc|thanh vien|tac gia (tn03|la ai|du an|de tai|m1)|ai (da )?(lam|thuc hien) (tn03|du an|de tai|m1)|bao nhieu hoc sinh (lam|thuc hien|du thi|tham gia du an))\b/,'author'],
+    [/\b(cham diem ai|ai cham diem|do chinh xac (ai|cua ai))\b/,'m18'],
+    [/\b(tieu chi (cham|danh gia du an)|thang diem|cham (diem|thi|du an|the nao)|giam khao|20 tieu chi|di quoc gia|vong chon)\b/,'grading'],
+    [/\b(dieu kien (du |tham gia )?thi|lop may|hoc luc|ren luyen|hoc sinh nao duoc|doi tuong du thi)\b/,'eligibility'],
+    [/\b(ho so (du thi|thi|can|gom|da|phai|tn03)|da nop|du ho so|giay to|ho so$|cam ket|du dieu kien|phe duyet|so trang bao cao)\b/,'dossier'],
+    [/\b(the le|quy che|quy dinh (cuoc thi|du thi|cap tinh|thi)|van ban goc|3195|5455|1562|(?:tt|thong tu) ?84|cuoc thi|thi khkt)\b/,'rules']
+  ];
   function resolve(raw){
     const q=fold(raw),prev=memory.last;
     if(!q)return null;
@@ -338,6 +359,7 @@ window.makeM1Guide = function({all,byid,orig,readRows,fmt,adc}) {
     if(exact)return exact;
     if(/\b(an toan|tren nguoi|nguoi that|benh nhan|nguong ep|cap cuu|hoi suc|cuu nguoi|tre em|lam tren nguoi|ep bao nhieu.*(dung|du))\b/.test(q))return byid.limits;
     if(/\b(dien thoai cua|mat khau|dia chi nha|so dien thoai|sac pin|pin dung|dung luong pin|dung duoc.*tieng|khoi luong (ca|may|bo|hop|cua)|nang.*(gam|gram|kg|ky|bao nhieu)|giai (may|nhat|thuong|nhi|ba|khuyen khich)|du bao thoi tiet|du bao gia|bao hanh|mua o dau|dat mua|bao gio ban|ten nguoi tap)\b/.test(q))return null;
+    for(const [rx,id] of contestTopics)if(rx.test(q))return byid[id];
     const record=documents(q,prev);
     if(record)return record;
     if(/\b(dung ai|tich hop ai|co ai khong|dung tri tue nhan tao|ung dung ai|ai tren may|ai co chinh xac|ai la gi|may hoc|mo hinh ai)\b/.test(q)&&!/(ai .*kiem chung|ai .*xac nhan|ai thuc hien|ai lam)/.test(q))return byid.m18;

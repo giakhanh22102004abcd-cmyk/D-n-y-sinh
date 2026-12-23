@@ -110,7 +110,7 @@ window.PART_FACTS = {
     },
     {
       fn: 'Nhận số đo, báo lỗi tín hiệu và chuyển dữ liệu qua USB để xem lại trên máy tính.',
-      build: 'Hộp rời chứa bo ESP32-S3 và màn hình. Nhóm tắt Wi-Fi trên bo khi đo sau khi quan sát các lần sụt âm của kênh phải.',
+      build: 'Hộp rời chứa bo ESP32-S3 và màn hình. Thử tắt Wi-Fi trên bo khi đo sau khi quan sát các lần sụt âm của kênh phải.',
       material: 'Vỏ đen, bo mạch điện tử và màn hình TFT. Ảnh chưa cho biết loại nhựa của vỏ.',
       spec: 'ESP32-S3-N16R8 có 16 MB Flash và 8 MB PSRAM. Màn hình TFT 3,5 inch có độ phân giải 480 × 320 điểm ảnh, giao tiếp SPI. Tệp STL 05A và 05B mô tả thân và nắp riêng. Chưa đo hộp sau khi lắp.',
       price: 'D08 ghi 131.040 đ cho một bo ESP32-S3 N16R8. D22 có thêm một bo mua cùng hai nhíp. Chưa xác định bo nào đã lắp. Còn thiếu chứng từ cho màn hình và phí in hộp.',

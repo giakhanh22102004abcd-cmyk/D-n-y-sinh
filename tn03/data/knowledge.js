@@ -67,7 +67,7 @@ window.TN03_QA = [
    "lấy mẫu tại đỉnh"
   ],
   "answer": "M1 tìm thời điểm tổng lực lớn nhất trong từng nhịp rồi lấy cả hai số đọc ở thời điểm đó. Nếu cộng hai cực đại xuất hiện vào hai lúc khác nhau, tổng thu được có thể chưa từng xảy ra.",
-  "why": "Tổng lực F nằm ở mẫu số của công thức tính eₓ. Khi tay vừa chạm hoặc gần nhả hết, F có thể gần 0 khiến nhiễu nhỏ làm eₓ thay đổi rất mạnh. Nhóm dùng đỉnh để so sánh giữa các nhịp nhưng vẫn rà tín hiệu cả trước và sau đỉnh để phát hiện bất thường.",
+  "why": "Tổng lực F nằm ở mẫu số của công thức tính eₓ. Khi tay vừa chạm hoặc gần nhả hết, F có thể gần 0 khiến nhiễu nhỏ làm eₓ thay đổi rất mạnh. TN03 dùng đỉnh để so sánh giữa các nhịp nhưng vẫn rà tín hiệu cả trước và sau đỉnh để phát hiện bất thường.",
   "refs": [
    [
     "Mục 2.3.2 · IIIa",
@@ -149,7 +149,7 @@ window.TN03_QA = [
    "hai nhịp gần bằng nhau là bao nhiêu"
   ],
   "answer": "Trong 17 nhịp, có 26 cặp chênh tổng lực không quá 5 N. Tám trong số đó có vị trí hợp lực ở hai phía của tâm.",
-  "why": "Ghép mỗi nhịp với từng nhịp còn lại và bỏ các cặp đảo thứ tự cho 17 × 16 / 2 = 136 cặp. Chẳng hạn, R01 và R10 chênh 2,02 N nhưng hai vị trí cách nhau 8,29 mm. Nhóm chọn mốc 5 N sau khi đo để mô tả dữ liệu. Nhiều cặp dùng chung nhịp nên không thể xem là các lần thử độc lập.",
+  "why": "Ghép mỗi nhịp với từng nhịp còn lại và bỏ các cặp đảo thứ tự cho 17 × 16 / 2 = 136 cặp. Chẳng hạn, R01 và R10 chênh 2,02 N nhưng hai vị trí cách nhau 8,29 mm. TN03 chọn mốc 5 N sau khi đo để mô tả dữ liệu. Nhiều cặp dùng chung nhịp nên không thể xem là các lần thử độc lập.",
   "refs": [
    [
     "Bảng 6 · IIIa",
@@ -176,7 +176,7 @@ window.TN03_QA = [
    "17 người hay 17 lần",
    "Bảng 7"
   ],
-  "answer": "Ngày 21/12/2026, nhóm ghi 17 nhịp liên tiếp trên nộm. Tổng lực tại đỉnh trung bình là 80,12 N, thấp nhất 55,29 N ở R17 và cao nhất 103,16 N ở R02.",
+  "answer": "Ngày 21/12/2026, TN03 ghi 17 nhịp liên tiếp trên nộm. Tổng lực tại đỉnh trung bình là 80,12 N, thấp nhất 55,29 N ở R17 và cao nhất 103,16 N ở R02.",
   "why": "Trung vị là 79,95 N. Bảng 7 giữ cả R09 và dùng mẫu số 17 để mô tả độ lệch chuẩn 12,25 N của cả loạt. Các nhịp có thể khác nhau về cách ép, nên con số này chưa cho biết máy lặp lại tốt đến đâu khi đặt cùng một tải. Số 17 đếm nhịp, chưa có thông tin để suy ra số người tham gia.",
   "refs": [
    [
@@ -231,7 +231,7 @@ window.TN03_QA = [
    "loại nhịp lỗi",
    "mất tiếp xúc khi nhả"
   ],
-  "answer": "Ở R09, cảnh báo xuất hiện sau đỉnh khi kênh phải giảm xuống −1,02 N. Nhóm giữ nhịp này và đánh dấu để người đọc kiểm tra diễn biến khi nhả tay.",
+  "answer": "Ở R09, cảnh báo xuất hiện sau đỉnh khi kênh phải giảm xuống −1,02 N. TN03 giữ nhịp này và đánh dấu để người đọc kiểm tra diễn biến khi nhả tay.",
   "why": "Tại đỉnh, tổng lực là 70,03 N và hai vùng bụng vẫn ghi nhận tiếp xúc với mã 3.243 và 3.413. Phần mềm xét tín hiệu của cả nhịp nên một nhịp có thể có số đọc tại đỉnh và cảnh báo ở pha sau. Cần xem lại tín hiệu quanh lần sụt âm mới xác định được nguyên nhân.",
   "refs": [
    [
@@ -258,8 +258,8 @@ window.TN03_QA = [
    "0,527 N",
    "bật tắt bộ phát"
   ],
-  "answer": "Khi bật Wi-Fi trên bo, kênh phải sụt dưới −0,9 N 48 lần trong 5 giây. Khi tắt lại, nhóm ghi nhận 0 lần trong 5 giây kế tiếp, nhưng phép thử ngắn này chưa đủ để xác lập nguyên nhân.",
-  "why": "Nhóm theo dõi bốn pha không tải liên tiếp, mỗi pha 5 giây. Ở hai pha trên, độ lệch chuẩn của kênh phải giảm từ 0,527 N xuống 0,236 N. Cả ba lượt trừ bì khi tắt Wi-Fi đều thành công và nhóm chọn truyền qua USB. Để kiểm tra quan hệ nhân quả, có thể lặp phép thử và đổi thứ tự bật, tắt.",
+  "answer": "Khi bật Wi-Fi trên bo, kênh phải sụt dưới −0,9 N 48 lần trong 5 giây. Khi tắt lại, TN03 ghi nhận 0 lần trong 5 giây kế tiếp, nhưng phép thử ngắn này chưa đủ để xác lập nguyên nhân.",
+  "why": "TN03 theo dõi bốn pha không tải liên tiếp, mỗi pha 5 giây. Ở hai pha trên, độ lệch chuẩn của kênh phải giảm từ 0,527 N xuống 0,236 N. Cả ba lượt trừ bì khi tắt Wi-Fi đều thành công và TN03 chọn truyền qua USB. Để kiểm tra quan hệ nhân quả, có thể lặp phép thử và đổi thứ tự bật, tắt.",
   "refs": [
    [
     "Bảng 3 · IIIa",
@@ -311,7 +311,7 @@ window.TN03_QA = [
    "125,31 N",
    "bản ghi thử sớm"
   ],
-  "answer": "Chưa xác định được mức nền của R55 và người thử cho biết lúc đó chưa ép. Nhóm chỉ dùng bản ghi ngày 15/12 để minh họa phép tính độ lệch.",
+  "answer": "Chưa xác định được mức nền của R55 và người thử cho biết lúc đó chưa ép. TN03 chỉ dùng bản ghi ngày 15/12 để minh họa phép tính độ lệch.",
   "why": "Ở giây 21,953 và 22,266, tổng lực hiển thị là 124,11 N và 125,31 N. Hiệu giữa kênh phải và kênh trái đổi từ −2,79 N sang +12,11 N, cho eₓ khoảng −0,29 mm và +1,26 mm. Hai thời điểm này cùng thuộc một bản ghi 461 dòng và không được gộp vào loạt 17 nhịp ngày 21/12.",
   "refs": [
    [
@@ -399,7 +399,7 @@ window.TN03_QA = [
    "số đo tuyệt đối có chính xác không"
   ],
   "answer": "Trừ bì giúp đưa số đọc về mốc 0 khi chưa ép. Hiệu chuẩn bằng tải đã biết mới giúp kiểm tra mỗi kênh quy đổi tín hiệu thành lực chính xác đến đâu.",
-  "why": "Nhóm gá cụm ép và áo phủ lên nộm rồi trừ bì khi không tải. Hai kênh có thể cùng về 0 nhưng vẫn cho số đọc khác nhau khi đặt cùng một tải. Bảng 6 dùng hệ số mặc định nên cần hiệu chuẩn riêng từng kênh trước khi đánh giá sai số lực.",
+  "why": "TN03 gá cụm ép và áo phủ lên nộm rồi trừ bì khi không tải. Hai kênh có thể cùng về 0 nhưng vẫn cho số đọc khác nhau khi đặt cùng một tải. Bảng 6 dùng hệ số mặc định nên cần hiệu chuẩn riêng từng kênh trước khi đánh giá sai số lực.",
   "refs": [
    [
     "Mục 2.3.1 · IIIa",
@@ -417,7 +417,7 @@ window.TN03_QA = [
  },
  {
   "id": "m16",
-  "q": "Nhóm sẽ kiểm tra sai số lực và độ lặp lại ra sao?",
+  "q": "TN03 sẽ kiểm tra sai số lực và độ lặp lại ra sao?",
   "keys": [
    "hiệu chuẩn tải chuẩn",
    "36 điểm",
@@ -429,7 +429,7 @@ window.TN03_QA = [
    "quy trình D1",
    "độ lặp lại"
   ],
-  "answer": "Nhóm dự kiến dùng 36 điểm để xác định hệ số quy đổi rồi kiểm tra độc lập ở 12 điểm. Các mức sai số và độ lặp lại trong kế hoạch vẫn cần được kiểm chứng.",
+  "answer": "TN03 dự kiến dùng 36 điểm để xác định hệ số quy đổi rồi kiểm tra độc lập ở 12 điểm. Các mức sai số và độ lặp lại trong kế hoạch vẫn cần được kiểm chứng.",
   "why": "Sáu mức 0, 5, 10, 20, 30 và 40 kg được thử theo hai chiều tăng, giảm trong ba vòng, nên có 6 × 2 × 3 = 36 điểm. Tại bốn mức từ 10 đến 40 kg, mục tiêu sai số tối đa là 5% ở cả hai chiều. Mức 0 kg kiểm tra nền và 5 kg dùng tham khảo. Khi lặp cùng tải, D1 đặt mục tiêu hệ số biến thiên tối đa 2%, chặt hơn mục tiêu thiết kế ban đầu dưới 5%.",
   "refs": [
    [
@@ -455,8 +455,8 @@ window.TN03_QA = [
    "đo vị trí bàn tay",
    "thử trên nộm khác"
   ],
-  "answer": "±2 mm là mục tiêu kiểm tra vị trí hợp lực. Nhóm chưa có kết quả đối chiếu bằng các vị trí chuẩn để xác nhận mức chính xác này.",
-  "why": "Kế hoạch là đặt cùng một tải cách tâm 10 mm về bên trái, ngay giữa và cách tâm 10 mm về bên phải. Nhóm sẽ đối chiếu eₓ với từng vị trí đã biết, rồi tháo và gá lại để kiểm tra ảnh hưởng của cách lắp. Khi đổi nộm, cần xem lại độ cong, độ cứng bề mặt và mức siết đai.",
+  "answer": "±2 mm là mục tiêu kiểm tra vị trí hợp lực. TN03 chưa có kết quả đối chiếu bằng các vị trí chuẩn để xác nhận mức chính xác này.",
+  "why": "Kế hoạch là đặt cùng một tải cách tâm 10 mm về bên trái, ngay giữa và cách tâm 10 mm về bên phải. TN03 sẽ đối chiếu eₓ với từng vị trí đã biết, rồi tháo và gá lại để kiểm tra ảnh hưởng của cách lắp. Khi đổi nộm, cần xem lại độ cong, độ cứng bề mặt và mức siết đai.",
   "refs": [
    [
     "Bảng 1 · IIIa",
@@ -482,8 +482,8 @@ window.TN03_QA = [
    "C1 C2 C3",
    "nhãn độc lập"
   ],
-  "answer": "Nhóm mới đo thời gian chạy một cây quyết định mẫu trên ESP32-S3. Chưa có kết quả về độ chính xác phân loại, còn các cảnh báo hiện tại do quy tắc phần mềm tạo ra.",
-  "why": "Qua 1.000 lượt, thời gian tính trung vị là 1 microgiây và tối đa là 10 microgiây. Phép thử chưa đo thời gian từ lúc ép đến lúc màn hình phản hồi. Nhóm dự kiến so sánh ba cách dùng dữ liệu, lần lượt là tổng lực, thêm độ lệch, rồi thêm diễn biến lực và năm vùng chạm. Cần người chấm độc lập và tách người tham gia giữa tập huấn luyện và tập kiểm tra.",
+  "answer": "TN03 mới đo thời gian chạy một cây quyết định mẫu trên ESP32-S3. Chưa có kết quả về độ chính xác phân loại, còn các cảnh báo hiện tại do quy tắc phần mềm tạo ra.",
+  "why": "Qua 1.000 lượt, thời gian tính trung vị là 1 microgiây và tối đa là 10 microgiây. Phép thử chưa đo thời gian từ lúc ép đến lúc màn hình phản hồi. TN03 dự kiến so sánh ba cách dùng dữ liệu, lần lượt là tổng lực, thêm độ lệch, rồi thêm diễn biến lực và năm vùng chạm. Cần người chấm độc lập và tách người tham gia giữa tập huấn luyện và tập kiểm tra.",
   "refs": [
    [
     "Mục 2.3.3 · IIIa",
@@ -509,8 +509,8 @@ window.TN03_QA = [
    "200 đoạn video",
    "bốc thăm"
   ],
-  "answer": "Chưa có kết quả thử trên người học. Sau khi có ý kiến chuyên môn và đồng thuận, nhóm dự kiến tuyển 52–60 sinh viên từ 18 tuổi rồi bốc thăm chia thành hai nhóm.",
-  "why": "Mỗi người thực hiện 10 nhịp trước tập, luyện 3 lượt mỗi lượt 10 nhịp, rồi thực hiện 10 nhịp sau tập trên nộm. Chỉ nhóm A nhận phản hồi lúc luyện, còn hai lần đánh giá đều tắt phản hồi. Nhóm sẽ so mức thay đổi số nhịp đạt trên 10 giữa hai nhóm và kiểm tra lại sau 7 ngày. Hai người chấm độc lập dự kiến xem 200 đoạn video đã ẩn nhóm và pha.",
+  "answer": "Chưa có kết quả thử trên người học. Sau khi có ý kiến chuyên môn và đồng thuận, TN03 dự kiến tuyển 52–60 sinh viên từ 18 tuổi rồi bốc thăm chia thành hai nhóm.",
+  "why": "Mỗi người thực hiện 10 nhịp trước tập, luyện 3 lượt mỗi lượt 10 nhịp, rồi thực hiện 10 nhịp sau tập trên nộm. Chỉ nhóm A nhận phản hồi lúc luyện, còn hai lần đánh giá đều tắt phản hồi. TN03 sẽ so mức thay đổi số nhịp đạt trên 10 giữa hai nhóm và kiểm tra lại sau 7 ngày. Hai người chấm độc lập dự kiến xem 200 đoạn video đã ẩn nhóm và pha.",
   "refs": [
    [
     "Hình 6 và mục 2.4.1 · IIIa",
@@ -579,7 +579,7 @@ window.TN03_QA = [
  },
  {
   "id": "c2",
-  "q": "Vì sao nhóm bỏ phương án dùng một cảm biến lực?",
+  "q": "Vì sao TN03 bỏ phương án dùng một cảm biến lực?",
   "keys": [
    "tại sao bỏ một cảm biến",
    "vì sao không dùng một FSR",
@@ -591,7 +591,7 @@ window.TN03_QA = [
    "bão hòa cảm biến"
   ],
   "answer": "Màng cảm biến đặt ngay dưới tay dễ bão hòa khi ép mạnh. Phương án dùng một dầm với thanh trượt lại dễ kẹt khi người tập đẩy xiên.",
-  "why": "Khi màng bão hòa, tăng lực thêm cũng khó làm số đọc thay đổi rõ. Nhóm chuyển sang tấm cứng tựa trên hai dầm đo lực và dành các màng mỏng cho việc phát hiện tiếp xúc. Bản tháng 12 ghi riêng lực của từng dầm.",
+  "why": "Khi màng bão hòa, tăng lực thêm cũng khó làm số đọc thay đổi rõ. TN03 chuyển sang tấm cứng tựa trên hai dầm đo lực và dành các màng mỏng cho việc phát hiện tiếp xúc. Bản tháng 12 ghi riêng lực của từng dầm.",
   "refs": [
    [
     "Bảng 2 · BC-TN03",
@@ -805,8 +805,8 @@ window.TN03_QA = [
    "đầu cắm lỏng",
    "266 nhịp"
   ],
-  "answer": "MPU6050 theo dõi chuyển động của cụm ép. Nhóm cần kiểm tra tín hiệu này trước khi dùng để ước lượng độ lún.",
-  "why": "Ở bản tháng 11, cảm biến sáu trục nằm dưới mặt ép, cố định bằng hai vít M3. Khi rà lại 268 nhịp cũ ngày 19/12, nhóm thấy kênh quán tính không thay đổi ở 266 nhịp. Nhật ký có ghi đầu cắm lỏng nên phần mềm được bổ sung cảnh báo khi tín hiệu ngừng cập nhật.",
+  "answer": "MPU6050 theo dõi chuyển động của cụm ép. TN03 cần kiểm tra tín hiệu này trước khi dùng để ước lượng độ lún.",
+  "why": "Ở bản tháng 11, cảm biến sáu trục nằm dưới mặt ép, cố định bằng hai vít M3. Khi rà lại 268 nhịp cũ ngày 19/12, TN03 thấy kênh quán tính không thay đổi ở 266 nhịp. Nhật ký có ghi đầu cắm lỏng nên phần mềm được bổ sung cảnh báo khi tín hiệu ngừng cập nhật.",
   "refs": [
    [
     "Mục 3.1.2 · BC-TN03",
@@ -866,7 +866,7 @@ window.TN03_QA = [
    "còi báo",
    "cáp bẹ dài bao nhiêu"
   ],
-  "answer": "Nhóm tách bộ điều khiển và màn hình ra để cụm gắn ở bụng bớt dày. Cáp dẹt đưa tín hiệu từ cụm ép về hộp xử lý.",
+  "answer": "TN03 tách bộ điều khiển và màn hình ra để cụm gắn ở bụng bớt dày. Cáp dẹt đưa tín hiệu từ cụm ép về hộp xử lý.",
   "why": "Theo bản tháng 11, hộp SideDock 05 có kích thước 109 × 72 × 34 mm, nối với cụm bụng bằng cáp dài 1 m. Bo ESP32-S3-N16R8 xử lý tín hiệu và điều khiển màn hình màu ILI9488 3,5 inch, độ phân giải 480 × 320 điểm ảnh. Còi mặc định tắt khi khởi động.",
   "refs": [
    [
@@ -923,7 +923,7 @@ window.TN03_QA = [
  },
  {
   "id": "c13",
-  "q": "Vì sao nhóm dùng USB thay cho Wi-Fi khi ghi lực?",
+  "q": "Vì sao TN03 dùng USB thay cho Wi-Fi khi ghi lực?",
   "keys": [
    "vì sao tắt wifi",
    "nhiễu Wi-Fi",
@@ -934,7 +934,7 @@ window.TN03_QA = [
    "UART COM",
    "921600 baud"
   ],
-  "answer": "Nhóm chọn USB sau khi thấy kênh lực bên phải ổn định hơn lúc tắt Wi-Fi trên thiết bị thử.",
+  "answer": "TN03 chọn USB sau khi thấy kênh lực bên phải ổn định hơn lúc tắt Wi-Fi trên thiết bị thử.",
   "why": "Trong 5 giây bật Wi-Fi, kênh phải có 48 lần sụt dưới −0,9 N. Trong 5 giây sau khi tắt lại, số lần sụt là 0 và độ lệch chuẩn giảm từ 0,527 xuống 0,236 N. Cả ba lần trừ bì khi tắt Wi-Fi đều thành công. Tốc độ 921600 bit mỗi giây là thông số cổng USB-C nối tiếp ghi trong bản tháng 11.",
   "refs": [
    [
@@ -963,7 +963,7 @@ window.TN03_QA = [
    "giá một bộ m1",
    "giá thực tế của máy"
   ],
-  "answer": "Chưa đủ dữ liệu để tính giá một bộ M1. Nhóm dự toán 780.000 đồng tiền linh kiện tháng 11, chưa gồm thân nộm. Còn 1.569.362 đồng là tổng thực trả cho 23 đơn, gồm cả dụng cụ và vật tư mua theo gói.",
+  "answer": "Chưa đủ dữ liệu để tính giá một bộ M1. TN03 dự toán 780.000 đồng tiền linh kiện tháng 11, chưa gồm thân nộm. Còn 1.569.362 đồng là tổng thực trả cho 23 đơn, gồm cả dụng cụ và vật tư mua theo gói.",
   "why": "Dự toán gồm 330.000 đồng cho cơ khí và cảm biến cùng 450.000 đồng cho phần điều khiển và phụ kiện. Phạm vi hai bảng khác nhau nên không thể lấy hiệu để kết luận vượt dự toán.",
   "refs": [
    [
@@ -1002,7 +1002,7 @@ window.TN03_QA = [
    "giá mica và ngàm",
    "330000 đồng"
   ],
-  "answer": "Đơn D10 ghi 54.000 đồng cho cặp cảm biến lực 50 kg. Trước đó, nhóm dự toán 90.000 đồng cho hai dầm. Cần đối chiếu linh kiện thực lắp để tính giá một bộ.",
+  "answer": "Đơn D10 ghi 54.000 đồng cho cặp cảm biến lực 50 kg. Trước đó, TN03 dự toán 90.000 đồng cho hai dầm. Cần đối chiếu linh kiện thực lắp để tính giá một bộ.",
   "why": "Tháng 11, năm khoản cảm biến và mạch đọc được dự toán 235.000 đồng, cộng thêm 95.000 đồng phần cơ khí. Đơn D19 có bộ 5 kg kèm HX711, khác với cặp 50 kg ở D10.",
   "refs": [
    [
@@ -1071,7 +1071,7 @@ window.TN03_QA = [
    "màn hình đạt chuẩn"
   ],
   "answer": "Có ảnh lắp máy, ảnh màn hình khi thử trên nộm và ba khung hình trích từ video phần cứng. Những tư liệu này cho thấy máy đã được lắp và có phản hồi.",
-  "why": "Ngày 16/11, nhóm lắp các tấm mica, ngàm và mạch. Ngày 24–25/11, nhóm dùng đồng hồ đo để tìm dây đấu nhầm. Ảnh ngày 26/11 ghi lại màn hình đổi trạng thái khi ép thử, còn video ngày 02/12 cho thấy hộp và bo đọc. Chữ “Đạt chuẩn” trên màn hình thử chưa chứng minh mức lực an toàn trên người.",
+  "why": "Ngày 16/11, TN03 lắp các tấm mica, ngàm và mạch. Ngày 24–25/11, TN03 dùng đồng hồ đo để tìm dây đấu nhầm. Ảnh ngày 26/11 ghi lại màn hình đổi trạng thái khi ép thử, còn video ngày 02/12 cho thấy hộp và bo đọc. Chữ “Đạt chuẩn” trên màn hình thử chưa chứng minh mức lực an toàn trên người.",
   "refs": [
    [
     "Nhật ký và Hình 7a · Phụ lục IIIa",
@@ -1101,8 +1101,8 @@ window.TN03_QA = [
    "kiểm tra vị trí tải",
    "khó khăn còn lại"
   ],
-  "answer": "Nhóm dự kiến dùng tải đã biết để kiểm tra từng kênh lực, rồi dịch cùng một tải sang trái và phải để kiểm tra vị trí. Các phép thử này còn chờ thực hiện.",
-  "why": "Sáu mức tải 0, 5, 10, 20, 30 và 40 kg theo hai chiều tăng giảm trong ba vòng tạo thành 36 điểm để tìm hệ số quy đổi. Nhóm dành 12 điểm khác để kiểm tra độc lập. Với vị trí, nhóm sẽ đặt tải ở −10, 0 và +10 mm rồi tháo và gá lại thiết bị để kiểm tra mục tiêu sai số trong ±2 mm.",
+  "answer": "TN03 dự kiến dùng tải đã biết để kiểm tra từng kênh lực, rồi dịch cùng một tải sang trái và phải để kiểm tra vị trí. Các phép thử này còn chờ thực hiện.",
+  "why": "Sáu mức tải 0, 5, 10, 20, 30 và 40 kg theo hai chiều tăng giảm trong ba vòng tạo thành 36 điểm để tìm hệ số quy đổi. TN03 dành 12 điểm khác để kiểm tra độc lập. Với vị trí, TN03 sẽ đặt tải ở −10, 0 và +10 mm rồi tháo và gá lại thiết bị để kiểm tra mục tiêu sai số trong ±2 mm.",
   "refs": [
    [
     "Mục 4.4 · Phụ lục IIIa",
@@ -1502,7 +1502,7 @@ window.TN03_QA = [
  },
  {
   "id": "orders",
-  "q": "Nhóm đã chi bao nhiêu tiền mua hàng?",
+  "q": "TN03 đã chi bao nhiêu tiền mua hàng?",
   "keys": [
    "tổng thực trả",
    "chi phí thực tế",
@@ -1512,7 +1512,7 @@ window.TN03_QA = [
    "45 dòng hàng",
    "15 ảnh đơn hàng"
   ],
-  "answer": "Nhóm đã trả 1.569.362 đồng cho 23 đơn mua hàng, gồm 45 dòng hàng trong 15 ảnh. Mỗi đơn được cộng một lần theo dòng “Thành tiền”.",
+  "answer": "TN03 đã trả 1.569.362 đồng cho 23 đơn mua hàng, gồm 45 dòng hàng trong 15 ảnh. Mỗi đơn được cộng một lần theo dòng “Thành tiền”.",
   "why": "Tổng giá từng món là 1.779.464 đồng. Sau các khoản cộng và giảm trên đơn, tổng thực trả thấp hơn 210.102 đồng. Một số khoản cộng thêm chưa rõ nguyên nhân. Tổng này gồm cả dụng cụ dùng lại và vật tư mua theo gói.",
   "refs": [
    [
@@ -1545,7 +1545,7 @@ window.TN03_QA = [
    "chênh lệch đơn D14"
   ],
   "answer": "Đơn D14 ghi giá vít inox M4 là 17.500 đồng nhưng dòng “Thành tiền” ghi 49.074 đồng. Ảnh M11 chưa cho biết vì sao số tiền tăng 31.574 đồng.",
-  "why": "Nhóm giữ nguyên 49.074 đồng khi cộng tổng thực trả. Cần mở chi tiết đơn trên ứng dụng mua hàng để xác định khoản chênh trước khi phân loại.",
+  "why": "TN03 giữ nguyên 49.074 đồng khi cộng tổng thực trả. Cần mở chi tiết đơn trên ứng dụng mua hàng để xác định khoản chênh trước khi phân loại.",
   "refs": [
    [
     "Đơn D14",
@@ -1571,8 +1571,8 @@ window.TN03_QA = [
    "chưa có trong đơn",
    "giá làm thêm một bộ"
   ],
-  "answer": "Bảng tính liệt kê 10 khoản còn thiếu minh chứng. Trong 15 ảnh đơn hàng, nhóm chỉ thấy 2 trong 5 cảm biến chạm FSR và 1 trong 2 mạch HX711 cần đối chiếu. Chưa thể kết luận máy thiếu linh kiện.",
-  "why": "Cần bổ sung chứng từ cho màn hình TFT, cắt mica, in 3D, đai và khóa, nút nhấn, cáp USB, vải và đệm, công hàn và phí giao hàng khác. Nhóm cũng cần kiểm đếm lượng thực dùng của 41 dòng ngoài dụng cụ.",
+  "answer": "Bảng tính liệt kê 10 khoản còn thiếu minh chứng. Trong 15 ảnh đơn hàng, chỉ thấy 2 trong 5 cảm biến chạm FSR và 1 trong 2 mạch HX711 cần đối chiếu. Chưa thể kết luận máy thiếu linh kiện.",
+  "why": "Cần bổ sung chứng từ cho màn hình TFT, cắt mica, in 3D, đai và khóa, nút nhấn, cáp USB, vải và đệm, công hàn và phí giao hàng khác. TN03 cũng cần kiểm đếm lượng thực dùng của 41 dòng ngoài dụng cụ.",
   "refs": [
    [
     "10 khoản cần bổ sung",
