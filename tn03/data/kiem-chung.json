@@ -1,0 +1,58 @@
+{
+  "real": {
+    "source": "Bảng 6 ngày 21/12/2026. Đối chiếu bang-6.csv với TN03.xlsx, trang Goc B6:F22 và Poster B10:G26.",
+    "rows": 17,
+    "matched": 17,
+    "meanTotalN": 80.12,
+    "left": 14,
+    "right": 3,
+    "roundedTotals": 6,
+    "roundedIds": [
+      "R04",
+      "R09",
+      "R10",
+      "R14",
+      "R15",
+      "R17"
+    ],
+    "maxTotalDeltaN": 0.01,
+    "rounding": "Giữ tổng lực đã công bố. Chênh 0,01 N phù hợp với việc làm tròn từng giá trị đến hai chữ số thập phân.",
+    "replayAlerts": 0,
+    "limitation": "Mỗi dòng là đỉnh một nhịp ép trên nộm. Bản phát lại tách khỏi USB. Các dòng này không xác định lỗi dây, điện áp hay nhiệt độ."
+  },
+  "synthetic": {
+    "cases": 33,
+    "passed": 33,
+    "controls": 11,
+    "controlPasses": 11,
+    "groups": [
+      {
+        "name": "Hở mạch",
+        "cases": 10,
+        "passed": 10
+      },
+      {
+        "name": "Mất phản hồi",
+        "cases": 1,
+        "passed": 1
+      },
+      {
+        "name": "Điện áp và nhiệt",
+        "cases": 6,
+        "passed": 6
+      },
+      {
+        "name": "Truyền dữ liệu",
+        "cases": 5,
+        "passed": 5
+      },
+      {
+        "name": "Đối chứng không có báo lỗi",
+        "cases": 11,
+        "passed": 11
+      }
+    ],
+    "limitation": "Các ca giả lập kiểm tra mã báo, vùng cần xem và mức cảnh báo. Chưa có bộ ca hỏng thật để tính độ chính xác trên phần cứng."
+  },
+  "hardwareCases": null
+}

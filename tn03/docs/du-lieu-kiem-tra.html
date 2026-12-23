@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M1 gặp lỗi, tôi nên làm gì? | TN03</title>
+<meta name="description" content="Cách kiểm tra cáp USB bên ngoài, chuyển phiếu cho kỹ thuật viên và đọc kết quả kiểm thử của M1 trên nộm.">
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="reader.css?v=m1nam">
+<style>
+.danger{background:#fff4ef;border:1px solid #f4c7ae;border-left:4px solid #b3360c;border-radius:12px;padding:16px 20px;color:#643120;margin:20px 0}
+.danger h2,.danger strong,.danger a{color:#8a2607}
+.danger h2{margin:0 0 6px;font-size:20px}
+.danger p{margin:4px 0}
+.jump{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;font-size:14px}
+.jump .play{margin:0}
+summary,details p,details li{font-size:1rem}
+.finding{font-size:1rem}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-block:16px}
+.evidence article{border-top:3px solid var(--teal);background:#f1f7fa;padding:16px;border-radius:3px 3px 12px 12px}
+.evidence h3{margin:0}
+.evidence p{margin-bottom:0}
+@media(max-width:640px){body{font-size:16px}.evidence{grid-template-columns:1fr}.danger{padding:14px}}
+@media print{.jump{display:none}.danger,details,article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Tài liệu dự án">
+ <a class="brand" href="../"><img src="../assets/logo.svg" alt="">TN03</a>
+ <a href="huong-dan.html">Hướng dẫn</a>
+ <a href="kiem-tra-loi.html">Dấu hiệu lỗi</a>
+ <a href="../#tai-lieu">Tài liệu</a>
+</nav></header>
+<main id="dau">
+<div class="label">M1 · Thiết bị luyện tập trên nộm</div>
+<h1>M1 gặp lỗi, tôi nên làm gì?</h1>
+<p>Bạn có thể kiểm tra dây USB bên ngoài. Hãy để kỹ thuật viên kiểm tra dây bên trong, bo mạch và nguồn điện.</p>
+<section class="danger" aria-labelledby="dung">
+ <h2 id="dung">Dừng ngay nếu máy nóng bất thường, có mùi khét hoặc khói</h2>
+ <p>Không chạm vào máy, không mở hộp và không chờ quét. Chỉ ngắt nguồn nếu an toàn. <strong>Khi web dừng đọc USB, máy vẫn có thể còn điện.</strong></p>
+ <p>Nếu có khói hoặc lửa, báo cho mọi người, rời nơi nguy hiểm và gọi <strong>114 tại Việt Nam</strong> từ nơi an toàn. Chỉ dùng lại khi kỹ thuật viên xác nhận an toàn. <a href="kiem-tra-loi.html#an-toan">Xem hướng dẫn an toàn</a></p>
+</section>
+<div class="jump">
+ <a class="play" href="../?kiemtra=1#theo-doi">Quét lỗi 3D <span>USB</span></a>
+ <a href="#phieu">Chuyển phiếu cho kỹ thuật</a>
+ <a href="#kiem-chung">Xem dữ liệu kiểm chứng</a>
+</div>
+<section aria-labelledby="dau-hieu">
+<h2 id="dau-hieu">Chọn dấu hiệu đang gặp</h2>
+<details open>
+ <summary>Máy không kết nối được với máy tính</summary>
+ <ol>
+  <li>Tắt máy và ngắt mọi nguồn điện. Nhìn hai đầu dây USB và vỏ cáp. Nếu thấy dây hở, đầu cong, vết đen hoặc ổ cắm lung lay, dừng tại đây và báo kỹ thuật.</li>
+  <li>Nếu chỉ lỏng đầu USB, cắm lại đúng chiều, không ép mạnh. Dùng cáp truyền dữ liệu phù hợp với M1. Một số cáp chỉ dùng để sạc.</li>
+  <li>Khi an toàn, mở Chrome hoặc Edge trên máy tính. Vào <strong>Quét lỗi 3D</strong>, chọn <strong>Kết nối USB</strong> và chọn đúng cổng của M1. Nếu chưa rõ cổng hoặc vẫn mất tín hiệu, báo kỹ thuật.</li>
+ </ol>
+ <p>Mất kết nối có thể do cáp, cổng hoặc phần mềm. Chưa thể kết luận máy thiếu điện.</p>
+</details>
+<details>
+ <summary>Màn hình tối hoặc một bên đo lực đứng số</summary>
+ <p>Ghi lại màn hình có sáng không, máy tính còn nhận số đo không và bên nào đứng số. Nếu máy đang hoạt động an toàn, xem vị trí web đánh dấu. Không tháo hộp hay rút giắc bên trong.</p>
+ <p>Ví dụ, khi thấy <a href="../?kiemtra=idc#theo-doi">giắc cáp dẹt trên mô hình</a>, hãy nhờ kỹ thuật viên kiểm tra cả đầu nối lẫn dây. Hình minh họa chưa xác nhận giắc trên máy đã tuột.</p>
+</details>
+<details>
+ <summary>Máy báo sụt áp, quá áp, quá dòng hoặc quá nhiệt</summary>
+ <p>Dừng sử dụng, ngắt nguồn khi an toàn và báo kỹ thuật. Không tự tăng điện áp hoặc thử bộ nguồn khác. Nếu máy đã tắt, không bật lại chỉ để lấy phiếu.</p>
+ <p><a href="kiem-tra-loi.html#nguon-dien">VDD33</a> là đường cấp điện cho mô-đun trên bo. Nếu web chưa nhận số đo, hãy ghi “chưa có số đo”. Số đo cũ chỉ mô tả thời điểm đã ghi.</p>
+</details>
+</section>
+<section aria-labelledby="phieu">
+<h2 id="phieu">Chuyển phiếu cho kỹ thuật viên</h2>
+<ol>
+ <li><strong>Tải phiếu.</strong> Trong phiên USB trên trang Quét lỗi 3D, chọn <strong>Tải phiếu</strong>. Giữ tệp có đuôi <code>.json</code>. Phiếu ghi thời điểm, số lượng mẫu, mã cảnh báo, vùng cần kiểm tra và điện áp khi có. Phiếu không kèm toàn bộ dữ liệu USB hoặc thông tin định danh cá nhân.</li>
+ <li><strong>Chuyển đúng người.</strong> Web không tự gửi phiếu. Nếu bạn không có quyền vào <strong>Phòng kỹ thuật M1</strong>, chuyển tệp riêng cho người phụ trách. Khi không có phiếu, chỉ cần báo dấu hiệu đã thấy.</li>
+ <li><strong>Xem lại trước khi gửi.</strong> Trong phòng riêng, người có quyền chọn tệp, đọc lại nội dung rồi xác nhận gửi để phân tích trên đám mây. Dịch vụ xử lý phiếu trong lần yêu cầu đó.</li>
+</ol>
+<p class="finding"><strong>Ví dụ tin nhắn cho kỹ thuật viên</strong><br>“M1 mất kết nối khi đang đo. Tôi đã kiểm tra hai đầu cáp USB bên ngoài. Máy vẫn không gửi số đo. Chưa có số đo điện áp. Nhờ anh chị kiểm tra cáp và cổng USB trước.”</p>
+<h3>Nếu gợi ý ban đầu sai thì sao?</h3>
+<p>Kỹ thuật viên cần xác minh nguyên nhân trên máy, ghi lại kết quả thực tế và kiểm tra lại sau khi xử lý. Chỉ thay linh kiện khi đã xác định hư hỏng.</p>
+<p>Những ca đã xác nhận được lưu trong trình duyệt trên thiết bị của người quản lý. Khi gặp ca tương tự, lịch sử này giúp chọn vị trí nên kiểm tra trước. Đổi máy hoặc xóa dữ liệu trình duyệt có thể làm mất lịch sử. Gợi ý từ ca cũ không quyết định linh kiện cần thay.</p>
+</section>
+<section aria-labelledby="kiem-chung">
+<h2 id="kiem-chung">Đã kiểm tra bằng dữ liệu nào?</h2>
+<div class="evidence">
+ <article>
+  <h3>17 nhịp đo thật trên nộm</h3>
+  <p>Ngày 21/12/2026, nhóm ghi lại lực tại đỉnh từng nhịp. Cả 17 dòng khớp giữa bảng CSV và Excel về mã nhịp, lực trái, lực phải, tổng lực và độ lệch. Phát lại không tạo cảnh báo USB.</p>
+ </article>
+ <article>
+  <h3>33 tình huống giả lập</h3>
+  <p>Phần mềm trả về đúng kết quả dự kiến trong cả 33 ca, gồm 11 ca đối chứng không phát cảnh báo. Các phép thử kiểm tra mã lỗi, vùng được đánh dấu và mức cảnh báo.</p>
+ </article>
+</div>
+<p><strong>Chưa có đủ ca hỏng thật đã xác minh để tính độ chính xác trên máy.</strong> Dữ liệu lực trên nộm không cho biết dây nào đứt hoặc chip nào cháy.</p>
+<details>
+ <summary>Vì sao có sáu tổng lực chênh 0,01 N?</summary>
+ <p>Khi cộng số hiển thị của hai bên, các nhịp R04, R09, R10, R14, R15 và R17 chênh 0,01 N so với tổng đã công bố. Mức chênh này phù hợp với cách làm tròn riêng từng giá trị. Bản đối chiếu giữ nguyên tổng gốc.</p>
+</details>
+<ul>
+ <li><a href="bao-cao.pdf#page=11">Bảng 6 trong báo cáo, trang 11</a> · <a href="../data/bang-6.csv">Dữ liệu CSV</a> · <a href="../data/TN03.xlsx">Bảng Excel</a></li>
+ <li><a href="../data/kiem-chung.json">Kết quả kiểm thử</a> · <a href="../tests/evidence-bench.cjs">Mã chạy kiểm thử</a></li>
+ <li><a href="kiem-tra-loi.html#quy-tac">Quy tắc cảnh báo</a> · <a href="kiem-tra-loi.html#nguon">Tài liệu kiểm chứng</a></li>
+</ul>
+</section>
+<footer><a href="#dau">Lên đầu trang</a><a href="../?kiemtra=1#theo-doi">Quét lỗi 3D</a><a href="../#tai-lieu">Tài liệu dự án</a></footer>
+</main>
+</body>
+</html>

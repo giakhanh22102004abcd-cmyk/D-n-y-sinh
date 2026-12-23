@@ -1,0 +1,13 @@
+{
+  "name": "tn03-m1-cloud",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "python3 shared.py",
+    "test": "node check.mjs && node flow.mjs",
+    "dev": "node dev.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

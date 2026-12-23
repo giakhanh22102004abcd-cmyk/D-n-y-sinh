@@ -2,6 +2,12 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 23/12/2026 · Phòng kỹ thuật riêng và phiếu kiểm tra
+
+- [Trạm đo 3D](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=1#theo-doi) phân biệt thao tác an toàn bên ngoài với việc cần chuyển cho kỹ thuật viên. Cảnh báo nguy hiểm luôn được ưu tiên.
+- [Phòng kỹ thuật](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/) xử lý phiếu khi có xác nhận gửi. Chỉ các ca được kiểm chứng sau sửa chữa mới có thể dùng để gợi ý nơi kiểm tra.
+- [Đối chiếu 17 đỉnh lực, 33 ca giả lập và giới hạn](docs/du-lieu-kiem-tra.html).
+
 ## 23/12/2026 · Khoanh vùng lỗi trên M1
 
 - Tách phép kiểm tra dữ liệu USB khỏi các tình huống minh họa trên mô hình. Có thể xem hai đầu cáp, bo đọc, đường nguồn và ảnh thật.

@@ -1,0 +1,59 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trạm kiểm tra 3D · M1</title>
+<link rel="stylesheet" href="/assets/main.css"><link rel="stylesheet" href="/assets/live.css"><link rel="stylesheet" href="/assets/fault-ui.css">
+<style>
+body{font-family:system-ui,sans-serif}body,p,#faultDesk{font-size:16px}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:62px;font-size:16px;gap:12px}
+.top a,.top b{display:flex;align-items:center;gap:9px;color:#076d67;font-weight:650}
+.top b{color:#12304a;font-weight:800;font-size:21px}.top img{width:33px}
+#faultDesk [data-fd=close]{display:none}#fd-hand #fd-room{color:#016457;background:#e8faf4}
+#fd-hand p{font-size:15px}.fdBottom a{font-size:14px}
+.modalbar{margin-bottom:12px}.modalbar button{font-size:18px}.realPhoto{width:100%;max-height:62vh;object-fit:contain;background:#f5f9fc}
+#fd-info p{font-size:16px}body #fd-info .fdAction li{font-size:16px}
+#fd-info .fdRef a .icon,.fdBottom a .icon:last-child{display:none}
+#faultDesk select{appearance:none;padding-right:30px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M5 7l5 5 5-5' stroke='%2310273d' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 7px center}
+#message{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:min(510px,90vw);z-index:80;background:#10273d;color:white;padding:14px 20px;border-radius:12px}
+#popup{width:min(92vw,690px);max-height:88vh;padding:25px}#popup p{margin-block:12px}
+#popup .row{display:flex;align-items:center;justify-content:space-between}
+#save{align-items:center;justify-content:center;color:#016457;margin-top:10px}
+@media(max-width:610px){.top a{font-size:14px}.top b{font-size:17px}}
+</style>
+<header><div class="wrap top"><b><img src="assets/logo.svg" alt="">TN03</b><a href="/docs/du-lieu-kiem-tra.html" target="_blank" rel="noopener">Hướng dẫn</a><a href="/" target="_blank" rel="noopener">Phòng kỹ thuật</a></div></header>
+<div id="faultSafety" role="alert" hidden></div>
+<main class="wrap"><section id="faultDesk" hidden></section>
+<button id="save" data-live="save" hidden>Lưu số đo USB dạng CSV</button></main>
+<dialog id="popup"></dialog><div id="message" role="status" hidden></div>
+<script src="assets/icons.js"></script><script src="shared.js"></script>
+<script src="assets/vendor/three.min.js"></script><script src="assets/mounts.js"></script><script src="assets/box.js"></script>
+<script src="assets/model.js"></script><script src="assets/assembly.js"></script><script src="assets/protocol.js"></script>
+<script src="assets/circuits.js"></script><script src="assets/fault-view.js"></script>
+<script>
+const viewer=null,dialog=document.getElementById('popup'),toStation=()=>{},ph=f=>f;
+const text=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const icon=k=>'<svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+ICONS[k]+'</svg>';
+function modal(title,body){
+ dialog.innerHTML='<div class="modalbar row"><h3>'+text(title)+'</h3><button data-dismiss aria-label="Đóng">'+icon('X')+'</button></div>'+body;
+ if(!dialog.open)dialog.showModal();dialog.scrollTop=0
+}
+let timer;
+function notify(s){const m=document.getElementById('message');m.hidden=false;m.textContent=s;clearTimeout(timer);timer=setTimeout(()=>m.hidden=true,5200)}
+function download(name,body,type){const url=URL.createObjectURL(new Blob([body],{type}));let a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),15000)}
+function circuit(k){
+ if(!Object.hasOwn(M1Circuits.paths,k))return;
+ const c=M1Circuits.paths[k];
+ modal(c.title,'<p>'+text(c.line)+'</p><img class="realPhoto" src="/assets/photos/'+c.photo+'.webp" alt="Ảnh nguyên mẫu"><p>'+c.spec.map(row=>row.map(text).join(' · ')).join('<br>')+'</p><p>Vị trí dây chỉ để đối chiếu. Không tự tháo máy.</p>')
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button,a');if(!b)return;
+ if(b.hasAttribute('data-dismiss'))dialog.close();
+ if(b.matches('.fdRef a')){ev.preventDefault();circuit(new URL(b.href).searchParams.get('mach'))}
+ if(/^z\d\d$/.test(b.dataset.photo))modal('Ảnh nguyên mẫu M1','<img class="realPhoto" src="/assets/photos/'+b.dataset.photo+'.webp" alt="Ảnh nguyên mẫu M1">')
+});
+</script>
+<script src="assets/live.js"></script><script src="assets/fault-ui.js"></script>
+<script>
+const params=new URLSearchParams(location.search);
+if(!M1FaultPanel.visible())M1FaultPanel.open(params.get('kiemtra')||'1');
+if(params.get('mach'))circuit(params.get('mach'));
+setInterval(()=>{const s=Live.health.snapshot();document.getElementById('save').hidden=!s.count||s.kind!=='usb'},500);
+</script></html>

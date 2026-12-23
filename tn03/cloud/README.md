@@ -1,0 +1,9 @@
+# Phòng kỹ thuật M1
+
+[Phân tích phiếu](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/) · [Trạm đo 3D](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=1#theo-doi) · [Dữ liệu kiểm tra](../docs/du-lieu-kiem-tra.html)
+
+Phòng kỹ thuật dùng quyền truy cập của chủ dự án. Trạm chỉ đọc cổng trên máy tính nối với M1. Dữ liệu được chuyển giữa hai thẻ cùng nguồn trong trình duyệt khi chọn phân tích. Máy chủ chỉ nhận phiếu và các ca cùng dấu hiệu sau khi người dùng xác nhận gửi. Không ghi nội dung phiếu vào cơ sở dữ liệu. Các ca đã sửa được lưu trên trình duyệt đang dùng.
+
+Mã nguồn dùng chung bộ phân tích, hướng dẫn và mô hình của TN03. Từ thư mục này, `python3 shared.py` tạo Worker ESM tại `worker/index.js`. Kiểm tra độc lập bằng `node check.mjs`. Mô phỏng luồng giao diện bằng `node flow.mjs` với jsdom đã cài. Tệp tạo ra chỉ chứa các tài nguyên cần thiết cho trạm đo, phòng kỹ thuật và tài liệu liên quan.
+
+Đầu vào phân tích gồm mã phiếu, thời điểm tạo, loại nguồn, số đếm, điện áp nếu có và dấu hiệu có cấu trúc. Mẫu minh họa, báo nguy hiểm, số đo nguồn đã cũ, ca thiếu dữ liệu hoặc nhiều dấu hiệu không tham gia học. Dữ liệu do người phụ trách xác nhận, không có chữ ký chứng thực từ máy. Kết quả chạy lại phản ánh nhãn mới nhất theo thứ tự ghi, không phải tỷ lệ chính xác ngoài thực địa.

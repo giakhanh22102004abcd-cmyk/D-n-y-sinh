@@ -98,3 +98,19 @@
 .fdMeter small{display:grid;grid-template-columns:repeat(3,1fr);width:75%;margin:auto;text-align:center;font-weight:600;font-size:12px}
 #faultDesk .fdMeter a{font-size:12px;display:inline-flex;align-items:center;color:var(--green);margin-top:6px;gap:4px}
 .fdMeter .icon{width:15px}
+#fd-hand{background:white;justify-content:space-between;margin-top:20px;padding:18px;border:1px solid #cddde7;border-radius:16px;gap:17px}
+#fd-hand h3{font-size:17px;margin-bottom:4px}
+#fd-hand button,#fd-hand a{padding:10px 12px;border-radius:10px;border:1px solid var(--line);min-height:44px}
+#fd-hand a,.fdProof a,#fd-info summary{color:#006a63}
+.fdProof{margin:14px 0}
+.fdMemo{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#243e57;line-height:1.7;background:#f3f7fa;padding:18px;border-radius:14px}
+.fdAction{border-radius:13px;padding:15px 16px;background:#eef8f7}
+.fdAction.tech{background:#fff7e6;color:#674312}.fdAction.stop{background:#fff0ec;color:#892b1c}
+.fdAction ol{margin:8px 0 0;padding-left:21px}.fdAction li+li{margin-top:7px}
+.fdAction li::marker{font-weight:700}
+#fd-info .fdAction h3{line-height:1.45;font-size:16px}
+#fd-info .fdMore{font-size:15px}
+#fd-info summary{cursor:pointer;font-weight:600}
+#fd-info details p,#fd-info details h3{margin-top:12px}
+#fd-info .fdAction li{font-size:16px}
+@media(min-width:871px){.fdScene{max-height:620px;position:sticky;top:88px}}

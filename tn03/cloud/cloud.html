@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phòng kỹ thuật M1 · TN03</title>
+<style>
+:root{--navy:#10273d;--teal:#006b62;--muted:#506375;--line:#d6e3eb;color:var(--navy);background:#f2f6fa;font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body,p,h1,h2,h3,ul,ol{margin:0}body{padding-bottom:48px}
+header{border-bottom:1px solid var(--line);background:white}
+main,.bar{width:min(1130px,92vw);margin:auto}.bar,.row,.badge,.brand,button,.button{display:flex;align-items:center;gap:10px}.bar{height:70px;justify-content:space-between}.brand{font-weight:800;font-size:1.33rem;letter-spacing:-.04em}.brand svg{width:34px}.bar span{font-size:.94rem;font-weight:600;color:var(--muted)}
+a{color:var(--teal);font-weight:650;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin:38px 0 25px}
+h1{font-size:clamp(1.95rem,4vw,2.75rem);line-height:1.14;letter-spacing:-.045em;margin-bottom:8px}
+h2{font-size:1.35rem;letter-spacing:-.025em;line-height:1.35}h3{font-size:1rem;margin-top:14px}p{color:var(--muted)}.badge{color:var(--teal);font-weight:750;font-size:.9rem;line-height:1.5;letter-spacing:.05em;text-transform:uppercase}.badge svg{width:22px;height:22px}
+.grid{display:grid;grid-template-columns:1.38fr 1fr;align-items:start;gap:20px}
+section{padding:clamp(18px,2.5vw,30px);border:1px solid var(--line);border-radius:20px;background:white;box-shadow:0 5px 20px #12314904;min-width:0}
+.stack{display:grid;gap:16px;align-content:start}aside{min-width:0}
+button,.button,select{font:inherit;font-weight:650;cursor:pointer;padding:10px 16px;border:1px solid var(--line);border-radius:11px;background:white;color:var(--navy);min-height:45px;justify-content:center;text-decoration:none}
+.primary,button:hover,.button:hover{background:var(--teal);color:white;border-color:transparent}
+.primary:hover{background:#004d48}button:disabled{cursor:default;opacity:.6}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2377da;outline-offset:3px}
+select{width:100%;appearance:none;padding-right:38px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M5 7l5 5 5-5' stroke='%2310273d' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center}
+small,.minor,small a{font-size:.9rem;color:var(--muted)}small{display:block}
+#pick{width:100%;display:grid;gap:5px;border:1.5px dashed #8cb8ba;background:#f3fbf9;padding:25px 12px;text-align:center;color:var(--teal)}#pick:hover{background:#ddf5f1}#pick svg{margin:auto}#pick span{font-size:.9rem;font-weight:450}
+.row{flex-wrap:wrap}.row>*{flex:1 1 auto}.row button{font-size:.94rem}
+#preview{background:#eef5fc;border-radius:13px;padding:16px;white-space:pre-line;overflow-wrap:anywhere}
+#result h2{font-size:1.5rem}ol{padding-left:24px}li{margin-bottom:8px}li::marker{color:var(--teal);font-weight:700}
+#verdict{border-radius:13px;padding:16px 18px;background:#edf8f4}#verdict.stop{background:#fff0ed;color:#8e2e20}#verdict.tech{background:#fff6e4;color:#643b13}
+#verdict li:last-child{margin:0}#verdict h2{margin-bottom:10px}
+label{display:flex;align-items:flex-start;gap:9px}input[type=checkbox]{margin-top:4px;min-width:18px;height:18px;accent-color:var(--teal)}
+summary{font-weight:650;cursor:pointer;color:var(--teal)}details[open] summary{margin-bottom:10px}
+#demoGroup{border-top:1px solid var(--line);padding-top:18px}
+#board{background:var(--navy);color:white;border:0}#board .badge{color:#83e7d6}#board small{color:#c1d4e4}#board p{color:#e2edf5}.metric{font-size:2.35rem;font-weight:700;letter-spacing:-.04em;line-height:1.2}
+#log{display:grid;gap:10px}#log div{border-top:1px solid var(--line);padding-top:10px;font-size:.91rem}
+#feedback{border-top:1px solid var(--line);padding-top:16px}#error{white-space:pre-line;color:#9a3216}#error:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:770px){.hero,.grid{grid-template-columns:1fr}.hero{margin:24px 0 16px;gap:12px}.hero a{justify-self:start}.bar{height:60px}.bar span{font-size:.84rem}.brand{font-size:1.15rem}section{border-radius:16px}.row{gap:6px}}
+</style>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#112b8d" d="M0 22l16-8 16 8-16 9z"/><path fill="#235be7" stroke="white" d="M0 16l16-8 16 8-16 9z"/><path fill="#3979ff" stroke="white" d="M0 10l16-9 16 9-16 8z"/><path fill="white" d="M10 10l6-3 6 3-6 3z"/></svg>TN03</div><span>Phòng riêng của chủ dự án</span></div></header>
+<main>
+<div class="hero"><div><h1>Phòng kỹ thuật M1</h1><p>Đọc phiếu từ trạm đo, kiểm tra đúng vị trí và ghi nhận kết quả sau sửa chữa.</p></div><a class="button" href="/tram?kiemtra=1#theo-doi" target="_blank" rel="noopener">Mở trạm đo 3D</a></div>
+<div class="grid">
+<div class="stack">
+<section class="stack">
+<div class="badge">Phân tích trên đám mây</div>
+<h2>Chọn phiếu kiểm tra M1</h2>
+<button id="pick"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3h12l7 7v9M21 3v8h7M9 3v29h10M14 16h9M14 21h5"/><circle cx="25" cy="26" r="6"/><path d="M29 30l5 5"/></svg>Tìm phiếu trên máy<span>Tệp .json từ mục Quét lỗi 3D</span></button>
+<input hidden id="file" type="file" accept=".json,application/json">
+<p id="help">Tại trạm đo, chọn <b>Tải phiếu</b>. Khi mở tệp ở đây, bạn sẽ được xem trước và quyết định có gửi phiếu để phân tích hay không.</p>
+<div id="review" class="stack" hidden>
+<div id="preview"></div><small id="privacy"></small><button id="submit" class="primary">Gửi phiếu và phân tích</button>
+</div>
+<div id="demoGroup" class="stack"><b>Chưa có máy? Thử với phiếu mô phỏng</b>
+<div class="row"><button data-sample="usb">Mất USB</button><button data-sample="idc">Hở cáp dẹt</button><button data-sample="power">Thiếu điện</button><button data-sample="heat">Bo nóng</button></div>
+</div>
+<p id="error" role="alert"></p>
+</section>
+<section class="stack" id="result" hidden tabindex="-1">
+<div class="badge" id="source"></div>
+<div id="verdict"><h2 id="headline"></h2><ol id="steps"></ol></div>
+<div><h2 id="area"></h2><p id="why"></p><h3>Việc kỹ thuật viên cần kiểm tra</h3><p id="tech"></p><h3>Quyết định thay thế</h3><p id="part"></p></div>
+<p id="insight"></p>
+<form id="feedback" class="stack" hidden>
+<h2>Kết quả kiểm tra thực tế</h2>
+<p>Chỉ ghi một lần cho mỗi sự cố. Nếu gợi ý sai, chọn nguyên nhân đã xác minh. Lưu lại cùng phiếu sẽ sửa bản ghi cũ.</p>
+<select required id="cause" aria-label="Nguyên nhân được xác nhận"><option value="">Chọn nguyên nhân thực tế</option></select>
+<label><input type="checkbox" id="confirmed" required>Kỹ thuật viên đã xác nhận nguyên nhân trên máy này.</label>
+<label><input type="checkbox" id="retest" required>Đã xử lý và thử lại trên nộm, kết quả đạt.</label>
+<button class="primary">Lưu kết quả và kiểm tra lại lịch sử</button>
+</form>
+<p id="saved" role="status"></p>
+</section>
+</div>
+<aside class="stack">
+<section class="stack" id="board"><div class="badge">Kiểm chứng trên máy chủ</div><h2 id="testTitle">Thử lại bộ phân tích</h2>
+<div class="row"><div><div class="metric" id="real">—</div><small>nhịp đo trên nộm</small></div><div><div class="metric" id="synthetic">—</div><small>ca giả lập đạt</small></div></div>
+<p id="status">Kiểm tra 10 ca từ hở giắc đến quá áp và tính lại số liệu Bảng 6.</p>
+<small id="time">Các phép thử phần mềm chưa cho biết độ chính xác khi tìm linh kiện hỏng thật.</small>
+<button id="rerun">Chạy kiểm thử trên đám mây</button>
+</section>
+<section class="stack"><h2>Lịch sử đã xác nhận</h2><div id="history" aria-live="polite"></div>
+<small>Lưu tối đa 100 ca trong trình duyệt này. Gợi ý chỉ xuất hiện khi ít nhất 3 ca cùng dấu hiệu và quá nửa cùng nguyên nhân. Mỗi lần thử lại chỉ dùng các ca đứng trước ca đang xét.</small>
+<details><summary>Xem các ca đã lưu</summary><div id="log"></div></details>
+</section>
+<section class="stack"><b>Dữ liệu nào được sử dụng?</b>
+<p>Máy chủ xử lý phiếu theo từng yêu cầu. Ứng dụng không lưu phiếu vào cơ sở dữ liệu. Lịch sử chỉ hỗ trợ chọn chỗ kiểm tra, không thay đổi cảnh báo an toàn.</p>
+<a href="/docs/du-lieu-kiem-tra.html" target="_blank" rel="noopener">Căn cứ và cách đọc kết quả</a></section>
+</aside>
+</div></main>
+<script src="/shared.js"></script>
+<script>
+const $=id=>document.getElementById(id),H=M1History,T=M1Ticket,key='tn03.closed.1';
+let current=null,sequence=0,historyOK=true;
+function error(m){$('error').textContent=m}
+function historyRows(){
+ try{return H.clean(JSON.parse(localStorage.getItem(key)||'[]'))}
+ catch{historyOK=false;return []}
+}
+function summarize(){
+ const rows=historyRows(),r=H.evaluate(rows);
+ $('history').textContent=!historyOK?'Không đọc được lịch sử trên trình duyệt này. Vẫn có thể phân tích từng phiếu.':
+ r.total?r.total+' ca đã xác nhận. '+(r.predicted?'Khi chạy lại theo thứ tự, gợi ý trùng nguyên nhân ở '+r.matched+' trong '+r.predicted+' ca có gợi ý. '+(r.total-r.predicted)+' ca chưa đủ dữ liệu.':'Chưa đủ ca tương tự để gợi ý.'):'Chưa có ca thực tế nào được xác nhận trên trình duyệt này.';
+ $('log').replaceChildren();
+ for(const row of rows.slice().reverse()){
+  const ln=document.createElement('div'),del=document.createElement('button');
+  ln.textContent=row.id.slice(0,8)+' · '+row.signature.split('/')[0]+' · '+H.causes[row.cause];
+  del.textContent='Xóa ca này';del.onclick=()=>{
+   if(!confirm('Xóa ca này khỏi lịch sử trên máy và tính lại?'))return;
+   try{localStorage.setItem(key,JSON.stringify(historyRows().filter(x=>x.id!==row.id)));summarize();reset()}catch{error('Không xóa được.')}
+  };ln.append(del);$('log').append(ln)
+ }
+}
+function reset(){
+ sequence++;current=null;error('');$('review').hidden=$('result').hidden=true;$('help').hidden=false;$('saved').textContent='';$('submit').disabled=false;$('feedback').reset()
+}
+function review(ticket){
+ const a=T.analyze(ticket);current=ticket;
+ $('review').hidden=false;$('help').hidden=true;
+ $('preview').textContent=[a.source+' · '+new Date(a.time).toLocaleString('vi-VN'),...a.events.map(e=>e.code+' · '+e.summary),a.samples+' mẫu · '+a.errors+' dòng lỗi · '+a.unknown+' mã lạ',a.voltage?'VDD33 '+M1Faults.mvText(a.voltage.mv)+(a.voltage.stale?' (cũ)':''):'Chưa có số đo VDD33.',...(a.guide.level==='stop'?[a.guide.headline,...a.guide.basic]:[])].join('\n');
+ $('privacy').textContent='Gửi mã phiếu, thời gian, mã dấu hiệu, vùng, số đếm và điện áp nếu có.'+(a.learn?' Gửi thêm các mã ca và nguyên nhân đã xác nhận cùng dấu hiệu để so sánh.':' Không dùng phiếu này để học.')+' Không gửi tên, số điện thoại hoặc bản ghi USB thô.';
+}
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;reset();const id=sequence;e.target.value='';
+ try{if(f.size>16384)throw Error();const t=JSON.parse(await f.text());if(id===sequence)review(t)}catch{if(id===sequence)error('Không đọc được phiếu. Hãy chọn đúng tệp .json tải từ Quét lỗi 3D.')}
+};
+document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>{
+ reset();const [code,zone]=({usb:['LINK','usb'],power:['LOW','power'],heat:['HOT','esp'],idc:['OPEN','idc']})[b.dataset.sample];
+ review(T.make(null,{code,zone},true,crypto.randomUUID()));$('review').scrollIntoView({block:'nearest'})
+});
+for(const [k,n] of Object.entries(H.causes))$('cause').append(new Option(n,k));
+$('submit').onclick=async()=>{
+ const seq=++sequence;$('submit').disabled=true;error('');$('result').hidden=true;$('feedback').reset();$('saved').textContent='';
+ try{
+ const info=T.analyze(current);
+ const history=info.learn?historyRows().filter(r=>r.signature===info.signature&&r.id!==info.id):[];
+ const r=await fetch('/analyze',{method:'POST',headers:{'content-type':'application/json','x-m1':'review'},body:JSON.stringify({ticket:current,history})});
+ if(!r.ok)throw Error();
+ const {analysis:a,hint}=await r.json();if(seq!==sequence)return;
+ $('source').textContent='Máy chủ · '+a.source+' · '+a.id.slice(0,8);
+ $('headline').textContent=a.guide.headline;
+ $('verdict').className=a.guide.level;
+ $('steps').replaceChildren(...a.guide.basic.map(s=>{const item=document.createElement('li');item.textContent=s;return item}));
+ $('area').textContent=a.location;$('why').textContent=a.guide.reason;$('tech').textContent=a.guide.tech;$('part').textContent=a.guide.replace;
+ $('insight').textContent=hint?(hint.cause?'Đối chiếu trước với “'+H.causes[hint.cause]+'”. Có '+hint.votes+' trên '+hint.count+' ca đã xác nhận cùng nguyên nhân. Cần đo lại trên máy này.':'Có '+hint.count+' ca tương tự. Chưa đủ bằng chứng để ưu tiên một nguyên nhân.'):'Không dùng trường hợp này để học. Hệ thống chỉ đối chiếu phiếu USB có một dấu hiệu phù hợp.';
+ $('feedback').hidden=!a.learn||!historyOK;
+ $('cause').value=historyRows().find(r=>r.id===a.id)?.cause||'';
+ $('result').hidden=false;$('result').focus()
+ }catch{if(seq===sequence)error('Chưa nhận được kết quả máy chủ. Kiểm tra kết nối rồi thử lại.')}finally{if(seq===sequence)$('submit').disabled=false}
+};
+$('feedback').onsubmit=e=>{
+ e.preventDefault();const a=T.analyze(current);if(!a.learn||!historyOK)return;
+ const row={id:a.id,signature:a.signature,cause:$('cause').value,confirmed:$('confirmed').checked,retested:$('retest').checked};
+ try{
+ const rows=historyRows();if(!historyOK)throw Error();
+ const i=rows.findIndex(r=>r.id===row.id);if(i<0&&rows.length>=100){$('saved').textContent='Đã đủ 100 ca. Xóa một ca cũ trước khi thêm.';return}
+ if(i>=0)rows[i]=row;else rows.push(row);
+ localStorage.setItem(key,JSON.stringify(H.clean(rows)));summarize();
+ $('saved').textContent='Đã lưu trên máy này và chạy lại lịch sử. Xem kết quả trong mục Lịch sử đã xác nhận.';$('confirmed').checked=$('retest').checked=false
+ }catch{$('saved').textContent='Không lưu được. Kiểm tra quyền lưu dữ liệu của trình duyệt.'}
+};
+$('rerun').onclick=async()=>{
+ $('rerun').disabled=true;
+ try{const r=await fetch('/check',{cache:'no-store'});if(!r.ok)throw Error();const data=await r.json();
+ $('testTitle').textContent=data.ok?'Đã chạy kiểm thử':'Cần xem lại phép thử';
+ $('real').textContent=data.peaks;
+ $('synthetic').textContent=data.tested.filter(t=>t.pass).length+'/'+data.tested.length;
+ $('status').textContent='Lực trung bình '+data.mean.toLocaleString('vi-VN')+' N. Chênh lệch lớn nhất do cộng hai kênh đã làm tròn là '+data.maxDelta.toLocaleString('vi-VN')+' N.';
+ $('time').textContent='Vừa chạy lúc '+new Date(data.at).toLocaleTimeString('vi-VN')+'. Đây là kiểm thử phần mềm. Chưa đo độ chính xác tìm lỗi phần cứng.'
+ }catch{$('testTitle').textContent='Chưa chạy được kiểm thử';$('real').textContent=$('synthetic').textContent='—';$('status').textContent='Kiểm tra kết nối rồi thử lại.'}
+ finally{$('rerun').disabled=false}
+};
+summarize();$('rerun').click();
+if(location.search==='?nhan=1'&&opener){
+ const onReceive=ev=>{
+  if(ev.origin!==location.origin||ev.source!==opener||!ev.data?.ticket)return;
+  window.removeEventListener('message',onReceive);
+  reset();review(ev.data.ticket);history.replaceState(null,'','/');window.opener=null
+ };
+ window.addEventListener('message',onReceive);
+ opener.postMessage('ready-for-m1',location.origin)
+}
+</script></html>

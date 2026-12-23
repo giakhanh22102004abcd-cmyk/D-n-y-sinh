@@ -39,10 +39,10 @@ window.M1Faults=(()=>{
    return {unknown:true}
  }
  function create(now=()=>performance.now()){
-   let s,probe,result,latched=null;
+   let s,probe,result,latched=null,session=0;
    function begin(kind='idle',mono=false){
      const t=now();
-     s={kind,mono,active:kind==='usb',started:t,last:null,count:0,bad:0,unknown:0,reason:'',zero:null,
+     s={kind,mono,session:++session,active:kind==='usb',started:t,last:null,count:0,bad:0,unknown:0,reason:'',zero:null,
        badSince:null,reset:false,stuck:null,deviceTime:null,link:'',voltage:null,events:new Map(),seen:new Set()};
      probe=result=null
    }
@@ -114,7 +114,9 @@ window.M1Faults=(()=>{
    }
    function stop(reason='stop'){
      if(!s.active)return;
-     finish(now(),true);s.active=false;s.link=reason;
+     finish(now(),true);
+     if(!latched)s.stopped=snapshot().alerts.filter(a=>a.source==='usb'&&!(reason==='lost'&&['GAP','EMPTY'].includes(a.code)));
+     s.active=false;s.link=reason;
    }
    function failed(reason){
      if(s.active)return;
@@ -125,6 +127,7 @@ window.M1Faults=(()=>{
      const alerts=latched?[latched]:[],usb=s.kind==='usb';
      if(usb){
        for(const event of s.events.values())alerts.push(event);
+       if(!s.active&&s.stopped)alerts.push(...s.stopped);
        if(s.link==='lost')alerts.push(issue('LINK','usb','Phiên USB bị ngắt ngoài dự kiến.'));
        if(s.link==='failed')alerts.push(issue('PORT','usb','Không mở được cổng USB.'));
        if(s.active){
@@ -137,7 +140,7 @@ window.M1Faults=(()=>{
        }
        if(result?.level==='check')alerts.push(result);
      }
-     return {kind:s.kind,active:s.active,mono:s.mono,count:s.count,bad:s.bad,unknown:s.unknown,link:s.link,
+     return {session:s.session,kind:s.kind,active:s.active,mono:s.mono,count:s.count,bad:s.bad,unknown:s.unknown,link:s.link,
        alerts,result,seen:[...s.seen],voltage:s.voltage&&{mv:s.voltage.mv,stale:!s.active||t-s.voltage.at>=TIMEOUT},
        probe:probe&&{key:probe.key,count:probe.count,left:Math.max(0,5-Math.floor((t-probe.start)/1000))},
        danger:latched,waiting:s.active&&s.last==null}
