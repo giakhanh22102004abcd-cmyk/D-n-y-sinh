@@ -132,3 +132,47 @@ test('Video hỗ trợ tua, yêu cầu HEAD và khoảng byte không hợp lệ'
  assert.equal(past.status,416);
  assert.equal(past.headers.get('Content-Range'),'bytes */'+size);
 });
+
+test('Âm thanh dự phòng theo cảnh, tốc độ và trạng thái tắt tiếng của cả bốn phim',async t=>{
+ const dom=new JSDOM('<dialog open></dialog>',{url:home,runScripts:'outside-only'});
+ const w=dom.window,dialog=w.document.querySelector('dialog');
+ t.after(()=>w.close());
+ const $=sel=>dialog.querySelector(sel);
+ Object.assign(w,{dialog,$});
+ const proto=w.HTMLMediaElement.prototype;
+ Object.defineProperties(proto,{
+  paused:{get(){return !this.running}},readyState:{get(){return 4}}
+ });
+ proto.play=function(){this.running=true;this.dispatchEvent(new w.Event('playing'));return Promise.resolve()};
+ proto.pause=function(){this.running=false;this.dispatchEvent(new w.Event('pause'))};
+ proto.load=function(){};
+ const js=await (await load('/tn03/assets/project.js')).text();
+ new vm.Script(js).runInContext(dom.getInternalVMContext());
+ for(const id of ['m1-bantin','chot','nguyen-mau','hoc-di-vat']){
+  const url='media/thuyet-minh/'+id+'.mp3';
+  const head=await load('/tn03/'+url,{method:'HEAD'});
+  assert.equal(head.headers.get('content-type'),'audio/mpeg');
+  assert.ok(Number(head.headers.get('content-length'))>10000);
+  dialog.innerHTML='<video src="media/'+id+'.mp4"></video><audio id="filmVoice"></audio>'+
+    '<button class="filmMute"></button><button id="filmRecover"></button><p id="filmSoundStatus"></p><a data-voice-link></a>';
+  const v=$('video'),a=$('audio'),track=w.filmSound(v,url);
+  await v.play();
+  v.currentTime=5;
+  $('#filmRecover').click();
+  assert.ok(v.muted&&!a.muted&&!a.paused);
+  assert.equal(a.currentTime,5);
+  assert.equal(a.src,home+url);
+  v.playbackRate=1.25;track.speed();
+  assert.equal(a.playbackRate,1.25);
+  v.currentTime=10;v.dispatchEvent(new w.Event('seeked'));
+  assert.equal(a.currentTime,10);
+  $('.filmMute').click();assert.ok(track.silent());
+  $('.filmMute').click();assert.ok(!track.silent());
+  v.dispatchEvent(new w.Event('waiting'));assert.ok(a.paused);
+  v.dispatchEvent(new w.Event('playing'));assert.ok(!a.paused);
+  $('[data-voice-link]').click();assert.ok(v.paused&&a.paused);
+  await v.play();a.dispatchEvent(new w.Event('error'));
+  assert.ok(!v.muted&&a.paused);
+  track.dispose();v.pause()
+ }
+});

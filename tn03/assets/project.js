@@ -23,32 +23,137 @@ const mediaM1=[
   steps:[[0,'M1 trên nộm'],[3.5,'Vị trí hai tay'],[5.3,'Tấm ép'],[7.65,'Màn hình · Nhịp R03'],[11.4,'Nút xốp · Minh họa riêng'],[15,'Lời cảm ơn']]}
 ];
 const filmClock=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+// The MP4 is the default. A second encoding of the same soundtrack can be
+// selected without reloading the picture, losing the chapter or playing twice.
+function filmSound(video,voiceURL){
+ const mute=dialog.querySelector('.filmMute'),recover=$('#filmRecover'),status=$('#filmSoundStatus');
+ const voice=$('#filmVoice');
+ const abort=new AbortController(),on=(target,event,fn)=>target.addEventListener(event,fn,{signal:abort.signal});
+ let backup=false,blocked=false,automatic=true,disposed=false;
+ const silent=()=>!video.volume||(backup?voice.muted:video.muted);
+ function render(){
+   const quiet=silent();
+   mute.setAttribute('aria-pressed',String(quiet));
+   mute.textContent=quiet?'Bật tiếng':'Tắt tiếng';
+   recover.setAttribute('aria-pressed',String(backup));
+   recover.textContent=backup?'Dùng tiếng gốc':'Khôi phục tiếng';
+ }
+ function announce(message){
+   status.textContent=message;
+   status.hidden=!message;
+ }
+ function original(message=''){
+   if(disposed||!backup)return;
+   const quiet=voice.muted;
+   backup=false;
+   voice.pause();
+   voice.removeAttribute('src');
+   voice.load();
+   video.muted=quiet;
+   announce(message);
+   render()
+ }
+ function failed(){
+   original('Chưa phát được bản MP3. Đã trở lại tiếng gốc. Bạn có thể mở riêng bản MP3 bên dưới.')
+ }
+ function align(){
+   if(!backup||!voice.readyState||voice.seeking)return;
+   if(Math.abs(voice.currentTime-video.currentTime)>.16)voice.currentTime=video.currentTime
+ }
+ function follow(){
+   if(!backup||disposed||!video.isConnected)return;
+   if(video.paused||video.error||video.ended||video.seeking||blocked){voice.pause();return}
+   align();
+   if(voice.paused&&!voice.ended)voice.play().catch(err=>{
+     if(err.name!=='AbortError'&&backup&&voice.paused)failed()
+   })
+ }
+ function useVoice(manual){
+   if(disposed||backup||!video.isConnected)return;
+   automatic=false;
+   backup=true;
+   video.muted=true;
+   if(!video.volume)video.volume=1;
+   voice.muted=false;
+   voice.volume=video.volume;
+   voice.src=voiceURL;
+   voice.playbackRate=video.playbackRate;
+   if(video.ended)video.currentTime=0;
+   voice.currentTime=video.currentTime;
+   render();
+   announce('Đang dùng tiếng MP3. Nếu vẫn chưa nghe được, hãy kiểm tra âm thanh của thẻ trình duyệt và loa đang chọn.');
+   if(manual&&video.paused)video.play().catch(err=>{
+     if(err.name!=='AbortError'&&backup){voice.pause();announce('Nhấn phát trên phim để tiếp tục với tiếng MP3.')}
+   });
+   follow()
+ }
+ on(recover,'click',()=>backup?original():useVoice(true));
+ on(dialog.querySelector('[data-voice-link]'),'click',()=>{video.pause();voice.pause()});
+ on(mute,'click',()=>{
+   const track=backup?voice:video;
+   const quiet=silent();
+   if(!video.volume)video.volume=1;
+   track.muted=!quiet;
+   if(backup){voice.volume=video.volume;follow()}
+   render()
+ });
+ on(video,'volumechange',()=>{
+   // Unmuting via the browser's own speaker control selects the original mix.
+   if(backup&&!video.muted){voice.muted=false;original();return}
+   if(backup)voice.volume=video.volume;
+   render()
+ });
+ const speed=()=>{if(backup)voice.playbackRate=video.playbackRate};
+ on(video,'ratechange',speed);
+ on(voice,'loadedmetadata',()=>{speed();align()});
+ on(voice,'error',()=>{if(voice.error||voice.hasAttribute('src'))failed()});
+ on(voice,'playing',align);
+ on(video,'waiting',()=>{blocked=true;if(backup)voice.pause()});
+ on(video,'playing',()=>{blocked=false;follow()});
+ for(const event of ['pause','ended','seeking','emptied','error'])on(video,event,()=>{if(backup)voice.pause()});
+ on(video,'seeked',()=>{align();follow()});
+ on(video,'timeupdate',()=>{
+   if(backup){if(!blocked&&!video.seeking)align();return}
+   // Only switch automatically with explicit evidence of an absent audio track.
+   if(!automatic||silent()||video.paused||video.seeking||video.readyState<3||video.currentTime<=1)return;
+   const tracks=video.audioTracks;
+   const noTrack=typeof tracks?.getTrackById==='function'&&tracks.length===0;
+   const bytes=video.webkitAudioDecodedByteCount;
+   if(!(bytes>0)&&(noTrack||bytes===0&&!video.canPlayType('audio/mp4; codecs="mp4a.40.2"')))
+     useVoice(false)
+ });
+ function dispose(){
+   if(disposed)return;
+   disposed=true;
+   abort.abort();
+   observer.disconnect();
+   if(backup){backup=false;voice.pause();voice.removeAttribute('src');voice.load()}
+ }
+ const observer=new MutationObserver(()=>{if(!video.isConnected||!video.hasAttribute('src'))dispose()});
+ observer.observe(dialog,{childList:true,subtree:true});
+ observer.observe(video,{attributes:true,attributeFilter:['src']});
+ render();
+ return {silent,dispose,speed}
+}
 function watchM1(id,start=0,playNow=false){
  const f=mediaM1[id];if(!f)return;
  document.querySelectorAll('.studyView video').forEach(v=>v.pause());
- const src='media/'+f.id, key='?v=m1nam';
+ const src='media/'+f.id, key='?v=m1nam', voiceURL='media/thuyet-minh/'+f.id+'.mp3?v=m1audio1';
  const previous=document.getElementById('filmPlayer');
  if(previous){previous.pause();previous.removeAttribute('src');previous.load()}
  const initial=Number.isFinite(start)?Math.max(0,start):0;
  const tabs=mediaM1.map((item,t)=>'<button data-film="'+t+'" aria-pressed="'+(t===id)+'"><b>'+item.format+'</b> '+item.time+'</button>').join('');
  const chapters=f.steps.map(([s,t])=>'<button data-seek="'+s+'"><small>'+filmClock(s)+'</small><span>'+t+'</span></button>').join('');
- const resources=(f.source||'')+'<a href="'+src+'.txt'+key+'" download>Lời đọc</a><a href="'+src+'.vtt'+key+'" download>Phụ đề VTT</a><a href="media/voice-credit.txt?v=m1nam" target="_blank" rel="noopener">Thông tin giọng đọc</a>';
+ const resources=(f.source||'')+'<a data-voice-link href="'+voiceURL+'" target="_blank" rel="noopener">Nghe riêng MP3 ↗</a>'+'<a href="'+src+'.txt'+key+'" download>Lời đọc</a><a href="'+src+'.vtt'+key+'" download>Phụ đề VTT</a><a href="media/voice-credit.txt?v=m1nam" target="_blank" rel="noopener">Thông tin giọng đọc</a>';
  modal(f.title,'<div class="filmTabs" role="group" aria-label="Chọn phim">'+tabs+'</div>'+
  '<div class="filmTheater"><div class="filmStage"><div class="filmViewport"><video id="filmPlayer" aria-label="'+f.title+'" src="'+src+'.mp4'+key+'" poster="'+src+'.jpg'+key+'" preload="metadata" playsinline controls>'+filmTrack(f.id,true)+'</video>'+
  '<div class="filmContinue" hidden><span>NHÓM HỌC SINH TN03</span><strong>'+(id===0?'Tổng lực gần nhau.<br>Hướng lệch khác nhau.':'Cảm ơn bạn đã theo dõi!')+'</strong><div><button type="button" '+(id===3?'data-press>Thử ép với M1 3D':'data-use-m1>Thử trên nộm 3D')+'</button><button type="button" data-replay>Phát lại phim</button></div></div>'+'</div>'+
- '<div class="filmUnder"><b id="filmScene"></b><button type="button" class="filmMute" aria-pressed="false">Tắt tiếng</button><label>Tốc độ <select id="filmRate" aria-label="Tốc độ phát"><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option selected value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label></div><div class="spokenLine '+(id?'shortSpeech':'')+'" aria-label="Lời thuyết minh"></div></div>'+
+ '<div class="filmUnder"><b id="filmScene"></b><button type="button" id="filmRecover" aria-pressed="false">Khôi phục tiếng</button><button type="button" class="filmMute" aria-pressed="false">Tắt tiếng</button><label>Tốc độ <select id="filmRate" aria-label="Tốc độ phát"><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option selected value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label></div><audio hidden id="filmVoice" preload="none"></audio><p hidden id="filmSoundStatus" role="status"></p><div class="spokenLine '+(id?'shortSpeech':'')+'" aria-label="Lời thuyết minh"></div></div>'+
  '<section class="filmIndex"><h4>Chọn cảnh <small>'+f.steps.length+' cảnh</small></h4><div class="chapters" aria-label="Các cảnh phim">'+chapters+'</div></section></div>'+
  '<p class="filmCaption">'+f.desc+'</p><div class="row filmFoot"><small>'+resources+'</small><a href="'+src+'.mp4'+key+'" download class="link">'+icon('Download')+' Tải MP4</a></div>','wide cinema');
  const v=$('#filmPlayer'),chips=$$('.cinema .chapters button'),list=$('.cinema .chapters'),label=$('#filmScene'),rate=$('#filmRate');
- const mute=dialog.querySelector('.filmMute'),finish=dialog.querySelector('.filmContinue');
- const showVolume=()=>{
-   const silent=v.muted||v.volume===0;
-   mute.setAttribute('aria-pressed',String(silent));
-   mute.textContent=silent?'Bật tiếng':'Tắt tiếng';
- };
- mute.onclick=()=>{if(!v.volume){v.volume=1;v.muted=false}else v.muted=!v.muted;showVolume()};
- v.addEventListener('volumechange',showVolume);
- showVolume();
+ const finish=dialog.querySelector('.filmContinue');
+ const sound=filmSound(v,voiceURL);
  const speech=dialog.querySelector('.spokenLine'), cues=filmSpeech[f.id]||[];
  let active=-1, lastLine='';
  const sync=t=>{
@@ -69,16 +174,16 @@ function watchM1(id,start=0,playNow=false){
  v.ontimeupdate=()=>sync(v.currentTime);
  v.onseeked=()=>sync(v.currentTime);
  v.onerror=()=>{if(v.isConnected&&v.hasAttribute('src'))label.textContent='Không thể phát. Hãy thử tải MP4.'};
- rate.onchange=()=>{v.playbackRate=Number(rate.value)};
+ rate.onchange=()=>{v.playbackRate=Number(rate.value);sound.speed()};
  const jump=enableFilmSeeking(v,initial,playNow);
  if(finish){
    const hide=()=>{finish.hidden=true};
    v.addEventListener('ended',()=>{finish.hidden=false});
-   dialog.querySelectorAll('.filmFoot [data-press]').forEach(el=>el.onclick=()=>{el.dataset.quiet=String(v.muted||!v.volume);stop();if(location.hash===f.route)history.replaceState(null,'','#tong-quan')});
+   dialog.querySelectorAll('.filmFoot [data-press]').forEach(el=>el.onclick=()=>{el.dataset.quiet=String(sound.silent());stop();if(location.hash===f.route)history.replaceState(null,'','#tong-quan')});
    v.addEventListener('play',hide);v.addEventListener('seeking',hide);
    finish.querySelector('[data-replay]').onclick=()=>{hide();jump(0);v.play().catch(()=>{})};
    finish.querySelector('[data-use-m1],[data-press]').onclick=event=>{
-     event.currentTarget.dataset.quiet=String(v.muted||!v.volume);
+     event.currentTarget.dataset.quiet=String(sound.silent());
      stop();
      if(location.hash===f.route)history.replaceState(null,'','#tong-quan');
    };
@@ -88,7 +193,7 @@ function watchM1(id,start=0,playNow=false){
  captions();
  for(const b of chips)b.onclick=()=>{sync(+b.dataset.seek);jump(+b.dataset.seek)};
  if(mediaM1.some(x=>x.route===location.hash))history.replaceState(null,'',f.route);
- const stop=()=>{if(v.hasAttribute('src')){v.pause();v.removeAttribute('src');v.load()}};
+ const stop=()=>{sound.dispose();if(v.hasAttribute('src')){v.pause();v.removeAttribute('src');v.load()}};
  dialog.querySelector('[data-do="close"]').addEventListener('click',stop,{once:true});
  // A slow 3D redraw can delay a previous modal's close event past a new play request.
  function onFilmClosed(){
