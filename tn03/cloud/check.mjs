@@ -5,7 +5,10 @@ const call=(path,params={})=>worker.fetch(new Request('https://m1.local/'+path,p
 const check=await(await call('check')).json();
 assert.equal(check.ok,true);
 const api={},src=await(await call('shared.js')).text();vm.runInNewContext(src,{window:api});
-const html=await(await call('')).text();
+const entry=await call('');
+assert.equal(entry.status,302);
+assert.equal(entry.headers.get('location'),'/tn03/');
+const html=await(await call('phong-ky-thuat')).text();
 new vm.Script(html.split('<script>')[1].split('</script>')[0]);
 const submit=async(ticket,history=[])=>call('analyze',{method:'POST',headers:{'content-type':'application/json','x-m1':'review'},body:JSON.stringify({ticket,history})});
 const ticket=api.M1Ticket.make(null,{code:'OPEN',zone:'idc'},true,'22222222-2222-4222-8222-222222222222');
@@ -24,7 +27,7 @@ for(const file of ['tn03/','tram','docs/du-lieu-kiem-tra.html','docs/kiem-tra-lo
  for(const x of page.matchAll(/(?:src|href)="([^"]+)"/g)){
   if(x[1].includes("'")||x[1].startsWith('data:'))continue;const url=new URL(x[1],'https://m1.local/'+file);
   if(url.hostname==='m1.local'){
-   const res=await call(url.pathname.slice(1));assert.equal(res.status,200,x[1]);
+   const res=await call(url.pathname.slice(1),{method:url.pathname.startsWith('/tn03/')&&/\.(mp4|webp|png|glb|pdf|jpe?g|mp3)$/i.test(url.pathname)?'HEAD':'GET'});assert.equal(res.status,200,x[1]);
    if(url.pathname.endsWith('.js'))new vm.Script(await res.text())
   }
  }

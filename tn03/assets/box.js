@@ -563,7 +563,7 @@ window.enrichM1=function enrichM1(T,model,nov=false){
   }
   function wire(points,r,material,name){
     const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
-    const m=new T.Mesh(new T.TubeGeometry(curve,name==='Dây tín hiệu bo quán tính'?56:21,r,6,false),material);
+    const m=new T.Mesh(new T.TubeGeometry(curve,name==='Dây tín hiệu bo quán tính'?80:44,r,8,false),material);
     m.name=name;m.receiveShadow=m.castShadow=true;g.add(m);
   }
   const firstDetail=g.children.length;
@@ -627,13 +627,24 @@ window.enrichM1=function enrichM1(T,model,nov=false){
   pin(42.21,17.69,-9.71,3.67,5.42,polymer,'Còi báo',3.67,26);
   pin(42.21,20.38,-9.71,3.58,.36,rim,'Mặt còi',3.45,26);
   pin(42.21,20.62,-9.71,.89,.15,polymer,'Lỗ thoát âm');
+  // z08 shows the return loop alongside the board. Separate its three
+  // illustrative paths at the header pitch without inferring pin identities.
   const wires=[0xffd018,0xea2720,0x259aff].map(c=>mat(c,.025,.56));
   const contacts=m1Artwork(T,g,top,'Cổ hàn dây HX711, FSR và IMU');
   for(let i=0;i<3;i++){
-    const x=62.4,z=-3.08+i*2.54,end=14.7-i*2.54;
-    for(const p of [z,end])contacts.collar(x,p,17.48,.56,wires[i]);
-    wire([[x,18.66,z],[x,19.75,z],[63.6,21.28,z+.1],[67.9-i*1.9,21.4,1.7+i*1.44],
-      [67.9-i*1.9,21.4,10.3-i*1.44],[63.6,21.28,end-.1],[x,19.75,end],[x,18.66,end]].map(p=>top(...p)),.56,wires[i],'Dây nối bo HX711');
+    const x=62.4,z=-3.08+i*2.54,end=14.7-i*2.54,mid=(z+end)/2,r=mid-z;
+    const points=[];
+    for(const p of [z,end]){
+      contacts.collar(x,p,17.48,.56,wires[i]);
+      contacts.turn(x,p,17.1,[[1.04,-.12,0xd1a141],[1.02,.16,0xffdc85],[.87,.41,0xb37421]]);
+    }
+    points.push([x,18.66,z],[x,19.57,z],[62.81,20.46,z]);
+    for(let j=0;j<=12;j++){
+      const a=j*Math.PI/12;
+      points.push([63.86+r*Math.sin(a),20.96+.38*Math.sin(a),mid-r*Math.cos(a)]);
+    }
+    points.push([62.81,20.46,end],[x,19.57,end],[x,18.66,end]);
+    wire(points.map(p=>top(...p)),.56,wires[i],'Dây nối bo HX711');
   }
   // The two input pairs sit on separate headers beside the HX711, away
   // from the sounder. Both blocks remain attached when the wires unplug.
@@ -652,18 +663,23 @@ window.enrichM1=function enrichM1(T,model,nov=false){
   gyro.text('MPU',-1.24,54.6,1.63,.204);
   gyro.text('6050',-1.73,50.22,.93,.25);
   const imuColours=[0xf6f2e5,0xea2720,0x16a963,0x254682].map(c=>mat(c));
-  // The cable route is illustrative. Follow the front edge, clear of the fasteners.
-  // Stagger the last bends to clear the FSR leads and enter the four
-  // reader contacts vertically while preserving their original positions.
+  // Route the four IMU leads around the front stop, separate from the
+  // force and contact sensors. Above the reader each lead drops onto its pad.
   for(let i=0;i<4;i++){
-    const x=1.05+i*2.1,a=imu(x,2.23,58.7);
+    const x=1.05+i*2.1,a=imu(x,2.23,58.7),out=3-i;
+    const z=66.1+out*1.68,tx=58.7+out*1.69,tz=14.7-i*2.54,ty=21.78+i*.47;
     gyro.collar(x,58.7,.90,.41,imuColours[i]);
-    contacts.collar(47.6,14.7-i*2.54,17.48,.41,imuColours[i]);
-    wire([a,[a[0],a[1]+.52,59.05],[a[0]+.84,a[1]+.84,64.85-i],
-      [a[0]+5,a[1]+.9,71.2-i*1.4],[9,a[1]-.6,72.2-i*1.4],[20+i*1.06,nov?20+i*.95:26+i*.86,72.5-i*1.48],
-      top(32.3+i*1.47,20.42+i*.85,57.2+i*.35),top(37.94+i*.91,21.32+i*.72,41),
-      top(38.24+i*.93,21.73+i*.64,27),top(42+i*.84,20.73+i*.73,16.2-i*2.54),
-      top(47.6,20,14.7-i*2.54),top(47.6,18.7,14.7-i*2.54)],.43,
+    contacts.collar(47.6,tz,17.48,.41,imuColours[i]);
+    wire([a,[a[0],a[1]+.12,59.65],[a[0]+.32,a[1]+.05,61.75],
+      [a[0]+1.45,a[1]-.25,z-2.4],[a[0]+5.2,a[1]-3+i*.45,z],
+      [nov?16:0,(nov?14.2:16.2)+i*.64,z],[24,13.15+i*.68,z],[38,13.15+i*.68,z],[49,13.15+i*.68,z],
+      [tx-2.4,14.46,z-3.12],[tx,16.8,56],
+      top(tx,18.6+i*.22,48),top(tx,21.1+i*.31,38),
+      top(tx-2.04,ty,29.35+i*1.56),top(54.25,ty,26.6+i*1.56),
+      top(50.5,ty,26.6+i*1.56),top(47.5-i*1.12,ty,24.97+1.15*i),
+      top(45.53-1.35*i,ty,21),top(45.53-1.35*i,ty,tz+3.64),
+      top(46.18-1.13*i,ty,tz+1.03),
+      top(46.86,ty-.72,tz),top(47.6,20.18+i*.58,tz),top(47.6,18.7,tz)],.43,
       imuColours[i],'Dây tín hiệu bo quán tính');
   }
   gyro.finish().userData.rig='imu';

@@ -21,7 +21,7 @@ window.M1Callouts=function(T,axis,onBranch){
    ['Vỏ chắn nhiễu','Thành hộp','Cổng USB','Màn hình TFT','Bó dây bọc đen','Mạch nối cáp','Giắc cáp','Cổng dẫn áp suất']
  ];
  const wires=['Dây FSR','Bo quán tính','Dây gối đo','Cáp dẹt · IDC','Dây màn TFT','Dây nối bo'];
- const pairs=[['FSR 1','FSR 2'],['Bo phụ','Đầu nối'],['Gối đo 1','Gối đo 2'],['Cáp dẹt','Bo nối','Cáp dẹt'],['ESP32-S3','Vỏ bọc','Mặt sau TFT'],['HX711','Giắc cáp','Áp suất']];
+ const pairs=[['FSR 1','FSR 2'],['Bo phụ','Đầu nối'],['Gối đo 1','Gối đo 2'],['Cáp dẹt','Bo nối','Cáp dẹt'],['ESP32-S3','Vỏ bọc','Mặt sau TFT'],['3 dây HX711','5 dây ESP32','Áp suất']];
  const svgNS='http://www.w3.org/2000/svg',wrap=document.createElement('div');
  const paths=document.createElementNS(svgNS,'svg');
  paths.setAttribute('aria-hidden','true');wrap.className='partKeys';wrap.append(paths);axis.append(wrap);

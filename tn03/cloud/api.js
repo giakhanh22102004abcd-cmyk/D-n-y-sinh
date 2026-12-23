@@ -25,14 +25,21 @@ function check(){
  const deltas=peaks.map(p=>Math.abs(Math.round(p[1]*100)+Math.round(p[2]*100)-Math.round(p[3]*100)));
  return {at:new Date().toISOString(),tested,history:{before,after},peaks:peaks.length,maxDelta:Math.max(...deltas)/100,mean:Math.round(100*peaks.reduce((n,p)=>n+p[3],0)/peaks.length)/100,ok:tested.every(t=>t.pass)&&Math.max(...deltas)<=1&&peaks.length===bench.real.rows&&before.predicted===2&&before.matched===1&&after.predicted===1&&after.matched===0}
 }
-export default {async fetch(request){
+export default {async fetch(request,env){
  const path=new URL(request.url).pathname;
+ if((request.method==='GET'||request.method==='HEAD')&&(path==='/tn03'||path.startsWith('/tn03/'))){
+  return projectFile(request,path,env?.BUCKET)
+ }
+ if((request.method==='GET'||request.method==='HEAD')&&path==='/'){
+  const url=new URL(request.url);
+  if(url.searchParams.get('nhan')!=='1')return new Response(null,{status:302,headers:{...headers,Location:'/tn03/'+url.search}});
+ }
  if(request.method==='GET'){
   if(Object.hasOwn(files,path)){
    const [s,type,b]=files[path];
    return new Response(b?Uint8Array.from(atob(s),c=>c.charCodeAt(0)):s,{headers:{...headers,'Content-Type':type}})
   }
-  if(path==='/')return new Response(page,{headers:{...headers,'content-type':'text/html; charset=utf-8'}});
+  if(path==='/phong-ky-thuat'||path==='/')return new Response(page,{headers:{...headers,'content-type':'text/html; charset=utf-8'}});
   if(path==='/shared.js')return new Response(shared,{headers:{...headers,'content-type':'application/javascript; charset=utf-8'}});
   if(path==='/check')return send(check());
   return new Response('Không tìm thấy',{status:404,headers});

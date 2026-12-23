@@ -2,11 +2,11 @@
 
 **Nhóm học sinh TN03** phát triển M1 để quan sát lực ở hai bên tấm ép khi luyện tập sơ cứu hóc dị vật trên nộm. Hai nhịp ép có tổng lực gần nhau vẫn có thể dồn tải về hai phía đối diện.
 
-[**Trạm M1 riêng**](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=1#theo-doi) · [Mô hình 3D](index.html?day=1#cau-tao) · [Mô phỏng trên nộm](index.html?use=1#cau-tao) · [Báo cáo IIIa](docs/bao-cao.pdf) · [Dữ liệu thực nghiệm](data/bang-6.csv)
+[**Trang dự án TN03**](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/) · [Phòng video](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/#phong-video) · [Kiểm tra máy](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=1#theo-doi) · [Mô hình 3D](index.html?day=1#cau-tao) · [Mô phỏng trên nộm](index.html?use=1#cau-tao) · [Báo cáo IIIa](docs/bao-cao.pdf) · [Dữ liệu thực nghiệm](data/bang-6.csv)
 
 ## Kiểm tra thiết bị
 
-[Phòng kỹ thuật riêng](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/) · [Quét qua USB](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=1#theo-doi) · [Mất kết nối](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=usb#theo-doi) · [Dữ liệu và giới hạn](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/docs/du-lieu-kiem-tra.html)
+[Phòng kỹ thuật riêng](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/phong-ky-thuat) · [Quét qua USB](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=1#theo-doi) · [Mất kết nối](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=usb#theo-doi) · [Dữ liệu và giới hạn](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/docs/du-lieu-kiem-tra.html)
 
 Phiếu kiểm tra tách rõ việc người dùng có thể làm ở cáp ngoài và việc cần kỹ thuật viên xác minh trên máy. Các ca đã sửa và thử lại giúp ưu tiên vị trí cần kiểm tra. Hồ sơ 17 nhịp đo trên nộm chưa có nhãn hỏng linh kiện.
 
@@ -49,7 +49,7 @@ Nộm mặc áo xanh lam và đặt hai tay trên bàn. Người thực hành m�
 
 Các tình huống 3D kèm ảnh thật giúp đối chiếu vị trí cần kiểm tra. [Quét qua USB](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=1#theo-doi) phân tích dữ liệu nhận được từ bo. Số đo lực riêng lẻ không xác nhận đứt dây, thiếu nguồn hay cháy chip. [Căn cứ và giới hạn](docs/kiem-tra-loi.html)
 
-**Đường tín hiệu trên M1** &nbsp; [Mạch đọc HX711](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?mach=hx&v=m1nam#cau-tao) · [Cáp dẹt và bo nối IDC](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?mach=idc&v=m1nam#cau-tao) · [ESP32-S3](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?mach=esp&v=m1nam#cau-tao) · [Màn hình TFT](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?mach=tft&v=m1nam#cau-tao)
+**Đường tín hiệu trên M1** &nbsp; [Mạch đọc HX711](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?mach=hx&v=m1nam#cau-tao) · [Cáp dẹt và bo nối IDC](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?mach=idc&v=m1nam#cau-tao) · [ESP32-S3](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?mach=esp&v=m1nam#cau-tao) · [Màn hình TFT](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?mach=tft&v=m1nam#cau-tao)
 
 Mỗi đường dây trên mô hình có hai góc nhìn cận cảnh và ảnh nguyên mẫu để đối chiếu. [Bảng 3 tháng 11](docs/bc-tn03.pdf#page=7) ghi các chân GPIO. Màu dây, thứ tự lõi và trụ đỡ mạch được dựng để minh họa. Hồ sơ tháng 12 chưa xác nhận từng chân nối.
 

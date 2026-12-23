@@ -8,7 +8,7 @@ window.M1CableRack=function(T,pieces,scene){
   ['Gối đo','Hai gối đo lực','Hai nhóm dây dẫn tín hiệu trái và phải về mạch đọc.'],
   ['Cáp dẹt','Cáp dẹt và bo nối','Hai đoạn cáp xám gặp nhau ở hai giắc IDC trên bo xanh.'],
   ['Màn hình','Bó dây màn hình','Các dây màu ở hai đầu nối bo điều khiển với màn hình TFT.'],
-  ['Dây bo','Dây ngắn trên bo','Dây nối bộ đọc HX711 và dây trên bo điều khiển.']
+  ['Dây bo','Dây ngắn trên bo','Bên trái có 3 dây trên bo đọc HX711. Bên phải có 5 dây từ giắc cáp đến ESP32-S3.']
  ];
  // The assembled loom has two seated boots. As it pulls free the moving
  // connector collars take their place, so no empty ring hangs in mid-air.
@@ -115,7 +115,8 @@ window.M1CableRack=function(T,pieces,scene){
    let pull=V(0,1,0);
    if(k===0&&!right)pull.set(0,0,y===234?-1:1);
    if((k===1&&!right)||k===2)pull.set(0,.22,1);
-   if(k===3)pull=x===312?V(-.925,0,.38):V(0,0,x===232?1:-1);
+   // The inner ribbon exits along the controller's local +Z (front wall).
+   if(k===3)pull=x===312?V(Math.sin(.39),0,Math.cos(.39)):V(0,0,x===232?1:-1);
    if(k===4&&right)pull.set(-.347,-.408,-.845);
    pull.addScaledVector(axis,-axis.dot(pull)).normalize();
    const normal=pull.clone().multiplyScalar(-sign);

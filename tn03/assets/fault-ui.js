@@ -2,7 +2,7 @@
 window.M1FaultPanel=(()=>{
  'use strict';
  const desk=document.getElementById('faultDesk'),safety=document.getElementById('faultSafety');
- const privateRoom='https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/';
+ const privateRoom='https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/phong-ky-thuat';
  const makeId=()=>crypto.randomUUID?.()||'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,k=>{const x=crypto.getRandomValues(new Uint8Array(1))[0]&15;return (k==='x'?x:(x&3)|8).toString(16)});
  const tickets=new Map();
  const health=Live.health,F=M1Faults,el=id=>desk.querySelector('#fd-'+id);

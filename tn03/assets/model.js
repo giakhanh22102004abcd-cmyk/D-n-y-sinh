@@ -480,37 +480,49 @@ window.makeM1 = function makeM1(T,nov=false) {
   for(const j of both)screw(board,6.26*j,34.74,51,1.4);
   if(nov){
     // MPU under the front edge of the press plate. Two M3 screws.
-    for(const o of board.children.slice(imuStart))o.position.y-=lower+8.31;
-    for(const side of both)cyl(board,steel,side*6.26,22,51,1.5,6.7,16,'Vít M3');
+    for(const o of board.children.slice(imuStart))o.position.y-=lower+9.28;
+    for(const side of both)cyl(board,steel,side*6.26,21.53,51,1.5,7.64,16,'Vít M3');
   }else{
     // Show the blue IMU next to the FSR connector, with clearance for its leads.
     for(const o of board.children.slice(imuStart)){o.position.x-=17;o.position.z-=1}
   }
   const imuEnd=board.children.length;
   const cable=[0xf6f2e5,0xf43b54,0x203969,0xea2720,0x169aeb,0xffd018].map(col=>pbr(col,.04,.58));
+
+  // Both triplets leave the beam along +Z. The longer bundle runs below
+  // and outside the short one. Turn it up before the PCB edge, so none of
+  // the three contacts passes through the board or its plated holes.
   for(let i=0;i<6;i++){
-    const x=(i<3?-13:13)+(i%3-1)*1.5,tx=48.5+(5-i)*1.8;
-    // The left bundle makes a wider turn around the right beam, using
-    // a different level to keep its conductors clear of the other triplet.
-    const z=i<3?53.9-1.55*i:46.6-1.55*(i-3),y=i<3?13.55:16.28;
-    wire(board,cable[i],[[x,16,37.4],[x,16,39.1],[x+.5,y,z-2],
-      [x+6,y,z],[21,y,z],[30,y,z],[37.30+(2-i%3)*1.36,y,z-2.2],
-      [37.30+(2-i%3)*1.36,y,38.5],[37.68+(2-i%3)*1.52,y,35.93-(i%3)*1.29],
-      [43.9,y,34.21-(i%3)*1.61],[tx-2.16,i<3?14.46:17.02,34.21-(i%3)*1.61],
-      [tx,17.33,31.55-(i%3)*1.40],[tx,17.33,26.64]],.63,'Dây tín hiệu',46);
+    const left=i<3,j=i%3,x=(left?-13:13)+(j-1)*1.5,tx=48.5+(5-i)*1.8;
+    const y=left?11.56:14.42,z=(left?54.6:46.85)-1.62*j;
+    const side=(left?40.54:40.12)-1.51*j,elbow=(left?(nov?35.38:39.3):(nov?32.86:34))-1.55*j;
+    const front=left?16.18:18.95;
+    wire(board,cable[i],[[x,16,37.4],[x,16,39.1],[x,y+.42,z-4.6],
+      [x+1.24,y,z-1.54],[x+5,y,z],[20,y,z],[28,y,z],[32,y,z],
+      [side-2.16,y,z-1.96],[side,y,z-5.14],
+      [side,left?y+.53:17.98,elbow+2.64],[side+1.54,left?(nov?14.8:13.2):18.9,elbow+.78],
+      [side+4.2,front,elbow],[tx-3.45,front,elbow],[tx-.95,left?16.2:18.77,elbow-.9],
+      [tx,17.33,elbow-2.84],[tx,17.33,26.64]],.58,'Dây tín hiệu',68);
   }
-  // Fan the two FSR returns round opposite edges of the board. The rear
-  // pair stays inside the bend of the flat cable, the front pair above the load leads.
+  // Keep the two sensor returns in the narrow passage between the guide
+  // and the reader. Follow the plate lip before descending underneath it.
   for(const side of both)for(let i=0;i<2;i++){
     const x=i===0?-1.54:1.54,d=i===0?.64:-.64,bend=side*(59.7+d);
-    wire(board,cable[i],[[x,35.57,side*56.38],[x,35.57,side*57.2],
+    const inner=nov?24.56:26.37,tx=43.03+i*1.94,tz=side>0?8.98:-1.24;
+    const route=[[x,35.57,side*56.38],[x,35.57,side*57.2],
       [x+.55,35.68,side*(59+d)],[x+1.9,35.75,bend],[5,35.75,bend],
-      [8,35.75,bend],[12,35.75,bend],[16,35.5,side*(61+d*1.22)],[19,34,side*(63+d*1.3)],
-      [22.7+i*1.6,29,side*(64+d)],[26+i*1.66,21.77,side*56],
-      [38+i*1.46,19.9,side*37],[38.7+i*1.33,19.9,side*22],
-      [39+i*1.25,side>0?19.9:22.38,side*13],
-      [41+i*1.68,(side>0?20.42:22.23)+i*.98,side>0?9.64+i*.64:-4.32],[43.03+i*1.94,19.84,side>0?8.98:-1.24],
-      [43.03+i*1.94,18.36,side>0?8.98:-1.24]],.51,'Dây nối FSR',89);
+      [8,35.75,bend],[10.6+i*.62,35.5,side*(61.5+d)],
+      [11.8+i*1.38,33.6,side*(63.8+d)],[12.1+i*1.9,29.2,side*(64.2-d*.3)],
+      [12.1+i*1.9,nov?25.36:27.17,side*61.55],[11.8+i*1.93,inner,side*56.44],
+      [11.92+i*1.85,inner,side*49],[18+i*1.36,inner,side*(44-d*.82)],
+      [28.38+i*1.6,inner,side*(41.2-d)],[35.21+i*1.6,inner,side*(38.9-d)],
+      [38.34+i*1.58,inner,side*34],
+      [38.34+i*1.58,inner,side*28]];
+    if(side>0)route.push([38.34+i*1.58,22.64,15],[38.55+i*1.66,20.52,10.18+i*1.54],
+      [40.55+i*1.94,20.12,8.98+i*1.83]);
+    else route.push([37.67+i*1.5,22.52,-14],[38.32+i*1.5,22.5,-5.42],
+      [40.55+i*1.78,21.74,-1.66-i*1.27]);
+    wire(board,cable[i],[...route,[tx,20.34,tz],[tx,18.36,tz]],.51,'Dây nối FSR',94);
   }
   // Short foil wraps at the exposed splices, with an uneven edge and small creases.
   function wrap(p,q,r) {
@@ -527,8 +539,8 @@ window.makeM1 = function makeM1(T,nov=false) {
     const obj=add(board,tape,foil,mid.x,mid.y,mid.z,'Băng cách điện màu hổ phách');
     obj.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize());
   }
-  wrap([20,13.55,52.35],[26.5,13.55,52.49],2.36);wrap([27,16.28,45.22],[32.5,16.28,44.87],2.38);
-  for(const sign of both)wrap([5,35.75,sign*59.7],[11.5,35.75,sign*59.7],1.34);
+  wrap([2,11.56,52.98],[6.3,11.56,52.98],2.36);wrap([23,14.42,45.23],[27.3,14.42,45.23],2.36);
+  for(const sign of both)wrap([4.46,35.75,sign*59.7],[8.25,35.75,sign*59.7],1.34);
   const pvc=pbr(0xc0c9d3,.14,.58),stripe=pbr(0xf23854,.1,.53);
   // Sweep a flat ten-way ribbon around the outside of the right stop.
   // Its edge with the stripe stays on pin one all the way to the IDC.

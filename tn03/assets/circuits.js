@@ -2,6 +2,7 @@
 // The November GPIO assignments describe the report, not the illustrated pins.
 window.M1Circuits=(()=>{
  const espPDF='https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf#page=3';
+ const jumperColors=['Vàng','Đỏ','Xanh dương'];
  const paths={
   esp:{
    title:'Bo điều khiển ESP32-S3',short:'ESP32-S3',photo:'z23',ends:['Giắc cáp','ESP32-S3'],
@@ -36,11 +37,11 @@ window.M1Circuits=(()=>{
    from:['Dây tín hiệu bo quán tính',0],to:['Dây tín hiệu bo quán tính',1]
   },
   hx:{
-   title:'Mạch đọc và HX711',short:'HX711',photo:'z08',ends:['Đầu A · HX711','Đầu B · HX711'],
-   line:'HX711 khuếch đại tín hiệu nhỏ từ dầm rồi đổi thành số. Ba dây ngắn bên hông minh họa mối nối tại bo đọc.',
+   title:'Ba dây nối trên bo HX711',short:'HX711',photo:'z08',ends:['Điểm hàn A','Điểm hàn B'],
+   line:'HX711 đọc tín hiệu từ hai gối đo lực. Ba dây ngắn bên mép bo minh họa cách nối hai nhóm điểm hàn.',
    spec:[['Bộ chuyển đổi','HX711 · 24 bit'],['Tốc độ tháng 11','80 mẫu/giây danh định'],['Đầu vào tháng 11','Hai dầm chung một kênh']],
    pin:'DOUT đưa dữ liệu tới GPIO 18. SCK nhận xung từ GPIO 19. Chân RATE (15) được kéo lên 3,3 V qua điện trở 1 kΩ.',
-   check:'Hai cột lực tháng 12 chưa xác nhận số chip hay tốc độ chuyển đổi từng kênh. Bốn trụ đỡ dưới bo là chi tiết minh họa.',page:5,source:'Hình 3 · Mạch đọc và cáp',angle:[1.41,1.13],
+   check:'Ảnh nguyên mẫu chưa đủ rõ để xác định chức năng từng dây theo màu. Cần đối chiếu sơ đồ của đúng phiên bản trước khi đấu nối.',page:5,source:'Hình 3 · Mạch đọc và cáp',angle:[.23,1.24],
    from:['Dây nối bo HX711',0],to:['Dây nối bo HX711',1]
   },
   idc:{
@@ -131,7 +132,7 @@ window.M1Circuits=(()=>{
      return v.multiplyScalar(1/chosen.length)
    }
    if(!first.length||!last.length)return null;
-   return {a:center(first,cfg.from[1],false),b:center(last,cfg.to[1],cfg.reverse),ends:cfg.ends,angle:cfg.angle};
+   return {a:center(first,cfg.from[1],false),b:center(last,cfg.to[1],cfg.reverse),ends:key==='hx'&&jumperColors[n]?cfg.ends.map(label=>label+' · '+jumperColors[n]):cfg.ends,angle:cfg.angle};
  }
  function strand(key,p,n,counts){
    if(n<0||p.branch===undefined)return true;
@@ -153,14 +154,15 @@ window.M1Circuits=(()=>{
    const chips=[['Cả đường dây',0],[cfg.ends[0],1],[cfg.ends[1],2]];
    if(cfg.from.length===1)chips[0][0]='Toàn cảnh';
    const colors=viewer?.cores?.(cfg.from)||[];
+   const label=i=>key==='hx'?jumperColors[i]:i+1;
    const rows=['esp','tft'].includes(key)?'<div class="netRows" role="group" aria-label="Hai hàng chân ESP32-S3">'+
      [['esp','Giắc cáp ↔ ESP32'],['tft','ESP32 ↔ Màn TFT']].map(([k,name])=>'<button data-circuit="'+k+'" aria-pressed="'+(key===k)+'">'+name+'</button>').join('')+'</div>':'';
    return '<section class="traceSheet"><div class="traceTop"><button data-do="backfull">'+icon('ArrowLeft')+' Mô hình</button><strong>Soi mạch</strong></div>'+
     '<label class="netSelect">Chọn mạch hoặc tín hiệu<select aria-label="Chọn mạch hoặc tín hiệu" data-net>'+opts.map(([k,p])=>'<option value="'+k+'" '+(key===k?'selected':'')+'>'+p.title+'</option>').join('')+'</select></label>'+
     '<div class="netContent">'+rows+
     '<div class="netEnds">'+chips.map(([name,i])=>'<button data-end="'+i+'" aria-pressed="'+(i===end)+'">'+name+'</button>').join('')+'</div>'+
-    (colors.length>1?'<div class="coreBar"><span>'+(key==='idc'?'Lõi cáp':'Soi dây')+'</span><button data-core="-1" aria-pressed="'+(wire<0)+'">Tất cả</button>'+colors.map((color,i)=>'<button data-core="'+i+'" style="--lead:'+color+'" aria-label="Dây '+(i+1)+' trong mô hình" title="Dây '+(i+1)+'" aria-pressed="'+(wire===i)+'">'+(i+1)+'</button>').join('')+'</div>':'')+
-    (colors.length>1?'<small class="netHint">Số trên nút là thứ tự dây minh họa, không phải số chân GPIO.</small>':'')+
+    (colors.length>1?'<div class="coreBar"><span>'+(key==='idc'?'Lõi cáp':'Soi dây')+'</span><button data-core="-1" aria-pressed="'+(wire<0)+'">Tất cả</button>'+colors.map((color,i)=>'<button data-core="'+i+'" style="--lead:'+color+'" aria-label="Dây ' +label(i)+' trong mô hình" title="Dây ' +label(i)+'" aria-pressed="'+(wire===i)+'">' +label(i)+'</button>').join('')+'</div>':'')+
+    (colors.length>1?'<small class="netHint">'+(key==='hx'?'Chọn một màu để theo dõi dây từ A đến B. Màu dây chỉ dùng cho mô hình.':'Số trên nút là thứ tự dây minh họa, không phải số chân GPIO.')+'</small>':'')+
     '<p>'+text(cfg.line)+'</p>'+specs(cfg.spec)+
     '<div class="pinout"><b>Chân tín hiệu · Bảng 3, tháng 11</b>'+text(cfg.pin)+'</div>'+
     '<div class="netProof"><button data-photo="'+ph(cfg.photo)+'" aria-label="Xem ảnh gốc"><img src="assets/photos/'+cfg.photo+'.webp" alt="'+text(photo.title)+'"><span>Ảnh thật ↗</span></button><div>'+text(cfg.check)+'</div></div>'+

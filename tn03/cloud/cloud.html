@@ -177,7 +177,7 @@ if(location.search==='?nhan=1'&&opener){
  const onReceive=ev=>{
   if(ev.origin!==location.origin||ev.source!==opener||!ev.data?.ticket)return;
   window.removeEventListener('message',onReceive);
-  reset();review(ev.data.ticket);history.replaceState(null,'','/');window.opener=null
+  reset();review(ev.data.ticket);history.replaceState(null,'','/phong-ky-thuat');window.opener=null
  };
  window.addEventListener('message',onReceive);
  opener.postMessage('ready-for-m1',location.origin)

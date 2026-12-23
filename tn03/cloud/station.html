@@ -38,7 +38,7 @@ function download(name,body,type){const url=URL.createObjectURL(new Blob([body],
 function circuit(k){
  if(!Object.hasOwn(M1Circuits.paths,k))return;
  const c=M1Circuits.paths[k];
- modal(c.title,'<p>'+text(c.line)+'</p><img class="realPhoto" src="/assets/photos/'+c.photo+'.webp" alt="Ảnh nguyên mẫu"><p>'+c.spec.map(row=>row.map(text).join(' · ')).join('<br>')+'</p><p>Vị trí dây chỉ để đối chiếu. Không tự tháo máy.</p>')
+ modal(c.title,'<p>'+text(c.line)+'</p><img class="realPhoto" src="/assets/photos/'+c.photo+'.webp" alt="Ảnh nguyên mẫu"><p>'+c.spec.map(row=>row.map(text).join(' · ')).join('<br>')+'</p><p><a class="btn" href="/tn03/?mach='+encodeURIComponent(k)+'#cau-tao" target="_blank" rel="noopener">Soi dây trên mô hình 3D ↗</a></p><p>Vị trí dây chỉ để đối chiếu. Không tự tháo máy.</p>')
 }
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('button,a');if(!b)return;

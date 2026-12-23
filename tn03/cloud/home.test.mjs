@@ -34,7 +34,7 @@ async function page(t,path){
   return {w,doc,errors};
 }
 
-for(const path of ['/tram?kiemtra=1#theo-doi','/','/docs/kiem-tra-loi.html','/docs/du-lieu-kiem-tra.html','/tn03/']){
+for(const path of ['/tram?kiemtra=1#theo-doi','/phong-ky-thuat','/docs/kiem-tra-loi.html','/docs/du-lieu-kiem-tra.html']){
   test('Trang chủ TN03 và phím Alt+H · '+path,async t=>{
     const {w,doc,errors}=await page(t,path);
     const links=[...doc.querySelectorAll('header a[data-home]')];
@@ -95,4 +95,40 @@ test('Trang chủ giữ thẻ trạm khi đang đo và sau khi ngắt USB',async
  doc.dispatchEvent(new w.KeyboardEvent('keydown',{altKey:true,key:'h',code:'KeyH',bubbles:true,cancelable:true}));
  assert.equal(a.target,'_blank');
  assert.equal(health.snapshot().count,1);
+});
+
+test('Trang chính giữ menu TN03 và phòng video, kiểm tra máy mở ở thẻ riêng',async()=>{
+ const res=await worker.fetch(new Request(origin+'/?mach=hx'));
+ assert.equal(res.status,302);
+ assert.equal(res.headers.get('Location'),'/tn03/?mach=hx');
+ const dom=new JSDOM(await (await load('/tn03/')).text(),{url:home});
+ const d=dom.window.document;
+ assert.equal(d.querySelectorAll('#nav a').length,7);
+ assert.ok(d.querySelector('a[href="#phong-video"]'));
+ const station=d.querySelector('.cloudStation');
+ assert.equal(station.target,'_blank');
+ assert.equal(new URL(station.href).pathname,'/tram');
+ assert.match(await (await load('/tn03/assets/app.js')).text(),/Kiểm tra máy/);
+ dom.window.close();
+});
+
+test('Video hỗ trợ tua, yêu cầu HEAD và khoảng byte không hợp lệ',async()=>{
+ const path=home+'media/m1-bantin.mp4';
+ const head=await load(path,{method:'HEAD'});
+ const size=Number(head.headers.get('Content-Length'));
+ assert.ok(size>10000);
+ assert.equal(head.headers.get('Content-Type'),'video/mp4');
+ const env={BUCKET:{async get(key,{range}){
+  assert.match(key,/^tn03\/[0-9a-f]{64}$/);
+  return {body:new Uint8Array(range.length)};
+ }}};
+ for(const [range,start,end] of [['0-199',0,199],['-27',size-27,size-1],[(size-11)+'-',size-11,size-1]]){
+  const r=await worker.fetch(new Request(path,{headers:{Range:'bytes='+range}}),env);
+  assert.equal(r.status,206);
+  assert.equal(r.headers.get('Content-Range'),'bytes '+start+'-'+end+'/'+size);
+  assert.equal((await r.arrayBuffer()).byteLength,end-start+1);
+ }
+ const past=await worker.fetch(new Request(path,{headers:{Range:'bytes='+size+'-'}}),env);
+ assert.equal(past.status,416);
+ assert.equal(past.headers.get('Content-Range'),'bytes */'+size);
 });

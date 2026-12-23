@@ -2,10 +2,16 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 23/12/2026 · Trang dự án và phòng video
+
+- [Trang chính TN03](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/) giữ bảy mục của dự án. Nút **Kiểm tra máy** cạnh **Kết nối USB** mở trạm ở thẻ riêng.
+- [Phòng video](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/#phong-video) có bốn phim và đường dẫn đến mô phỏng trên nộm.
+- [Ba dây ngắn trên bo HX711](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?mach=hx#cau-tao) có thể xem riêng từng màu. Vị trí điểm hàn trong mô hình dùng để minh họa. Ảnh nguyên mẫu chưa đủ rõ để xác định sơ đồ đấu chân theo màu.
+
 ## 23/12/2026 · Phòng kỹ thuật riêng và phiếu kiểm tra
 
 - [Trạm đo 3D](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tram?kiemtra=1#theo-doi) phân biệt thao tác an toàn bên ngoài với việc cần chuyển cho kỹ thuật viên. Cảnh báo nguy hiểm luôn được ưu tiên.
-- [Phòng kỹ thuật](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/) xử lý phiếu khi có xác nhận gửi. Chỉ các ca được kiểm chứng sau sửa chữa mới có thể dùng để gợi ý nơi kiểm tra.
+- [Phòng kỹ thuật](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/phong-ky-thuat) xử lý phiếu khi có xác nhận gửi. Chỉ các ca được kiểm chứng sau sửa chữa mới có thể dùng để gợi ý nơi kiểm tra.
 - [Đối chiếu 17 đỉnh lực, 33 ca giả lập và giới hạn](docs/du-lieu-kiem-tra.html).
 
 ## 23/12/2026 · Khoanh vùng lỗi trên M1

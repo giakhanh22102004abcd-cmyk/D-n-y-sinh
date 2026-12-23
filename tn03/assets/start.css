@@ -61,3 +61,23 @@
  .pastStrip a{flex-basis:47%;padding:14px}
 }
 @media(max-width:369px){.m1Start .intro .actions .btn{padding:0 7px}.firstLinks{gap:11px}.firstLinks a,.firstLinks button{font-size:11px}}
+
+.watchHeader h2 a{display:inline-flex;gap:8px;align-items:center;color:inherit}
+.watchHeader h2 a:hover{color:var(--cl-link)}
+.watchHeader h2 a .icon{width:18px;height:18px}
+.videoRoom{max-width:1080px;margin:auto}
+.videoBack{display:inline-flex;gap:7px;align-items:center;color:var(--cl-link);font-size:14px;font-weight:600}
+.videoBack .icon{width:17px}
+.videoRoom .watchHeader{margin:18px 0 8px}
+.videoRoom h1{margin:0;font-size:clamp(28px,4vw,44px);letter-spacing:-.03em}
+.videoRoom p{font-size:15px;color:var(--cl-copy)}
+.videoRoom .clipGrid{margin:24px 0}
+.videoPractice{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;border-top:1px solid var(--cl-stroke);padding-top:23px}
+.videoPractice h2{font-size:20px;margin-bottom:5px}
+.videoPractice .actions{gap:12px 20px}
+@media(max-width:450px){
+ .videoRoom .clipGrid .clip{gap:10px}
+ .videoRoom .clipPic span{width:27px;height:27px;left:6px;bottom:6px}
+ .videoPractice .actions .btn,.videoPractice .actions a{font-size:13px}
+ .videoPractice .actions{gap:10px 14px}
+}

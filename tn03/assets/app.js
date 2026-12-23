@@ -11,7 +11,7 @@ const signed=n=>(n>0?'+':'')+fmt(n);
 const dir=e=>e<0?'lệch trái':e>0?'lệch phải':'ở tâm';
 const pct=(a,n)=>fmt(100*a/n,1)+'%';
 const ph=(file)=>photos.findIndex(x=>x.file===file+'.webp');
-const sections=['tong-quan','cau-tao','du-lieu','nhat-ky','tien-do','tai-lieu','theo-doi'];
+const sections=['tong-quan','cau-tao','du-lieu','nhat-ky','tien-do','tai-lieu','theo-doi','phong-video'];
 const forms=['Công văn đề nghị mượn nộm','Biên bản bàn giao tài sản','Giấy xác nhận thử nghiệm tại bệnh viện','Phiếu xác nhận cơ quan nghiên cứu tại trường (Mẫu IVc)','Phiếu xác nhận cơ quan nghiên cứu tại bệnh viện (Mẫu IVc)','Phiếu đánh giá chuyên môn của bác sĩ và giảng viên y khoa','Phiếu đánh giá trải nghiệm của người học'];
 let nov=false;const decemberParts=[
  ['Đế mica và dây đai','140 × 140 × 5 mm','Tấm đế làm điểm tựa cho hai gối đo. Dây đai đi qua các khe trên đế để giữ cụm ép ở vùng bụng mà không cần khoan vào nộm.','z13', 'Hình 2, 3'],
@@ -193,6 +193,21 @@ function progress(){
  title('Hồ sơ cần đối chiếu','Chỉ đánh dấu sau khi đã kiểm tra bản gốc và chữ ký.')+
  '<article class="panel tasks">'+checklist('forms',formItems)+'<p>Trang chỉ lưu dấu xác nhận cá nhân. Lưu riêng bản có chữ ký và xác nhận nộp hồ sơ của Sở.</p></article></details>'
 }
+// Reuse the same film index, player and chapters as the project and slide deck.
+function videoRoom(){
+ return `<section class="videoRoom" aria-labelledby="videoTitle">
+   <a class="videoBack" href="#tong-quan">${icon('ArrowLeft')} Trang chủ TN03</a>
+   <div class="watchHeader"><h1 id="videoTitle">Phòng video</h1>
+     <button data-do="gallery">${icon('Images')} Ảnh thực tế</button></div>
+   <p>Chọn một phim để xem lời thuyết minh, chuyển đến từng cảnh hoặc tải bản MP4.</p>
+   ${projectClips()}
+   <div class="videoPractice">
+     <div><h2>Thử trên nộm 3D</h2><p>M1 đo lực ép trên nộm. Cảnh nút xốp bật ra là minh họa riêng.</p></div>
+     <div class="actions"><button class="btn blue" data-use-m1="plug">${icon('Orbit')} Mở mô phỏng</button>
+       <a class="videoBack" href="media/nut-xop.mp4" target="_blank" rel="noopener">${icon('Play')} Xem đoạn phim 5 giây</a></div>
+   </div>
+ </section>`;
+}
 function docs(){
  // Resource links and the worked example always refer to the original record,
  // even after a visitor imports a different workbook into the chart viewer.
@@ -216,8 +231,9 @@ function docs(){
  const menus=[
    group('Images','Xem thiết bị và cách hoạt động',
      item('Ảnh thực tế của nhóm',photos.length+' ảnh','data-do="gallery"')+
-     movie(0)+movie(1)+movie(2)+item('Thử ép trên nộm','3D','data-press')+
-     movie(3)+item('Nút xốp bật ra trên nộm','3D','data-use-m1="plug"')+
+     link('Phòng video','Tất cả phim','#phong-video')+
+     mediaM1.map((_,i)=>movie(i)).join('')+item('Thử ép trên nộm','3D','data-press')+
+     item('Nút xốp bật ra trên nộm','3D','data-use-m1="plug"')+
      '<p>Cảnh có bác sĩ là minh họa. Nhóm chỉ thử thiết bị M1 trên nộm.</p>'),
    group('ChartColumn','Kiểm tra '+original.length+' nhịp ép',
      link('Bảng 6 trong báo cáo','Tr. 11','docs/bao-cao.pdf#page=11')+
@@ -332,7 +348,7 @@ function pickVersion(value){
 function render(reset=true){
  window.M1FaultPanel?.close(false);
  const index=Math.max(0,sections.indexOf(location.hash.slice(1)));route=sections[index];
- $$('nav a').forEach((a,i)=>{a.classList.toggle('active',a.hash==='#'+route);if(a.hash==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $$('#nav a').forEach(a=>{a.classList.toggle('active',a.hash==='#'+route);if(a.hash==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(nov&&index!==1)pickVersion(false);
  document.body.classList.toggle('inspecting',index===1);
  document.body.classList.toggle('m1Start',index===0);
@@ -345,7 +361,7 @@ function render(reset=true){
      <h1>Đo lực ép bụng<br>trên nộm với <em>M1</em></h1>
      <p>Khi luyện sơ cứu hóc dị vật, làm sao biết tay ép lệch bên nào? M1 dùng hai cảm biến để đo lực bên trái và bên phải trên bụng nộm.</p>
      <div class="actions"><button class="btn blue" data-film="0">${icon('Play')} Xem phim · 1:28</button><button class="btn" data-press>${icon('Hand')} Thử ép trên nộm</button></div>
-     <div class="firstLinks"><a href="docs/huong-dan.html">Lần đầu xem M1? ${icon('ArrowRight')}</a><button data-live="usb">${icon('usb')}Kết nối USB</button><button data-fault>${icon('Focus')}Quét lỗi 3D</button></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
+     <div class="firstLinks"><a href="docs/huong-dan.html">Lần đầu xem M1? ${icon('ArrowRight')}</a><button data-live="usb">${icon('usb')}Kết nối USB</button><a href="${$('.cloudStation').href}" target="_blank" rel="noopener noreferrer" title="Mở trạm kiểm tra ở thẻ mới">${icon('Focus')}Kiểm tra máy</a></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
    if(index===1){
      intro.querySelector('h1').innerHTML=nov?'Cụm ép và <em>SideDock 05</em>':'Cấu tạo mô-đun <em>M1</em>';
      intro.querySelector('.eyebrow').innerHTML=nov?'<span></span>BC-TN03 <b>/</b> MỤC 3.1':'<span></span>PHỤ LỤC IIIa <b>/</b> MỤC 2.2';
@@ -367,7 +383,7 @@ function render(reset=true){
      else if(index===1&&args.get('day')==='1')viewer.toggle('tray');
    }
  }
- observed.disconnect();view.innerHTML=[project,hardware,results,historyPage,progress,docs,Live.panel][index]();
+ observed.disconnect();view.innerHTML=[project,hardware,results,historyPage,progress,docs,Live.panel,videoRoom][index]();
  if(index===1)view.insertAdjacentHTML('afterbegin',manikinPanel());
  if(index===2)compare();
  Live.mounted(index===6?0:1);
@@ -408,7 +424,7 @@ const cmds={
  csv:()=>download('TN03-'+data.pressDate.replaceAll('/','-')+'.csv','\uFEFF'+['Nhịp;Gối trái (N);Gối phải (N);Tổng lực (N);Độ lệch (mm);Chạm bụng;Lực phải khi nhả có cảnh báo (N)',...data.rows.map(r=>[r.id,...[r.f1,r.f2,r.total,r.e].map(n=>n.toFixed(2).replace('.',',')),r.contact,r.id===data.warn?.id?String(data.warn.v).replace('.',','):''].join(';'))].join('\r\n'),'text/csv;charset=utf-8'),
  export:()=>download('TN03-nhat-ky-tien-do.json',JSON.stringify(appState,null,2),'application/json'),
  restore:()=>$('#backup').click(),
- shortcuts:()=>modal('Phím tắt','<p><b>S</b> · Mở 14 slide. Dùng <b>← →</b> để chuyển slide và <b>N</b> để đọc lời nói.</p><p><b>P</b> · Trình chiếu khi đang ở trang Theo dõi. <b>R</b> · Xoay hoặc dừng mô hình 3D.</p><p><b>1 – 7</b> · Chuyển trang theo thứ tự trên thanh điều hướng.</p><p><b>E</b> · Nhập Excel. <b>G</b> · Xem bộ ảnh.</p><p><b>T</b> · Lắp ráp hoặc tách lớp. <b>F</b> · Mở rộng mô hình. <b>X</b> · Nhìn xuyên tấm ép.</p><p>Chọn vùng 3D rồi dùng phím mũi tên để xoay, <b>+</b> và <b>−</b> để thu phóng, <b>0</b> để đặt lại góc nhìn.</p><p>Dùng <b>← →</b> để chuyển ảnh, <b>Esc</b> để đóng. Nhấn <b>?</b> để xem lại danh sách này.</p>')
+ shortcuts:()=>modal('Phím tắt','<p><b>S</b> · Mở 14 slide. Dùng <b>← →</b> để chuyển slide và <b>N</b> để đọc lời nói.</p><p><b>P</b> · Trình chiếu khi đang ở trang Theo dõi. <b>R</b> · Xoay hoặc dừng mô hình 3D.</p><p><b>Alt + H</b> · Về trang chủ. <b>8</b> · Phòng video.</p><p><b>1 – 7</b> · Chuyển trang theo thứ tự trên thanh điều hướng.</p><p><b>E</b> · Nhập Excel. <b>G</b> · Xem bộ ảnh.</p><p><b>T</b> · Lắp ráp hoặc tách lớp. <b>F</b> · Mở rộng mô hình. <b>X</b> · Nhìn xuyên tấm ép.</p><p>Chọn vùng 3D rồi dùng phím mũi tên để xoay, <b>+</b> và <b>−</b> để thu phóng, <b>0</b> để đặt lại góc nhìn.</p><p>Dùng <b>← →</b> để chuyển ảnh, <b>Esc</b> để đóng. Nhấn <b>?</b> để xem lại danh sách này.</p>')
 };
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,a');if(!t)return;
@@ -452,7 +468,18 @@ document.addEventListener('change',async e=>{
 });
 dialog.addEventListener('click',e=>{if(e.target===dialog){let r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 document.addEventListener('keydown',e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ if(e.defaultPrevented||e.isComposing||e.keyCode===229||e.ctrlKey||e.metaKey||
+    e.target.closest?.('input,select,textarea,[contenteditable]:not([contenteditable="false"]),[role="textbox"]'))return;
+ if(e.altKey){
+   if(e.repeat||e.shiftKey||(e.code!=='KeyH'&&e.key?.toLowerCase()!=='h')||
+      document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]:not([hidden]),#stage.large,body.beam'))return;
+   e.preventDefault();
+   const home=$('header .brand');
+   if(location.hash===home.hash){menu(false);window.scrollTo(0,0)}
+   else home.click();
+   home.focus({preventScroll:true});
+   return
+ }
  if(document.querySelector('dialog[open]')&&!dialog.open)return;
  if(dialog.open){if(dialog.querySelector('.photoframe')){if(e.key==='ArrowLeft')cmds.prev();if(e.key==='ArrowRight')cmds.next()}return}
  const k=e.key.toLowerCase();
@@ -465,7 +492,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){menu(false);if(stage.classList.contains('large'))full()}
  if(!$('#hero').hidden){if(k==='f')full();if(k==='t'&&isopart<0)viewer.toggle('open')}
  if(k==='g')cmds.gallery();if(k==='?')cmds.shortcuts();if(stage.classList.contains('large'))return;
- if(k==='e')cmds.import();if(/^[1-7]$/.test(k))location.hash=$$('nav a')[+k-1].hash
+ if(k==='e')cmds.import();if(/^[1-7]$/.test(k))location.hash=$$('#nav a')[+k-1].hash; if(k==='8')location.hash='phong-video'
 });
 window.addEventListener('hashchange',()=>{if(dialog.open&&dialog.classList.contains('cinema')&&mediaM1.some(f=>f.route===location.hash))return;if(dialog.open)dialog.close();if(stage.classList.contains('large'))full();render()});
 try{viewer=initViewer()}catch(error){

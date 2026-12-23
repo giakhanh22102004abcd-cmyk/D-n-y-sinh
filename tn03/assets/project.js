@@ -80,7 +80,7 @@ function watchM1(id,start=0,playNow=false){
    finish.querySelector('[data-use-m1],[data-press]').onclick=event=>{
      event.currentTarget.dataset.quiet=String(v.muted||!v.volume);
      stop();
-     if(location.hash===f.route)history.replaceState(null,'','#cau-tao');
+     if(location.hash===f.route)history.replaceState(null,'','#tong-quan');
    };
  }
  const captions=()=>{speech.hidden=Array.from(v.textTracks).some(t=>t.mode==='showing')};
@@ -132,7 +132,7 @@ function project(){
    <button data-use-m1><img src="assets/photos/setup.webp" alt=""><span><small>02 &nbsp; Thử nghiệm</small><b>Gắn máy lên nộm</b></span>${icon('ArrowRight')}</button>
    <a href="?luc=1#cau-tao"><img src="assets/photos/z04.webp" alt=""><span><small>03 &nbsp; Kết quả</small><b>So sánh lực hai bên</b></span>${icon('ArrowRight')}</a>
  </section>
- <div class="watchHeader"><h2>Xem M1 hoạt động</h2><button data-do="gallery">${icon('Images')} Ảnh thực tế</button></div>`+
+ <div class="watchHeader"><h2><a href="#phong-video">Phòng video ${icon('ArrowRight')}</a></h2><button data-do="gallery">${icon('Images')} Ảnh thực tế</button></div>`+
  projectClips()+researchPath()+
  '<details class="beginMore"><summary>Ảnh lắp trên nộm và từng bộ phận</summary>'+manikinPanel()+studyEntry()+'</details>'+
  '<details class="beginMore"><summary>Hai gối đo hoạt động thế nào?</summary>'+
