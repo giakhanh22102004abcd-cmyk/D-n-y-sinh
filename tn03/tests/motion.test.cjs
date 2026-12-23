@@ -34,7 +34,7 @@ function travel(from, to, hz, observe) {
 for (const hz of [24, 60, 120]) test('M1 · thời gian tách và ráp ở ' + hz + ' Hz', () => {
   for (const [from, to, seconds] of [
     [0, .8, 9.9], [.8, 1, 5.4], [0, 1, 15.3],
-    [1, .8, .85], [.8, 0, 1.95], [1, 0, 2.8]
+    [1, .8, 2.1], [.8, 0, 5.5], [1, 0, 7.6]
   ]) {
     near(travel(from, to, hz), seconds, 1 / hz + 1e-8);
   }
@@ -203,4 +203,22 @@ test('M1 · tiếp tục nối dây sau khi kéo lùi, chỉ ráp máy khi chọ
   assert.equal(next.resume, 0);
   assert.equal(motion.controls(p, 0, false).resume, 0);
   assert.equal(motion.controls(p, motion.scrubTarget(.8, p), false).resume, 1);
+});
+
+test('Đai ốc và vít chỉ xoay khi đã chạm ren, đổi chiều theo cùng đường',()=>{
+  function sample(t,rig){
+    const p={nut:[0,0],upperScrew:[0,0],lowerScrew:[0,0]};
+    motion.align(t,p);
+    const y=p[rig][1];return [y,motion.turn(rig,y)]
+  }
+  for(const [rig,a,b,sign] of [['nut',.712,.78,1],['upperScrew',.65,.712,1],['lowerScrew',.38,.446,-1]]){
+    const v=Array.from({length:101},(_,i)=>sample(a+(b-a)*i/100,rig));
+    near(v[0][1],sign*2*Math.PI);near(v[30][1],sign*2*Math.PI);
+    assert.ok(v[65][1]*sign>0&&v[65][1]*sign<2*Math.PI);
+    near(v[100][0],0);near(v[100][1],0);
+    v.forEach(([y,angle],i)=>{
+      if(i)assert.ok(y*sign<=v[i-1][0]*sign+1e-7&&angle*sign<=v[i-1][1]*sign+1e-7);
+      const [z,r]=sample(b-(b-a)*(100-i)/100,rig);near(y,z);near(angle,r);
+    });
+  }
 });

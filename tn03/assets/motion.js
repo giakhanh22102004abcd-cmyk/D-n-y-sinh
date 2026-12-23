@@ -9,7 +9,7 @@ window.M1Motion = (() => {
   // from the displayed position, including after a pause or manual scrub.
   function advance(value, target, seconds) {
     if (value === target || !(seconds > 0)) return value;
-    const [body, leads] = target > value ? [9.9, 5.4] : [1.95, .85];
+    const [body, leads] = target > value ? [9.9, 5.4] : [5.5, 2.1];
     const stamp = p => body * Math.min(p, joint) / joint + leads * Math.max(0, p - joint) / (1 - joint);
     const remaining = stamp(target) - stamp(value);
     if (Math.abs(remaining) <= seconds + 1e-9) return target;
@@ -21,6 +21,26 @@ window.M1Motion = (() => {
     const step = clamp(value / joint) * (stops.length - 1);
     const i = Math.min(stops.length - 2, Math.floor(step));
     return stops[i] + (stops[i+1] - stops[i]) * (step-i);
+  }
+  // Shorten the visible thread count in the diagram. Retain a straight
+  // approach before engagement, and release the nut before lifting it clear.
+  // The input is the remaining axial distance, so reversing and scrubbing
+  // always restore the same turns even with an irregular frame rate.
+  function turn(rig, distance) {
+    const engagement = {nut:8.2,upperScrew:17,lowerScrew:17}[rig];
+    if (!engagement) return 0;
+    const side = rig==='lowerScrew' ? -1 : 1;
+    return side*2*Math.PI*ease(Math.abs(distance)/engagement);
+  }
+  // Give the tightening steps longer than the free travel of the housing.
+  function align(t, p) {
+    const down=(start,end,travel,thread)=>{
+      const u=clamp((t-start)/(end-start));
+      return thread*(1-ease((u-.30)/.70))+(travel-thread)*(1-ease(u/.30))
+    };
+    p.nut[1]=down(.712,.78,186,8.2);
+    p.upperScrew[1]=down(.65,.712,169,17);
+    p.lowerScrew[1]=-down(.38,.446,32,17);
   }
   // Move one row at a time, from
   // the FSR pair down to the short leads, then in reverse on reconnect.
@@ -73,10 +93,13 @@ window.M1Motion = (() => {
   const wires = ['FSR', 'Bo phụ', 'Gối đo', 'Cáp dẹt', 'Màn TFT', 'Dây bo'];
   const wiresEn = ['FSR','IMU','Load cells','Ribbon','Display','Board'];
   function caption(value, target, english=false) {
-    if (value > target) return value > joint ? (english?'Connecting leads':'Nối dây') : (english?'Assembling':'Ráp máy');
+    if (value > target) {
+      const j=wireIndex(value);
+      return value>joint ? (english?'Plug ':'Nối ')+(english?wiresEn:wires)[j] : (english?'Assembling':'Ráp máy');
+    }
     if (value < joint) return (english?partsEn:parts)[Math.min(10,Math.floor(value / joint * 11))];
     const i = wireIndex(value);
     return (i+1) + '/6 · ' + (english?wiresEn:wires)[i];
   }
-  return {joint, column, rowOffset, advance, pose, clearance, cables, caption, wireIndex, placeBoards, scrubTarget, controls};
+  return {joint, turn, align, column, rowOffset, advance, pose, clearance, cables, caption, wireIndex, placeBoards, scrubTarget, controls};
 })();

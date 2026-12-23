@@ -78,11 +78,16 @@ window.linkM1Wires=function(T,parts){
            if(kind==='display'){k=smooth((q-.14)/.54);dx=21*bulge;dz=-8*bulge}
            if(kind==='contact'){
              // Keep the two return loops outside the edges of the acrylic.
-             k=smooth((q-.21)/.67);
-             dx=bulge*32;dz=Math.sign(centers[0].z)*bulge*20;
+             const flare=bulge*smooth((q-.22)/.32);
+             k=smooth((q-.22)/.66);
+             // The front pair passes inside the IMU bundle on its way
+             // down. Keep the mounted harness in its own resting route.
+             const inner=centers[0].z>0?smooth(a[1]/5)*(1-smooth((b[0]-78)/60)):0;
+             dx=flare*(32-42*inner);
+             dz=Math.sign(centers[0].z)*flare*(20-15*inner);
            }
            if(kind==='cell'){dx=bulge*8;dz=bulge*10;dy=-bulge*5}
-           if(kind==='imu'){dx=bulge*20;dz=bulge*8}
+           if(kind==='imu'){const f=bulge*smooth((q-.12)/.31);k=smooth((q-.12)/.86);dx=f*20;dz=f*8}
            if(kind==='tail'){dy=bulge*10;dz=-bulge*8}
            if(kind==='plug'){dy=bulge*14;dz=-bulge*3}
            if(kind==='inside'){dx=-6*bulge;dz=2.46*bulge}

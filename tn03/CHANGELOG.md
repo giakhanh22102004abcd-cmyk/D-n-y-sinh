@@ -2,6 +2,20 @@
 
 Ngày dưới đây là ngày cập nhật trang web. Ngày đo và phiên bản phần cứng được ghi riêng trong [bảng minh chứng](MINH-CHUNG.md).
 
+## 23/12/2026 · Hành trình nghiên cứu và trình chiếu M1
+
+- [Hướng dẫn](docs/huong-dan.html) và [hành trình nghiên cứu](docs/cap-nhat.html) đi từ câu hỏi ngày 10/03/2026 đến 17 nhịp ép trên nộm ngày 21/12/2026. Ảnh, nhật ký và báo cáo giúp người đọc đối chiếu từng bước.
+- Trang chủ, [thư viện tài liệu](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#tai-lieu) và bản Word dành cho người mới xem. Có thể tìm tài liệu bằng từ khóa tiếng Việt không dấu.
+- [Mô hình tách lớp](https://giakhanh22102004abcd-cmyk.github.io/tn03/?day=1&v=oc6#cau-tao) có chú thích dây, đầu nối và chi tiết ren. Máy tách trong khoảng 15 giây và ráp trong khoảng 8 giây. Hoạt cảnh minh họa trình tự lắp. [Lực 3D](https://giakhanh22102004abcd-cmyk.github.io/tn03/?luc=1&v=oc6#cau-tao) hiển thị riêng hai kênh và vị trí hợp lực quy đổi, phân biệt mẫu Bảng 6 với dữ liệu USB.
+- [Bản tin 1 phút 28 giây](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#ban-tin) và ba phim ngắn có lời đọc tiếng Việt, mốc tua và phụ đề mới. Hoạt cảnh người lớn minh họa tình huống giả định. Nhóm chỉ đo trên nộm.
+
+## 23/12/2026 · Tình huống người lớn và ba phim ngắn
+
+- [Bên trong M1 có gì?](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=canh3#phim-that) giữ cảnh quay thật, thêm ảnh đối chiếu từng bộ phận và mốc tua mới cho sáu chi tiết. Phim dài 24 giây.
+- [Chốt M5](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=canh3#chot-m5) dài 19 giây. Vòng sáng lần lượt chỉ bu lông và ống chặn trong bản thiết kế tháng 11.
+- [Hóc dị vật ở người lớn](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=canh3#hoc-di-vat) dài 19 giây. [Mô hình tương tác](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=adult&v=canh3#cau-tao) có năm góc dừng, gồm cả lúc mẩu thức ăn đi qua miệng và lúc người được hỗ trợ gật đầu cảm ơn.
+- Ba phim có nhạc nền, lời thuyết minh, phụ đề, câu mở đầu và lời cảm ơn Ban giám khảo. [Nguồn tham khảo](docs/tai-lieu-tham-khao.html#nguoi-lon) phân biệt tình huống giả định với 17 nhịp đo trên nộm.
+
 ## 23/12/2026 · Tư thế thực hành trên nộm người lớn
 
 - Nộm mặc áo xanh lam có đầu, cổ và hai tay đặt trên bàn. Người thao tác mặc áo xanh ngọc, hai tay đeo găng nối liền từ vai đến cổ tay. Có thể dừng và xoay cả hai hình khi quan sát thao tác.

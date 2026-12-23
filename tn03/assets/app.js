@@ -132,7 +132,7 @@ function overview(){
 }
 function scope(){return '<p class="scope">'+icon('Info')+'<span>Thử nghiệm trên nộm. Hai kênh lực còn chờ hiệu chuẩn. Không dùng số đo để xác định mức lực an toàn cho người thật.</span></p>'}
 function hardware(){
- return title('Sáu cụm của đầu ép và hộp điều khiển','Chọn ảnh để xem chức năng và thông số. Dùng “Xem riêng 3D” để so với ảnh gốc.',nov?'':'<a href="assets/M1.glb?v=wires5" class="small" download>'+icon('Download')+'Tải 3D · GLB</a>')+
+ return title('Bảy cụm của M1 qua ảnh thật','Chọn ảnh để xem chức năng và thông số. Dùng “Xem riêng 3D” để so với ảnh gốc.',nov?'':'<a href="assets/M1.glb?v=oc6" class="small" download>'+icon('Download')+'Tải 3D · GLB</a>')+
  '<div class="photos">'+parts.map(([name,spec,,file],id)=>'<button class="panel photo" data-part="'+id+'"><img src="assets/photos/'+file+'.webp" alt="'+name+'"><span><b>'+name+'</b><small>'+spec+'</small></span></button>').join('')+
  '<button class="panel photo" data-do="gallery"><img src="assets/photos/z01.webp" alt="Toàn bộ thiết bị"><span><b>Toàn bộ '+photos.length+' ảnh</b><small>Cụm ép, nộm và hộp điều khiển</small></span></button></div>'+
  '<details class="panel budgetInfo"><summary>'+icon('Table2')+' Dự toán linh kiện tháng 11 · 780.000 đ</summary>'+M1Inspect.table()+'</details>'+
@@ -146,7 +146,7 @@ function compare(){
 }
 function results(){
  let d=data,n=d.rows.length,s=d.stats;
- return sourceTag()+title('Dữ liệu thực nghiệm','Loạt đo trên nộm ngày '+d.pressDate+' · '+n+' nhịp hợp lệ',button('csv','Xuất CSV','Download'))+chartCards()+metrics()+
+ return sourceTag()+title('Dữ liệu thực nghiệm','Loạt đo trên nộm ngày '+d.pressDate+' · '+n+' nhịp được ghi',button('csv','Xuất CSV','Download'))+chartCards()+metrics()+
  '<article class="panel explainer"><h3>So sánh hai nhịp tại đỉnh lực</h3><div id="compare"></div><p>Với '+n+' nhịp có '+s.pairs+' cặp khác nhau. Có '+s.near+' cặp chênh tổng lực không quá '+Number(d.x.limit).toLocaleString('vi-VN')+' N, trong đó '+s.opp+' cặp lệch trái dấu. Các cặp có thể dùng chung một nhịp. Đây là thống kê mô tả với ngưỡng chọn sau đo.</p></article>'+
  '<article class="panel explainer"><div class="row"><h3>Số đo từng nhịp</h3>'+caption()+'</div><div class="tablewrap"><table><thead><tr><th>Nhịp</th><th>F₁ trái (N)</th><th>F₂ phải (N)</th><th>Tổng (N)</th><th>eₓ (mm)</th><th>Hướng</th><th>Chạm bụng</th></tr></thead><tbody>'+
  d.rows.map(r=>'<tr '+(r.id===d.warn?.id?'class="flag"':'')+'><td>'+r.id+(r.id===d.warn?.id?' *':'')+'</td><td>'+fmt(r.f1)+'</td><td>'+fmt(r.f2)+'</td><td><b>'+fmt(r.total)+'</b></td><td>'+signed(r.e)+'</td><td>'+dir(r.e)+'</td><td>'+(r.contact?'Có':'Không')+'</td></tr>').join('')+'</tbody></table></div>'+
@@ -160,9 +160,9 @@ const when=s=>new Date(s).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',da
 function historyPage(){
  let lines=HISTORY_TN03.map((m,i)=>'<article><time>'+m.date+'</time><div><h3>'+m.title+'</h3><p>'+m.text+'</p>'+(i===4?'<button class="link" data-photo="0">Xem ảnh lắp thử '+icon('ArrowUpRight')+'</button>':'')+'</div></article>').join('');
  let notes=appState.entries.map((o,i)=>'<article><time>'+o.date.split('-').reverse().join('/')+'</time><div><h3>'+text(o.title)+'</h3><p style="white-space:pre-wrap">'+text(o.body)+'</p><button data-edit="'+i+'" class="link">Chỉnh sửa</button></div></article>').join('');
- return title('Nhật ký nghiên cứu','Từ ý tưởng đến loạt đo trên nộm · Phụ lục V và IIIa',button('add','Ghi nhật ký','Plus','btn blue'))+
- '<div class="panel timeline">'+lines+'</div>'+title('Ghi chép cá nhân','Ghi chép lưu trong trình duyệt này. Không nhập tên, thông tin cá nhân hay dữ liệu sức khỏe của người tham gia.',backupButtons())+
- (notes?'<div class="panel timeline">'+notes+'</div>':'<button class="panel empty" data-do="add">'+icon('NotebookPen')+'Ghi lại thử nghiệm tiếp theo</button>')
+ return title('Hành trình nghiên cứu','Từ câu hỏi đầu tiên ngày 10/03 đến 17 nhịp ép ngày 21/12/2026.','<a class="btn blue" href="docs/cap-nhat.html">Xem ảnh và minh chứng '+icon('ArrowRight')+'</a>')+
+ '<div class="panel timeline">'+lines+'</div><details class="beginMore" '+(notes?'open':'')+'><summary>Ghi nhật ký trên máy này</summary>'+title('Ghi chép cá nhân','Ghi chép lưu trong trình duyệt này. Không nhập tên, thông tin cá nhân hay dữ liệu sức khỏe của người tham gia.',backupButtons())+(notes?button('add','Ghi nhật ký','Plus','btn blue'):'')+
+ (notes?'<div class="panel timeline">'+notes+'</div>':'<button class="panel empty" data-do="add">'+icon('NotebookPen')+'Ghi lại thử nghiệm tiếp theo</button>')+'</details>'
 }
 function editNote(i){
  let o=appState.entries[i]||{title:'',date:new Date(Date.now()+7*3600000).toISOString().slice(0,10),body:''};
@@ -186,19 +186,138 @@ function progress(){
  const tasks=data.tasks?.length?data.tasks:SAMPLE_TN03.tasks;
  const done=tasks.filter((_,i)=>appState.done[i]).length,total=tasks.length;
  const formItems=forms.map((title,i)=>({title:'0'+(i+1)+' · '+title,deadline:''}));
- return sourceTag()+title('Tiến độ dự thi cấp tỉnh','Theo kế hoạch từ 24/12/2026 đến 10/01/2027.',backupButtons())+
+ return sourceTag()+title('Từ nghiên cứu đến dự thi','Nhóm bắt đầu ngày 10/03/2026. Kế hoạch dự thi kéo dài đến 10/01/2027.','<a class="small" href="docs/cap-nhat.html">Hành trình qua ảnh '+icon('ArrowRight')+'</a>')+
+ '<div class="pastStrip"><a href="#nhat-ky"><b>Tháng 3–4</b>Thử hai cách đo</a><a href="#nhat-ky"><b>Tháng 5–10</b>Thiết kế khung và mạch</a><a href="docs/bc-tn03.pdf"><b>Tháng 11</b>Lắp máy lên nộm</a><a href="#du-lieu"><b>21/12/2026</b>Ghi 17 nhịp ép</a></div>'+
  '<section class="projectCheck panel"><div class="eyebrow">CẬP NHẬT NGÀY 22/12/2026</div><h2>Đã có gì, còn cần kiểm tra gì?</h2><div class="actions" style="margin:0 0 18px"><a class="small blue" href="docs/bang-kiem.pdf" target="_blank" rel="noopener">In bảng kiểm 17 việc</a><a class="link" href="docs/bang-kiem.pdf" download>Tải PDF có ô đánh dấu</a></div><div class="projectStates"><div><h3>Đã có bản để xem</h3><p><a href="docs/bao-cao.pdf" target="_blank" rel="noopener">Báo cáo IIIa</a>, <a href="docs/minh-chung.html">bảng minh chứng</a>, <a href="docs/poster-in.pdf" target="_blank" rel="noopener">poster ba tấm</a>, <a href="#thuyet-trinh">14 slide</a>, <a href="luyen-tap.html">36 câu phản biện</a> và <a href="#hoi-dap">trợ lý hỏi đáp</a>.</p></div><div><h3>Chờ thử trên M1 thật</h3><p>Đã kiểm tra đồ thị và mũi tên 3D với dữ liệu USB mô phỏng. Cần đối chiếu cổng, tốc độ truyền, thứ tự kênh và số đo trên máy thật. <a href="docs/ket-noi-m1.pdf" target="_blank" rel="noopener">Các bước thử máy</a>.</p></div><div><h3>Chờ xác nhận của nhóm</h3><p>Kiểm tra đủ bảy biểu mẫu, chữ ký và xác nhận nộp hồ sơ. Tổng duyệt, kiểm tra thiết bị và hậu cần theo lịch bên dưới.</p></div></div></section>'+
- '<article class="panel tasks"><div class="row"><h3>'+done+' / '+total+' việc đã đánh dấu</h3><b>'+Math.round(100*done/total)+'%</b></div><progress max="'+total+'" value="'+done+'"></progress><p>Đánh dấu khi hoàn thành. Thời điểm xác nhận ghi theo giờ Việt Nam. Trạng thái và nhật ký cá nhân lưu trên trình duyệt này. Bản sao JSON chứa cả hai phần.</p>'+checklist('done',tasks)+'</article>'+
- title('Hồ sơ cần đối chiếu','Danh mục dựa vào tên tệp trong ảnh trao đổi. Chỉ đánh dấu sau khi đã kiểm tra bản gốc và chữ ký.')+
- '<article class="panel tasks">'+checklist('forms',formItems)+'<p>Trang chỉ lưu dấu xác nhận cá nhân. Lưu riêng bản có chữ ký và xác nhận nộp hồ sơ của Sở.</p></article>'
+ '<details class="beginMore" '+(done?'open':'')+'><summary>Kế hoạch dự thi và hồ sơ · 24/12 đến 10/01</summary>'+backupButtons()+'<article class="panel tasks"><div class="row"><h3>'+done+' / '+total+' việc đã đánh dấu</h3><b>'+Math.round(100*done/total)+'%</b></div><progress max="'+total+'" value="'+done+'"></progress><p>Đánh dấu khi hoàn thành. Thời điểm xác nhận ghi theo giờ Việt Nam. Trạng thái và nhật ký cá nhân lưu trên trình duyệt này. Bản sao JSON chứa cả hai phần.</p>'+checklist('done',tasks)+'</article>'+
+ title('Hồ sơ cần đối chiếu','Chỉ đánh dấu sau khi đã kiểm tra bản gốc và chữ ký.')+
+ '<article class="panel tasks">'+checklist('forms',formItems)+'<p>Trang chỉ lưu dấu xác nhận cá nhân. Lưu riêng bản có chữ ký và xác nhận nộp hồ sơ của Sở.</p></article></details>'
 }
 function docs(){
- return title('Tài liệu dự án','Báo cáo theo từng giai đoạn, bản trình bày và dữ liệu thực nghiệm.')+'<div class="actions"><button class="small blue" data-ask>Hỏi về M1</button><a class="small" href="docs/huong-dan.html">Hướng dẫn dự án</a><a class="small" href="docs/huong-dan.docx" download>Tải bản Word</a><a class="small" href="docs/minh-chung.html">Kiểm tra số liệu</a><a class="small" href="docs/cap-nhat.html">Lịch sử cập nhật</a></div>'+fileLinks()+projectClips()+
- '<div class="resources">'+[['data/TN03.xlsx','FileSpreadsheet','Bảng Excel gốc','Mẫu gồm 4 trang tính · XLSX'],['assets/M1.glb?v=wires5','Box','Mô hình M1 và hộp điều khiển','Bảy nhóm chi tiết · GLB'],['luyen-tap.html','CircleHelp','Luyện phản biện','36 câu hỏi theo báo cáo gốc'],['docs/hanh-trinh.html','History','Hành trình nghiên cứu','15 bản ghi · Đọc trực tuyến'],['docs/phuong-phap.html','BookOpen','Phương pháp và kết quả','Bảng đo và mã kiểm tra'],['docs/tai-lieu-tham-khao.html','FileText','Thư mục tham khảo','13 nguồn · Đọc trực tuyến']].map(([href,ic,t,d],i)=>'<a class="panel resource" href="'+href+'" '+(i<2?'download':'target="_blank" rel="noopener"')+'>'+icon(ic)+'<span><b>'+t+'</b><small>'+d+'</small></span>'+icon(i<2?'Download':'ArrowUpRight')+'</a>').join('')+'</div><p class="fine">Các tài liệu mở trong thẻ mới. Bạn có thể lưu bản PDF bằng chức năng in của trình duyệt.</p>'+
- '<article class="panel explainer"><h3>Đối chiếu số đo của M1</h3><p>Phụ lục IIIa, Bảng 6 ghi 17 đỉnh lực ngày 21/12/2026. Các giá trị này được dùng để phát lại từng nhịp. Tệp chỉ có đỉnh lực, không có chuỗi mẫu thô theo thời gian. Đơn vị thống kê là nhịp ép trên nộm. Dữ liệu này chưa đủ để kết luận về tiến bộ của người học qua các pha huấn luyện. Hai kênh lực đang chờ hiệu chuẩn độc lập.</p><a class="link" href="data/bang-6.csv" download>'+icon('Download')+'Tải Bảng 6 · CSV</a></article>'+
- title('Nguồn tham khảo chọn lọc','Các kho mã là gợi ý cho thử nghiệm tiếp theo. Chưa có căn cứ xác nhận M1 dùng các thư viện này.')+
- '<article class="panel references">'+REFS_TN03.map((ref,i)=>'<a class="ref" href="'+text(ref.url)+'" target="_blank" rel="noopener"><small>0'+(i+1)+' · '+text(ref.kind)+'</small><div><b>'+text(ref.title)+'</b><p>'+text(ref.note)+'</p></div>'+icon('ArrowUpRight')+'</a>').join('')+'</article>'
+ // Resource links and the worked example always refer to the original record,
+ // even after a visitor imports a different workbook into the chart viewer.
+ const original=SAMPLE_TN03.rows,r=original.find(row=>row.id==='R03');
+ const item=(name,tag,attrs,isLink=false,download=false)=>{
+   const el=isLink?'a':'button';
+   return '<'+el+' class="libRow" '+attrs+'><span>'+text(name)+'</span><small>'+text(tag)+'</small>'+icon(download?'Download':isLink?'ArrowUpRight':'ChevronRight')+'</'+el+'>';
+ };
+ const link=(name,tag,href,download=false)=>item(name,tag,'href="'+text(href)+'" '+(download?'download':href.startsWith('#')?'':'target="_blank" rel="noopener"'),true,download);
+ const movie=i=>{
+   const film=mediaM1[i];
+   const tags=['video phim',film.format,film.time.replace(/^0/,''),film.desc,...film.steps.map(x=>x[1])].join(' ');
+   return item(film.title,film.time,'data-film="'+i+'" data-find="'+text(tags)+'"');
+ };
+ const group=(symbol,name,body,tags='')=>'<details class="libGroup" data-find="'+tags+'"><summary>'+icon(symbol)+'<span>'+name+'</span>'+icon('ChevronDown')+'</summary><div class="libList">'+body+'</div></details>';
+ const refs=(title,ids,info='')=>'<details class="libRefs"><summary>'+title+icon('ChevronDown')+'</summary>'+
+   (info?'<p>'+info+'</p>':'')+ids.map(i=>{
+    const ref=REFS_TN03[i];
+    return '<a data-find="nguồn tham khảo '+text(ref.kind)+'" href="'+text(ref.url)+'" target="_blank" rel="noopener"><span><b>'+text(ref.title)+'</b><small>'+text(ref.note)+'</small></span>'+icon('ArrowUpRight')+'</a>';
+   }).join('')+'</details>';
+ const menus=[
+   group('Images','Xem thiết bị và cách hoạt động',
+     item('Ảnh thực tế của nhóm',photos.length+' ảnh','data-do="gallery"')+
+     movie(0)+movie(1)+movie(2)+item('Thử ép trên nộm','3D','data-use-m1="plug"')+
+     movie(3)+item('Xoay cảnh bác sĩ hỗ trợ','3D','data-rescue')+
+     '<p>Cảnh có bác sĩ là minh họa. Nhóm chỉ thử thiết bị M1 trên nộm.</p>'),
+   group('ChartColumn','Kiểm tra '+original.length+' nhịp ép',
+     link('Bảng 6 trong báo cáo','Tr. 11','docs/bao-cao.pdf#page=11')+
+     link('Đọc biểu đồ và so sánh hai nhịp','Trên web','#du-lieu')+
+     link('Cách tính lực và độ lệch','Giải thích','docs/phuong-phap.html')+
+     link('Đối chiếu từng kết quả với nguồn','Minh chứng','docs/minh-chung.html')+
+     link('Tải bảng số đo từng nhịp','CSV','data/bang-6.csv',true)+
+     link('Tải bảng tính của dự án','Excel','data/TN03.xlsx',true)+
+     '<p>Mỗi dòng trong Bảng 6 ghi lại lúc lực ép đạt đỉnh. Nhóm cần hiệu chuẩn từng cảm biến trước khi đánh giá độ chính xác.</p>','dữ liệu số liệu thực nghiệm r03 r10'),
+   group('BookOpen','Đọc báo cáo và quá trình nghiên cứu',
+     link('Báo cáo kết quả tháng 12 · Phụ lục IIIa','PDF','docs/bao-cao.pdf')+
+     link('Đề tài gốc tháng 11 · BC-TN03','PDF','docs/bc-tn03.pdf')+
+     link('Từ ý tưởng đến lần thử trên nộm','Nhật ký','docs/hanh-trinh.html')+
+     link('Từ câu hỏi đầu tiên đến 17 nhịp ép','Hành trình','docs/cap-nhat.html')),
+   group('Box','Khám phá mô hình và kết nối máy',
+     link('Xem từng bộ phận của M1','3D','#cau-tao')+
+     item('Xoay nộm đã gắn máy','3D','data-mount')+
+     link('Tải mô hình M1 và hộp điều khiển','GLB','assets/M1.glb?v=oc6',true)+
+     link('Kết nối máy qua USB','PDF','docs/ket-noi-m1.pdf')+
+     link('Hướng dẫn dự án','Đọc trên web','docs/huong-dan.html')+
+     link('Tải hướng dẫn dự án','Word','docs/huong-dan.docx',true),'cấu tạo lắp ráp'),
+   group('Monitor','Chuẩn bị thuyết trình',
+     item('Trình chiếu trên web','14 trang','data-talk="start"')+
+     link('Bài thuyết trình','PDF','docs/thuyet-trinh.pdf')+
+     link('Poster tổng quan','PDF','docs/poster.pdf')+
+     link('Poster ba tấm để in','PDF','docs/poster-in.pdf')+
+     link('Luyện trả lời phản biện','36 câu','luyen-tap.html'),'slide trình chiếu'),
+   group('FileText','Tra cứu tài liệu tham khảo',
+     link('Danh mục nguồn của dự án','Đọc trên web','docs/tai-lieu-tham-khao.html')+
+     refs('Hướng dẫn sơ cứu và nghiên cứu',[0,1,2])+
+     refs('Thông số linh kiện từ nhà sản xuất',[3,4,7])+
+     refs('Thư viện lập trình tham khảo',[5,6],'Đây là gợi ý cho thử nghiệm tiếp theo. Nhóm chưa xác nhận M1 sử dụng các thư viện này.'))
+ ];
+ const bars=[['Trái',r.f1],['Phải',r.f2]].map(([side,n])=>
+   '<div class="libBar"><span>'+side+'</span><i aria-hidden="true"><i style="width:'+100*n/r.total+'%"></i></i><b>'+fmt(n)+' N</b></div>').join('');
+ return '<section class="m1Library" aria-labelledby="libTitle">'+
+  '<div class="libStart"><div class="libIntro"><div class="libKicker">'+icon('BookOpen')+'Tài liệu dự án</div>'+
+  '<h1 id="libTitle">M1 đo gì trên nộm?</h1>'+
+  '<p>Khi tập sơ cứu hóc dị vật, người học ép vào bụng nộm. Hai cảm biến của M1 cho biết <strong>bên nào chịu lực nhiều hơn.</strong></p>'+
+  '<button class="libWatch" data-film="0">'+icon('Play')+'Xem phim giới thiệu <span>'+mediaM1[0].time+'</span></button></div>'+
+  '<button class="libImage" data-photo="0" aria-label="Phóng to ảnh M1 trên nộm và hộp hiển thị"><img src="assets/photos/setup.webp" alt="M1 đeo trên bụng nộm bằng dây đai"><span>'+icon('Expand')+' Ảnh thực tế</span></button></div>'+
+  '<div class="libRead"><div class="libMenu"><h2>Bạn muốn tìm gì?</h2>'+
+  '<div class="libSearch"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg>'+
+  '<input data-doc-search type="search" aria-label="Tìm trong tài liệu" placeholder="Tìm báo cáo, phim, linh kiện…" autocomplete="off" spellcheck="false">'+
+  '<button hidden data-doc-clear aria-label="Xóa tìm kiếm">'+icon('X')+'</button></div>'+
+  '<div class="libFeedback"><span role="status" aria-live="polite"></span><button data-doc-clear hidden>Xóa tìm kiếm</button></div>'+
+  '<div class="libGroups">'+menus.join('')+'</div></div>'+
+  '<aside class="libExample" aria-labelledby="libEx"><div class="libKicker">Ví dụ từ Bảng 6</div><h2 id="libEx">Nhịp ép thứ 3</h2>'+
+  '<p>Trong '+original.length+' nhịp ép thử trên nộm, nhóm đặt mã <b>R03</b> cho nhịp thứ 3.</p>'+
+  '<div class="libGauge">'+bars+'</div>'+
+  '<p><b>Bên phải chịu lực nhiều hơn.</b> Tổng lực lúc này là '+fmt(r.total)+' N. Chữ N là ký hiệu của niutơn, đơn vị đo lực.</p>'+
+  '<a class="libSource" href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Xem Bảng 6 gốc · Trang 11 '+icon('ArrowUpRight')+'</a>'+
+  '<button class="libAsk" data-ask>'+icon('CircleHelp')+'Hỏi thêm về M1</button></aside></div></section>';
 }
+// Search only the current library. Keep the reader's open sections across searches.
+function searchDocs(input){
+ const menu=input.closest('.libMenu'), list=menu.querySelector('.libGroups');
+ const fold=str=>str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
+ const query=fold(input.value), words=query.split(' ');
+ const hits=[],phrases=[];
+ for(const el of list.querySelectorAll('details')){
+   if(!query){
+     if('beforeSearch' in el.dataset) el.open=el.dataset.beforeSearch==='yes';
+     delete el.dataset.beforeSearch;
+   }else{
+     if(!('beforeSearch' in el.dataset))el.dataset.beforeSearch=el.open?'yes':'no';
+     el.open=true;
+   }
+ }
+ for(const row of list.querySelectorAll('a,button')){
+   if(query){
+     const group=row.closest('.libGroup'), ref=row.closest('.libRefs');
+     const terms=[group.dataset.find,group.querySelector('summary').textContent,ref?.querySelector('summary').textContent,
+       row.dataset.find,...Array.from(row.querySelectorAll('span,small,b'),part=>part.textContent)].filter(Boolean).map(fold);
+     // Keep short Vietnamese phrases together. Accept both MPU-6050 and MPU6050.
+     const tokens=terms.join(' ').split(' ');
+     if(terms.some(t=>(' '+t).includes(' '+query)))phrases.push(row);
+     if(words.every((word,i)=>tokens.some(t=>i===words.length-1?t.startsWith(word):t===word)||
+       (/\d/.test(word)&&terms.some(t=>t.replace(/ /g,'').includes(word)))))hits.push(row);
+   }else row.hidden=false;
+ }
+ const matches=words.length>1&&phrases.length?phrases:hits, count=matches.length;
+ if(query) for(const row of list.querySelectorAll('a,button'))row.hidden=!matches.includes(row);
+ for(const el of list.querySelectorAll('details')) el.hidden=!el.querySelector('a:not([hidden]),button:not([hidden])');
+ list.hidden=!!query&&!count;
+ menu.querySelector('.libSearch button').hidden=!input.value;
+ menu.querySelector('.libFeedback button').hidden=!list.hidden;
+ menu.querySelector('[role=status]').textContent=!query?'':count?count+' kết quả':'Không tìm thấy tài liệu phù hợp.';
+}
+document.addEventListener('input',e=>{
+ if(e.target.matches('[data-doc-search]'))searchDocs(e.target);
+});
+document.addEventListener('click',e=>{
+ const clear=e.target.closest('[data-doc-clear]');
+ if(!clear)return;
+ const input=clear.closest('.libMenu').querySelector('[data-doc-search]');
+ input.value='';
+ searchDocs(input);
+ input.focus();
+});
 function toStation(){
  if(route==='theo-doi')return;
  history.pushState(null,'','#theo-doi');render();
@@ -214,17 +333,23 @@ function render(reset=true){
  $$('nav a').forEach((a,i)=>{a.classList.toggle('active',a.hash==='#'+route);if(a.hash==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(nov&&index!==1)pickVersion(false);
  document.body.classList.toggle('inspecting',index===1);
+ document.body.classList.toggle('m1Start',index===0);
  M1Inspect.rail();
  const hero=$('#hero');hero.hidden=index>1&&index!==6;
  if(index<2||index===6){
    const intro=$('.intro');if(!intro.dataset.home)intro.dataset.home=intro.innerHTML;
-   intro.innerHTML=index===0?'<div class="eyebrow"><span></span> VẬT LÝ KỸ THUẬT <b>/</b> TN03</div><h1>Đo lực ép bụng<br>trên nộm với <em>M1</em></h1><p>Khi tập sơ cứu hóc dị vật trên nộm, làm sao biết lực dồn về bên nào? Xem M1 đo riêng hai bên trong 17 nhịp ép thử.</p><div class="actions"><button class="btn blue" data-film="0">'+icon('Play')+'Bản tin · 1:28</button><button class="btn" data-live="usb">'+icon('usb')+'Kết nối USB</button></div><div class="extras"><button data-use-m1>'+icon('Play')+'Mô phỏng cách dùng</button><button data-use-m1="plug">'+icon('Hand')+'Thử ép trên nộm</button><button data-mount>'+icon('Box')+'Trên nộm 3D</button><button data-talk="start">'+icon('Monitor')+'14 slide</button><button data-do="gallery">'+icon('Images')+'Ảnh thực tế</button><button data-bolt="open">'+icon('Focus')+'Bu lông M5</button></div>':index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=wires5" download>'+icon('Download')+'Tải GLB</a></div>';
+   intro.innerHTML=index===0?`
+     <div class="eyebrow"><span></span> NHÓM HỌC SINH TN03</div>
+     <h1>Đo lực ép bụng<br>trên nộm với <em>M1</em></h1>
+     <p>Khi luyện sơ cứu hóc dị vật, làm sao biết tay ép lệch bên nào? M1 dùng hai cảm biến để đo lực bên trái và bên phải trên bụng nộm.</p>
+     <div class="actions"><button class="btn blue" data-film="0">${icon('Play')} Xem phim · 1:28</button><button class="btn" data-use-m1="plug">${icon('Hand')} Thử ép trên nộm</button></div>
+     <div class="firstLinks"><a href="docs/huong-dan.html">Lần đầu xem M1? ${icon('ArrowRight')}</a><button data-live="usb">${icon('usb')}Kết nối USB</button></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=oc6" download>'+icon('Download')+'Tải GLB</a></div>';
    if(index===1){
      intro.querySelector('h1').innerHTML=nov?'Cụm ép và <em>SideDock 05</em>':'Cấu tạo mô-đun <em>M1</em>';
      intro.querySelector('.eyebrow').innerHTML=nov?'<span></span>BC-TN03 <b>/</b> MỤC 3.1':'<span></span>PHỤ LỤC IIIa <b>/</b> MỤC 2.2';
      const f=nov?'Bản gốc dùng hai dầm chung một kênh, đế 145 mm. Màu, khoảng cách dầm và vị trí dây dùng để minh họa.':'Bản tháng 12 có hai kênh lực, đế 140 mm. Chọn tên cụm để xem từng chi tiết. Chọn Nối dây để xem đường đi, hoặc chọn từng nhóm dây để phóng to.';
      intro.querySelector('.actions').insertAdjacentHTML('beforebegin','<div class="editionPicker"><button data-rev="nov" aria-pressed="'+nov+'">Gốc · 11/2026</button><button data-rev="dec" aria-pressed="'+(!nov)+'">M1 · 12/2026</button></div><p class="revCaption">'+f+'</p>');
-     intro.insertAdjacentHTML('beforeend','<div class="extras"><button data-film="0">'+icon('Play')+'Bản tin · 1:28</button><button data-parts-index>'+icon('Layers')+'Phân tích</button><button data-mount>'+icon('Box')+'Trên nộm 3D</button><button data-use-m1>'+icon('Play')+'Mô phỏng cách dùng</button><button data-use-m1="plug">'+icon('Hand')+'Thử ép trên nộm</button><button data-bolt="open">'+icon('Focus')+'Bu lông M5 × 35</button><button data-talk="start">'+icon('Monitor')+'14 slide</button></div>');
+     intro.insertAdjacentHTML('beforeend','<div class="extras"><button data-parts-index>'+icon('Layers')+'Chi tiết 7 cụm</button><button data-bolt="open">'+icon('Focus')+'Chốt M5</button><button data-use-m1>'+icon('Play')+'Cách dùng trên nộm</button><button data-rescue>'+icon('Orbit')+'Hóc dị vật 3D</button></div>');
      intro.querySelector('.actions').insertAdjacentHTML('afterbegin','<button data-costs class="btn">'+icon('Table2')+'Dự toán</button>');
      if(nov)intro.querySelector('.actions a').outerHTML='<a href="docs/bc-tn03.pdf" class="btn" target="_blank" rel="noopener">'+icon('FileText')+'Bản gốc</a>'
    }
@@ -233,7 +358,9 @@ function render(reset=true){
      const demo=index===1&&args.get('tach')==='1';
      viewer.toggle('reset');
      viewer.toggle(index===1&&!demo?'explode':'home');
-     if(demo)viewer.toggle('open');
+     if(index===1&&args.get('luc')==='1')viewer.toggle('loads');
+     else if(index===1&&args.get('day')==='idc')viewer.toggle('idc');
+     else if(demo)viewer.toggle('open');
      else if(index===1&&args.get('day')==='6')viewer.toggle('allWires');
      else if(index===1&&args.get('day')==='1')viewer.toggle('tray');
    }

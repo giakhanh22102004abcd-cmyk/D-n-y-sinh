@@ -1,4 +1,4 @@
-/* TN03 — three narrated films with a shared chapter navigator. */
+/* TN03 — four narrated films with a shared chapter navigator. */
 .clipGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .clipGrid .clip{gap:14px}.clipGrid .clip h3{font-size:16px;line-height:1.35}
 .clipGrid .clip>.icon{display:none}
@@ -84,3 +84,15 @@
 @keyframes filmResolve{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.filmContinue:not([hidden]){animation:none}}
 @media(max-width:550px){.filmUnder{flex-wrap:wrap;gap:6px}.filmUnder .filmMute{padding:5px 8px;font-size:11px}.filmContinue button{font-size:12px;padding:9px 10px}}
+
+/* Pair the four short films without narrowing their captions. */
+@media(min-width:771px){#view .clipGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:770px){#view .clipGrid{grid-template-columns:1fr}.cinema .filmTabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cinema .filmFoot [data-rescue]{font-size:inherit;line-height:1.4;color:#006b65}
+.cinema .filmContinue{animation:clipEnd .65s ease both}
+@keyframes clipEnd{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cinema .filmContinue{animation:none}}
+#popup.cinema .chapters button.current{background:#11364b;color:#fff}
+#popup.cinema .chapters button.current small{color:#7bffe9}
+.cinema .shortSpeech:not([hidden]){display:flex;align-items:center;justify-content:center;padding:5px 13px 12px;text-align:center;min-height:3.6em;color:#f4f8fc;font-size:clamp(14px,1.22vw,17px);font-weight:500;line-height:1.4}
+@media(max-width:540px){.cinema .shortSpeech:not([hidden]){min-height:5.2em}}

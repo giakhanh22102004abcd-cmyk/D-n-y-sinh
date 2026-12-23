@@ -1,6 +1,6 @@
 TN03  •  Thông tin giọng đọc và âm nhạc
 
-Ba video Bản tin y sinh, Nguyên mẫu M1, Chốt giới hạn hành trình cùng phần hướng dẫn Cách dùng M1 trên nộm đều dùng giọng nữ tiếng Việt tổng hợp ngoại tuyến bằng VieNeu-TTS v3 Turbo với giọng có sẵn Mai Anh. Phần lời được dựng riêng và căn theo từng cảnh. Không dùng giọng của người trong video tham khảo.
+Bốn video Bản tin y sinh, Nguyên mẫu M1, Chốt giới hạn hành trình, Hóc dị vật ở người lớn cùng phần hướng dẫn Cách dùng M1 trên nộm đều dùng giọng nữ tiếng Việt tổng hợp ngoại tuyến bằng VieNeu-TTS v3 Turbo với giọng có sẵn Trúc Ly. Phần lời được dựng riêng và căn theo từng cảnh. Không dùng giọng của người trong video tham khảo.
 
 Mô hình VieNeu-TTS v3 Turbo
 https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo

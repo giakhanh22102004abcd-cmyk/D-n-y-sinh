@@ -45,3 +45,16 @@
 /* In portrait view keep the full shelf clear of the zoom/rotate controls. */
 #stage.sliced.bottomTools .tools{top:var(--tool-top);right:auto;left:50%;transform:translateX(-50%);flex-direction:row;width:max-content;max-height:none}
 #stage.sliced.bottomTools .tools button{width:34px;height:31px}
+
+/* Wide technical plate, with a second size for the hardware and a distinct
+   centre column. The SVG leaders do not intercept drag/zoom gestures. */
+#stage .partKeys .rackKey{font-size:clamp(12px,1vw,17px)}
+#stage .partKeys .rackKey.left{color:#ffe4aa}
+#stage .partKeys .rackKey.minor{color:#ffefcf;font-weight:550;font-size:clamp(11px,.89vw,15px)}
+#stage .partKeys .wireKey{color:#9ff4df;font-size:var(--rack-font);font-weight:650;padding:1px 4px}
+#stage .partKeys .jumpKey{font-size:clamp(10px,2.8vw,13px);color:#befff1;background:#10334b;border:1px solid #8cd5ed55;border-radius:9px;padding:7px 8px}
+#stage .partKeys .idcKey{font-size:clamp(12px,1.1vw,18px)}
+.threadMark{pointer-events:none;position:absolute;border:1.8px solid #ffd287;border-right-color:transparent;border-radius:50%;height:23px;width:23px;transform:translate(-50%,-50%) rotate(var(--turn));filter:drop-shadow(0 1px 2px #00233d)}
+.threadMark::after{position:absolute;content:"";background:#fff4c4;width:5px;height:5px;border-radius:50%;right:1px;top:0}
+#stage.boltMode .threadMark{width:clamp(30px,5vw,84px);height:clamp(30px,5vw,84px)}
+#stage.boltMode .threadMark::after{right:10%;top:10%}

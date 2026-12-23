@@ -6,18 +6,30 @@
 
 ## Video · Lực dồn về bên nào?
 
-[![M1 · Lực dồn về bên nào? Hai nhịp ép R03 và R10 trên nộm. Video có thuyết minh tiếng Việt, dài 1 phút 28 giây.](tn03/media/m1-bantin.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=nom2#ban-tin)
+[![M1 · Lực dồn về bên nào? Hai nhịp ép R03 và R10 trên nộm. Video có thuyết minh tiếng Việt, dài 1 phút 28 giây.](tn03/media/m1-bantin.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#ban-tin)
 
-[**▶ Xem video 01:28**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=nom2#ban-tin) · [MP4 gốc](https://giakhanh22102004abcd-cmyk.github.io/tn03/media/m1-bantin.mp4) · [Phụ đề tiếng Việt](tn03/media/m1-bantin.vtt) · [Lời thuyết minh](tn03/media/m1-bantin.txt)
+[**▶ Xem video 01:28**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#ban-tin) · [MP4 gốc](https://giakhanh22102004abcd-cmyk.github.io/tn03/media/m1-bantin.mp4) · [Phụ đề tiếng Việt](tn03/media/m1-bantin.vtt) · [Lời thuyết minh](tn03/media/m1-bantin.txt)
 
 Bản tin đi từ **bảy cụm của M1** và đường tín hiệu đến cảnh lắp thử trên nộm. Ảnh gá máy ở **01:09** và cảnh 3D nút xốp bật ra ở **01:11** được tách riêng. M1 đo lực và vùng chạm. Số liệu R03, R10 không cho biết nút có bật ra ở hai nhịp đó hay không.
 
+[Từ ý tưởng đến 17 nhịp ép](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/cap-nhat.html?v=oc6) · [Tách lớp và xem chú thích dây, ốc](https://giakhanh22102004abcd-cmyk.github.io/tn03/?day=1&v=oc6#cau-tao) · [So sánh lực hai bên](https://giakhanh22102004abcd-cmyk.github.io/tn03/?luc=1&v=oc6#cau-tao)
+
+### Ba phim ngắn có thuyết minh
+
+| [Nguyên mẫu M1 · 00:24](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#phim-that) | [Chốt M5 · 00:19](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#chot-m5) | [Hóc dị vật ở người lớn · 00:19](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#hoc-di-vat) |
+| :---: | :---: | :---: |
+| [![Hộp điều khiển và cụm đo](tn03/media/nguyen-mau.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#phim-that) | [![Bu lông xuyên qua hai tấm mica](tn03/media/chot.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#chot-m5) | [![Bác sĩ hỗ trợ người lớn bị hóc](tn03/media/hoc-di-vat.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?v=oc6#hoc-di-vat) |
+
+[**Xoay tình huống 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=adult&v=oc6#cau-tao) · [Nguồn đồ họa và tài liệu sơ cứu](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/tai-lieu-tham-khao.html#nguoi-lon)
+
+Hai nhân vật và mẩu thức ăn là hình minh họa. Nhóm chỉ thử M1 trên nộm. Số liệu của M1 chưa cho biết hiệu quả tống dị vật ở người.
+
 **Mô phỏng ép trên nộm người lớn**  
-Nộm mặc áo xanh lam và đặt hai tay trên bàn. Người thực hành mặc áo xanh ngọc đứng phía sau. Khuôn mặt, tư thế và chuyển động được dựng để giải thích thao tác. [Đối chiếu hình 3D với hồ sơ TN03 và tài liệu tham khảo](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/tai-lieu-tham-khao.html?v=nom2#mo-phong).
+Nộm mặc áo xanh lam và đặt hai tay trên bàn. Người thực hành mặc áo xanh ngọc đứng phía sau. Khuôn mặt, tư thế và chuyển động được dựng để giải thích thao tác. [Đối chiếu hình 3D với hồ sơ TN03 và tài liệu tham khảo](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/tai-lieu-tham-khao.html?v=oc6#mo-phong).
 
-[![Người thực hành đứng sau nộm, ép lên tấm M1. Nút xốp màu cam bật ra khỏi miệng nộm.](tn03/media/3d/m1-nut-xop.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=plug&v=nom2#cau-tao)
+[![Người thực hành đứng sau nộm, ép lên tấm M1. Nút xốp màu cam bật ra khỏi miệng nộm.](tn03/media/3d/m1-nut-xop.jpg)](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=plug&v=oc6#cau-tao)
 
-[**Thử ép trên nộm 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=plug&v=nom2#cau-tao) · [Cảnh quay chậm 00:05](tn03/media/nut-xop.mp4) · [Ảnh gá máy thực tế](tn03/assets/photos/setup.webp)
+[**Thử ép trên nộm 3D**](https://giakhanh22102004abcd-cmyk.github.io/tn03/?use=plug&v=oc6#cau-tao) · [Cảnh quay chậm 00:05](tn03/media/nut-xop.mp4) · [Ảnh gá máy thực tế](tn03/assets/photos/setup.webp)
 
 ## M1 dưới bốn góc nhìn
 
@@ -35,7 +47,7 @@ Ba tệp GLB lưu ba trạng thái tĩnh của M1. [Bản tương tác](https://
 
 [![Ảnh thực tế khi nhóm gá mô-đun M1 vào nộm và nối hộp hiển thị trong buổi thử](tn03/assets/photos/setup.webp)](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/bao-cao.pdf#page=4)
 
-*Ảnh lắp thử của nhóm TN03, [Hình 2, trang 4](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/bao-cao.pdf#page=4). [Cảnh quay nguyên mẫu · 00:17](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-that) · [Chi tiết chốt M5 · 00:12](https://giakhanh22102004abcd-cmyk.github.io/tn03/#chot-m5).*
+*Ảnh lắp thử của nhóm TN03, [Hình 2, trang 4](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/bao-cao.pdf#page=4). [Cảnh quay nguyên mẫu · 00:24](https://giakhanh22102004abcd-cmyk.github.io/tn03/#phim-that) · [Chi tiết chốt M5 · 00:19](https://giakhanh22102004abcd-cmyk.github.io/tn03/#chot-m5).*
 
 Ngày 21/12/2026, nhóm ghi **17 đỉnh lực** trên nộm. Ở mỗi đỉnh, hai gối đo ghi nhận tải ở cùng một thời điểm. R03 và R10 chênh tổng lực **4,94 N**, nhưng hai vị trí hợp lực ước tính cách nhau **11,45 mm**.
 
@@ -65,7 +77,7 @@ Dự toán tháng 11 là **780.000 đồng**, chưa gồm thân nộm. Đây là
 
 - **Nhóm học sinh TN03** thực hiện đề tài và ghi nhận số liệu thử nghiệm trên nộm.
 - **[Đặng Gia Khánh](https://giakhanh22102004abcd-cmyk.github.io/)** hỗ trợ kỹ thuật về giao diện kết nối M1 qua USB, mô hình 3D và biểu đồ lực.
-- Giọng đọc tiếng Việt trong phim và mô phỏng được tổng hợp bằng [VieNeu-TTS v3 Turbo, giọng Mai Anh](tn03/media/voice-credit.txt).
+- Giọng đọc tiếng Việt trong phim và mô phỏng được tổng hợp bằng [VieNeu-TTS v3 Turbo, giọng Trúc Ly](tn03/media/voice-credit.txt).
 
 [BC-TN03](tn03/docs/bc-tn03.pdf) · [Phụ lục IIIa](tn03/docs/bao-cao.pdf) · [Tài liệu tham khảo](https://giakhanh22102004abcd-cmyk.github.io/tn03/docs/tai-lieu-tham-khao.html) · [Ghi công](tn03/VAN-HANH.md#nguồn-và-ghi-công) · [Lịch sử cập nhật](tn03/CHANGELOG.md) · [Liên hệ](https://giakhanh22102004abcd-cmyk.github.io/#lien-he)
 

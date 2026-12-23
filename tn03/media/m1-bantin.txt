@@ -36,9 +36,8 @@ TN03   /   M1     •     BẢN TIN KHOA HỌC     •     01:28
 
 [00:01:11.050 – 00:01:15.900]  Đây là cảnh minh họa nút xốp bật ra. M1 không đo việc đẩy dị vật.
 
-[00:01:16.040 – 00:01:20.140]  Trong 17 nhịp trên nộm, R03 lệch phải, còn R10 lệch trái.
+[00:01:16.040 – 00:01:20.140]  Theo Bảng 6, trong 17 nhịp trên nộm, R03 lệch phải, còn R10 lệch trái.
 
 [00:01:20.280 – 00:01:22.440]  Hai kênh lực vẫn cần hiệu chuẩn.
 
 [00:01:22.950 – 00:01:26.780]  Mời bạn khám phá M1 và tự so sánh từng nhịp ép.
-

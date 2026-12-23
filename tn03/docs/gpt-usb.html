@@ -1,12 +1,24 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hỏi về M1 · USB và GPT | TN03</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#edf3f8;color:#152c43;font:18px/1.55 "Times New Roman",serif}main{background:white;max-width:885px;margin:30px auto;padding:clamp(21px,5vw,65px)}nav,.label{font:600 14px/1.6 system-ui;color:#06746c}nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:32px}h1,h2{color:#123f6c;line-height:1.15;text-wrap:balance}h1{font-size:clamp(34px,6vw,46px);margin:6px 0 16px}h2{margin:32px 0 13px;font-size:26px}a{color:#1557ad;text-underline-offset:3px}li{margin-bottom:9px}ol,ul{padding-left:23px}code{font:14px/1.6 monospace;background:#eff4fa;color:#133f66;overflow-wrap:anywhere;padding:2px 4px}p,li{overflow-wrap:anywhere}.tip{border-left:4px solid #078777;background:#edf9f7;padding:14px 18px}details{margin:15px 0;background:#f4f7fc;padding:12px 17px}summary{font-weight:bold;color:#205a92;cursor:pointer}img{width:100%;height:auto}figcaption{font-size:16px;color:#496581}figure{margin:22px 0}table{width:100%;border-collapse:collapse}th,td{font-size:17px;text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid #ccd9e7}th{color:#124575;background:#edf4fc}@media(max-width:700px){main{margin:0}}@media print{main{margin:0;padding:0}nav{display:none}h2{break-after:avoid}tr,figure{break-inside:avoid}}
-</style></head><body><main>
-<nav><a href="../#hoi-dap">Hỏi về M1</a><a href="../#theo-doi">Trạm đo</a><a href="ket-noi-m1.pdf">Sơ đồ kết nối</a><a href="#gpt">Bật GPT</a><a href="#tach-nhip">Cách tính</a></nav>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết nối M1 và hỏi GPT | TN03</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="reader.css?v=oc6">
+</head>
+<body>
+<header><nav aria-label="Tài liệu dự án">
+ <a class="brand" href="../"><img src="../assets/logo.svg" alt="">TN03</a>
+ <a href="huong-dan.html">Hướng dẫn</a>
+ <a href="cap-nhat.html">Quá trình</a>
+ <a href="minh-chung.html">Minh chứng</a>
+ <a href="../#hoi-dap">Hỏi về M1</a>
+ <a href="../#tai-lieu">Tài liệu</a>
+</nav></header>
+<main>
 <div class="label">TN03 · HƯỚNG DẪN TRÊN MÁY TRÌNH CHIẾU</div>
 <h1>Từ một lần ép đến lời giải thích</h1>
+<p class="jump"><a href="../#theo-doi">Trạm đo</a> · <a href="ket-noi-m1.pdf">Sơ đồ kết nối</a> · <a href="#gpt">Bật GPT</a> · <a href="#tach-nhip">Cách tính</a></p>
 <p class="tip"><b>Đọc USB và xem kết quả từng nhịp ngay trên trình duyệt.</b> Để hỏi thêm bằng GPT, cần kết nối Internet, máy chủ M1 và tài khoản OpenAI API có quyền sử dụng. Thực hành trên nộm dưới sự hướng dẫn của giáo viên.</p>
 <figure><img src="../assets/photos/setup.webp" alt="Cụm ép M1 trên bụng nộm, hộp điều khiển và máy tính nhận tín hiệu"><figcaption>Ảnh nguyên mẫu trong hồ sơ TN03. Luồng USB mới cần được thử với đúng bo mạch và phiên bản chương trình của nhóm.</figcaption></figure>
 <h2>1. Nhận nhịp ép qua USB</h2>
@@ -44,4 +56,7 @@
 <details><summary>Kết nối máy chủ GPT hoặc gọi mô hình không thành công</summary><p>Kiểm tra cửa sổ lệnh còn chạy, địa chỉ, mã kết nối và quyền truy cập mạng cục bộ. Nếu GPT báo hạn mức hoặc quyền API, kiểm tra khóa, ngân sách và quyền dùng mô hình. Vẫn có thể đọc USB và hỏi theo hồ sơ khi tắt GPT.</p></details>
 <details><summary>Muốn cho nhiều máy cùng dùng GPT</summary><p>Quản trị viên triển khai máy chủ Node trên dịch vụ HTTPS tin cậy, dùng lệnh <code>node bridge/server.mjs</code> trong thư mục tn03, đặt <code>M1_HOSTED=1</code>, <code>OPENAI_API_KEY</code> và <code>M1_ACCESS_CODE</code> trong kho bí mật của dịch vụ. Mã riêng ít nhất 16 ký tự, nên tạo ngẫu nhiên và thay sau buổi học. Không lưu bí mật vào GitHub. Có thể thay <code>OPENAI_MODEL</code> nếu mô hình hỗ trợ Responses và đầu ra có cấu trúc. Máy chủ giới hạn 12 yêu cầu mỗi phút, tối đa ba yêu cầu cùng lúc trên mỗi tiến trình. Nên đặt thêm hạn mức ở dịch vụ lưu trữ và tài khoản API.</p></details>
 <p><a href="../#hoi-dap">Quay lại Hỏi về M1</a> · <a href="van-hanh.html">Hướng dẫn vận hành</a></p>
-</main></body></html>
+<footer><a href="huong-dan.html">← Hướng dẫn M1</a><a href="../#tai-lieu">Tài liệu dự án →</a></footer>
+</main>
+</body>
+</html>

@@ -59,7 +59,7 @@
    if(!viewer?.viewBolt)return modal('Chốt M5 · Hình 4a','<img style="width:100%;max-height:50vh;object-fit:contain" src="assets/m5.jpeg" alt="Chốt M5"><p>Bu lông M5 × 35 mm và ống chặn PETG dài 14,5 mm. Cần WebGL để xoay mô hình.</p><button class="small blue" data-bolt="movie">Xem phim tách chốt</button>');
    isolate(1);viewer.viewBolt();
    $('.isopart').innerHTML='<div class="boltTop">BC-TN03 &nbsp; / &nbsp; 11.2026</div><h3>Chốt giới hạn hành trình</h3><small>M5 × 35 mm &nbsp; · &nbsp; Inox 304 &nbsp; · &nbsp; 4 vị trí</small>'+
-    '<div class="actions boltControls"><button data-bolt="split" class="small">'+icon('Layers')+'Tách chốt</button><button class="small" data-bolt="movie">'+icon('Play')+'Phim · 00:12</button><button class="small" data-do="backfull">'+icon('Boxes')+'Về cụm ép</button></div>'+
+    '<div class="actions boltControls"><button data-bolt="split" class="small">'+icon('Layers')+'Tách chốt</button><button class="small" data-bolt="movie">'+icon('Play')+'Phim · 00:19</button><button class="small" data-do="backfull">'+icon('Boxes')+'Về cụm ép</button></div>'+
     '<button class="matchPhoto" data-bolt="pic"><img src="assets/m5.jpeg" style="object-fit:contain;background:#101c30" alt="Bu lông và ống chặn giữa hai tấm, Hình 4a"><span>'+icon('Expand')+' Hình 4a</span></button>'+
     '<p>Ống chặn PETG dài <b>14,5 mm</b> lồng ngoài bu lông. Khe hở <b>1–1,5 mm</b> giới hạn quãng đường tấm ép có thể dịch chuyển.</p>'+
     '<small>Minh họa một góc với khe 1,25 mm. Ren và vòng đệm được dựng ước lệ. Mục 3.1.1 ghi vòng đệm M4 cùng bu lông M5. Cần đối chiếu lại trước khi gia công.</small>'+

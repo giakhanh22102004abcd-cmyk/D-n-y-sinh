@@ -1,6 +1,6 @@
 // Adult demonstrator. The sleeves bridge the shoulder, elbow and glove cuff
 // in each pose. No forces, data thresholds or participant geometry are inferred.
-window.makeRescuer=function makeRescuer(T,scene,hands){
+window.makeRescuer=function makeRescuer(T,scene,hands,standing){
  'use strict';
  const body=new T.Group(),V=T.Vector3,pi=Math.PI,tau=2*pi;
  body.name='Người thao tác · Mô phỏng';scene.add(body);
@@ -42,6 +42,10 @@ window.makeRescuer=function makeRescuer(T,scene,hands){
   [300,-360,122,73,13],[311,-361,97,63,19],[320,-362,74,58,28],
   [323,-362,66,54,32],[323,-362,57,50,34],[320,-362,48,46,34],[305,-362,35,35,21]
  ];
+ if(standing) {
+  // Extend the shirt hem to the waistband while leaving the shoulder rig intact.
+  for(const row of torso)row[0]-=82*ramp(row[0],0,-149);
+ }
  const interpolate=(rows,k)=>{
   const i=Math.min(rows.length-2,Math.floor(k)),a=rows[Math.max(0,i-1)],b=rows[i],c=rows[i+1],d=rows[Math.min(rows.length-1,i+2)],t=k-i;
   return b.map((x,l)=>x+.5*t*(c[l]-a[l]+t*(2*a[l]-5*x+4*c[l]-d[l]+t*(3*x-a[l]-3*c[l]+d[l]))))
@@ -114,10 +118,11 @@ window.makeRescuer=function makeRescuer(T,scene,hands){
   const band=sleeve('Viền tay áo '+side,piping,4,0);
   const arm=sleeve('Cánh tay '+side,jersey,16,2);
   const rib=sleeve('Bo cổ tay '+side,wrist,5,0);
-  return reach=>{
+  return (reach,effort=0)=>{
    const dz=i===0?16:48;
    const wy=hands.position.y+4,wz=hands.position.z+glove.position.z+dz;
-   const S=[201,247,-291],E=[309+4*reach,25+14*reach+5*i,-44+28*reach+10*i];
+   const S=[201,247,-291],E=standing?[270+20*reach,4+effort*16+7*i,-125+reach*20-effort*14+12*i]:[309+4*reach,25+14*reach+5*i,-44+28*reach+10*i];
+   const dx=standing?sign*glove.position.x:0;
    const segment=(u,r,h=r)=>{
     const x=S[0]+(E[0]-S[0])*u+16*Math.sin(u*pi);
     return [sign*x-8*(1-u),S[1]+(E[1]-S[1])*u,S[2]+(E[2]-S[2])*u,r,h]
@@ -132,21 +137,28 @@ window.makeRescuer=function makeRescuer(T,scene,hands){
    const row=(x,y,z,r,h=r)=>[sign*x,y,z,r,h];
    const [ex,ey,ez]=E;
    const forearm=(x,r,h)=>{
-    const u=(ex-x)/(ex-80),arc=Math.sin(pi*u);
+    const u=(ex-x)/(ex-80),arc=Math.sin(pi*u);x+=dx*u;
     return row(x,ey+(wy-ey)*u+2*arc,ez+(wz-ez)*u+19*arc,r,h)
    };
    arm([
     segment(.36,43,43),segment(.47,46,45),segment(.56,47,46),segment(.69,42,42),
     segment(.77,39,39),segment(.86,39,39),segment(.93,38,38),
     row(ex-6,ey+8,ez-4,39,38),forearm(ex-22,40,39),
-    forearm(253,42,37),forearm(224,41,36),
+    forearm(standing?233:253,42,37),forearm(standing?210:224,41,36),
     forearm(182,36,31),forearm(143,32,28),
-    row(115,wy+5,wz-9,28,24),row(91,wy+2,wz-4,25,21),row(72,wy,wz-1,22,18)
+    row(115+dx,wy+5,wz-9,28,24),row(91+dx,wy+2,wz-4,25,21),row(72+dx,wy,wz-1,22,18)
    ]);
-   rib([row(109,wy+4,wz-8,27,23),row(105,wy+3,wz-7,28,24),
-        row(88,wy+1,wz-4,26.7,22.8),row(82,wy,wz-2,25.5,21),row(79,wy,wz-2,23,19)])
+   rib([row(109+dx,wy+4,wz-8,27,23),row(105+dx,wy+3,wz-7,28,24),
+        row(88+dx,wy+1,wz-4,26.7,22.8),row(82+dx,wy,wz-2,25.5,21),row(79+dx,wy,wz-2,23,19)])
   }
  });
+ if(standing){
+  body.name='Bác sĩ · cảnh minh họa ở người lớn';
+  return (reach,effort,glance)=>{
+   head.rotation.set(.245+.055*glance,-.095,.115);
+   for(const pose of sides)pose(reach,effort);
+  }
+ }
  let last='';
  return time=>{
   const active=time>=10.30&&time<=24.45,example=time>=28&&time<=41;

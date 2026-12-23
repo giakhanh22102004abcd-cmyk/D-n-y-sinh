@@ -438,7 +438,7 @@ window.enrichM1=function enrichM1(T,model,nov=false){
   if(!main||!module)return;
   g.userData.electronics=true;
   const dy=main.position.y-14,imuY=module.position.y;
-  const top=(x,y,z)=>[x,y+dy,z],imu=(x,y,z)=>[x,y+imuY,z],both=[-1,1];
+  const top=(x,y,z)=>[x,y+dy,z],imu=(x,y,z)=>[x+module.position.x,y+imuY,z+module.position.z-54],both=[-1,1];
   const mat=(color,m=.09,r=.46)=>new T.MeshStandardMaterial({color,metalness:m,roughness:r});
   const polymer=mat(0x101620),rim=mat(0x3b516a),tin=mat(0xdce1e6,.76,.25),solder=mat(0xb4bec6,.69,.34);
   const ceramic=mat(0xc69057,.21),tape=mat(0xf4a015,.59,.27),core=mat(0x343b46);
@@ -456,7 +456,7 @@ window.enrichM1=function enrichM1(T,model,nov=false){
   }
   function wire(points,r,material,name){
     const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
-    const m=new T.Mesh(new T.TubeGeometry(curve,21,r,6,false),material);
+    const m=new T.Mesh(new T.TubeGeometry(curve,name==='Dây tín hiệu bo quán tính'?56:21,r,6,false),material);
     m.name=name;m.receiveShadow=m.castShadow=true;g.add(m);
   }
   const firstDetail=g.children.length;
@@ -539,10 +539,16 @@ window.enrichM1=function enrichM1(T,model,nov=false){
   gyro.text('6050',-1.73,50.22,.93,.25);
   gyro.finish();
   // The cable route is illustrative. Follow the front edge, clear of the fasteners.
+  // Stagger the last bends to clear the FSR leads and enter the four
+  // reader contacts vertically while preserving their original positions.
   for(let i=0;i<4;i++){
-    const a=imu(1.05+i*2.1,1.01,58.7);
-    wire([a,[a[0]+2.4,a[1]+1,61.61],[19+i*.92,nov?20+i*.64:29+i*.64,64.6+i*.65],
-      [30+i*.91,17+i*.68,56+i*.86],top(39+i,16.7+i,41),top(47.6,17.71,14.7-i*2.54)],.41,
+    const x=1.05+i*2.1,a=imu(x,1.19,58.7);
+    part(imu,x,1.15,58.7,tin,'Mối hàn bo quán tính','imuSolder',()=>new T.CylinderGeometry(.53,.74,.62,16));
+    wire([a,[a[0],a[1]+.45,60],[a[0]+.84,a[1]+.96,64.85-i],
+      [a[0]+5,a[1]+.91,71.2-i*1.4],[9,a[1]-.6,72.2-i*1.4],[20+i*1.06,nov?20+i*.95:26+i*.86,72.5-i*1.48],
+      top(32.3+i*1.47,19.42+i*1.09,57.2+i*.35),top(39+i*1.07,21.24+i*.66,41),
+      top(41.9+i*1.41,20.61+i*.81,27-i*1.2),top(45.9+i*.55,20.38+i*.80,15.2-i*2.54),
+      top(47.6,19.2,14.7-i*2.54),top(47.6,17.71,14.7-i*2.54)],.41,
       mat([0xf6f2e5,0xea2720,0x16a963,0x14203b][i]),'Dây tín hiệu bo quán tính');
   }
 };

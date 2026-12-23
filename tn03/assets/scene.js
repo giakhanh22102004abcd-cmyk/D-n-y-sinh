@@ -151,19 +151,105 @@ window.initViewer=function(){
  selector.innerHTML=rows.map((r,i)=>'<option value="'+i+'">'+r.id+'</option>').join('');
  const arrowRoot=new T.Group();scene.add(arrowRoot);arrowRoot.visible=false;
  const arrows=[0xffad45,0x2ef4d4,0x9feaff].map((tint,i)=>{
-   const root=new T.Group();root.position.set(i===2?0:i?13:-13,i===2?38:29.2,i===2?0:26.5);root.visible=false;arrowRoot.add(root);
+   const root=new T.Group();root.position.set(i===2?0:i?13:-13,i===2?38:28.2,i===2?0:26.5);root.visible=false;arrowRoot.add(root);
    const mat=new T.MeshStandardMaterial({color:tint,metalness:.23,roughness:.31,emissive:tint,emissiveIntensity:.5});
    const shaft=new T.Mesh(new T.CylinderGeometry(2.35,2.35,1,30),mat);
    const tip=new T.Mesh(new T.CylinderGeometry(0,5.5,1,32),mat);tip.rotation.z=Math.PI;
    const disk=new T.Mesh(new T.TorusGeometry(7.2,.52,7,50),new T.MeshBasicMaterial({color:tint,side:T.DoubleSide}));
    disk.rotation.x=-Math.PI/2;root.add(shaft,tip,disk);
-   return {set(n){
+   return {root,shaft,tip,set(n){
      root.visible=n>0;if(!root.visible)return;
      const length=n*1.04,head=Math.min(length*.58,11.5);
      tip.scale.set(Math.min(1,head/7),head,Math.min(1,head/7));tip.position.y=head/2;
      shaft.scale.y=length-head;shaft.position.y=head+(length-head)/2
    }}
  });
+ // Labels follow the actual load paths over the two receiving pads. Keep
+ // the names on the instrument's own axes, including in a rear view.
+ const forceMap=document.createElement('div');
+ forceMap.className='forceMap';forceMap.hidden=true;
+ forceMap.setAttribute('aria-hidden','true');
+ forceMap.innerHTML='<svg width="100%" height="100%"></svg>';
+ axis.append(forceMap);
+ const leaders=forceMap.firstElementChild;
+ const forceLabels=['F₁ · Gối trái','F₂ · Gối phải','Tổng lực'].map((name,i)=>{
+   const tone=['#ffc46a','#59ffe0','#a3e7ff'][i];
+   const tag=document.createElement('div');tag.className='loadTag';
+   tag.style.setProperty('--path-color',tone);
+   tag.innerHTML='<strong>'+name+'</strong><b></b><small></small>';forceMap.append(tag);
+   const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+   path.setAttribute('stroke',tone);leaders.append(path);
+   const end=document.createElementNS(path.namespaceURI,'circle');
+   end.setAttribute('r','3');end.setAttribute('fill',tone);leaders.append(end);
+   return {tag,path,end,point:new T.Vector3()}
+ });
+ const legend=find('.forceLegend');
+ legend.insertAdjacentHTML('afterend','<div class="resultant"><span>F₁</span><div><i></i></div><span>F₂</span></div>');
+ const ruler=find('.resultant');
+ const choose=find('.measureMode');
+ choose.querySelector('b').textContent='Bảng 6 · '+rows.length+' đỉnh';
+ const loadGuide=document.createElement('span');
+ loadGuide.className='loadGuide';forceMap.append(loadGuide);
+ const explanation=document.createElement('div');explanation.className='loadReading';meter.append(explanation);
+ function setForceLabels(row,mono,gain){
+   forceMap.hidden=!row;
+   if(!row)return;
+   const sum=mono?row[0]:row[0]+row[1];
+   forceMap.classList.toggle('singleLoad',!!mono);
+   loadGuide.textContent=stationMode?'Chiều dài hai mũi tên cùng tỉ lệ với lực':'Hai mũi tên cùng tỉ lệ · ◇ Hợp lực quy đổi';
+   if(mono)loadGuide.textContent='Một kênh · Chỉ đo tổng lực';
+   forceLabels.forEach(({tag,path,end,point},i)=>{
+     const show=mono?i===2:i!==2;
+     tag.hidden=!show;path.style.display=end.style.display=show?'':'none';
+     if(!show)return;
+     const n=mono?sum:row[i];
+     tag.querySelector('b').textContent=fmt(n)+' N';
+     tag.querySelector('small').textContent=mono?'':fmt(n*100/sum,1)+'%';
+     tag.style.setProperty('--share',mono?'0%':n*100/sum+'%');
+     point.copy(arrows[i].root.position);
+     point.y+=n*gain*1.04;
+   })
+ }
+ // In a side view the pads project to one spot. Fan the two glyphs
+ // along the pads only (z). Both measured x positions, the marker rings
+ // and the arrow lengths stay fixed. The pads are 21 mm deep.
+ function alignForceGlyphs(){
+   const facing=Math.cos(yaw);
+   const fan=Math.max(0,1-Math.abs(facing)/.61)*Math.sin(yaw)*(facing<0?-1:1);
+   for(let i=0;i<2;i++){
+     const d=(i?-1:1)*8.4*fan;
+     arrows[i].shaft.position.z=arrows[i].tip.position.z=d;
+     forceLabels[i].point.z=arrows[i].root.position.z+d;
+   }
+ }
+ function projectForces(){
+   if(forceMap.hidden)return;
+   const compact=w<560,margin=compact?8:14;
+   const mid=w/2-(compact?12:18),dx=Math.min(w*.263,Math.max(145,h*.53));
+   const reverse=Math.cos(yaw)<0;
+   const v=new T.Vector3();
+   for(const [i,{tag,path,end,point}] of forceLabels.entries()){
+     if(tag.hidden)continue;
+     v.copy(point).project(camera);
+     const x=(1+v.x)*w/2,y=(1-v.y)*h/2;
+     const side=(i===2?-1:(i?1:-1)*(reverse?-1:1));
+     const bw=tag.offsetWidth,bh=tag.offsetHeight;
+     const left=Math.max(margin,Math.min(mid+dx*side-bw/2,w-bw-margin-(compact?8:45)));
+     const up=compact||h<250;
+     const top=stationMode&&compact&&!loadGuide.offsetHeight?6:up?Math.max(3,Math.min(32,h*.10)):Math.max(23,Math.min(h*.3,y-bh-26));
+     tag.style.transform='translate('+Math.round(left)+'px,'+Math.round(top)+'px)';
+     const on=x>0&&x<w&&y>0&&y<h;
+     end.style.display=path.style.display=on?'':'none';
+     if(!on)continue;
+     const vertical=up||Math.abs(x-left-bw/2)<bw*.62;
+     const sx=left+(vertical?bw*.5:side>0?0:bw),sy=top+(vertical?bh:bh*.58);
+     path.setAttribute('d','M'+sx+','+sy+(vertical?'V'+(sy+Math.max(5,(y-sy)*.34)):'H'+(sx+(x-sx)*.55))+'L'+x+','+y);
+     end.setAttribute('cx',x);end.setAttribute('cy',y);
+   }
+ }
+ function offsetWords(e){
+   return Math.abs(e)<.005?'Hợp lực ở tâm':'Lệch '+(e<0?'trái ':'phải ')+signed(e)+' mm';
+ }
  let saved=[];
  const ghost=new T.MeshStandardMaterial({color:0x63c8fc,transparent:true,opacity:.075,roughness:.32,depthWrite:false});
  const shade=new T.MeshStandardMaterial({color:0x6c8db8,transparent:true,opacity:.24,roughness:.74,depthWrite:false});
@@ -202,7 +288,7 @@ window.initViewer=function(){
    if(wireView>=0)focusCables(-1,false);
    rack.restore();lastLayout='';
    restoreDetail();
-   stationMode=false;previousPaint='';meter.hidden=true;meter.dataset.state='idle';meter.dataset.count='0';
+   setForceLabels(null);stationMode=false;previousPaint='';meter.hidden=true;meter.dataset.state='idle';meter.dataset.count='0';
    stage.classList.remove('monitor3D');
    for(const a of arrows)a.set(0);
    for(const [m,mat,c] of saved){m.material=mat;m.castShadow=c}
@@ -221,7 +307,12 @@ window.initViewer=function(){
    current=+i;const r=rows[current];selector.value=String(current);
    arrows[0].set(r.f1);arrows[1].set(r.f2);
    for(const b of loadPanel.querySelectorAll('[data-r]'))b.setAttribute('aria-pressed',String(+b.dataset.r===current));
-   find('#shiftTotal').textContent=fmt(r.total)+' N   ·   '+signed(r.e)+' mm';
+   setForceLabels([r.f1,r.f2],false,1);
+   ruler.style.setProperty('--offset',(50+r.e/13*50)+'%');
+   ruler.querySelector('i').textContent='Tâm';
+   const report=find('#shiftTotal');
+   report.innerHTML='<b>Tổng '+fmt(r.total)+' N</b> · '+offsetWords(r.e);
+   report.title='Hợp lực quy đổi trên trục hai gối, cách tâm mỗi bên 13 mm. Không phải vị trí bàn tay.';
    find('#forceA').textContent='F₁  '+fmt(r.f1)+' N';find('#forceB').textContent='F₂  '+fmt(r.f2)+' N';
    update()
  }
@@ -247,6 +338,10 @@ window.initViewer=function(){
    arrows[0].set(positive&&!mono?row[0]*gain:0);
    arrows[1].set(positive&&!mono?row[1]*gain:0);
    arrows[2].set(positive&&mono?t*gain:0);
+   setForceLabels(positive?row:null,mono,gain);
+   const e=positive&&!mono?(r.e??13*(row[1]-row[0])/t):null;
+   explanation.textContent=positive?(mono?'Chưa có số đo riêng từng gối':'Tổng '+fmt(t)+' N · '+offsetWords(e)):ok?'Chưa đủ lực để tính độ lệch':'';
+   meter.classList.toggle('readout',!!positive);
    arrowRoot.visible=!!positive;update()
  }
  function station(force){
@@ -254,7 +349,7 @@ window.initViewer=function(){
    if(stationMode){if(force)return livePaint();clearLayers();isWhole=true;return explode(false,true)}
    clearLayers();stationMode=loadMode=true;mode=move=target=0;spinning=moving=isWhole=false;zoom=1;
    meter.hidden=false;stage.classList.add('monitor3D');
-   fade(true);sync();livePaint();toAngle(.24,.28,.6)
+   fade(true);sync();livePaint();toAngle(.055,.245,.6)
  }
  function telemetry(payload,open){
    lastFrame=payload;
@@ -267,7 +362,7 @@ window.initViewer=function(){
    if(loadMode){clearLayers();isWhole=true;return explode(false,true)}
    clearLayers();loadMode=true;mode=move=target=0;spinning=moving=isWhole=false;zoom=1;
    arrowRoot.visible=true;loadPanel.hidden=false;stage.classList.add('loads');
-   fade(true);loadPeak(current);sync();toAngle(.26,.29,1.1)
+   fade(true);loadPeak(current);sync();toAngle(.055,.245,.8)
  }
  function through(){
    if(loadMode||isolated>=0)return;
@@ -291,6 +386,30 @@ window.initViewer=function(){
    [.928,'Đặt bo vào hộp','Nhấc bo khỏi hộp'],[.96,'Gắn màn hình','Tách màn hình'],[1,'Đưa hộp vào','Tách hộp ra']
  ];
  const phaseText=find('#phaseText');
+ // A small witness mark above each active fastener keeps its turning
+ // direction visible even when the head covers just a few screen pixels.
+ const marks=Array.from({length:4},()=>{
+   const tag=document.createElement('i');
+   tag.className='threadMark';tag.hidden=true;tag.setAttribute('aria-hidden','true');axis.append(tag);return tag
+ });
+ function indicateTurns(){
+   let count=0;
+   if(labels&&!loadMode&&isolated<0&&(boltMode||move>0&&move<pace.joint)){
+     for(const p of boltMode?boltParts:pieces){
+       const m=p.m,rig=boltMode?m.userData.kind:p.rig;
+       if(rig!=='nut'&&(!['lowerScrew','upperScrew'].includes(rig)||m.name!=='Vít lục giác chìm'))continue;
+       const dy=m.position.y-p.baseY,angle=boltMode?m.rotation.y:pace.turn(rig,dy);
+       if(!angle||Math.abs(angle)>=2*Math.PI-.001)continue;
+       const world=m.position.clone();world.y+=rig==='nut'?3.8:rig==='lowerScrew'?-1.6:1.6;
+       const aim=world.clone().add(new T.Vector3(Math.sin(angle),0,Math.cos(angle))).project(camera);
+       world.project(camera);
+       const tag=marks[count++];tag.hidden=false;tag.style.left=(world.x+1)*w/2+'px';tag.style.top=(1-world.y)*h/2+'px';
+       tag.style.setProperty('--turn',Math.atan2((world.y-aim.y)*h,(aim.x-world.x)*w)+'rad');
+       if(count===marks.length)break
+     }
+   }
+   for(let i=count;i<marks.length;i++)marks[i].hidden=true
+ }
 
  let lastLayout='',frameBox;
  function layout(){
@@ -306,13 +425,16 @@ window.initViewer=function(){
    lastLayout=key;frameBox=null;
    rack.restore();
    const pose=window.m1Pose(t,isWhole);
+   pace.align(t,pose);
    if(unplug)pace.placeBoards(pose,a);
    groups[6].visible=isolated<0?isWhole:isolated===6;
    for(const p of pieces){
      const {m,rig,baseX,baseY,baseZ}=p;
      const [x,y,z]=pose[rig];
      m.position.set(baseX+x,baseY+y,baseZ+z);
-     if(rig==='nut')m.rotation.y=p.angle+Math.PI*4*ease((.78-t)/.032);
+     if(rig==='nut'||rig==='upperScrew'||rig==='lowerScrew'){
+       m.rotation.y=p.angle+(Math.cos(m.rotation.x)<0?-1:1)*pace.turn(rig,y);
+     }
    }
    routeWires(pose);
    rack.spread(unplug,unplug?pace.cables(a):null);
@@ -333,14 +455,19 @@ window.initViewer=function(){
      const order=['base','bolt','stopWasher','plate','nutWasher','nut'];
      for(const {m,baseY} of boltParts){
        const idx=order.indexOf(m.userData.kind);
-       const amount=idx<0?0:ease(boltStep*order.length-(5-idx));
-       m.position.y=baseY+m.userData.dy*amount;
+       const u=clamp(boltStep*order.length-(5-idx));
+       const dy=idx<0?0:m.userData.dy*ease(u);
+       if(idx===5){
+         const gap=6*ease(u/.7)+14*ease((u-.7)/.3);
+         m.position.y=baseY+gap;m.rotation.y=2*Math.PI*ease(gap/6);
+       }else m.position.y=baseY+dy;
      }
    }
    slider.value=Math.round(move*1000);
    const step=phases.findIndex(([end])=>t<=end);
    const label=!a?'Đã ráp':free?'Đã tách dây':state.paused?state.status:unplug?pace.caption(a,target):
-     a===pace.joint?'Dây đã nối':phases[step][target>move?2:1];
+     a===pace.joint?'Dây đã nối':t>.38&&t<.446?(target>move?'Tháo vít dưới':'Siết vít dưới'):
+     t>.65&&t<.712?(target>move?'Vít và đệm':'Lắp vít và đệm'):phases[step][target>move?2:1];
    const active=unplug?[4,5,2,5,6,6][pace.wireIndex(a)]:[1,1,2,5,3,1,1,4,6,6,6][step];
    if(phaseText.dataset.step!==String(active)||a>0&&a<1&&!rail.querySelector('.currentPart')){
      phaseText.dataset.step=active;
@@ -425,7 +552,10 @@ window.initViewer=function(){
    if(shadowKey!==lastLayout||shadowModel!==model||shadowGhost!==xray||shadowDetail!==selectedDetail||shadowSolo!==soloDetail){
      ren.shadowMap.needsUpdate=true;shadowKey=lastLayout;shadowModel=model;shadowGhost=xray;shadowDetail=selectedDetail;shadowSolo=soloDetail
    }
+   if(loadMode)alignForceGlyphs();
    ren.render(scene,camera);
+   if(loadMode)projectForces();
+   indicateTurns();
    if(boltMode){
      const placed=[];
      for(const {tag,center,m,baseY,west} of boltLabels){
@@ -439,8 +569,8 @@ window.initViewer=function(){
      }
    }
    const withKeys=labels&&!boltMode&&!loadMode&&!spinning&&!moving&&!drag?.moved&&!tween;
-   if(withKeys)callouts.draw({w,h,camera,pieces,isolated,nov:isNov,wire:wireView,selected:selectedDetail,split:split||columns,ready:split,zoom});
-   else callouts.clear();
+   const keyed=withKeys&&callouts.draw({front:Math.cos(yaw)>.95&&Math.abs(pitch)<.34,w,h,camera,pieces,isolated,nov:isNov,wire:wireView,selected:selectedDetail,split:split||columns,ready:split,zoom});
+   if(!withKeys)callouts.clear();
    // Place all type and leader lines outside screen-space geometry, even after a drag.
    const rects=screenBoxes.map(([l,r,b,t])=>[(l-mid)*scale+w/2,(r-mid)*scale+w/2,(top-t)*scale+h/2,(top-b)*scale+h/2]);
    const taken=[];
@@ -450,7 +580,7 @@ window.initViewer=function(){
    for(const {b,pos,i} of pins){
      const chosen=columns||split ? wide&&i<5 : (move>=pace.joint&&wide)||(isWhole?[4,5,6]:[3,2,5]).includes(i);
      b.hidden=true;
-     if(wireView>=0||boltMode||loadMode||!labels||isolated>=0||!chosen||!groups[i].visible||moving||drag?.moved||spinning||zoom>1.5)continue;
+     if(keyed||wireView>=0||boltMode||loadMode||!labels||isolated>=0||!chosen||!groups[i].visible||moving||drag?.moved||spinning||zoom>1.5)continue;
      const [l,r,t,d]=rects[i];
      if(!Number.isFinite(l))continue;
      b.hidden=false;
@@ -514,8 +644,8 @@ window.initViewer=function(){
    // Preserve at least two frames per step when teaching. Returning to
    // the assembled pose follows elapsed time even on a slow projector.
    const elapsed=clock?Math.max(0,(time-clock)/1000):0;clock=time;
-   const dt=moving&&target<move ? elapsed : Math.min(.45,elapsed);
-   if(boltStep!==boltTarget)boltStep+=Math.sign(boltTarget-boltStep)*Math.min(Math.abs(boltTarget-boltStep),dt/(boltTarget?5.4:1.1));
+   const dt=Math.min(moving&&target<move?.13:.27,elapsed);
+   if(boltStep!==boltTarget)boltStep+=Math.sign(boltTarget-boltStep)*Math.min(Math.abs(boltTarget-boltStep),dt/(boltTarget?5.4:3.4));
    if(tween){
      tween.s+=dt;
      const u=ease(tween.s/tween.d);
@@ -539,6 +669,7 @@ window.initViewer=function(){
  function reset(){
    angle=0;zoom=1;tween=null;spinning=false;yaw=isolated===6?.51:move>.1&&isolated<0?.27:.57;
    pitch=loadMode?.28:isolated===6?.43:isolated===4?.82:move>.1&&isolated<0?.30:.57;
+   if(loadMode){pitch=.245;yaw=.055}
    if(boltMode){pitch=.21;yaw=.55}
    key('angles').querySelector('span').textContent='Góc nhìn';sync();update()
  }
@@ -557,7 +688,7 @@ window.initViewer=function(){
  }
  function explode(on,quick=false){travel(Number(on),quick)}
  function change(v){
-   if(v==='tray'||v==='allWires'){if(move===1){focusCables(v==='allWires'?6:-1);sync();update()}return}
+   if(v==='tray'||v==='allWires'||v==='idc'){if(move===1){focusCables(v==='allWires'?6:v==='idc'?3:-1);sync();update()}return}
    if(v==='detach'){
      if(wireView>=0)focusCables(-1);
      const {connect}=pace.controls(move,target,moving);

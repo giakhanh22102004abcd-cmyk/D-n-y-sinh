@@ -94,7 +94,7 @@ const filmSpeech = {
   [
    76.03999999999999,
    80.14,
-   "Trong 17 nhịp trên nộm, R03 lệch phải, còn R10 lệch trái."
+   "Theo Bảng 6, trong 17 nhịp trên nộm, R03 lệch phải, còn R10 lệch trái."
   ],
   [
    80.28,
@@ -109,51 +109,71 @@ const filmSpeech = {
  ],
  "nguyen-mau": [
   [
-   0.08,
-   4.0,
+   0.35,
+   2.72,
+   "Bên trong M1 có gì?"
+  ],
+  [
+   3.08,
+   7.0,
    "Mở nắp hộp điều khiển của M1, có thể thấy bo mạch ngay sau màn hình."
   ],
   [
-   4.12,
-   8.7,
+   7.12,
+   11.7,
    "Bó dây nhiều màu nối màn hình với bo mạch. Dải cáp màu xám đi qua khe bên hông hộp."
   ],
   [
-   8.84,
-   11.46,
+   11.84,
+   14.46,
    "Theo đường cáp, ta thấy bo nối và mạch đọc tín hiệu."
   ],
   [
-   11.57,
-   14.35,
+   14.57,
+   17.35,
    "Trên tấm ép trong suốt là hai cảm biến chạm dạng màng."
   ],
   [
-   14.45,
-   16.73,
+   17.45,
+   19.73,
    "Dây đai giữ cụm ép trên bụng nộm."
+  ],
+  [
+   20.35,
+   23.65,
+   "Xin cảm ơn Ban giám khảo và các bạn đã theo dõi."
   ]
  ],
  "chot": [
   [
-   0.08,
-   3.02,
-   "Đây là chốt giới hạn hành trình của phiên bản tháng 11."
+   0.2,
+   2.82,
+   "Điều gì giữ tấm ép không đi quá sâu?"
   ],
   [
-   3.16,
+   3.08,
+   6.02,
+   "Theo báo cáo tháng 11, đây là chốt giới hạn hành trình."
+  ],
+  [
    6.16,
+   9.16,
    "Bu lông M5 dài 35 mm, xuyên qua hai tấm mica."
   ],
   [
-   6.27,
-   9.0,
+   9.27,
+   12.0,
    "Ống chặn bằng nhựa dài 14,5 mm."
   ],
   [
-   9.11,
-   11.94,
+   12.11,
+   14.94,
    "Khi khe hở khép lại, chốt giữ cho tấm ép không xuống quá sâu."
+  ],
+  [
+   15.35,
+   18.65,
+   "Xin cảm ơn Ban giám khảo và các bạn đã theo dõi."
   ]
  ],
  "cach-dung": [
@@ -196,6 +216,33 @@ const filmSpeech = {
    35.64,
    39.55,
    "Cùng xem lại hai nhịp ép, để thấy lực dồn về bên nào."
+  ]
+ ],
+ "hoc-di-vat": [
+  [
+   0.12,
+   3.79,
+   "Người đàn ông bất ngờ ôm cổ, không nói được và cũng không thể ho."
+  ],
+  [
+   4.0,
+   7.79,
+   "Khi vỗ lưng không hiệu quả, bác sĩ hỗ trợ từ phía sau."
+  ],
+  [
+   8.0,
+   11.74,
+   "Trong mô phỏng này, sau cú ép bụng, dị vật bật ra khỏi miệng."
+  ],
+  [
+   11.99,
+   14.66,
+   "Dù đã thở lại, anh vẫn cần được thăm khám."
+  ],
+  [
+   15.35,
+   18.65,
+   "Xin cảm ơn Ban giám khảo và các bạn đã theo dõi."
   ]
  ]
 };

@@ -1,0 +1,63 @@
+/* Reading order for first-time visitors, followed by the working tools. */
+.firstLinks,.firstLinks a,.firstLinks button,.watchHeader,.watchHeader button,.tour>*,
+.pastStrip{display:flex;align-items:center}
+.firstLinks{gap:22px;margin-top:18px;flex-wrap:wrap}
+.firstLinks a,.firstLinks button,.watchHeader button{gap:7px;font-size:14px;font-weight:600;color:#00675f}
+.firstLinks button{color:#425971}
+.firstLinks .icon,.tour .icon{width:17px;height:17px}
+.firstLinks a:hover,.firstLinks button:hover,.watchHeader button:hover{text-decoration:underline;text-underline-offset:.25em}
+.tour{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 40px}
+.tour>*{padding:16px;gap:15px;min-width:0;border-radius:20px;text-align:left;border:1px solid #dbe5ed;color:#0c263d;background:white;box-shadow:0 5px 14px #2d4a6410}
+.tour img{width:clamp(58px,5.4vw,83px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:13px;background:#deebe9}
+.tour span{display:grid;gap:6px}
+.tour b{font-size:clamp(15px,1.15vw,19px);letter-spacing:-.02em;line-height:1.34}
+.tour small{font-size:13px;color:#00675f;font-weight:600}
+.tour .icon{margin-left:auto;flex:none;color:#00675f}
+.watchHeader{justify-content:space-between;gap:15px;margin-bottom:16px}
+.watchHeader h2{font-size:clamp(21px,2.15vw,30px)}
+.watchHeader button{font-size:14px;flex:none}
+#view>.beginMore{border-top:1px solid #cbdae4;padding:0 2px;margin:0}
+#view>:not(.beginMore)+.beginMore{margin-top:30px}
+.beginMore>summary{color:#102c40;padding:20px 2px;font-size:clamp(16px,1.35vw,21px);line-height:1.45;font-weight:600;cursor:pointer;list-style:none;letter-spacing:-.024em;display:flex;gap:15px;align-items:center;justify-content:space-between}
+.beginMore>summary::-webkit-details-marker{display:none}
+.beginMore>summary:after{content:"+";font:400 26px/1 Be,sans-serif;color:#00675f}
+.beginMore[open]>summary:after{content:"−"}
+.beginMore[open]{padding-bottom:30px!important}
+.beginMore>summary:hover,.beginMore[open]>summary{color:#00675f}
+.beginMore>.method:first-of-type,.beginMore>.nomPanel,.beginMore>.readM1{margin-top:8px}
+.readScope{font-size:14px;color:#385267;line-height:1.7;margin:22px auto 0}
+.readScope a{font-weight:600;color:#00675f;margin-right:8px}
+.pastStrip{flex-wrap:wrap;margin:20px 0;background:#fff;border:1px solid var(--cl-stroke);border-radius:18px}
+.pastStrip a{flex:1 1 22%;padding:20px;font-size:14px;color:#374f66}
+.pastStrip b{display:block;color:#00675f;font-size:15px;margin-bottom:5px}
+.pastStrip a:hover{background:#edf9f6}
+#view>.researchPath{margin:32px 0}
+#view .forceJump{margin-right:18px}
+#view .peakCompare .ratio{background:#008070}
+#view .peakCompare .ratio i{background:#bb6810}
+@media(prefers-reduced-motion:no-preference){
+ .tour>*,.tour .icon,.tour img{transition:transform .3s ease,box-shadow .3s ease}
+ .tour>:hover,.tour>:focus-visible{transform:translateY(-3px);box-shadow:0 12px 24px #1b44641a}
+ .tour>:hover .icon{transform:translateX(3px)}
+ .beginMore[open]>:not(summary){animation:beginRead .29s ease-out both}
+ @keyframes beginRead{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+@media(min-width:750px) and (max-width:1120px){
+ .tour{gap:10px}.tour>*{padding:10px;gap:10px}.tour .icon{display:none}.tour b{font-size:14px}
+ .m1Start .intro .actions .btn{padding:0 11px;font-size:12px;gap:6px}
+ .firstLinks{gap:13px}.firstLinks a,.firstLinks button{font-size:12px}
+}
+@media(max-width:749px){
+ .firstLinks{gap:17px;margin-top:13px}
+ .firstLinks a,.firstLinks button,.watchHeader button{font-size:12px;gap:4px}
+ .m1Start .intro .actions .btn{gap:6px;font-size:clamp(11px,3.2vw,13px);padding:0 10px;min-height:41px}
+ .m1Start .intro .actions .icon{height:16px;width:16px}
+ .m1Start .intro h1{font-size:clamp(30px,8.6vw,44px)}
+ .tour{grid-template-columns:1fr;gap:10px;margin-bottom:31px}
+ .tour>*{padding:10px 14px 10px 10px;gap:14px;border-radius:16px}
+ .tour img{width:56px;border-radius:10px}
+ .tour span{gap:3px}.tour small{font-size:12px}
+ .watchHeader{gap:5px}.watchHeader h2{font-size:19px}.watchHeader .icon{display:none}
+ .pastStrip a{flex-basis:47%;padding:14px}
+}
+@media(max-width:369px){.m1Start .intro .actions .btn{padding:0 7px}.firstLinks{gap:11px}.firstLinks a,.firstLinks button{font-size:11px}}

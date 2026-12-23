@@ -194,7 +194,7 @@ window.makeM1 = function makeM1(T,nov=false) {
       const height=b+offset+Math.sign(b)*rib;
       p.setXYZ(i,widthPos,point.y+t.z*height,point.z-t.y*height);
       if(colors){
-        const q=border===0?.004:border===1?.016:(v%2?.013:.003)+(twill?.009:0);
+        const q=border===0?.004:border===1?(v%5<3?.057:.009):(v%2?.014:.004)+(twill?.010:0);
         colors.setXYZ(i,q,q*1.05,q*1.25);
       }
     }
@@ -232,12 +232,36 @@ window.makeM1 = function makeM1(T,nov=false) {
   // A sub-pixel separation keeps foam and the underside of the acrylic from fighting for depth.
   add(base,extrude(pad,3.6,6).rotateX(-half),foam,0,-3.68,0,'Đệm đế');
   const latch=pbr(0xf68c13,.08,.46);
-  for(const a of both)for(const b of both){
-    const x=42*a,tail=[[31,-4.65],[54,-4.65],[60.5,-3.1],[61,3.8],[62.5,6.3],[68,6.28],[74.6,5.1],[78,1],[82,-4.1],[87,-6.35]];
-    if(b>0)tail.push([91,-6.6],[93,-7.8],[93,-9.45],[90,-10.6],[84,-9.1]);
-    else tail.push([97,-8.1],[105,-7.55]);
-    strip(base,woven,x,20,1.7,tail.map(([z,y])=>[z*b,y]),86,'Đai dệt luồn qua khe',true);
-    if(b<0)continue;
+  // Bench view only. Each web passes through both slots without a cut in
+  // the pad area. The folds and sewn finishes are illustrative (z03–z07).
+  // "Đai dệt" identifies every textile mesh replaced by the fitted harness.
+  const edging=pbr(0x414953,.02,.84);
+  for(const a of both){
+    const x=42*a,land=nov?72.5:70;
+    const slot=[[51,-4.93],[56,-4.93],[59.12,-4.85],[60.56,-4.17],
+      [61,-2.42],[61,3.76],[61.65,5.57],[63.36,6.3],[67.4,6.32],
+      [land+.52,6.32],[land+3.32,5.71],[land+5.26,3.88]];
+    const tail=[[-94.6,-10.32],[-101,-10.36],[-104.3,-10.08],[-105.48,-8.77],[-104.3,-7.53],
+      [-101,-7.31],[-94.6,-7.24],[-87,-6.2],[-82,-3.06],
+      ...slot.slice().reverse().map(([z,y])=>[-z,y]),[-32,-4.93],[0,-4.93],[32,-4.93],...slot,
+      [82,-2.47],[85.9,-4.96],[88.8,-5.46],[91.6,-5.43],[93.52,-6.04],[94.1,-8.24],
+      [93.54,-10.54],[91.29,-11.13],[88.81,-11.08],[85.57,-9.67],[83.2,-7.49]];
+    const web=strip(base,woven,x,20,1.7,tail,328,'Đai dệt luồn qua khe',true);
+    const fabric=web.geometry.attributes.position;
+    // Bias the inner run towards the centre so the recessed studs remain
+    // accessible when inserted from below and during the exploded animation.
+    const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+    for(let k=0;k<fabric.count;k++){
+      const z=Math.abs(fabric.getZ(k)),y=fabric.getY(k);
+      if(y>-3||z>59.4)continue;
+      const u=fabric.getX(k),move=ease((59.4-z)/(nov?16:10.65));
+      fabric.setX(k,u-a*move*((nov?10.8:9.42)+.15*a*u));
+    }
+    web.geometry.computeVertexNormals();
+    // Returned ends are bound to the main tape rather than left floating.
+    for(const z of [-96,-98])box(base,edging,x,-8.77,z,20.3,5.49,.83,.39,'Đai dệt · Đường may chặn');
+    const binding=box(base,edging,x,-7.17,85.9,20.32,6.98,2.33,.69,'Đai dệt · Đường may chặn');
+    binding.rotation.x=.42;
     // Low-profile webbing loop and the orange release buttons visible in z07.
     const loop=geo('loop',()=>{
       const path=rounded(new T.Shape(),26,12,2.7);
@@ -431,6 +455,11 @@ window.makeM1 = function makeM1(T,nov=false) {
       box(fsr,gold,j*1.54,34.45,a*54,1.35,.56,4.9);
       const solder=cyl(fsr,machined,j*1.54,34.76,a*54,.95,.35,14,'Mối hàn đuôi FSR');
       solder.scale.z=1.38;
+      // Two independent strain reliefs. The collars engage the FSR pads and
+      // the wires enter along the terminal axes, beyond the flex substrate.
+      box(fsr,housing,j*1.54,35.53,a*54.5,2.98,2.50,3.26,.34,'Đầu nối FSR');
+      cyl(fsr,gold,j*1.54,35.57,a*56.05,.98,.69,22,'Kẹp đầu cực').rotation.x=half;
+      cyl(fsr,silver,j*1.54,35.57,a*56.57,.77,.52,22,'Mối hàn đuôi FSR').rotation.x=half;
       box(fsr,foil,j*1.54,34.69,a*51.5,1.88,.28,.85,.13,'Kẹp đầu cực');
     }
   }
@@ -453,6 +482,9 @@ window.makeM1 = function makeM1(T,nov=false) {
     // MPU under the front edge of the press plate. Two M3 screws.
     for(const o of board.children.slice(imuStart))o.position.y-=lower+8.31;
     for(const side of both)cyl(board,steel,side*6.26,22,51,1.5,6.7,16,'Vít M3');
+  }else{
+    // Show the blue IMU next to the FSR connector, with clearance for its leads.
+    for(const o of board.children.slice(imuStart)){o.position.x-=17;o.position.z-=1}
   }
   const imuEnd=board.children.length;
   const cable=[0xf6f2e5,0xf43b54,0x14203b,0xea2720,0x169aeb,0xffd018].map(col=>pbr(col,.04,.58));
@@ -460,16 +492,24 @@ window.makeM1 = function makeM1(T,nov=false) {
     const x=(i<3?-13:13)+(i%3-1)*1.5,z=43+i*1.45;
     wire(board,cable[i],[[x,16,36.6],[x,14+i*.55,z],[23,12+i*.7,z+3],[36,14+i*.73,39],[42+i*1.25,18+i*.7,35],[50+i*1.45,19,24]],.63,'Dây tín hiệu');
   }
+  // Fan the two FSR returns round opposite edges of the board. The rear
+  // pair stays inside the bend of the flat cable, the front pair above the load leads.
   for(const side of both)for(let i=0;i<2;i++){
-    const x=i===0?-1.5:1.5,z=side*54;
-    wire(board,cable[i],[[x,34.7,z],[x,37.2,z+side*5],[14+i*2,33.9,z+side*5],[23,29,z+side*7],[28+i,19,side*56],[38+i*2,18,side*37],[44+i,17,side*6]],.51,'Dây nối FSR',32);
+    const x=i===0?-1.54:1.54,d=i===0?.64:-.64,bend=side*(59.7+d);
+    wire(board,cable[i],[[x,35.57,side*56.38],[x,35.57,side*57.2],
+      [x+.55,35.68,side*(59+d)],[x+1.9,35.75,bend],[5,35.75,bend],
+      [8,35.75,bend],[12,35.75,bend],[16,35.5,side*(61+d*1.22)],[19,34,side*(63+d*1.3)],
+      [22.7+i*1.6,29,side*(64+d)],[26+i*1.66,22.25,side*56],
+      [side>0?36+i*1.4:29+i*1.77,20.7,side*37],[side>0?41+i*1.68:35+i*1.87,18.45,side*22],
+      [42+i*1.61,17.2,side*13],[43.89+i*1.22,17,side*6]],.51,'Dây nối FSR',76);
   }
   // Short foil wraps at the exposed splices, with an uneven edge and small creases.
   function wrap(p,q,r) {
     const u=new T.Vector3(...p),v=new T.Vector3(...q),dir=v.clone().sub(u),mid=u.clone().lerp(v,.5);
-    const tape=new T.CylinderGeometry(r*.93,r,dir.length(),18,6);
+    const fitted=p[1]>30;
+    const tape=new T.CylinderGeometry(fitted?r:r*.93,r,dir.length(),fitted?28:18,6);
     const a=tape.attributes.position;
-    for(let i=0;i<a.count;i++){
+    if(!fitted)for(let i=0;i<a.count;i++){
       const x=a.getX(i),y=a.getY(i),z=a.getZ(i),phase=3.41*x+1.69*y-2.45*z;
       const rad=1+.061*Math.sin(phase)+.028*Math.sin(x*6.1+z*4.2);
       a.setXYZ(i,x*rad,y+.31*Math.sin(x+z),z*rad);
@@ -479,7 +519,7 @@ window.makeM1 = function makeM1(T,nov=false) {
     obj.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize());
   }
   wrap([25.5,14,48],[34,15.3,41],3.15);wrap([41,18,36],[46,19,30],3.22);
-  for(const sign of both)wrap([3,36.6,sign*59.9],[12.5,34.7,sign*59.7],2.17);
+  for(const sign of both)wrap([5,35.75,sign*59.7],[11.5,35.75,sign*59.7],1.34);
   const pvc=pbr(0xc0c9d3,.14,.58),stripe=pbr(0xf23854,.1,.53);
   for(let i=0;i<10;i++){
     const x=46+i*1.5;

@@ -1,284 +1,127 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TN03 · Đo lực ép bụng trên nộm với M1</title><link rel="icon" href="../assets/logo.svg"><style>
-*{box-sizing:border-box}html{scroll-padding-top:26px}body{margin:0;background:#eff4f8;color:#151e2b;font:19px/1.55 "Times New Roman",Times,"Liberation Serif",serif}main{margin:32px auto;max-width:925px;background:white;padding:clamp(18px,6vw,72px);box-shadow:0 8px 38px #1929440a}h1,h2,h3{line-height:1.16;text-wrap:balance}h1{font-size:2em;color:#101826;margin:0 0 .48em}h2{font-size:1.48em; margin:1.75em 0 .65em;padding-top:.52em;border-top:1px solid #bbc9d7;color:#142f50}h3{font-size:1.15em;margin:1.15em 0 .45em}a{color:#105099;text-underline-offset:3px;text-decoration-color:#81a8c7}a:hover{color:#006357}img{max-width:100%;height:auto;display:block;margin:1.5em auto .35em;border-radius:6px}p{margin:.65em 0}li{margin:.3em 0}pre,code{font-size:.84em;white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:12px;background:#eff4fa}table{width:100%;border-collapse:collapse;font-size:.91em;line-height:1.4}th,td{padding:10px 11px;border:1px solid #c4d0db;text-align:left;vertical-align:top}th{background:#eff5f9;color:#192f46}.wide{overflow-x:auto}nav{color:#214878;font-size:.88em;margin:0 0 29px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}nav a{font-weight:bold}strong{color:#112c49}li a,td a{overflow-wrap:anywhere}@media(max-width:680px){main{margin:0}body{font-size:17px}h1{font-size:1.72em}td,th{padding:7px}table{min-width:480px}}@media print{nav{display:none}body,main{background:white;margin:0;box-shadow:none;padding:0;font-size:12pt}tr,li,pre,img{break-inside:avoid}h2,h3{break-after:avoid}a{color:#111}img{max-height:85mm}table{width:100%;min-width:0}.wide{overflow:visible}}
-</style></head><body><main><nav><a href="../">TN03 · Trang dự án</a><a href="../#hoi-dap">Hỏi về M1</a><a href="huong-dan.html">Hướng dẫn</a><a href="minh-chung.html">Minh chứng</a><a href="cap-nhat.html">Lịch sử</a></nav><h1>TN03 · Đo lực ép bụng trên nộm với M1</h1>
-<p><a href="../"><strong>Mở dự án</strong></a> · <a href="../#hoi-dap"><strong>Hỏi về M1</strong></a> · <a href="../?nom=3d#cau-tao"><strong>M1 trên nộm</strong></a> · <a href="../#cau-tao"><strong>Xoay mô hình 3D</strong></a> · <a href="../#thuyet-trinh"><strong>Trình chiếu</strong></a> · <a href="https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/blob/main/tn03/README.md"><strong>Mã nguồn</strong></a></p>
-<p><strong>Hai lần ép mạnh gần bằng nhau, liệu lực có dồn về hai phía khác nhau?</strong> Trong lần thử trên nộm ngày 21/12/2026, câu trả lời là có. Hai nhịp R03 và R10 chênh <strong>4,94 N</strong> về tổng lực. Vị trí hợp lực quy đổi cách nhau <strong>11,45 mm</strong> và nằm ở hai phía của tâm tấm ép.</p>
-<p>M1 là mô-đun gắn ngoài nộm để hỗ trợ luyện tập sơ cứu hóc dị vật. Hai gối đo cho biết từng bên chịu bao nhiêu lực. Nhóm cần hiệu chuẩn riêng từng kênh trước khi đánh giá độ chính xác. <strong>Chỉ sử dụng nguyên mẫu trên nộm.</strong></p>
-<p><a href="../#ban-tin">Bản tin y sinh · 01:28</a> · <a href="../#phim-that">Cảnh quay nguyên mẫu · 00:17</a> · <a href="../#chot-m5">Tháo và ráp chốt M5 · 00:12</a></p>
-<p><img alt="Hai gối đo trong mô hình 3D đối chiếu với ảnh thật và câu hỏi về nhịp R03" src="../docs/doi-chieu.png" /></p>
-<p><em>Màn hình tự học của M1. Người xem có thể xoay chi tiết, đổi ảnh, mở cảnh quay và kiểm tra cách đọc số liệu.</em></p>
-<p><a href="../docs/huong-dan.docx">Tải hướng dẫn bốn trang bằng Word</a> · <a href="../#tien-do">Xem tiến độ chuẩn bị</a></p>
-<h2>Mục lục</h2>
-<ol>
-<li><a href="#phan-1">Bắt đầu với M1</a></li>
-<li><a href="#phan-2">Đọc và kiểm tra kết quả</a></li>
-<li><a href="#phan-3">Theo dõi quá trình phát triển</a></li>
-<li><a href="#phan-4">Kết nối và trình chiếu</a></li>
-<li><a href="#phan-5">Chạy bản dự phòng</a></li>
-<li><a href="#phan-6">Nguồn và lịch sử cập nhật</a></li>
-</ol>
-<h2 id="phan-1">1. Bắt đầu với M1</h2>
-<h3>Nếu đây là lần đầu bạn xem dự án</h3>
-<p><a href="../?ct=all#cau-tao">Phân tích 7 cụm và 40 mục của bản tháng 12</a>. Thử chọn <a href="../?ct=2.3#cau-tao">bu lông chặn</a>, <a href="../?ct=3.2#cau-tao">gối bên phải</a> hoặc <a href="../?ct=7.5#cau-tao">bó dây màn hình</a>. Bấm <strong>Chỉ xem phần này</strong> để ẩn phần xung quanh, rồi <strong>Đặt lại trong cụm</strong> để thấy vị trí lắp. Trong từng mục có thông số theo phiên bản, ảnh đối chiếu và nguồn. Bản tháng 11 có thêm mục kênh áp suất tham chiếu.</p>
-<p>Mở <a href="../?nom=3d#cau-tao">góc nhìn M1 trên nộm</a> để xem cụm ép, đường dây và hộp hiển thị. Kéo để xoay. Bấm ảnh chụp bên cạnh để xem rõ chi tiết. Bản dựng bám theo <a href="../docs/bao-cao.pdf#page=4">Hình 2 của Phụ lục IIIa</a>. Hình dáng nộm, kích thước đai và đường đi dây là ước lượng từ ảnh. Ảnh trên màn hình hộp trong góc nhìn này là ảnh tĩnh.</p>
-<ol>
-<li>Xem <a href="../#ban-tin">bản tin y sinh</a> và thử đoán vì sao hai nhịp có tổng lực gần nhau lại dồn tải về hai phía. Từ 00:20, tìm hai gối đo. Đến 01:16, đối chiếu R03 và R10 với <a href="../docs/bao-cao.pdf#page=11">Bảng 6</a>.</li>
-<li>Trên <a href="../">trang dự án</a>, chọn <strong>Đối chiếu với máy thật → Gối đo</strong>. Kéo để xoay, chọn ảnh rồi bấm <strong>Phim thật</strong>. Xem câu hỏi bên dưới trước khi đọc lời giải.</li>
-<li>Mở <a href="../#hoi-dap">Hỏi về M1</a>, nhập “M1 đo gì?”, “R03 so với R10” rồi hỏi “Số này từ đâu ra?”. Dùng <strong>Đối chiếu</strong> để mở đúng trang báo cáo.</li>
-</ol>
-<h3>Cách xem thứ tự lắp M1</h3>
-<p>Trong <a href="../#cau-tao">Cấu tạo</a>, bấm <strong>Tách lớp</strong>. Tạm dừng hoặc kéo thanh trượt để xem vị trí bu lông, vòng đệm và tấm ép. Bấm <strong>Xoay 360°</strong> hoặc kéo mô hình để xem mặt dưới. Chọn tên cụm để đối chiếu với ảnh.</p>
-<p><a href="../?use=1#cau-tao"><strong>Mô phỏng cách dùng M1 trên nộm</strong></a> · Quan sát cách gá đế, đi cáp, trừ bì rồi ép và nhả trên nộm. Chọn “Nghe hướng dẫn” để bật lời đọc. Bấm tên một bước để phát lại từ đầu bước đó. Chuyển động bàn tay là minh họa. Các giá trị đỉnh R03 và R10 lấy từ Bảng 6, trang 11 của báo cáo tháng 12. Mô phỏng không ghi vào phiên USB.</p>
-<p>Chọn “Soi từng dây” rồi “Tất cả dây” để thấy sáu nhóm. Bấm tên một nhóm để phóng to, hoặc chọn “Về máy” để xem lại cả bảy cụm. Đầu nối và màu dây được vẽ để giải thích chức năng, không dùng để suy ra thứ tự chân cắm.</p>
-<p>Bấm <strong>Tách dây</strong> để xem riêng đường tín hiệu từ cụm ép tới hộp điều khiển, hoặc mở thẳng <a href="../?day=1#cau-tao">mô hình đã tách dây</a>. Khi tách hết các lớp, dây cũng tự tách ra. Bấm <strong>Nối dây</strong> để nối lại cáp hoặc <strong>Ráp lại</strong> để đưa cả máy về vị trí lắp. Màu, chiều dài và đường đi dây chỉ để minh họa. Không dùng mô hình làm sơ đồ đấu điện.</p>
-<ul>
-<li>Ngàm màu xanh lam, hai dầm màu bạc có ô vàng, màng FSR viền đỏ và mạch đọc xanh lá. Màu trên mô hình giúp phân biệt chi tiết khi trình chiếu. Ảnh nguyên mẫu giữ nguyên màu thực tế.</li>
-<li>Trong mô phỏng, bu lông đi từ dưới đế lên. Ngàm và hai gối vào vị trí trước khi hạ tấm ép. Vòng đệm trên và đai ốc được lắp sau đó. Màn hình được để mở để nhìn thấy bo mạch trong hộp.</li>
-<li>Thứ tự và đường đi của từng cụm là cách minh họa theo ảnh và hồ sơ. Không dùng khoảng cách giữa các lớp làm kích thước chế tạo.</li>
-</ul>
-<h3>Hỏi tiếp về một chi tiết</h3>
-<p>Có 94 câu gợi ý trong sáu chủ đề. Bạn cũng có thể gõ câu hỏi bằng tiếng Việt có dấu hoặc không dấu. Thử một trong các chuỗi sau trong <a href="../#hoi-dap">Hỏi về M1</a>.</p>
-<div class="wide"><table>
-<thead>
-<tr>
-<th>Muốn tìm hiểu</th>
-<th>Hỏi trước</th>
-<th>Hỏi tiếp</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Mục đích và cách đo</td>
-<td>M1 giúp người tập điều gì?</td>
-<td>Máy đo thế nào? → Nói dễ hiểu hơn</td>
-</tr>
-<tr>
-<td>Tìm một linh kiện</td>
-<td>Cho xem ảnh gối đo</td>
-<td>Làm bằng gì? → Giá bao nhiêu? → Dựa vào đâu?</td>
-</tr>
-<tr>
-<td>Đọc một phép thử</td>
-<td>R03 đo được gì?</td>
-<td>So với nhịp thứ 10 thì sao? → Số này tính thế nào?</td>
-</tr>
-<tr>
-<td>Xem những cặp khác</td>
-<td>Tại sao còn 8 cặp?</td>
-<td>Mở cách tính, chọn một cặp rồi xem hai thanh lực.</td>
-</tr>
-<tr>
-<td>Phân biệt bằng chứng và mục tiêu</td>
-<td>Ai đã kiểm chứng?</td>
-<td>Máy đã đo đúng đến 2 mm chưa?</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Đọc minh chứng.</strong> Bấm ảnh để xem toàn khung và đọc chú thích. Ảnh cho biết hình dạng và cách lắp. Để kiểm tra con số, bấm nguồn trong ô <strong>Đối chiếu</strong>. Với báo cáo PDF, bạn có thể phóng to đúng trang, chuyển trang hoặc mở bản gốc. Số trang trong trình xem tính cả trang bìa.</p>
-<h3>Dùng M1 qua USB và hỏi GPT</h3>
-<p><a href="../docs/gpt-usb.html">Hướng dẫn kết nối, cấu hình GPT và kiểm tra trước buổi thi</a> · <a href="../#theo-doi">Mở trạm đo</a></p>
-<ul>
-<li><strong>Không cần khóa để đọc USB.</strong> Dùng Chrome hoặc Edge trên máy tính, chọn <strong>Kết nối USB</strong>, chọn đúng cổng, định dạng và baud theo bo mạch. Để tấm ép không tải, kiểm tra trừ bì rồi thử ép và nhả trên nộm. Hỏi “Phân tích nhịp vừa rồi” hoặc “So sánh U01 và U02”.</li>
-<li><strong>Phân biệt nguồn.</strong> U01, U02… là các nhịp trong phiên USB trên máy này. R01–R17 thuộc <a href="../data/bang-6.csv">Bảng 6</a>. Phát lại, tệp Excel, CSV và màn hình nhận qua điện thoại không tạo nhịp USB. Số đo và cảnh báo là kết quả kỹ thuật trên nộm. Chưa xác minh bằng phần cứng thực tế trong lần cập nhật này.</li>
-<li><strong>GPT tùy chọn.</strong> Chạy Node.js 22 trở lên từ thư mục chứa trang web với lệnh <code>node bridge/server.mjs</code> và nhập khóa OpenAI vào cửa sổ lệnh riêng. Chọn <strong>Bật GPT</strong> trên website, nhập mã kết nối tạm do máy chủ vừa tạo. Tuyệt đối không điền khóa OpenAI vào trang web. Máy chủ có thể phát sinh phí OpenAI API.</li>
-<li><strong>Quyền riêng tư.</strong> Chế độ mặc định tra cứu nội dung đã biên soạn trên thiết bị. Khi bật GPT, câu hỏi về hồ sơ và tối đa bốn lượt GPT trước đi qua máy chủ tới OpenAI. Chỉ bấm <strong>Gửi U… cho GPT</strong> khi đồng ý chia sẻ câu hỏi và tóm tắt nhịp hiện trên nút. Không đưa thông tin cá nhân vào câu hỏi. Chọn <strong>Hỏi lại từ đầu</strong> để xóa hội thoại trên trang. Lưu CSV trước khi đổi nguồn.</li>
-</ul>
-<p>Máy chủ dùng OpenAI Responses API với <strong>18 trích đoạn</strong> và <strong>17 dòng số liệu gốc</strong>. Mô hình mặc định là <code>gpt-4.1-mini</code>. Cần có khóa, hạn mức và quyền dùng mô hình trên tài khoản API. Kiểm tra lại câu trả lời với dẫn chứng, đặc biệt khi so sánh hai phiên bản M1 hoặc đọc dự toán.</p>
-<h3>Nếu bạn cần kiểm tra căn cứ</h3>
-<div class="wide"><table>
-<thead>
-<tr>
-<th>Bạn muốn kiểm tra</th>
-<th>Mở tại đây</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Nguyên lý hai gối và cách tính độ lệch</td>
-<td><a href="../docs/bao-cao.pdf#page=6">Hình 5 và mục 2.3.2</a></td>
-</tr>
-<tr>
-<td>Số gốc tại từng đỉnh lực</td>
-<td><a href="../docs/bao-cao.pdf#page=11">Bảng 6</a> · <a href="../data/bang-6.csv">CSV</a> · <a href="../data/TN03.xlsx">Excel</a></td>
-</tr>
-<tr>
-<td>Từng bước tính và điểm cần lưu ý</td>
-<td><a href="minh-chung.html">Hướng dẫn kiểm tra minh chứng</a></td>
-</tr>
-<tr>
-<td>Hình ảnh, bài trình bày, báo cáo, poster</td>
-<td><a href="../#tai-lieu">Kho tài liệu</a></td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="phan-2">2. Đọc và kiểm tra kết quả</h2>
-<h3>Từ tín hiệu tới một nhịp ép</h3>
-<p>Hãy hình dung một tấm ván đặt lên hai chiếc cân. Khi bạn ấn lệch sang phải, cân bên phải nhận thêm tải. M1 dùng hai gối đo đặt đối xứng dưới tấm ép, cách tâm 13 mm về mỗi phía.</p>
-<p>Nhóm gá cụm đo lên nộm, bỏ tải rồi đưa số đọc về không. Trong từng nhịp, nhóm tìm lúc tổng lực đạt đỉnh và đọc hai kênh <strong>cùng lúc</strong>. Đơn vị lực là niutơn (N). Độ lệch ngang được tính theo milimét (mm).</p>
-<div class="wide"><table>
-<thead>
-<tr>
-<th>Nhịp</th>
-<th style="text-align: right;">Gối trái</th>
-<th style="text-align: right;">Gối phải</th>
-<th style="text-align: right;">Tổng lực</th>
-<th style="text-align: right;">Phần tải bên phải</th>
-<th style="text-align: right;">Độ lệch</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>R03</td>
-<td style="text-align: right;">19,48 N</td>
-<td style="text-align: right;">45,14 N</td>
-<td style="text-align: right;">64,62 N</td>
-<td style="text-align: right;">69,9%</td>
-<td style="text-align: right;">+5,16 mm</td>
-</tr>
-<tr>
-<td>R10</td>
-<td style="text-align: right;">51,62 N</td>
-<td style="text-align: right;">17,95 N</td>
-<td style="text-align: right;">69,56 N</td>
-<td style="text-align: right;">25,8%</td>
-<td style="text-align: right;">−6,29 mm</td>
-</tr>
-</tbody>
-</table></div>
-<p>Khi tấm gần cân bằng, <strong>độ lệch = 13 mm × (lực phải − lực trái) / tổng lực</strong>. Dấu cộng chỉ bên phải. Dấu trừ chỉ bên trái.</p>
-<ul>
-<li>Với R03, lấy 13 × (45,14 − 19,48) / 64,62 được khoảng <strong>+5,16 mm</strong>.</li>
-<li>Với R10, lấy 13 × (17,95 − 51,62) / 69,56 được khoảng <strong>−6,29 mm</strong>. Bảng gốc làm tròn từng cột nên cộng hai lực hiển thị có thể lệch 0,01 N so với cột tổng.</li>
-</ul>
-<p><a href="../docs/bao-cao.pdf#page=12">Hình 13a và Bảng 7</a> cho phép kiểm tra cả loạt. Trong 136 cặp có thể tạo từ 17 nhịp, 26 cặp chênh tối đa 5 N. Trong đó 8 cặp có độ lệch trái dấu. Các cặp dùng chung nhịp. Mốc 5 N là quy ước mô tả sau đo.</p>
-<h3>Giới hạn của phép thử</h3>
-<p>Độ lệch tính trên tấm ép chưa xác định chính xác vị trí bàn tay. 17 nhịp là số lần ép, không cho biết số người được đánh giá. Nhóm chưa xác lập ngưỡng lực an toàn cho người hoặc mức tiến bộ của người học. Xem <a href="../docs/bao-cao.pdf#page=13">mục 4.3 và 4.4</a>.</p>
-<h2 id="phan-3">3. Theo dõi quá trình phát triển</h2>
-<h3>Những thay đổi trên nguyên mẫu</h3>
-<div class="wide"><table>
-<thead>
-<tr>
-<th>Giai đoạn</th>
-<th>Vấn đề và cách xử lý</th>
-<th>Tư liệu</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Tháng 3–5/2026</td>
-<td>Cảm biến màng bão hòa. Cơ cấu trượt dễ kẹt khi đẩy xiên. Nhóm chuyển sang hai gối.</td>
-<td><a href="../#nhat-ky">Nhật ký</a></td>
-</tr>
-<tr>
-<td>Tháng 11/2026</td>
-<td>Hộp điều khiển tách khỏi cụm bụng. Đế gia công 145 × 145 × 5 mm. Hai dầm dùng chung một kênh đọc.</td>
-<td><a href="../docs/bc-tn03.pdf">Báo cáo BC-TN03</a></td>
-</tr>
-<tr>
-<td>Tháng 12/2026</td>
-<td>Đế 140 × 140 × 5 mm. Báo cáo ghi riêng hai lực và mô tả hai vùng chạm bụng, ba vùng chạm lưng.</td>
-<td><a href="../docs/bao-cao.pdf">Phụ lục IIIa</a></td>
-</tr>
-<tr>
-<td>21/12/2026</td>
-<td>Ở hai pha không tải liên tiếp, mỗi pha 5 giây, số lần kênh phải xuống dưới −0,9 N giảm từ 48 xuống 0 sau khi tắt Wi-Fi. Cần lặp phép thử để kiểm tra nguyên nhân.</td>
-<td><a href="../docs/bao-cao.pdf#page=9">Hình 8</a></td>
-</tr>
-</tbody>
-</table></div>
-<h3>Cấu tạo và chi phí</h3>
-<p>Mở <a href="../#cau-tao">Cấu tạo</a> và chọn phiên bản trước khi xem từng bộ phận. Sáu nhóm thuộc cụm ép, nhóm thứ bảy là hộp bên ngoài. Hình học ren, đường dây và vị trí một số linh kiện được dựng gần đúng theo ảnh. Cần đo lại trước khi gia công.</p>
-<p><a href="../docs/bc-tn03.pdf#page=8">Bảng 4 của BC-TN03</a> dự toán 330.000 đồng cho cơ khí và cảm biến, 450.000 đồng cho điều khiển và hiển thị. Tổng <strong>780.000 đồng</strong> áp dụng cho cấu hình tháng 11, chưa gồm thân nộm. <a href="../data/du-toan.csv">Chín khoản dự toán</a> chưa có hóa đơn đối chiếu. Bản tháng 12 chưa có dự toán riêng.</p>
-<h2 id="phan-4">4. Kết nối và trình chiếu</h2>
-<h3>Khi có M1</h3>
-<ol>
-<li>Dùng Chrome hoặc Edge trên máy tính. Đóng Serial Monitor. Cắm cáp truyền dữ liệu vào cổng USB-C UART/COM của bo.</li>
-<li>Mở <a href="../#theo-doi">Theo dõi</a>, chọn <strong>Kết nối USB</strong>, đúng cổng và tốc độ của chương trình trên máy. BC-TN03 ghi 921600 baud cho tháng 11. Kiểm tra lại tốc độ thực với máy tháng 12.</li>
-<li>Gá lên nộm, bỏ tải và kiểm tra điểm không. Chỉ trình diễn sau khi nhãn USB trực tiếp xuất hiện và bộ đếm mẫu tăng.</li>
-<li>Bấm <strong>P</strong> để chiếu. Màn hình có một mũi tên khi máy chỉ gửi tổng lực và hai mũi tên khi gửi hai kênh riêng. Cuối phiên chọn <strong>Dừng phiên → Lưu CSV</strong>.</li>
-</ol>
-<p><a href="../docs/ket-noi-m1.pdf">Hướng dẫn USB có ảnh</a> · <a href="van-hanh.html">Định dạng dữ liệu, lỗi và phím tắt</a></p>
-<p>Đã thử đường truyền trên trình duyệt bằng cổng mô phỏng. Chưa kiểm tra trực tiếp với bo M1 vật lý. Bản tin 11 cột cũ cần xác nhận thứ tự và đơn vị trước khi dùng.</p>
-<h3>Khi cần trình diễn mà chưa có máy</h3>
-<p>Chọn <strong>Phát 17 nhịp</strong> để minh họa từ các đỉnh đã lưu. Khoảng cách thời gian khi phát được đặt cho buổi trình diễn. Trong <a href="../#thuyet-trinh">14 slide</a>, dùng <strong>Trạm đo USB</strong> để xem máy thật và <strong>Lực 3D</strong> để xem lại Bảng 6.</p>
-<h2 id="phan-5">5. Chạy bản dự phòng</h2>
-<p>Dùng Python 3 trong thư mục <strong>chứa</strong> thư mục <code>tn03</code>. Trên Windows, mở cửa sổ lệnh và chạy lệnh sau.</p>
-<pre><code class="language-sh">py -m http.server 8080 --bind 127.0.0.1
-</code></pre>
-<p>Trên macOS hoặc Linux, thay <code>py</code> bằng <code>python3</code>. Mở <a href="http://127.0.0.1:8080/tn03/">trang trên máy</a> trong Chrome hoặc Edge. Dừng máy chủ bằng Ctrl+C sau khi lưu dữ liệu. WebGL cho phép xoay mô hình. Máy thiếu WebGL có thể xem phim và ảnh.</p>
-<h3>Các tệp cần tìm</h3>
-<div class="wide"><table>
-<thead>
-<tr>
-<th>Thư mục</th>
-<th>Nội dung</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>assets/</code></td>
-<td>Giao diện, mã 3D, nhận USB và tra cứu câu hỏi</td>
-</tr>
-<tr>
-<td><code>data/</code></td>
-<td>Hai bảng CSV, Excel, dữ liệu và nội dung hỏi đáp</td>
-</tr>
-<tr>
-<td><code>bridge/</code></td>
-<td>Máy chủ GPT, tài liệu đầu vào và cấu hình chạy riêng</td>
-</tr>
-<tr>
-<td><code>tests/</code></td>
-<td>Kiểm thử bằng dữ liệu giả lập, chạy bằng Node.js</td>
-</tr>
-<tr>
-<td><code>docs/</code></td>
-<td>Báo cáo, poster, hướng dẫn và tài liệu phương pháp</td>
-</tr>
-<tr>
-<td><code>media/</code></td>
-<td>Phim, phụ đề và lời thuyết minh</td>
-</tr>
-<tr>
-<td><code>slides/</code></td>
-<td>14 trang chiếu và nội dung thuyết trình</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="phan-6">6. Nguồn và lịch sử cập nhật</h2>
-<h3>Nguồn nghiên cứu</h3>
-<p><a href="../docs/bc-tn03.pdf">BC-TN03</a> · <a href="../docs/bao-cao.pdf">Phụ lục IIIa</a> · <a href="../docs/tai-lieu-tham-khao.html">Tài liệu tham khảo của nhóm</a> · <a href="../media/nguyen-mau.mp4">Phim máy thật</a></p>
-<h3>Cách tổ chức tài liệu trên GitHub</h3>
-<p>Các kho dưới đây là nguồn tham khảo cách viết tài liệu và cách ghi phiên bản. Số liệu thí nghiệm trên M1 đến từ hồ sơ TN03.</p>
-<div class="wide"><table>
-<thead>
-<tr>
-<th>Dự án và phiên bản tham khảo</th>
-<th>Cách áp dụng cho TN03</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://github.com/mrdoob/three.js/blob/r160/README.md">Three.js r160</a></td>
-<td>Mở đầu bằng bản chạy thử, minh họa và liên kết tài liệu.</td>
-</tr>
-<tr>
-<td><a href="https://github.com/espressif/arduino-esp32/blob/3.0.0/README.md">Arduino-ESP32 3.0.0</a></td>
-<td>Ghi rõ cấu hình, phần cứng tương thích và mốc thay đổi.</td>
-</tr>
-<tr>
-<td><a href="https://github.com/bogde/HX711/blob/0.7.5/README.md">HX711 0.7.5</a></td>
-<td>Đặt hướng dẫn đọc số, giới hạn và hiệu chuẩn cạnh cách dùng.</td>
-</tr>
-<tr>
-<td><a href="https://github.com/GoogleChromeLabs/serial-terminal/blob/5adda5a9b239988e172166d529be80d56a0a3a46/README.md">Serial Terminal tại 5adda5a</a></td>
-<td>Nêu trình duyệt hỗ trợ, quyền kết nối và cách chạy trên máy.</td>
-</tr>
-</tbody>
-</table></div>
-<h3>Phiên bản và ghi công</h3>
-<p><a href="cap-nhat.html">Lịch sử thay đổi</a> · <a href="https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/commits/main/tn03">Lịch sử mã nguồn công khai</a> · <a href="van-hanh.html#nguon">Giấy phép và ghi công</a></p>
-<p>Cả ba video có lời thuyết minh tiếng Việt đồng bộ với hình ảnh. Trong cảnh quay nguyên mẫu, lời đọc thay cho âm thanh hiện trường. Phần mô phỏng và ba phim dùng <a href="../media/voice-credit.txt">giọng nữ Mai Anh, tổng hợp bằng VieNeu-TTS v3 Turbo</a>.</p>
-<p><a href="../#ban-tin">Bản tin y sinh · 01:28</a> · <a href="../media/m1-bantin.mp4">MP4</a> · <a href="../media/m1-bantin.vtt">Phụ đề</a> · <a href="../media/m1-bantin.txt">Lời đọc</a></p>
-<p><a href="../#phim-that">Cảnh quay nguyên mẫu · 00:17</a> · <a href="../media/nguyen-mau.mp4">MP4</a> · <a href="../media/nguyen-mau.vtt">Phụ đề</a> · <a href="../media/nguyen-mau.txt">Lời đọc</a></p>
-<p><a href="../#chot-m5">Tháo và ráp chốt M5 · 00:12</a> · <a href="../media/chot.mp4">MP4</a> · <a href="../media/chot.vtt">Phụ đề</a> · <a href="../media/chot.txt">Lời đọc</a></p></main></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn M1 · Từ ý tưởng đến 17 nhịp ép trên nộm | TN03</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="reader.css?v=oc6">
+</head>
+<body class="guide">
+<header><nav aria-label="Tài liệu dự án">
+ <a class="brand" href="../"><img src="../assets/logo.svg" alt="">TN03</a>
+ <a href="huong-dan.html" aria-current="page">Hướng dẫn</a>
+ <a href="cap-nhat.html">Quá trình</a>
+ <a href="minh-chung.html">Minh chứng</a>
+ <a href="../#tai-lieu">Tài liệu</a>
+</nav></header>
+<main>
+<section class="intro" id="phan-1">
+ <div>
+  <div class="label">Bắt đầu với M1</div>
+  <h1>Khi ép bụng nộm, lực dồn về bên nào?</h1>
+  <p>Khi tập sơ cứu hóc dị vật, bạn thấy nút xốp bật ra. Nhưng tay bạn vừa ép mạnh hơn ở đâu? Nhóm TN03 gắn hai cảm biến dưới tấm ép để so sánh lực bên trái và bên phải.</p>
+  <a class="play" href="../#ban-tin"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M2 1v14l12-7z"/></svg> Xem M1 hoạt động <span>01:28</span></a>
+ </div>
+ <a class="photo" href="../docs/bao-cao.pdf#page=4"><img src="../assets/photos/setup.webp" alt="Đai giữ cụm đo trên bụng nộm, dây cáp nối đến hộp hiển thị."><span>Ảnh thật · Xem Hình 2 ↗</span></a>
+</section>
+<div class="guideGrid">
+<section id="phan-3">
+ <h2>Nhóm đã làm M1 như thế nào?</h2>
+ <ol class="stages">
+  <li><b>Tháng 3–5/2026</b> Một cảm biến nhanh chạm giới hạn khi ép mạnh. Nhóm chuyển sang hai gối đo, mỗi gối đỡ một bên tấm ép.</li>
+  <li><b>Tháng 6–10/2026</b> Nhóm thử mạch, tách việc đọc cảm biến khỏi việc vẽ màn hình và thêm cảnh báo mất tín hiệu.</li>
+  <li><b>Tháng 11/2026</b> Nhóm cắt đế mica, in ngàm, sửa dây đấu nhầm rồi gá M1 lên nộm bằng dây đai.</li>
+  <li><b>Ngày 21/12/2026</b> Sau khi kiểm tra nhiễu, nhóm truyền dữ liệu qua USB, đo lúc chưa ép trong 30 giây rồi ghi 17 nhịp trên nộm.</li>
+ </ol>
+ <a href="cap-nhat.html">Xem quá trình từ ngày 10/03/2026 →</a>
+</section>
+<section id="phan-2" class="finding">
+ <div class="label">Kết quả trên nộm</div>
+ <h2>Hai nhịp gần bằng nhau, lực lại dồn về hai phía</h2>
+ <p>R03 là nhịp thứ 3, R10 là nhịp thứ 10. Thanh dài hơn cho biết bên chịu nhiều lực hơn.</p>
+ <div class="forces">
+  <div><b>R03</b><strong>64,62 N</strong></div>
+  <div class="duo" aria-hidden="true"><i style="width:30.1%"></i><i class="more"></i></div>
+  <div><span>Trái 19,48 N</span><b>Phải 45,14 N</b></div>
+ </div>
+ <div class="forces">
+  <div><b>R10</b><strong>69,56 N</strong></div>
+  <div class="duo" aria-hidden="true"><i class="more" style="width:74.2%"></i><i></i></div>
+  <div><b>Trái 51,62 N</b><span>Phải 17,95 N</span></div>
+ </div>
+ <p>Tổng lực chỉ chênh <b>4,94 N</b>. N là ký hiệu của niutơn, đơn vị đo lực.</p>
+ <a href="../docs/bao-cao.pdf#page=11">Đối chiếu Bảng 6 · Trang 11 ↗</a>
+</section>
+</div>
+<p class="tip"><strong>Phạm vi thử nghiệm</strong> · Chỉ dùng M1 trên nộm. Nhóm cần hiệu chuẩn từng cảm biến để biết sai số. Kết quả này chưa cho biết lực an toàn khi sơ cứu người.</p>
+
+<h2>Bạn muốn thử gì tiếp theo?</h2>
+<details><summary>Xoay máy, tách dây và xem từng chi tiết</summary>
+ <ol>
+  <li>Mở <a href="../?nom=3d#cau-tao">M1 trên nộm</a>. Kéo để xoay và tìm tấm ép, dây đai, cáp nối và hộp hiển thị. So sánh với <a href="../#phim-that">phim quay nguyên mẫu</a>.</li>
+  <li>Trong <a href="../#cau-tao">Cấu tạo</a>, bấm <b>Tách lớp</b> rồi kéo thanh trượt. Mở <a href="../?ct=all#cau-tao">bảy cụm</a> và thử chọn <a href="../?ct=2.3#cau-tao">bu lông chặn</a>, <a href="../?ct=3.2#cau-tao">gối bên phải</a> hoặc <a href="../?ct=7.5#cau-tao">bó dây màn hình</a>.</li>
+  <li>Chọn <a href="../?day=1#cau-tao">Tách dây</a> rồi <b>Soi từng dây</b>. Bấm <b>Nối dây</b> để nối cáp hoặc <b>Ráp lại</b> để xem toàn bộ máy. Màu và đường dây chỉ minh họa chức năng. Hãy kiểm tra sơ đồ thực trước khi đấu điện.</li>
+  <li>Mở <a href="../?use=1#cau-tao">mô phỏng cách dùng trên nộm</a>. Chọn một bước để xem lại từ lúc gá đế đến lúc ép và nhả. Các số trong cảnh này lấy từ báo cáo.</li>
+ </ol>
+ <figure><img src="../docs/doi-chieu.png" loading="lazy" alt="Hai gối đo trong mô hình 3D cạnh ảnh nguyên mẫu và phần hỏi đáp về nhịp R03."><figcaption>Chọn một cụm để đối chiếu mô hình với ảnh chụp. Khe lắp, đai và dây trên hình 3D có kích thước ước lượng.</figcaption></figure>
+</details>
+<details><summary>Đọc số liệu và tự kiểm tra phép tính</summary>
+ <p>Xem lại <a href="#phan-2">hai nhịp mẫu</a> rồi mở <a href="../#du-lieu">biểu đồ 17 nhịp</a>. Mỗi dòng ghi lực hai bên cùng lúc tại đỉnh của một lần ép. <a href="../docs/bao-cao.pdf#page=6">Hình 5</a> cho thấy hai gối cách tâm 13 mm.</p>
+ <p>Khi tấm ép gần cân bằng, lấy <b>13 mm × (lực phải − lực trái) / tổng lực</b> để ước tính độ lệch của điểm đặt hợp lực.</p>
+ <ul>
+  <li>R03 cho 13 × (45,14 − 19,48) / 64,62 ≈ <b>+5,16 mm</b>, lệch phải.</li>
+  <li>R10 cho 13 × (17,95 − 51,62) / 69,56 ≈ <b>−6,29 mm</b>, lệch trái. Bảng gốc làm tròn từng cột nên hai số hiển thị cộng lại có thể chênh tổng 0,01 N.</li>
+ </ul>
+ <p>Hai vị trí cách nhau 11,45 mm. Chưa thể suy ra tay đã dịch chuyển bao xa. Trong <a href="../docs/bao-cao.pdf#page=12">136 cặp có thể so sánh</a>, có 26 cặp chênh tối đa 5 N. Trong số đó, 8 cặp lệch về hai phía. Các cặp có thể dùng chung một nhịp.</p>
+ <p><a href="../data/bang-6.csv">Bảng gốc CSV</a> · <a href="../data/TN03.xlsx">Sổ Excel</a> · <a href="minh-chung.html">Kiểm tra từng nguồn</a> · <a href="../docs/bao-cao.pdf#page=13">Giới hạn nghiên cứu</a></p>
+</details>
+<details><summary>Xem lỗi từng gặp, phiên bản và chi phí</summary>
+ <p><a href="../docs/bc-tn03.pdf">Tháng 11</a> · Đế 145 × 145 × 5 mm. Hai dầm dùng chung một kênh đọc. <a href="../docs/bc-tn03.pdf#page=8">Bảng 4</a> dự toán 330.000 đồng cho cơ khí và cảm biến, 450.000 đồng cho điều khiển và hiển thị. Tổng <b>780.000 đồng</b> chưa gồm nộm. <a href="../data/du-toan.csv">Chín khoản dự toán</a> chưa có hóa đơn đối chiếu.</p>
+ <p><a href="../docs/bao-cao.pdf">Tháng 12</a> · Đế 140 × 140 × 5 mm. Báo cáo ghi lực trái và phải riêng, hai vùng chạm bụng, ba vùng chạm lưng. Bản này chưa có dự toán riêng.</p>
+ <p><a href="../docs/bao-cao.pdf#page=9">Kiểm tra nhiễu</a> · Trong hai khoảng 5 giây liên tiếp khi chưa ép, kênh phải xuống dưới −0,9 N 48 lần khi bật Wi-Fi và 0 lần sau khi tắt. Cần lặp lại để kiểm tra nguyên nhân.</p>
+ <p><a href="#phan-3">Bốn mốc chính</a> · <a href="hanh-trinh.html">Quá trình thử và sửa</a> · <a href="../#nhat-ky">Nhật ký</a> · <a href="../#tien-do">Tiến độ dự thi</a></p>
+</details>
+<details><summary>Trình chiếu hoặc kết nối M1 qua USB</summary>
+ <div id="phan-4">
+ <p><b>Khi chưa có máy</b> · Mở <a href="../#thuyet-trinh">14 trang trình chiếu</a>. Chọn <b>Lực 3D</b> để xem lại số liệu Bảng 6. Tại trạm đo, chọn <b>Phát 17 nhịp</b>. Khoảng cách thời gian khi phát được đặt riêng để trình diễn.</p>
+ <ol>
+  <li>Trên máy tính, đóng Serial Monitor rồi cắm cáp dữ liệu vào cổng USB-C UART/COM. Dùng Chrome hoặc Edge mở <a href="../#theo-doi">Theo dõi</a>.</li>
+  <li>Chọn <b>Kết nối USB</b>, đúng cổng, định dạng và tốc độ theo chương trình trên bo. Tốc độ 921600 baud thuộc hồ sơ tháng 11. Hãy kiểm tra lại máy đang dùng.</li>
+  <li>Gá lên nộm, bỏ tải, kiểm tra điểm không. Khi thấy nhãn USB trực tiếp và bộ đếm mẫu tăng, thử ép và nhả. Bấm <b>P</b> để chiếu. Một mũi tên thể hiện tổng lực. Hai mũi tên thể hiện hai kênh riêng.</li>
+  <li>Cuối phiên, bấm <b>Dừng phiên</b> rồi <b>Lưu CSV</b>. Các mã U01, U02… thuộc phiên USB. Các mã R01–R17 thuộc báo cáo.</li>
+ </ol>
+ <p>Trang đã được thử bằng cổng mô phỏng. Cần kiểm tra lại với bo M1 thật. Nếu nhận bản tin 11 cột cũ, xác nhận thứ tự và đơn vị trước khi dùng.</p>
+ <p><a href="#phan-5">Bản dự phòng</a> · <a href="#phan-6">Tải phim</a> · <a href="../docs/ket-noi-m1.pdf">Sơ đồ USB có ảnh</a> · <a href="van-hanh.html">Định dạng, phím tắt và cách xử lý lỗi</a></p>
+ </div>
+</details>
+<details><summary>Hỏi về M1 hoặc phân tích nhịp vừa đo</summary>
+ <p>Mở <a href="../#hoi-dap">Hỏi về M1</a>. Thử hỏi “R03 đo được gì?”, “So với R10 thì sao?” rồi “Số này từ đâu ra?”. Chọn <b>Đối chiếu</b> để đọc nguồn. Với <a href="#phan-4">phiên USB</a>, thử hỏi “Phân tích nhịp vừa rồi”.</p>
+ <p>Đọc USB và tra cứu trên máy không cần khóa API. Nếu bật GPT, máy chủ gửi câu hỏi và tối đa bốn lượt trò chuyện trước đến OpenAI. Chỉ chọn <b>Gửi U… cho GPT</b> khi bạn đồng ý chia sẻ tóm tắt nhịp. Tránh đưa thông tin cá nhân vào câu hỏi.</p>
+ <p><a href="../docs/gpt-usb.html">Cài máy chủ GPT và kiểm tra USB</a>. Không nhập khóa OpenAI lên website. Dịch vụ API có thể tính phí.</p>
+</details>
+<details><summary>Mở bản dự phòng trên máy tính</summary>
+ <div id="phan-5">
+ <p>Cài Python 3. Từ thư mục chứa thư mục <code>tn03</code>, mở cửa sổ lệnh trên Windows và chạy</p>
+ <pre><code>py -m http.server 8080 --bind 127.0.0.1</code></pre>
+ <p>Trên macOS hoặc Linux, thay <code>py</code> bằng <code>python3</code>. Mở <a href="http://127.0.0.1:8080/tn03/">bản cục bộ</a>. Nếu thiếu WebGL, dùng ảnh và phim thay cho mô hình 3D. Lưu dữ liệu rồi dừng máy chủ bằng Ctrl+C.</p>
+ <p>Trong bản sao, <code>assets/</code> chứa giao diện và mô hình, <code>data/</code> chứa số liệu, <code>docs/</code> chứa hồ sơ. Phim nằm ở <code>media/</code>, bài chiếu ở <code>slides/</code>, máy chủ GPT ở <code>bridge/</code> và kiểm thử ở <code>tests/</code>.</p>
+ </div>
+</details>
+<details><summary>Tải phim, lời đọc, phụ đề và tra cứu nguồn</summary>
+ <div id="phan-6">
+ <p>Các phim và mô phỏng trên nộm dùng <a href="../media/voice-credit.txt?v=oc6">giọng Trúc Ly tổng hợp bằng VieNeu-TTS v3 Turbo</a>. Phim nguyên mẫu có phần thuyết minh thay âm thanh hiện trường.</p>
+ <ul class="movies">
+  <li><a href="../#ban-tin">Bản tin y sinh · 01:28</a><div><a href="../media/m1-bantin.mp4?v=oc6" download>MP4</a> · <a href="../media/m1-bantin.vtt?v=oc6" download>Phụ đề</a> · <a href="../media/m1-bantin.txt?v=oc6" download>Lời đọc</a></div></li>
+  <li><a href="../#phim-that">Nguyên mẫu M1 · 00:24</a><div><a href="../media/nguyen-mau.mp4?v=oc6" download>MP4</a> · <a href="../media/nguyen-mau.vtt?v=oc6" download>Phụ đề</a> · <a href="../media/nguyen-mau.txt?v=oc6" download>Lời đọc</a></div></li>
+  <li><a href="../#chot-m5">Tháo và ráp chốt M5 · 00:19</a><div><a href="../media/chot.mp4?v=oc6" download>MP4</a> · <a href="../media/chot.vtt?v=oc6" download>Phụ đề</a> · <a href="../media/chot.txt?v=oc6" download>Lời đọc</a></div></li>
+  <li><a href="../#hoc-di-vat">Hóc dị vật ở người lớn · 00:19</a><div><a href="../media/hoc-di-vat.mp4?v=oc6" download>MP4</a> · <a href="../media/hoc-di-vat.vtt?v=oc6" download>Phụ đề</a> · <a href="../media/hoc-di-vat.txt?v=oc6" download>Lời đọc</a></div></li>
+ </ul>
+ <p><a href="../?use=adult#cau-tao">Cảnh bác sĩ hỗ trợ người lớn</a> là mô phỏng 3D. Nhóm chỉ thử M1 trên nộm. Đọc <a href="tai-lieu-tham-khao.html?v=oc6#nguoi-lon">nguồn và giới hạn</a> của cảnh này.</p>
+ <p><a href="../docs/tai-lieu-tham-khao.html">Tài liệu tham khảo</a> · <a href="van-hanh.html#nguon">Giấy phép và ghi công</a> · <a href="https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/blob/main/tn03/README.md">GitHub</a> · <a href="https://github.com/giakhanh22102004abcd-cmyk/giakhanh22102004abcd-cmyk.github.io/commits/main/tn03">Lịch sử mã nguồn</a></p>
+ <p>Nhóm tham khảo cách viết tài liệu kỹ thuật từ <a href="https://github.com/mrdoob/three.js/blob/r160/README.md">Three.js r160</a>, <a href="https://github.com/espressif/arduino-esp32/blob/3.0.0/README.md">Arduino-ESP32 3.0.0</a>, <a href="https://github.com/bogde/HX711/blob/0.7.5/README.md">HX711 0.7.5</a> và <a href="https://github.com/GoogleChromeLabs/serial-terminal/blob/5adda5a9b239988e172166d529be80d56a0a3a46/README.md">Serial Terminal 5adda5a</a>. Số đo của M1 lấy từ hồ sơ TN03.</p>
+ </div>
+</details>
+<footer><a href="#phan-1">Lên đầu trang ↑</a><a href="../#hoi-dap">Hỏi về M1 →</a><a href="../docs/huong-dan.docx" download>Tải hướng dẫn Word ↓</a></footer>
+</main>
+</body>
+</html>

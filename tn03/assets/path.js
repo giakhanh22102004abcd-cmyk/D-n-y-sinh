@@ -79,28 +79,29 @@
 })();
 
 // December module. The movie shows the physical assembly, not an isolated view of the part.
+// The edit adds a 3 s title before the 17 s of original footage.
 const studyParts = [
- {photos:['z05','z13','z01'],time:14.4,cue:'Dây đai dưới cụm ép',ask:'Khi siết lại đai, cần kiểm tra gì trước khi ép?',answers:['Màu dây tín hiệu','Số đọc khi bỏ tải'],ok:1,why:'Đai có thể làm thay đổi tải ban đầu. Gá xong, nhấc tay khỏi tấm và kiểm tra điểm không trước mỗi lượt đo.'},
- {photos:['z03','z05','z07'],time:11.5,cue:'Cụm gá nhìn từ trên',ask:'Chi tiết nào giới hạn hành trình của tấm ép?',answers:['Bu lông chặn','Dây đai'],ok:0,why:'Ngàm giữ hai tấm song song. Bu lông giới hạn hành trình. Kích thước M5 × 35 mm được ghi cho bản tháng 11.'},
- {photos:['z04','z03','z07'],time:11.5,cue:'Vị trí cụm đo trong máy',ask:'R03 có lực trái 19,48 N và phải 45,14 N. Hợp lực lệch về đâu?',answers:['Sang trái','Sang phải'],ok:1,why:'Ở đỉnh R03, gối phải chịu 69,9% tổng lực. Với hai gối cách tâm 13 mm, độ lệch quy đổi là +5,16 mm. Cần hiệu chuẩn riêng trước khi đánh giá độ chính xác.'},
- {photos:['z07','z02','z03'],time:11.5,cue:'Tấm ép trên cụm bụng',ask:'Tại đỉnh tổng lực, cần cộng hai số đọc nào?',answers:['Hai số cùng thời điểm','Đỉnh riêng của từng gối'],ok:0,why:'Tấm ép truyền tải xuống cả hai gối. Mỗi gối có thể đạt đỉnh ở một thời điểm khác nên phải dùng hai giá trị cùng thời điểm.'},
- {photos:['z02','z07','z06'],time:11.5,cue:'Vùng cảm biến trên tấm ép',ask:'Màng FSR trên mặt tấm giúp nhận biết điều gì?',answers:['Vùng có tiếp xúc','Tổng lực chính xác theo N'],ok:0,why:'Hai vùng bụng và ba vùng lưng ghi nhận tiếp xúc. Cụm 3D chỉ hiển thị hai màng ở bụng. Tổng lực trên tấm được tính từ hai gối đo.'},
- {photos:['z08','z14','z09','z10'],time:8.8,cue:'Từ cáp dẹt đến mạch đọc',ask:'Gần 200 dòng ghi mỗi giây có nghĩa là mỗi kênh đo mới 200 lần mỗi giây?',answers:['Có','Chưa đủ căn cứ'],ok:1,why:'Tốc độ ghi bản tin và tốc độ chuyển đổi của cảm biến có thể khác nhau. Kiểm tra cờ co_mau_moi trong dữ liệu D5 để đếm số mẫu mới.'},
- {photos:['z15','z18','z12','z23'],time:0,cue:'Màn hình và bo ESP32-S3',ask:'Vì sao nhóm ưu tiên USB khi trình diễn?',answers:['Hạn chế nhiễu quan sát được','Tăng tải danh định'],ok:0,why:'Trong hai pha 5 giây không tải, số lần kênh phải dưới −0,9 N giảm từ 48 xuống 0 sau khi tắt Wi-Fi. Phép thử cần được lặp lại để kiểm tra nguyên nhân.'}
+ {photos:['z05','z13','z01'],time:17.4,cue:'Dây đai dưới cụm ép',ask:'Khi siết lại đai, cần kiểm tra gì trước khi ép?',answers:['Màu dây tín hiệu','Số đọc khi bỏ tải'],ok:1,why:'Đai có thể làm thay đổi tải ban đầu. Gá xong, nhấc tay khỏi tấm và kiểm tra điểm không trước mỗi lượt đo.'},
+ {photos:['z03','z05','z07'],time:14.5,cue:'Cụm gá nhìn từ trên',ask:'Chi tiết nào giới hạn hành trình của tấm ép?',answers:['Bu lông chặn','Dây đai'],ok:0,why:'Ngàm giữ hai tấm song song. Bu lông giới hạn hành trình. Kích thước M5 × 35 mm được ghi cho bản tháng 11.'},
+ {photos:['z04','z03','z07'],time:14.5,cue:'Vị trí cụm đo trong máy',ask:'R03 có lực trái 19,48 N và phải 45,14 N. Hợp lực lệch về đâu?',answers:['Sang trái','Sang phải'],ok:1,why:'Ở đỉnh R03, gối phải chịu 69,9% tổng lực. Với hai gối cách tâm 13 mm, độ lệch quy đổi là +5,16 mm. Cần hiệu chuẩn riêng trước khi đánh giá độ chính xác.'},
+ {photos:['z07','z02','z03'],time:14.5,cue:'Tấm ép trên cụm bụng',ask:'Tại đỉnh tổng lực, cần cộng hai số đọc nào?',answers:['Hai số cùng thời điểm','Đỉnh riêng của từng gối'],ok:0,why:'Tấm ép truyền tải xuống cả hai gối. Mỗi gối có thể đạt đỉnh ở một thời điểm khác nên phải dùng hai giá trị cùng thời điểm.'},
+ {photos:['z02','z07','z06'],time:14.5,cue:'Vùng cảm biến trên tấm ép',ask:'Màng FSR trên mặt tấm giúp nhận biết điều gì?',answers:['Vùng có tiếp xúc','Tổng lực chính xác theo N'],ok:0,why:'Hai vùng bụng và ba vùng lưng ghi nhận tiếp xúc. Cụm 3D chỉ hiển thị hai màng ở bụng. Tổng lực trên tấm được tính từ hai gối đo.'},
+ {photos:['z08','z14','z09','z10'],time:11.8,cue:'Từ cáp dẹt đến mạch đọc',ask:'Gần 200 dòng ghi mỗi giây có nghĩa là mỗi kênh đo mới 200 lần mỗi giây?',answers:['Có','Chưa đủ căn cứ'],ok:1,why:'Tốc độ ghi bản tin và tốc độ chuyển đổi của cảm biến có thể khác nhau. Kiểm tra cờ co_mau_moi trong dữ liệu D5 để đếm số mẫu mới.'},
+ {photos:['z15','z18','z12','z23'],time:3,cue:'Màn hình và bo ESP32-S3',ask:'Vì sao nhóm ưu tiên USB khi trình diễn?',answers:['Hạn chế nhiễu quan sát được','Tăng tải danh định'],ok:0,why:'Trong hai pha 5 giây không tải, số lần kênh phải dưới −0,9 N giảm từ 48 xuống 0 sau khi tắt Wi-Fi. Phép thử cần được lặp lại để kiểm tra nguyên nhân.'}
 ];
 function studyEntry(){
  return '<section class="studyEntry panel"><div class="eyebrow">TỰ HỌC &nbsp; / &nbsp; M1 THÁNG 12</div><h2>Đối chiếu với máy thật</h2><p>Chọn một cụm để xoay mô hình, xem ảnh gốc và tìm chi tiết đó trong phim. Mỗi cụm có một câu hỏi tự kiểm tra.</p><div class="studyGrid">'+studyParts.map((v,i)=>'<button data-study="'+i+'"><img src="assets/photos/'+v.photos[0]+'.webp" loading="lazy" alt=""><span>'+componentNames[i]+'</span></button>').join('')+'</div></section>'
 }
 // Local file:// browsers often refuse .vtt requests. The same cues ship with the page.
-function filmTrack(id){
+function filmTrack(id,below=false){
  // The news clip already has captions printed in the picture.
- return location.protocol==='file:'?'':'<track kind="captions" label="Tiếng Việt" srclang="vi" src="media/'+id+'.vtt?v=nom2"'+(id==='m1-bantin'?'':' default')+'>';
+ return location.protocol==='file:'?'':'<track kind="captions" label="Tiếng Việt" srclang="vi" src="media/'+id+'.vtt?v=oc6"'+(id==='m1-bantin'||below?'':' default')+'>';
 }
 function lessonView(i,k){
  const s=studyParts[i];
- if(k<0)return '<video controls preload="metadata" playsinline poster="media/nguyen-mau.jpg?v=nom2" src="media/nguyen-mau.mp4?v=nom2#t='+s.time+'" aria-label="'+s.cue+'">'+filmTrack('nguyen-mau')+'</video>'+
+ if(k<0)return '<video controls preload="metadata" playsinline poster="media/nguyen-mau.jpg?v=oc6" src="media/nguyen-mau.mp4?v=oc6#t='+s.time+'" aria-label="'+s.cue+'">'+filmTrack('nguyen-mau')+'</video>'+
    '<div class="studyNote"><b>'+s.cue+'</b><br>Cảnh quay ngày 02/12/2026 có thuyết minh. Xem ảnh cận cảnh để nhận ra các chi tiết bên trong.'+
-   '<div class="studyLinks"><a href="media/nguyen-mau.txt?v=nom2" download>Lời đọc</a><a href="media/nguyen-mau.vtt?v=nom2" download>Phụ đề VTT</a></div></div>';
+   '<div class="studyLinks"><a href="media/nguyen-mau.txt?v=oc6" download>Lời đọc</a><a href="media/nguyen-mau.vtt?v=oc6" download>Phụ đề VTT</a></div></div>';
  const j=ph(s.photos[k]),f=photos[j];
  return '<button class="studyPhoto" data-photo="'+j+'" aria-label="Phóng to ảnh '+text(f.title)+'"><img src="assets/photos/'+f.file+'" alt="'+text(f.title)+'">'+icon('Expand')+'</button><div class="studyNote"><b>'+text(f.title)+'</b><br>'+text(f.note)+'</div>';
 }
