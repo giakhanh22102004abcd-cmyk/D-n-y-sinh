@@ -1175,25 +1175,38 @@ void main(){
    float q=row-405.+.18*(vert-251.);
    float h=vert-252.-.257*(row-405.);
    float rise=exp(-pow(abs((q+1.)/21.),2.)-pow(abs((h+3.3)/11.6),2.));
-   float throat=exp(-pow(abs((h-12.6-.025*q*q)/4.3),2.))*exp(-pow(abs((q+3.)/19.),2.));
-   float low=exp(-pow(abs((q-1.5)/10.1),2.)-pow(abs((h-24.2)/10.),2.));
-   float flank=exp(-pow(abs((q-21.+.011*h*h)/5.1),2.))*exp(-pow(abs((h-24.)/19.3),2.));
-   float arch=exp(-pow(abs((q-29.5+.014*h*h)/5.8),2.)-pow(abs((h-22.)/21.),2.));
-   float vallecula=exp(-pow(abs((q+20.-.007*h*h)/4.6),2.)-pow(abs((h-10.)/19.),2.));
-   float sliver=exp(-pow(abs((q+3.-.22*h)/5.),2.)-pow(abs((h-28.)/12.),2.));
-   float pin=exp(-pow(abs((h+4.9)/6.4),2.)-pow(abs((q+5.)/12.7),2.));
-   float u=smoothstep(363.,392.,row)*(1.-smoothstep(438.,463.,row))*smoothstep(217.,245.,vert)*(1.-smoothstep(290.,327.,vert));
-   vec3 surf=vec3(.147,.037,.018)+vec3(.149,.074,.052)*rise+vec3(.077,.041,.032)*pin;
-   surf+=vec3(.089,.035,.02)*flank+vec3(.057,.028,.016)*sliver;
-   surf*=1.-.59*throat-.29*low-.53*arch-.74*vallecula;
+   float throat=exp(-pow(abs((h-10.-.012*q*q)/6.8),2.))*exp(-pow(abs((q+3.)/20.),2.));
+   float u=smoothstep(354.,376.,row)*(1.-smoothstep(443.,462.,row))*smoothstep(218.,242.,vert)*(1.-smoothstep(297.,325.,vert));
+   vec3 surf=vec3(.174,.049,.026)+vec3(.235,.112,.073)*rise;
+   surf*=1.-.31*throat;
+   float fossa=0.,curtain=0.;
+   for(int k=0;k<3;k++){
+      float i=float(k),dp=vert-275.-1.63*i+2.1*sin(3.9*i);
+      float bend=398.+14.1*i+(.17-.093*i)*dp-(.009+.003*i)*dp*dp+.61*sin(.16*dp+i*.77);
+      float d=row-bend;
+      float mask=exp(-pow(abs(dp/(14.+1.46*i)),2.))*smoothstep(254.,267.,vert);
+      fossa+=mask*(.29*exp(-pow(abs(d/6.1),2.))+(.37-.046*i)*exp(-pow(abs(d/(2.61+.26*i)),2.)));
+      curtain+=mask*exp(-pow(abs((d-5.5)/3.9),2.));
+   }
+   surf+=vec3(.078,.037,.027)*curtain;
+   surf*=1.-min(.78,fossa);
+   float rim=exp(-pow(abs((row-436.+.009*(vert-267.)*(vert-267.))/4.6),2.)-pow(abs((vert-267.)/26.),2.));
+   surf*=1.-.63*rim;
    float trail=exp(-pow(abs((vert-230.-.839*(row-416.))/6.6),2.));
-   surf*=1.-.67*trail;
+   surf*=1.-.79*trail;
+   float d0=vert-279.,leftBorder=383.3-.0061*d0*d0+.09*d0;
+   float soft=exp(-pow(abs((vert-267.)/36.),4.));
+   float depth0=exp(-pow(abs((row-leftBorder)/7.1),2.))*soft;
+   float edge0=exp(-pow(abs((row-leftBorder-8.3)/5.9),2.))*soft;
+   surf+=vec3(.066,.022,.016)*edge0;
+   surf=mix(surf,vec3(.011,.0019,.0017),.978*depth0);
+   surf*=1.-.33*soft*exp(-pow(abs((row-leftBorder+1.2)/2.3),2.));
    surf*=1.+grain*.92+.038*sin(vert*.4+row*.24)+.024*cos(.74*row+3.*sin(.13*vert));
-   result=mix(result,max(vec3(.009,.001,.0008),surf),u*.88);
+   result=mix(result,max(vec3(.009,.001,.0008),surf),u*.93);
  }
 
  if(r>.8375&&r<.8425){
-   float cape=657.5+26.*exp(-pow(abs(y-114.)/88.,2.))+23.*smoothstep(278.,483.,y)+.048*max(0.,y-481.);
+   float cape=649.+36.*exp(-pow(abs(y-114.)/96.,2.))+10.*smoothstep(218.,399.,y)+.21*max(0.,y-325.)+.00123*pow(max(0.,y-367.),2.);
    float rear=(1.-smoothstep(cape-4.,cape+8.,x))*smoothstep(85.,150.,y);
    if(r>.8415)rear=smoothstep(86.,141.,y);
    float stem=1.-smoothstep(85.,155.,y);
@@ -1233,7 +1246,7 @@ void main(){
       palette=mix(palette,vec3(.922,.594,.529),.25*(1.-bony));
       result=mix(result,palette,w*.965);
    }else if(r<.8405){
-      float ribbon=x+.019*y-.00122*pow(max(y-244.,0.),2.);
+      float ribbon=x-.152*y-.00136*pow(max(y-285.,0.),2.);
       vec3 muscle=mix(vec3(.441,.083,.058),vec3(.766,.195,.119),.46+.21*sin(ribbon*.173)+.11*sin(.427*ribbon+.03*y));
       result=mix(result,muscle*(1.+.96*grain),.54*w);
    }else result=mix(result,vec3(.704,.429,.209)*(1.+.54*grain),.51*w);
@@ -1424,7 +1437,7 @@ void main(){
  }
  if(abs(r-.798)<.00039){
     result=tint*(.836+.151*nl+.083*facing+.49*grain);
-    vignette=smoothstep(207.,233.,x)*(1.-smoothstep(351.,378.,x));
+    vignette=smoothstep(207.,233.,x)*(1.-smoothstep(379.,407.,x));
  }
  if(abs(r-.254)<.0004){
    float side=smoothstep(215.,266.,x)*(1.-smoothstep(350.,380.,x));
@@ -1436,6 +1449,115 @@ void main(){
  }
  if(abs(r-.796)<.0004){
    result=mix(result,vec3(.792,.354,.208)*(1.+grain*.62),.37);
+ }
+  
+ if(abs(r-.423)<.00035||abs(r-.422)<.00035||abs(r-.421)<.00035||abs(r-.434)<.00035){
+    float bottom=1.-smoothstep(.4224,.4226,r);
+    float enamel=1.-smoothstep(.4214,.4216,r);
+    float reveal=smoothstep(184.,239.,x+.18*(y-236.));
+    float ao=.68+.204*nl+.18*facing+.38*grain;
+    vec3 tone=mix(vec3(.468,.472,.497),vec3(.697,.707,.758),enamel);
+    vec3 tooth=tint*tone*ao*(.711+.289*facing);
+    tooth+=vec3(.09,.091,.096)*pow(shine,51.)*facing;
+    result=tooth;
+    if(r>.43){
+      float rim=237.5+.0051*pow(abs(x-308.),2.)-3.8*0.0;
+      float d=rim-y;
+      float recess=exp(-pow(abs((d-3.3)/3.5),2.));
+      float roll=exp(-pow(abs((d-13.5)/9.3),2.));
+      vec3 post=mix(vec3(.065,.011,.009),vec3(.272,.042,.04),roll);
+      post=mix(post,vec3(.031,.006,.005),.86*recess);
+      result=mix(tint*ao,post*(1.+grain),smoothstep(289.,318.,x));
+    }
+    vignette=reveal;
+ }
+
+ if(abs(r-.254)<.00039){
+   float edge=1.-smoothstep(210.,256.,x);
+   float q=smoothstep(207.,223.,x);
+   vignette=max(vignette,.86+.14*q);
+   vec3 rosy=mix(vec3(.72,.348,.216),vec3(.87,.506,.35),smoothstep(.44,.84,facing));
+   result=mix(result,rosy,.185*edge);
+ }
+ if(abs(r-.423)<.00039||abs(r-.422)<.00039||abs(r-.421)<.00039||abs(r-.434)<.00039){
+   float veil=1.-smoothstep(211.,263.,x+.23*(y-232.));
+   result=mix(result,vec3(.48,.32,.205)*(1.+.42*grain),veil*.27);
+   vignette*=1.-.22*veil;
+ }
+ if(r>.8375&&r<.8425&&y>160.){
+   float stem=570.+.115*(y-215.)+3.55*sin((y-254.)*.015);
+   float distanceToSpine=x-stem;
+   float extent=8.+.082*max(0.,y-205.)+.00057*pow(max(0.,y-301.),2.);
+   float taper=smoothstep(187.,270.,y);
+   float nuchal=smoothstep(251.,474.,y+.13*(x-625.));
+   float along=x-.12*y-.0013*pow(max(0.,y-314.),2.);
+   if(r<.8385||r>.8415){
+     float w=1.-smoothstep(-2.,3.,distanceToSpine);
+     float ray=.5+.5*cos(.081*y+1.51*sin(y*.027)-.047*(x-572.));
+     float high=r>.8415?1.:0.;
+     vec3 bone=mix(vec3(.97,.782,.735),vec3(.992,.868,.81),.62*high+.3*ray);
+     bone*=1.+grain*.35;
+     result=mix(result,bone,.72*taper*(1.-w));
+     if(r<.8385){
+       float ramp=smoothstep(extent-14.,extent+13.,distanceToSpine);
+       vec3 fascia=mix(vec3(.968,.718,.658),vec3(.733,.35,.24),ramp*(1.-.68*nuchal));
+       result=mix(result,fascia*(1.+grain*.5),taper*.72*(1.-w));
+     }
+   }else{
+     float j=smoothstep(284.,513.,y-.35*(x-617.));
+     float fat=smoothstep(630.,692.,along+.136*y);
+     vec3 ochre=mix(vec3(.905,.558,.365),vec3(.818,.471,.23),.64*fat);
+     vec3 muscle=mix(vec3(.61,.116,.075),ochre,j);
+     vec3 surface=mix(muscle,vec3(.83,.509,.255),smoothstep(.8403,.841,r));
+     result=mix(result,surface*(1.+.045*sin(along*.55)+.38*grain),taper*(.09+.59*j));
+     float rim=1.-smoothstep(extent-4.,extent+21.,distanceToSpine);
+     result=mix(result,vec3(.97,.754,.635)*(1.+.4*grain),.72*rim*nuchal);
+   }
+ }
+
+ if(abs(r-.797)<.00037){
+    result=tint*vec3(.95,.916,.908)*(.84+.16*nl+.124*facing+.55*grain);
+    result*=1.-.42*smoothstep(351.,380.,x);
+    vignette=1.;
+ }
+ if(abs(r-.254)<.00037)result=mix(result,vec3(.313,.118,.109)*(1.+grain),smoothstep(363.,398.,x)*.34);
+ if(abs(r-.798)<.00037)result=mix(result,vec3(.496,.18,.15)*(1.+grain),smoothstep(350.,399.,x)*.63);
+ 
+ if(abs(r-.675)<.00038){
+
+   float x0=331.+.28*(y-382.);
+   float t0=smoothstep(x0-30.,x0+6.,x)*smoothstep(333.,382.,y);
+   float w=smoothstep(x0+4.,x0+26.,x);
+   vec3 skinW=mix(vec3(.87,.360,.184),vec3(.898,.318,.178),w);
+   result=mix(result,skinW*(1.+.57*grain),t0);
+ }
+ if(r>.8505&&r<.8545){
+   float n0=.952+.036*nl+.046*facing+.31*grain;
+   vec3 tone=tint*n0;
+   if(r<.8515){
+    float upper0=smoothstep(-18.,.7,z);
+    result=mix(result,tone*vec3(1.05,1.064,1.085),upper0);
+   }else if(r<.8525){
+    result=mix(result,tone,.93);
+    float t0=smoothstep(355.,385.,y);
+    vignette=fadeB;
+   }else{
+    result=tone;
+    if(r>.8535)result+=vec3(.097,.061,.049)*pow(shine,35.);
+    vignette=fadeB;
+   }
+ }
+ if(!obj&&x>176.&&x<225.&&y>219.&&y<307.&&abs(r-.254)>.0004){
+   float tipShade=exp(-pow(abs((x-194.)/11.3),2.)-pow(abs((y-266.)/27.),2.));
+   result=mix(result,vec3(.576,.339,.168)*(1.+grain*1.32),.8*tipShade);
+   if(abs(r-.698)<.0004||abs(r-.859)<.0004||abs(r-.681)<.0004)vignette=max(vignette,.96*tipShade);
+ }
+ if(abs(r-.856)<.0004)result*=1.-.32*smoothstep(223.,239.,x)*(1.-smoothstep(250.,282.,x));
+ if(abs(r-.858)<.00038){
+  result=mix(result,vec3(.16,.044,.024)*(1.+grain),1.-smoothstep(8.,28.,z));
+ }
+ if(abs(r-.388)<.00038){
+    result=mix(result,tint*(.889+.17*nl+.093*facing+.62*grain),.61)*vec3(.99,.94,1.012);
  }
 
  // Only the frontmost fragment is composited over the mannequin.
@@ -1582,10 +1704,11 @@ span('mandible',[[197,304],[220,328],[241,363],[292,375],[319,374]],[[198,333],[
 
  // Ligamenta flava bridge the laminae, with interspinous connective tissue posteriorly.
  const napeRoot=y=>rim(y)+arch(y)
- const skinLine=y=>657.5+26*gauss(y,114,88)+23*ease((y-278)/205)+.048*Math.max(0,y-481)
+ const skinLine=y=>649+36*gauss(y,114,96)+10*ease((y-218)/181)+.21*Math.max(0,y-325)+.00123*Math.max(0,y-367)**2
  const skyline=y=>Math.max(skinLine(y),napeRoot(y)+34)
- const fascia=y=>skyline(y)-16-4*gauss(y,215,80)
- const lam=y=>napeRoot(y)+11.4+3*gauss(y,372,103)
+ const fascia=y=>skyline(y)-16-4*gauss(y,215,80)-12*ease((y-322)/210)
+ const lam=y=>napeRoot(y)+10.5+5.5*ease((y-216)/130)+27*ease((y-302)/209)
+   +5.7*gauss(y,218,16)+5.8*gauss(y,267,16)+6.2*gauss(y,321,16)+6.2*gauss(y,377,18)+7.2*gauss(y,435,17)+9.2*gauss(y,496,21)
  function nape(name,A,B,d,h,palette,material,n=155,k=30){
   sheet(name,(u,v)=>{
    const y=17+(tail-17)*u;
@@ -1620,16 +1743,16 @@ span('mandible',[[197,304],[220,328],[241,363],[292,375],[319,374]],[[198,333],[
 
  function spin(y,len,drop,k){
   // Rounded section contours, separate from their neighbours across the interlaminar intervals.
-  const tip=[0,19,26,23.6,24,26,31,36,38,39,42,44][k]||31
-  const down=drop*.79
+  const tip=[0,19,25,25.6,28,33,37,46,51,54,55,56][k]||31
+  const down=drop*.91
   const h0=k===1?19.5:(k===2?23.4:23+Math.min(2,(k-3)*.6))
-  const thick=k===1?8.5:6.4
+  const thick=k===1?8.5:7.5+.34*ease((k-3)/4)
   sheet('lamina and spinous base '+k,(u,v)=>{
     const t=2*u-1;
     const w=tip+3.7*Math.sqrt(Math.max(0,1-t*t));
     let bulge=1.9*Math.pow(Math.abs(t),5)
     const left=-3.2+bulge+.3*sin(4*t)
-    const half=lerp(h0,thick,ease((v-.18)/.7))+1.8*gauss(v,.84,.1)
+    const half=lerp(h0,thick,ease((v-.09)/.79))+1.8*gauss(v,.84,.1)
     const yy=y+t*half+down*ease((v-.17)/.83)
     const xx=napeRoot(yy)+lerp(left,w,v)+.48*sin(v*PI)*sin(t*PI)
     const q=sin(PI*v)**.55*Math.max(0,1-t*t)**.46
@@ -1778,39 +1901,50 @@ return t=>{
    const back=ease((x-348)/52);
    return [x,y,1.6+2.2*val-.95*gauss(dist,9,7)-18*back,.86+.25*val-.26*gauss(dist,11,4.4)+.08*relief+.029*cos(.49*x+.61*y)];
  },[0x2e0e09,0x3b110b,0x43170d,0x532017,0x702320,0x8d302c,0x973531,0x872d2a,0x72201b,0x531914,0x401712,0x300e09],146,72,.425)
+
+ // The contralateral dental arches seen obliquely through the oral opening.
+ // Roots sit behind the scalloped gingiva. Occlusal tables have a central
+ // developmental furrow between the buccal and lingual cusps.
+ const upper=[[207.4,251.5,6.4,17.3],[221.7,244.4,6.9,20.12],[237.2,236.58,7.3,25],[255.25,226.3,7.47,27],[272,216.9,8.42,28],[290.4,211.75,8.68,28],[308.1,207.3,8.46,26]];
+ const underside=[[203.5,265.2,4.84,7.4],[211.2,257.8,5.51,8.5],[222.52,251.11,6.28,8.9],[235.3,244.66,6.48,8.2],[248.1,239.31,6.68,7.75],[261.8,234.82,6.98,8],[275.32,231.71,6.6,8],[288.81,228.56,6.88,9],[303.2,226.77,9.,9.5]];
  function crown(x,y,w,H,i,up){
-  const dir=up?1:-1, fang=i===2, rear=i>2;
-  const z0=(up?6.1:3.58)-.37*i
+  const fang=i===2, rear=i>2;
   sheet(up?'maxillary crown':'mandibular crown',(u,v)=>{
-   const z=sin((u-.5)*PI),r=Math.abs(z),rim=ease((v-.815)/.185);
-   const D=1-Math.pow(r,2.9),base=1-ease(v/.56),edge=1-ease((r-.74)/.27);
-   const tilt=up? .269+.021*i:.061;
-   const cusp=fang?1.6*(gauss(z,-.083,.51)-.36):rear? .80*cos(PI*(2*z+.92))+.35*z-.11*sin(i):.49*cos(PI*(1.83*z+.2));
-   const end=(w*(i<3?.32:.55))*Math.pow(r,i<3?4.:3.75);
-   const yy=dir*((v-1)*H+(cusp-end)*ease(v)+(1.7-3.1*r*r)*base);
-   const xx=w*z*(.91+.11*sin(v*2.9)-.21*base-(i<4?.17:0)*ease((v-.61)/.39));
-   const striae=.06*cos(z*10+.75)*ease(v/.4)*D;
-   const depth=z0+(2.28+1.77*sin(PI*v)+.7*v)*Math.pow(D,.79)-.62*rim+striae;
-   const face=.69+.22*D+.048*edge+.127*gauss(z,-.37,.19)+.038*cos(z*9+.61*v)-.047*i;
-   const lum=(up? .846:.717)*face*(.45+.54*ease((v-.06)/.71)-.09*rim);
-   return [x+xx+tilt*yy,y+yy-.323*xx-.37*sin(PI*v)*z,depth,lum*(up?1.10:.85)];
-  },[0x955f46,0xb8906d,0xcdb28d,0xd7c4aa,0xdfd1b7,0xe8dcc7,0xf0e3cd,0xb9a186],48,33,.423)
+   const z=sin((u-.5)*PI),r=Math.abs(z),rim=ease((v-.813)/.187),D=1-r**2.75;
+   const tilt=up? .238+.012*i:.1;
+   const cusp=fang?2.81*(gauss(z,-.065,.52)-.31):rear? .775*cos(PI*(2*z+.91))+.1*z:.35*cos(PI*(1.87*z+.15));
+   const end=w*(i<3?.31:.451)*Math.pow(r,i<3?4.1:3.7);
+   const yy=(up?1:-1)*((v-1)*H+(cusp-end)*ease(v)+(1.7-3.1*r*r)*(1-ease(v/.47)));
+   const xx=w*z*(.943+.047*sin(v*PI)-.15*(1-ease(v/.47))-(i<4?.092:.046)*rim);
+   const depth=(up?10.43:12.21)+(1.23+1.19*sin(PI*v)+.3*v)*Math.pow(D,.65)-.25*rim+.052*cos(z*10+.44)*D;
+   const face=.61+.22*D+.13*gauss(z,-.34,.17)+.035*cos(z*9+.67*v)-.011*i;
+   const lum=face*(.39+.68*ease((v-.08)/.71)-.072*rim);
+   return [x+xx+tilt*yy,y+yy-(up?.364:.284)*xx-.31*sin(PI*v)*z,depth,lum*(up?1.13:.95)];
+  },[0x906147,0xbb916f,0xceb192,0xe2ccb0,0xecd9c2,0xede2d0,0xf4ebdb,0xd8c7ad],37,31,up?.423:.422)
  }
- const upper=[[213,249,6.2,13],[227,240,6.6,14],[239.7,233.2,6.15,19],[254.9,225.7,6.51,22],[271.7,217.4,8.47,24],[290.3,212.5,8.25,24],[307,205.6,7.95,23]];
- const underside=[[216,259,5.93,4],[228,252,6.1,5],[240,244.7,5.9,5],[253,239.3,6.5,4],[267,235.4,7.4,5],[282,230.8,7.7,5.5],[299,226,9.24,6]];
- upper.forEach(([x,y,w,h],i)=>crown(x,y,w,h+4,i,true))
- underside.forEach(([x,y,w,h],i)=>crown(x,y+.52,w,h,i,false))
- // Posterior enamel seen obliquely above the tongue. Each occlusal surface
- // is a short raised saddle, with two asymmetric cusps and a fissure.
+ upper.forEach(([x,y,w,h],i)=>crown(x,y,w,h,i,true))
+ underside.forEach(([x,y,w,h],i)=>crown(x,y+.68,w,h,i,false))
+ span('reflected gingiva at the oral vestibule',[[192,239],[202,233],[215,225],[227,218],[240,214]],[[192,283],[205,287],[216,285],[226,279],[240,266]],[0xad7855,0x9c6552,0x7d4034,0x662921,0x7d3227,0x72241f],8.72,.51,38,29,.857)
+ const ridgePath=curve([[193,283],[200,276],[207,269.4],[215,262],[227,255],[240,249],[253,243],[267,239],[283,235],[302,232],[313,230],[322,229],[339,230],[347,234]]);
+ sheet('alveolar ridge and lower gingival cuff',(u,v)=>{
+   const pt=ridgePath(u),x=pt.x;
+   const depth=11.19+4.12*ease((v-.317)/.185)-19.11*ease((x-305)/31);
+   const papilla=.92*cos(.43*(x-253)-.0019*(x-249)*(x-249));
+   return [x,pt.y+lerp(-6.84,14.1,v)+papilla*(1-v),depth,.74+.18*sin(v*PI)+.05*cos(x*.49)];
+ },[0x63201d,0x931f1c,0xb74837,0xa3382b,0x7d211d,0x41150e],109,16,.434)
  underside.forEach(([x,y,w,h],i)=>{
   sheet('mandibular occlusal surface',(u,v)=>{
     let s=(u-.5)*2,t=(v-.5)*2;
-    let d=Math.sqrt(Math.max(0,1-s*s));
-    let cusp=.67+.3*gauss(s,-.32,.24)+.36*gauss(s,.447,.23)-.24*gauss(t,.05+.26*s,.26);
-    return [x+w*.96*s-.6*t,y+1.37+(3.14+i*.138)*d*t-2.04*s+.46*t*t-.22*cos(6*s),10+1.65*d*(1-t*t)*cusp,.23+1.09*d*(1-.44*t*t)*cusp];
-  },[0x776450,0xb9a489,0xcbbaa2,0xe7dcc2,0xcbb599,0xaa957a,0x685641],49,23,.421)
+    let d=Math.pow(Math.max(0,1-Math.abs(s)**2.67),.605), slope=.251+.392*(1-ease(i/4.63));
+    const valley=gauss(t,.08+.21*s+.093*cos(s*8),.19)*gauss(s,0,.71);
+    const cusps=gauss(s,-.43,.33)+gauss(s,.434,.264);
+    const groove=gauss(s,.06+.12*t,.12)*gauss(t,-.11,.75);
+    const rise=(.29*cusps-.41*valley-.24*groove)*ease((i-.8)/2.7);
+    return [x+w*.98*s-.33*t,y+1+(2.23+i*.252)*d*t-w*s*slope+.35*t*t-.44*cusps,
+     15.9+d*(1-t*t)*(.91+1.68*rise),.27+d**.68*(.81-.10*t*t+rise)];
+  },[0xa6856c,0xd9c0a6,0xe9dfc9,0xece4d4,0xf5e6cf,0xd5c4ac,0xb69676],40,26,.421)
  });
- // Short papillae meet the root margins, following the curvature of the alveolus.
+  // Short papillae meet the root margins, following the curvature of the alveolus.
  sheet('gingival margin of opposite dental arcade',(u,v)=>{
   let x=183+147*u;
   let y0=181.6+.00545*Math.pow(Math.max(0,303-x),2);
@@ -1820,11 +1954,11 @@ return t=>{
   const open=pulse(50.76,54.45,57.62,59.21);
  // Form an uninterrupted commissure up to the visible oral vestibule.
  const outer=curve([[163,189],[160,208],[156,217],[166+3*open,222],[174+4*open,230],[179+7*open,240],[185+8*open,254],[188+6*open,265],[189+4*open,273],[189+1*open,281],[188,287],[188,292]]);
- const innerEdge=curve([[187,184],[195,193],[209,203],[211,215],[213,224],[215,236],[220,245],[220,254],[221,263],[213,272],[205,280],[188,292]]);
+ const innerEdge=curve([[187,184],[195,193],[209,203],[210,214],[210,224],[209,236],[206,245],[204,254],[203,263],[206,272],[210,280],[188,292]]);
  sheet('vestibule and cheek continuous with lower lip',(u,v)=>{
   const e=outer(u),b=innerEdge(u),pt=e.lerp(b,v);
   const angle=gauss(u,.642,.046);
-  return [pt.x,pt.y,42.36-43*ease((v-.23)/.74)-5*ease((u-.72)/.24),.89+.08*sin(PI*u)-.066*angle];
+  return [pt.x,pt.y,42.36-43*ease((v-.235)/.7)-5*ease((u-.72)/.24),.89+.08*sin(PI*u)-.066*angle];
  },[0xc98d69,0xe7ac7c,0xedbd90,0xe6b388,0xd7a579,0xe1ac83,0xddaf84],111,65,.698)
  // Continuous palatal muscle from the fixed palate into a mobile velum.
  const a=seal,uv=426+63*a,uy=241-45*a
@@ -1851,7 +1985,11 @@ return t=>{
     let p=antPillar(u).lerp(postPillar(u),v);
     let x=p.x,y=p.y;
     let qx=x-406+.24*(y-254),qy=y-254-.24*(x-406);
-    let margin=gauss(qy,13+.018*qx*qx,4.4)*gauss(qx,-5,18);
+    let margin=gauss(qy,12+.008*qx*qx,5.4)*gauss(qx,-3,21);
+    const turns=qx+.010*(qy-16)*(qy-16)-.22*qy;
+    const pits=gauss(turns,-12,3.76)*gauss(qy,23,12.2)
+       +gauss(turns,-.55,3.49)*gauss(qy,24,14.37)
+       +gauss(turns,12.49,3.76)*gauss(qy,23.8,13.68);
     let skin=gauss(qx,27-.010*qy*qy,5.75)*gauss(qy,21,25);
     let surface=gauss(qx,-1,22)*gauss(qy,-2,12.1);
     let glint=gauss(qx,-7,14)*gauss(qy,-3,6);
@@ -1859,8 +1997,8 @@ return t=>{
     let rise=gauss(qx,24-.009*qy*qy,5);
     let ridge=gauss(qx,-23+.009*qy*qy,6.5);
     let soft=sin(PI*u)*sin(PI*v);
-    return [x-.36*squeeze(y)-4.2*lift*surface-3.4*surface+2.45*margin, y-11*lift-6*a*(1-u)+1.1*surface, 7.21+soft*(.9+12.1*surface+3.2*skin-2.45*margin+2.75*rise+2.1*ridge-1.14*fold),
-       .72+1.03*surface+.34*glint-.37*margin+.27*skin-.24*fold+.33*rise+.11*ridge+.063*cos(29*v-3*sin(11*u))+.021*cos(x*.58+y*.41)];
+    return [x-.36*squeeze(y)-4.2*lift*surface+1.1*surface+2.45*margin, y-11*lift-6*a*(1-u)+1.1*surface, 7.21+soft*(.9+14.1*surface+3.2*skin-1.27*margin-4.77*pits+2.75*rise+2.1*ridge-1.14*fold),
+       .72+1.03*surface+.34*glint-.125*margin-.327*pits+.27*skin-.24*fold+.33*rise+.11*ridge+.063*cos(29*v-3*sin(11*u))+.021*cos(x*.58+y*.41)];
  },[0x40150e,0x652a1a,0x8a4930,0x9d5a40,0x9b573c,0x91482e,0x853e28,0x9d593b,0x813921,0x4a160b],133,83,.741)
  sheet('hard and soft palate',(u,v)=>{
     let p=upperP(u).lerp(lowerP(u),v);
@@ -1924,63 +2062,92 @@ return t=>{
  // the median glossoepiglottic fold and the floor of the vallecula.
  const m=pulse(17.56,20.28,29.9,32.44),q=pulse(19.25,24.9,29.06,32.34),p=pulse(22.5,27.26,29.8,32.7)
  const h=lift,gx=367+X,gy=341+Y
- const top=[[205,276-41*m],[216,257-41*m],[247,246-46*m],[288,238-45*m],[319,238-46*m],[351,246-50*q-8*(m-q)],[379+4*q+13*p,264-34*q-26*p],[388+22*q+21*p,285-35*q-17*p],[382+17*q+28*p,306-27*q-16*p],[368+10*q+25*p,323-26*h],[gx,gy]]
+ const top=[[209,269-41*m],[220,257.5-41*m],[247,249-48*m],[288,240-46*m],[319,239-47*m],[351,246-50*q-8*(m-q)],[375+8*q+12*p-10*h,264-34*q-26*p],[381+18*q+18*p-22*h,280-30*q-14*p],[378+14*q+14*p-22*h,299-24*q-15*p],[375+3*q+6*p-14*h,316-26*h],[gx,gy]]
  const core=[[205,276-41*m],[224,274-24*m],[250,271-19*m],[272,274-22*m],[294,275-24*m],[317,279-20*m],[341,285-15*m],[355+16*q,294-10*h],[361+11*q,309-21*h],[361,324-22*h],[gx,gy]]
- const root=[[205,276-41*m],[224,288-10*m],[249,312],[259,333],[280,346],[301,353-10*h],[320,356-19*h],[334,355-22*h],[346,353-27*h],[358+X,347+Y],[gx,gy]]
+ const root=[[223,279-36*m],[228,288-10*m],[249,312],[259,333],[280,346],[301,353-10*h],[320,356-19*h],[334,355-22*h],[346,353-27*h],[358+X,347+Y],[gx,gy]]
  span('floor of the mouth',[[180,297],[241,279],[299,296],[358,289],[gx-2,gy-10]],[[195,359],[240,381],[307,373],[344,375],[gx-5,gy+15]],flesh,-5,9,55)
  const A=curve(top),B=curve(core),D=curve(root)
  // A single curved tongue, from the free tip to the vallecula. The inferior
  // contour and lingual floor follow the same boundary during elevation.
- const ventral=curve([[205,276-41*m],[216,277-35*m],[239,276-29*m],[260,274-30*m],
-   [282,272-34*m],[305,272-34*m],[321,276-28*m],[330+3*q,281-21*m],[338+7*q,286-22*h-6*m],
-   [358+8*q,298-20*h-3*m],[366+6*q,313-22*h],[gx,gy]]);
- const crease=curve([[205,276-41*m],[218,284-34*m],[239,288-22*m],[257,290-16*m],
-   [277,293-18*m],[299,295-18*m],[318,307-17*m],[335,303-18*h-5*m],[345+5*q,299-19*h-6*m],
-   [358+8*q,300-19*h-3*m],[365+3*q,314-19*h],[gx,gy]]);
- const inner=curve([[205,276-41*m],[220,286-33*m],[238,294-15*m],[260,298-12*m],
+ const attachX=374+10*q+14*p-20*h, attachY=287-19*q-9*p;
+ const ventral=curve([[209,269-41*m],[219,276.5-36*m],[239,275-27*m],[260,273-27*m],
+   [282,272-30*m],[305,273-30*m],[321,276-25*m],[330+5*q,280-20*m],[341+11*q,284-19*h-8*m],
+   [356+10*q+7*p-10*h,285-20*h-8*m],[attachX,attachY],[gx+8,gy-17],[gx,gy]]);
+ const crease=curve([[221,277.5-37*m],[227,282-34*m],[239,286-23*m],[257,288-18*m],
+   [277,290-18*m],[299,292-17*m],[318,298-16*m],[335+3*q,299-15*h-5*m],[351+7*q+2*p,295-16*h-7*m],
+   [365+8*q+7*p-10*h,289-19*h-8*m],[attachX,attachY],[gx+8,gy-17],[gx,gy]]);
+ const inner=curve([[222,278-36*m],[227,286-33*m],[238,294-15*m],[260,298-12*m],
    [281,302-11*m],[299,305-12*m],[320,314-13*m],[335+2*q,312-13*h],[350+7*q,305-16*h],
-   [362+3*q,314-16*h],[gx,gy]]);
+   [367+7*q+7*p-10*h,300-18*h-10*m],[attachX,attachY+3],[gx+8,gy-17],[gx,gy]]);
  const row=(u,v)=>{
-   const R=[A(u),ventral(u),crease(u),inner(u),D(u)];
+   const a=A(u),b=ventral(u),c=crease(u);
+   // A semielliptical sagittal cap continues the upper and lower surfaces.
+   const tip=1-ease(u/.265),curveTip=Math.min(1,v/.44),apex=266.4-38.3*m;
+   const run=Math.min(1,u/.265);
+   const xLead=218+39*run-(9.4+1.1*m)*sin(PI*curveTip)*(1-ease(u/.179));
+   a.x=lerp(a.x,xLead,tip);b.x=lerp(b.x,xLead,tip);
+   const tipY=apex-8.65*cos(PI*curveTip);
+   const contour=tipY+(1-curveTip)*(-(12.6+8.6*m)*run)+curveTip*(1.8+2.2*m)*run;
+   const height=tip*(1-ease(u/.15));
+   a.y=lerp(a.y,apex-8.65-(12.6+8.6*m)*run,tip);
+   b.y=lerp(b.y,apex+8.65+(1.8+2.2*m)*run,tip);
+   const radiusFix=(contour-lerp(apex-8.65-(12.6+8.6*m)*run,apex+8.65+(1.8+2.2*m)*run,curveTip))*height;
+   a.y+=radiusFix;b.y+=radiusFix;
+   const R=[a,b,c,inner(u),D(u)];
    const knots=[0,.44,.608,.728,1]; let j=0;while(j<3&&v>knots[j+1])j++;
    return R[j].lerp(R[j+1],C((v-knots[j])/(knots[j+1]-knots[j])));
  };
  sheet('dorsum, intrinsic tongue and root',(u,v)=>{
   const p=row(u,v), roll=sin(PI*u)**.47;
-  const ridge=gauss(v,.431,.031), fold=gauss(v,.59,.09)*gauss(u,.48,.29);
-  const light=gauss(u,.615,.28)*gauss(v,.424,.039);
+  const narrow=ease((u-.015)/.69);
+  const ridge=gauss(v,.411,.045), fold=gauss(v,.557,.085)*(.38+.62*gauss(u,.43,.3));
+  const light=gauss(u,.615,.28)*gauss(v,.391,.063);
   const striae=(.042*cos(194*u+v*17)+.017*cos(362*u+v*33))*ease((v-.73)/.095)*sin(PI*u);
   const pores=striae+.022*sin(u*249+v*21)*sin(u*85-v*32)+.012*sin(u*501+v*122);
-  const z=23+roll*(3+9.3*gauss(v,.27,.29)+1.48*ridge-5.6*fold+2.6*gauss(v,.732,.064));
+  const z=25.35-2.35*ease(u/.18)+3.81*gauss(u,.086,.094)*gauss(v,.236,.159)+roll*(2+(7.8+3.12*narrow)*gauss(v,.27,.29)+1.67*ridge-7.4*fold+2.6*gauss(v,.732,.064));
   const wet=(1-.28*m)*gauss(v,.115+.073*cos(u*7.2+1.8)+.002*sin(49*u),.026)
     *(.065+1.46*gauss(u,.65,.081)+.69*gauss(u,.343,.061)+.13*gauss(u,.52,.21))
     +.19*gauss(v,.185,.11)*gauss(u,.56,.185)
-    +1.15*gauss(v,.408+.003*sin(41*u),.009)*gauss(u,.532,.135)
+    +1.05*gauss(v,.348+.018*sin(8*u+.7),.015)*gauss(u,.43,.179)
     +.72*gauss(v,.23,.092)*gauss(u,.778,.018)
     +.32*gauss(v,.413,.062)*gauss(u,.604,.11);
-  const film=.39*wet+gauss(v,.433+.004*sin(u*32),.013)*(.09+1.02*gauss(u,.69,.086)+.32*gauss(u,.42,.24))
+  const film=.39*wet+gauss(v,.397+.013*sin(u*16),.018)*(.08+.78*gauss(u,.62,.086)+.23*gauss(u,.42,.24))
      +.35*gauss(v,.723,.018)*gauss(u,.635,.26)+.51*gauss(v,.166,.069)*gauss(u,.48,.064)
      +.33*gauss(v,.432,.016)*gauss(u,.75,.15)*(.47+.53*cos(323*u));
-  return [p.x,p.y,z,(.71+.214*roll+.47*light+.31*gauss(v,.725,.039)-.59*fold+pores+film)
+  return [p.x,p.y,z,(.71+.142*gauss(u,.105,.148)*gauss(v,.199,.141)+.214*roll+.47*light+.31*gauss(v,.725,.039)-.712*fold+pores+film+.10*gauss(v,.33,.08))
     *(1-.17*gauss(u,.886,.064))];
- },[0x804d36,0xbd7856,0xd18e6c,0xe79b77,0xe39774,0xd88769,0xe89572,0xf9b695,0xb86c4d,0x602918,0x452015,0x723c2a,0xbb5a4b,0x8c3029,0x78251f,0x843328,0x67221a],219,136,.254);
- // Separate reflected mucosal margin beneath the free tongue. Its specular
- // line follows the fold rather than forming a second muscular mass.
- sheet('reflected margin of the sublingual fold',(u,v)=>{
-   const k=.032+.851*u;
-   const depth=sin(PI*u);
-   let pc=crease(k),pt=ventral(k),lever=ease((k-.485)/.27);
-   let h=1.2+4.1*Math.pow(depth,.7)+2.35*lever;
-   const y=pc.y-1.1+(.1+.04*m)*(pt.y-pc.y)+(2*v-1)*h;
-   let z=39.86+1.17*sin(v*PI)*depth-4.4*ease((u-.865)/.135);
-   return [pc.x,y,z,.91+.096*cos(.031*pc.x)+.093*sin(PI*v)+.07*cos(u*43+v*.81)];
- },[0x391d1d,0x512520,0x803935,0xbb6257,0xffc7b9,0xe69284,0xab544b,0x904439,0x693027,0x462321],188,41,.798)
+ },[0x804d36,0xbd7856,0xd18e6c,0xe79b77,0xe39774,0xd88769,0xf39d80,0xb36550,0x3a1916,0x210f10,0x321d1e,0x67332e,0xbb5a4b,0x8c3029,0x78251f,0x843328,0x67221a],219,136,.254);
+ // A single mucosal sheet with a projecting median eminence and lateral recesses.
+ const highLip=curve([[219,277-37*m],[230,281-31*m],[247,284-23*m],[270,286-19*m],[299,288-19*m],[312,290-18*m],[325+2*q,293-16*h-5*m],[337+4*q,296-15*h-6*m],[352+6*q+4*p,291-19*h-8*m],[369+10*q+11*p,287-21*h-9*m],[376+12*q+14*p,286-21*h-8*m]]);
+ const lowLip=curve([[219,277-37*m],[229,287-32*m],[248,291-16*m],[273,295-13*m],[298,301-12*m],[308,310-13*m],[317,318-13*h-3*m],[333,326-17*h-3*m],[348+X*.42,323-24*h],[363+X*.64,329-28*h],[369+X*.68,332-29*h]]);
+ sheet('sublingual floor and median eminence',(u,v)=>{
+    const top=highLip(u),bot=lowLip(u),k=ease((u-.42)/.4);
+    const thick=bot.y-top.y;
+    const d=v*thick, outer=ease((u-.67)/.33);
+    const t=top.lerp(bot,v);
+    t.x-=20*h*ease((u-.578)/.422)*(1-v);
+    t.y+=6*h*ease((u-.56)/.44)*(1-v);
+    t.y-=2.15*ease((u-.52)/.34)*(1-v);
+    t.x+=(5.6+5*h)*outer*sin(PI*Math.pow(v,.76));
+    const median=gauss(t.x,332+3*q+.16*d,7.+.16*d)*k;
+    const crest=gauss(d,4.1+1.25*median,2.9+2.1*median);
+    const bridge=gauss(v,.39,.32);
+    const furrow=gauss(t.x,355+4*q-.22*d,10.8)*bridge;
+    const lateral=gauss(t.x,310-.18*d,11.7)*bridge;
+    const insertion=gauss(t.x,367+11*q+10*p-.17*d,5.21)*gauss(d,16,11);
+    const light=.707+.137*bridge-.34*insertion+.24*gauss(t.x,371+10*q+8*p,2.4)*gauss(d,15,11)+.23*median-.38*furrow-.24*lateral
+          +.72*crest+.97*gauss(d,4.11+1.28*median,1.58)*(.62+.38*median)
+          -.54*gauss(d,.15,1.87)-.16*gauss(v,1.,.16)+.041*cos(.183*t.x-.066*t.y);
+    const edge=ease((u-.887)/.113);
+    const z=40.44+1.16*crest+3.69*median*(.34+.66*bridge)-.41*furrow-.47*lateral-.43*edge-.65*insertion;
+    return [t.x,t.y,z,light*(1-.5*edge)];
+ },[0x361614,0x93493e,0xbc746a,0xa1584c,0x87473f,0x79443c,0x723d39,0x70413b,0x71403b,0x663834,0x59312e],226,93,.856)
  // Genioglossus: anterior fibers rise toward the tip, central fibers
  // fan into the tongue body, inferior fibers continue toward the hyoid.
  // The fan and the floor share an insertion line that travels with the lower tongue.
  // Unbroken midline band: arc follows the underside of the intrinsic
  // muscle, texture follows the rays of the superior mental spine.
- const lower=curve([[205,276-41*m],[220,307-10*m],[234,338],[245,340-3*h],
+ const lower=curve([[223,279-36*m],[228,307-10*m],[234,338],[245,340-3*h],
    [264,339-6*h],[290+X*.35,341-15*h],[309+X*.65,352-22*h],[332+X,356+Y],
    [344+X,352+Y],[356+X,346+Y],[gx,gy]]);
  sheet('genioglossus from superior genial spine to intrinsic tongue',(u,v)=>{
@@ -2000,8 +2167,9 @@ return t=>{
  },[0xd48767,0x963d2a,0x842c23,0x82261d,0x73221c,0x6d1e19,0x69201b,0x74241c,0x77301e],191,89,.56)
  // Round lip, dry vermilion, wet inner mucosa and return into the labial sulcus.
  // The lower lip follows the outside mandibular profile, anterior to the teeth.
- const labialOuter=curve([[193,275],[190,282],[185,288],[177,291],[167,293],[161,299],[161,307],[164,314],[172,320],[181,324],[186,331],[190,338]]);
- const labialInner=curve([[193,275],[205,277],[211,281],[213,289],[215,293],[217,296],[220,301],[223,308],[224,317],[222,326],[219,332],[215,341]]);
+ const labialOuter=curve([[190,264],[190,282],[185,288],[177,291],[167,293],[161,299],[161,307],[164,314],[172,320],[181,324],[186,331],[190,338]]);
+ const labialInner=curve([[190,264],[202,271],[213,280],[213,289],[215,293],[217,296],[220,301],[223,308],[224,317],[222,326],[219,332],[215,341]]);
+ span('buccal vestibule adjoining lower lip',[[186,249],[192,242],[200,239],[208,254],[214,267],[222,269]],[[186,249],[190,282],[195,296],[208,295],[219,282],[222,269]],[0xc7956d,0xd5a776,0xd09d73,0xc88a62,0xddad87],7.52,1.4,42,24,.859)
  sheet('lower lip with rounded transition into the chin',(u,v)=>{
     const pt=labialOuter(u).lerp(labialInner(u),v);
     const bulge=sin(PI*v)*sin(PI*u),uRed=gauss(u,.45,.187);
@@ -2058,15 +2226,6 @@ return t=>{
     let pore=.022*cos(q.x*1.13+q.y*.72)*cos(.39*q.x-.81*q.y);
     return [q.x,q.y,37.5+4.5*roll+.4*cos(v*2.4),.98+roll*.025+pore]
  },[0xa95c49,0xe6a695,0xf7d8ca,0xfddac6,0xf7d7c8,0xefc2ad,0xe09b82,0xad6e5a],129,65,.756)
- // Fine anterior bands terminate on the inner cortex.
- for(let f=0;f<3;f++){
-   const ends=[250,267,262],mid=[315,325,335];
-   sheet('anterior attachment '+f,(u,v)=>{
-     const x=lerp(ends[f],289+5*f,u),y0=mid[f]-(6+f)*u+.7*sin(PI*u);
-     const w=(1.46+1.45*u+.42*sin(PI*u))*(.76+.24*ease(u*12));
-     return [x,y0+(2*v-1)*w-ease(u)*(9*m+6*h),42.86+.32*sin(PI*v)-2.2*ease(u),.77+.16*sin(v*PI)+.05*cos(19*v)]
-   },[0x812f2a,0xbc3e39,0xc34740,0xb13630,0x9c302a],63,19,.797);
- }
  // Inferior mucosa and floor are blended into the mandible, leaving the
  // inset from the overlying ventral tongue clearly visible as it elevates.
  span('interwoven floor and mandibular insertion',[[222,312],[239,321],[257,327-5*h],[284+X*.5,327-13*h],[310+X*.7,331-19*h],[339+X,342+Y],[370+X,335+Y]],[[223,348],[252,365-7*h],[267,363-9*h],[281,364-11*h],[303+X*.6,365-18*h],[338+X,361+Y],[370+X,336+Y]],[0x89322a,0x8e3421,0xb64123,0xd47954,0xe5a864,0xedb97e],27.2,1,83,32,.752)
@@ -2085,7 +2244,9 @@ return t=>{
    const a=cervical(u),b=behind(u);
    const bMix=1-ease((u-.23)/.55);
    const pt=a.lerp(b,v);
-   return [pt.x+X*v*bMix,pt.y+Y*v*bMix,20.1+v*1.9+2.4*sin(PI*v)+.07*cos(u*27+v*6)-6*ease((v-.951)/.049)+2.84*ease((u-.24)/.26),
+   const hY=pt.y+Y*v*bMix;
+   const hX=Math.min(pt.x+X*v*bMix,trX(hY)-14-7*gauss(hY-Y,391,29));
+   return [hX,hY,20.1+v*1.9+2.4*sin(PI*v)+.07*cos(u*27+v*6)-6*ease((v-.951)/.049)+2.84*ease((u-.24)/.26),
     .9+.11*sin(v*PI)+.045*cos(u*19+v*4)];
  },[0xb88350,0xc4905d,0xd9a36d,0xe5ab72,0xe4a068,0xe29961,0xdb8f64,0xc27c54,0xae6841,0x914424],115,54,.675)
  span('submental fold',move([[248,343],[282,334],[306,333],[336,341],[363,340],[380,342]]),move([[248,343],[282,365],[314,379],[351,377],[375,363],[380,342]]),[0x833a26,0xab5a37,0xc78352,0xe2a270,0xe9ab72],24,1.32,65,29)
@@ -2098,45 +2259,80 @@ return t=>{
  span('connective tissue around the hyoid',[[283,320-11*m],[296,316-12*m],[312+X*.35,319-15*h],[323+X*.63,329-19*h],[337+X*.78,334-26*h],[349+X*.94,338-29*h],[360+X,340+Y]],[[283,320-11*m],[291+X*.22,333-7*h],[303+X*.49,335-14*h],[318+X*.59,338-21*h],[329+X*.75,342-28*h],[347+X*.91,344-31*h],[360+X,340+Y]],[0x844a41,0xbe8d7b,0xb88673,0xd1a795,0xb77c69,0x995d47],37.45,1.48,102,33,.795)
  span('suprahyoid floor',[[224,366],[241,354-2*h],[257,345-4*h],[279,338-9*h],[304,334-15*h],[322+X*.65,336-21*h],[334+X*.95,339-29*h],[341+X,348+Y]],[[224,367],[247,368-2*h],[266,364-6*h],[284,360-10*h],[305,361-17*h],[322+X*.74,365-25*h],[336+X*.95,359-29*h],[341+X,348+Y]],[0xa96547,0xe48c68,0xee9b75,0xf7aa7f,0xf2a076,0xde8d61,0xc98967],37.7,1.71,133,38,.796)
 {
-    const root=[[285,305],[277,308],[270,310],[271,312],[276,315],[271,321],[268,327],[264,334],[258,342]];
-    const distal=[[285,305],[295,306],[298,308],[303,311],[304,315],[300,320],[293,326],[281,331],[258,341]];
-    const leftEdge=curve(root),rightEdge=curve(distal);
-    sheet('short genioglossal fascicles at the anterior insertion',(u,v)=>{
-    const pt=leftEdge(v).lerp(rightEdge(v),u);
-    const groove=.5+.5*cos(v*29+.34*sin(u*PI));
-    const dx=ease((pt.x-246)/60);
-    return [pt.x-.34*lift*dx*18,pt.y-(10*m+8*lift)*dx,41.55+1.3*sin(PI*u)*sin(PI*v)-.44*groove+1.31*(1-u),
-      .76+.13*sin(PI*u)+.14*groove+.04*sin(142*v-3*u)];
- },[0x6a2421,0xad342f,0xb83a35,0xc33f38,0xb33230,0xcb4137,0xc43a30,0xb93b2a,0x8d3326],84,45,.759)
+    // Coronal cutback of the anterior floor. A single fan, with the fixed
+    // attachment along the genial cortex and the mobile margin following the tongue.
+    const origin=curve([[278,300],[272,304],[266,307],[257,309],[247,311.8],[246,316],
+        [251,316.7],[262,316],[268,317],[266,320],[261,325],[260,329],
+        [255,334],[254,338],[250,343],[249,345.8],[248,347.4]]);
+    const fan=curve([[278,300],[291,300.5],[302,303.4],[313,307.3],[316,311],[317,315.6],
+        [315,319],[309,321.6],[305,324],[306,325],[305,328],[302,330.7],
+        [300,332.6],[287,335.7],[273,339.4],[259,343.1],[248,347.4]]);
+    sheet('genioglossal muscle, continuous visible fan on the inner mandibular cortex',(u,v)=>{
+      const pt=origin(v).lerp(fan(v),u);
+      const A=sin(PI*u),B=sin(PI*v),core=A*B;
+      const mobile=ease((pt.x-253)/62),dorsal=1-ease((pt.y-309)/34);
+      const x=pt.x-7.4*h*mobile+1.2*core;
+      const y=pt.y-m*(2.8+7.35*dorsal)*mobile-h*(4.6+7.15*mobile)*mobile-.9*core;
+      const t=(pt.y+.207*(pt.x-281)+.0018*(pt.x-281)**2-315.)*.93;
+      const fiber= .047*cos(t*1.07+.14*sin(pt.x*.28))+.026*sin(t*3.17+pt.x*.07)+.012*cos(t*6.07+.3*pt.x);
+      const roll=gauss(v,.42,.287),slope=.95+.087*A-.076*gauss(u,.972,.071);
+      const z=41.52+.69*(1-u)+1.72*core+.19*roll+.59*fiber-.76*gauss(u,.97,.06);
+      const light=(.705+.172*roll+.078*B+fiber-.23*gauss(v,.02,.084)-.16*gauss(v,.98,.092)
+                  -.13*gauss(v,.565,.04)) * slope;
+      return [x,y,z,light];
+    },[0x93362d,0xa92f2d,0xc4413a,0xc53b33,0xb73430,0xc84135,0xb1362c,0xb12b24,0x98302b],116,130,.759)
  }
   span('thyrohyoid membrane',move([[327,356],[341,356],[354,365],[353,382],[347,395]]),move([[327,356],[359,351],[375,358],[368,378],[347,395]]),[0xbe6642,0xe9a97c,0xe4b78c,0xdca57a,0xbf7352,0x88351f],25,1.9,44,28)
- span('cricothyroid membrane',move([[360,420],[365,440],[370,459],[383,468]]),move([[380,426],[389,439],[396,455],[393,470]]),[0xb5613f,0xd3885f,0xe0a075,0xdb9966,0x84402d],24,1.3,38,18)
- span('thyroid cartilage',move([[360,378],[350,383],[345,394],[348,410],[356,430],[364,441],[372,445],[383,443]]),move([[360,378],[366,381],[371,389],[377,404],[384,422],[385,432],[384,440],[383,443]]),[0xb7744b,0xd19c66,0xdfb486,0xe4b98b,0xe3b68b,0xe5b38d,0xdca976,0xab7044,0x7f432b],26.5,1.48,63,29)
  span('thyroepiglottic ligament',move([[363,381],[373,377],[379,373],[384,367]]),move([[369,394],[379,391],[389,383],[384,367]]),[0x94492e,0xce8358,0xc08056,0x9a452d],26,1.07,32,17)
+
+ // A single longitudinal coordinate ties the anterior wall and lumen to the lifting larynx.
+ const blockY=y=>y-Y*(1-ease((y-468-Y)/115))
+ const layerY=q=>{let y=q+Y;for(let k=0;k<5;k++)y=q+Y*(1-ease((y-468-Y)/115));return y}
+ const throatEdge=q=>trX(layerY(q)) - 8*gauss(q,391,29) - 1.6*gauss(q,456,23)
+ const shellWidth=q=>22.5+6.7*gauss(q,402,40)-2.2*gauss(q,443,9)+.75*gauss(q,460,8)
  sheet('laryngeal lumen and trachea',(u,v)=>{
-  const y=303+Y+u*(tail-303-Y),x=trX(y),b=trR(y)
-  const l=1-ease((y-268-Y)/104)
-  const arch=sin(PI*v), band=(y-488-Y*(1-ease((y-469-Y)/112))+4.9*v-2.9*arch)/22;
-  const rings=(.5+.5*cos(2*PI*band)), contrast=ease((y-451-Y)/32);
-  const rY=y-Y+3.4*gl,edge=7.3*v+1.1*sin(PI*v);
-  const life=ease((v+.04)/.18)*(1-.56*ease((v-.82)/.18));
-  const topFold=gauss(rY-edge,378.,1.65),lowFold=gauss(rY-edge*1.12,390.,1.77);
-  const val=gauss(rY-edge,375.6,1.53)+gauss(rY-edge*1.12,387.6,1.5);
-  const creases=(1.23*topFold+1.62*lowFold-.32*val)*life;
-  return [lerp(x-6*l,b+2*l,v),y,-45*l+1.6+3*arch+1.45*contrast*rings, (.73+.18*arch)*(1.+creases)+contrast*(.18+.57*rings**.46+.13*arch-.21*gauss(rings,.04,.12))]
- },[0x3d1b13,0x75402b,0x885037,0x77402d,0x753f2b,0x7d4934,0x482014],518,46,.727)
- sheet('anterior wall of trachea',(u,v)=>{
-  let y=394+Y+u*(tail-394-Y),x=trX(y)
-  let wave=cos((y-490-Y*Math.max(0,1-(y-469-Y)/110))*PI/11)
-  return [x-24+24*v+1.6*wave,y,-10+18*ease((y-394-Y)/14)+3*sin(PI*v)+1.25*wave,.99+.07*wave]
- },[0xc77b5c,0xe9a97d,0xfac59d,0xd08460,0x793623],115,18)
+  const y=303+Y+u*(tail-303-Y),q=blockY(y),x=trX(y)-7*gauss(q,391,29)-1.6*gauss(q,456,23),b=trR(y)
+  const l=1-ease((q-270)/105),arch=sin(PI*v)
+  let phase=2*PI*(q-487+4.1*v-4.82*arch)/22
+  const rings=.5+.5*cos(phase), contrast=ease((q-453)/28)
+  const rY=q+3.4*gl,edge=7*v+2.24*arch;
+  const life=ease((v+.09)/.19)*(1-.6*ease((v-.81)/.2));
+  const high=gauss(rY-edge,378.,1.69),low=gauss(rY-edge*1.16,390.,1.92);
+  const val=gauss(rY-edge,375.5,1.52)+gauss(rY-edge*1.16,387.,1.5);
+  const creases=(1.38*high+1.66*low-.31*val)*life;
+  const wax=.78+.17*arch+.29*contrast+.73*contrast*ease((rings-.23)/.71);
+  return [lerp(x-5-6*l,b+2,v),y,-45*l+1.6+3*arch+1.12*contrast*rings+.77*creases, wax*(1.+creases)]
+ },[0x401d16,0x915140,0x985d45,0x985d45,0x935943,0x74402c,0x492216],550,51,.851)
+ // Fine warm outer investment, bounded cut cartilage, and inner mucosal return.
+ const outerX=q=>throatEdge(q)-shellWidth(q)
+ sheet('anterior laryngeal soft tissues',(u,v)=>{
+    const q=378+u*(tail-378),y=layerY(q),x=outerX(q)
+    let offset=20+5*gauss(q,435,51)
+    return [x-offset*(1-v)+6*v,y,15.6+10.6*ease(v/.74)+.51*sin(PI*v)-7*(1-ease((q-359)/22)),.995+.025*cos(.33*q+.54*v)]
+ },[0xf29f75,0xf29b73,0xf29b73,0xf29a76,0xf19b78,0xf19478,0xdb7355,0xcf765e,0xcd795f],204,22,.852)
+ sheet('thyroid, cricothyroid tissue, cricoid arch and tracheal sleeve',(u,v)=>{
+    const q=369+u*(tail-369),w=shellWidth(q),x=outerX(q)
+    const top=(1-ease((q-369)/24))*(13.9*(1-Math.pow(sin(v*PI),.5))+5.8*v)
+    const y=layerY(q)+top,round=sin(PI*v)**.5;
+    const side=gauss(v,.067,.032)+.95*gauss(v,.963,.04)
+    const cRing=gauss(q,461,8.2),end=gauss(q+v*2,443,1.6)+gauss(q+v*1.9,450,1.8)+gauss(q+1.8*v,473,1.9)
+    return [x+w*v,y,29+1.19*round+.7*cRing-.49*end,(.98+.026*round-.68*side-.28*end+.065*cRing)]
+ },[0x89403a,0x854035,0xdf9784,0xf8b9ab,0xfecebd,0xffd5c7,0xffd8ca,0xffd4c8,0xffc5b8,0xf7b3a1,0x994e43,0x522117],338,57,.853)
+ for(let j=0;j<10;j++){
+  const q0=487+j*22
+  sheet('tracheal cartilage',(u,v)=>{
+   let xx=u*2-1,yy=v*2-1,dd=1-Math.pow(Math.abs(xx),2.8);
+   let q=q0+yy*5.72*dd**.45-.42*xx,y=layerY(q)
+   let h=dd**.52*Math.pow(1-yy*yy,.48)
+   return [outerX(q)+shellWidth(q)*(.48+.27*xx),y,31.05+2.24*h,.83+.14*h-.36*gauss(xx,-.84,.21)-.19*yy]
+  },[0x964542,0xcb796e,0xf8c2b4,0xffc5b6,0xf7b7ad,0xeca29a,0xe6a299],24,15,.854)
+ }
  sheet('posterior tracheal wall and oesophageal muscle',(u,v)=>{
    let y=361+Y+u*(tail-361-Y),x=trR(y)
    return [lerp(x,Math.max(x+5,frontOes(y)),v),y,-15+26*ease((y-348-Y)/15)+6*sin(PI*v),.89+.11*sin(PI*v)+.036*sin(29*v-y*.04)]
  },[0x6e2d24,0xb36650,0xeeb798,0xd67c61,0xad462f,0xe18271,0x7a271d],189,47,.747)
  span('aryepiglottic fold',move([[449,334],[444,341],[442,370],[437,387],[446,412],[457,431]]),move([[449,334],[454,341],[457,365],[462,382],[465,404],[467,431]]),[0x653023,0x985336,0xd7855c,0xf1b798,0xf1b394,0xcd7851,0x7e3122],16,3,56,22,.743)
  span('arytenoid cartilage',move([[449,335],[445,339],[443,363],[440,374],[438,387],[447,395],[460,390]]),move([[449,335],[452,339],[453,356],[454,370],[455,378],[459,385],[460,390]]),[0xa55042,0xd78b74,0xffcaaf,0xeba487,0xac5941],20,3,48,26,.744)
- span('cricoid arch',move([[378,461],[380,454],[387,451],[397,453],[398,461]]),move([[378,461],[381,471],[391,474],[396,470],[398,461]]),[0xb8734a,0xc28459,0xdba97a,0xc98e5f,0xa96037],28,1.8,34,18)
  span('posterior lamina of cricoid',move([[442,411],[444,422],[450,448],[455,462],[466,463]]),move([[442,411],[465,405],[470,438],[473,454],[466,463]]),[0xa3594e,0xc57f6b,0xdca995,0xc58169,0x873a2a],21,2.2,51,27,.745)
  // Paired muscular walls diverge around the cervical oesophagus as it opens.
  sheet('cervical oesophagus, posterior lining',(u,v)=>{
@@ -2153,30 +2349,54 @@ return t=>{
  },[0x721912,0xc44836,0xf19d83,0xffc8b9,0xfab39b,0x9d4130,0x4d120b],164,36,.749)
  // The oblique and transverse arytenoid fibres join the inlet to its posterior rim.
  span('posterior interarytenoid fibres',move([[435,400],[441,393],[451,388],[458,380],[463,370]]),move([[441,417],[449,415],[460,412],[467,411],[470,411]]),[0x732717,0xbd4a2c,0xe97344,0xe46a3c,0xd05232,0xbb4527,0x7e2918],23,1.7,68,36,.746)
- for(let j=0;j<10;j++){
-  let y=487+Y*Math.max(0,1-j/5)+22*j
-  const xx=trX(y)-12
-  span('tracheal cartilage',[[xx-7,y],[xx-6,y-5],[xx+3,y-7],[xx+7,y-5],[xx+8,y]],[[xx-7,y],[xx-6,y+6],[xx+4,y+6],[xx+7,y+4],[xx+8,y]],[0xa35f38,0xbe7d51,0xdba578,0xd69861,0x994b2c],26,1.65,23,14)
+  const f=flap
+ // Trace a fixed-length midline from the petiole, then offset each side
+ // along its local normal. A continuous bend keeps both surfaces ordered.
+ const segments=152, bladeLength=59, centerline=[{x:375+X+9*f,y:367+Y}];
+ const direction=(s)=>{
+   let rest= -1.079-.873*Math.pow(s,1.65);
+   let inverted=-.136+.195*ease(s/.25)-.78*ease((s-.125)/.838);
+   return lerp(rest,inverted,f);
+ };
+ for(let k=1;k<=segments;k++){
+   const prev=centerline[k-1],theta=direction((k-.5)/segments);
+   centerline.push({x:prev.x+cos(theta)*bladeLength/segments,y:prev.y+sin(theta)*bladeLength/segments});
  }
- const f=flap
- // Curved petiole, glossoepiglottic vallecula and leaf. Posterior rotation
- // is accompanied by superior and anterior excursion of the entire larynx.
- const tp=[399+X+53*f,294+Y+70*f]
- const epA=move([[371,370],[376,358],[378,349],[385+7*f,338+5*f],[392+16*f,325+16*f],[394+26*f,312+34*f],[392+42*f,301+54*f],[393+51*f,295+66*f],[396+56*f,294+70*f]]);
- const epB=move([[371,370],[386,359],[393,355],[401+7*f,344+12*f],[407+12*f,331+27*f],[408+24*f,316+46*f],[405+37*f,302+62*f],[401+47*f,296+68*f],[396+56*f,294+70*f]]);
- span('vallecula',[[332+X,343+Y],[350+X,321+Y],[gx-3,gy-11],[376+X,344+Y+4*f],[389+X+9*f,323+Y+14*f],[391+X+17*f,313+Y+23*f]],[[332+X,343+Y],[357+X,354+Y],[378+X,358+Y],[386+X,351+Y+8*f],[393+X+9*f,327+Y+19*f],[391+X+17*f,313+Y+23*f]], [0x501912,0x3e160e,0x69301b,0x6a301f,0x944937],19,2,64)
+ const alongLeaf=(s,v)=>{
+   const p=centerline[Math.round(s*segments)],theta=direction(s);
+   const width=(3.24+2.87*gauss(s,.56,.36)+1.29*gauss(s,.956,.26))*Math.sqrt(Math.max(0,1-Math.pow(2*s-1,8)));
+   const r=(v*2-1)*width;
+   return [p.x-r*sin(theta),p.y+r*cos(theta)]
+ };
+ // The vallecula continues to the lingual side of the leaf.
+ sheet('vallecular mucosa',(u,v)=>{
+   const b=alongLeaf(.035+.934*u,.41);
+   const bind=ease((f-.08)/.8)*ease(u/.82);
+   const bx=lerp(349+X+(17+23*f)*u,b[0]-4.4,bind);
+   const by=lerp(354+Y-u*(47-12*f),b[1]-3.1,bind);
+   const y=lerp(by,b[1],v);
+   return [lerp(bx,b[0],v),y,28.7+1.61*sin(PI*v)-3.85*ease((u-.68)/.32)-52*ease((f-.06)/.87)*ease((u-.11)/.66)*(1-.55*v),
+        (.71+.24*sin(PI*u)-.4*gauss(u,.86,.165)*gauss(v,.696,.23)+.24*gauss(v,.86,.076))];
+ },[0x80413d,0x74413d,0x653231,0x552926,0x632e2a,0x40211e,0x6e332f,0x965450],101,30,.858)
  span('laryngeal vestibule',move([[365,346],[371,360],[373,380],[380,397],[383,411]]),move([[384,332],[392,352],[395,370],[393,395],[383,411]]),[0xe09a78,0xc87859,0xa9503d,0x864027,0x6a301c],14,3,32)
  span('median glossoepiglottic fold',move([[332,344],[350,328],[366,314],[374,327],[376,337],[387,335+4*f]]),move([[332,344],[351,352],[363,349],[377,352],[385,347],[387,335+4*f]]),[0x84311e,0x71301b,0x542215,0x592415,0x71311e],27,1.4,65)
  span('lingual surface and petiole',move([[327,348],[346,348],[358,353],[365,368],[373,393],[384,406]]),move([[327,348],[370,335],[382,341],[388,357],[392,379],[384,406]]),[0x8c3c2a,0x97432b,0xab5333,0xb15943,0x843e32],18,2,48)
- const anteriorLeaf=curve(epA),posteriorLeaf=curve(epB);
  sheet('epiglottis',(u,v)=>{
-   let p=anteriorLeaf(u).lerp(posteriorLeaf(u),v);
-   const belly=sin(PI*v)**.62*sin(PI*u)**.47;
-   const highlight=gauss(v,.72,.105)*gauss(u,.837,.13)+.24*gauss(v,.55,.1)*gauss(u,.42,.18);
-   return [p.x,p.y,32.2+4.7*belly+.24*highlight-13.1*(1-ease(u/.253)),.48+.46*belly+.23*gauss(u,.86,.137)+highlight];
- },[0x431c13,0x592116,0x753325,0x95432e,0xb6573e,0xc77454,0xdd886c,0xb35b46,0x8c3823,0x69291c],98,51,.388);
+   const p=alongLeaf(u,v);
+   const belly=sin(PI*v)**.69*sin(PI*u)**.33;
+   const highlight=gauss(v,.64,.119)*gauss(u,.82,.142)+.34*gauss(v,.48,.114)*gauss(u,.49,.29);
+   return [p[0],p[1],33.1+2.69*belly+.26*highlight-6.1*(1-ease(u/.126)),(.69+.39*belly+.22*gauss(u,.85,.16)+.73*highlight)*(1-.42*f)+.14*f*gauss(v,.79,.11)];
+ },[0x411d1c,0x723633,0x964b46,0xac5e55,0xbe7566,0xd58578,0xf1a993,0xc67f6d,0x995046,0x512923],segments,50,.388);
  // Anterior epiglottic surface connects to the body of the hyoid below the vallecula.
- span('hyoepiglottic ligament fibers',move([[342,353],[354,351],[366+4*f,349+f*5],[382+8*f,345+f*7]]),move([[342,359],[355,357],[366+4*f,356+f*5],[381+8*f,353+f*7]]),[0x844128,0x965131,0xb87752,0xb57148,0x854025],31,1.48,39,15)
+ sheet('hyoepiglottic ligament',(u,v)=>{
+   const base=alongLeaf(.335-.215*f-.096*v,.34);
+   const x=lerp(341+X,base[0]+.6,u),y=lerp(352+Y+7*v,base[1]+6.5*v-2,u)-1.8*sin(PI*u);
+   return [x,y,31.1+1.17*sin(PI*v)-1.5*ease((u-.81)/.19),.93+.059*sin(PI*v)];
+ },[0x80514a,0xc9907f,0xe0a494,0xad786c,0x69342e],42,17,.66)
+ sheet('petiole and thyroid insertion',(u,v)=>{
+   const a=alongLeaf(.008+.165*v,.28+.26*v);
+   return [lerp(359+X+18*v,a[0]-.64+5.41*v,u),lerp(378+Y+.32*v,a[1],u),29.51+1.29*sin(PI*v)+.33*u,.86+.12*sin(PI*u)];
+ },[0x754538,0xad6855,0xd89585,0xb0695b,0x704038],33,17,.66)
  // One soft bolus deforms with the hypopharynx and oesophageal wall.
  const size=Math.max(.001,pulse(14.12,14.82,33.27,33.43))
  sheet('food bolus',(u,v)=>{
@@ -2307,7 +2527,7 @@ return t=>{
   }catch(e){
    stage?.close();stage=null;console.warn('WebGL',e);
    ctrl('three').textContent='Ảnh nộm 3D';cv.hidden=true;
-   const still=document.createElement('img');still.className='neckStill';still.src='media/3d/m1-giai-phau.webp?v=nasal15';still.alt='Hình 3D tĩnh khi thiết bị chưa hỗ trợ WebGL';
+   const still=document.createElement('img');still.className='neckStill';still.src='media/3d/m1-giai-phau.webp?v=fold43';still.alt='Hình 3D tĩnh khi thiết bị chưa hỗ trợ WebGL';
    cv.after(still);q('.neckList').hidden=true;select(0);q('.neckInfo p').textContent+=' Trình duyệt đang dùng ảnh tĩnh. Chọn “15 cấu trúc” để xem từng vị trí.'
   }}
   select(0);display(transport?.src.includes('/giai-phau-m1.mp4')?'study':'chart');

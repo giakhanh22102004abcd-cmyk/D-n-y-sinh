@@ -2,6 +2,10 @@
 
 ## Bản trình bày dự án TN03 · M1
 
+- Làm rõ hai cung răng, nếp dưới lưỡi và phần cơ cằm lưỡi bám vào hàm dưới. Khi nuốt, thân nắp thanh môn hạ xuống và đầu tự do hơi nhấc lên. Chiều dài dọc phiến sụn và bề dày từng đoạn được giữ ổn định. Mũi chỉ số 8 di chuyển cùng phiến sụn.
+
+- Làm tròn đầu lưỡi và giảm độ tương phản ở răng phía trước. Nếp dưới lưỡi có một chóp ở giữa và hai bên thoải dần. Ba nếp lõm ở thành họng chạy xuống dưới. Ở cổ, mô ngoài, dải sụn và mặt trong của đường thở có sắc độ riêng. Cơ gáy chạy theo các mỏm gai.
+
 - Bổ sung khoang mũi và đường thông xuống hầu trên [mặt cắt 15 mốc](index.html?use=throat&moc=1#cau-tao). Dựng khối xương hàm trên ôm chân răng. Chỉnh hai phần khẩu cái, nếp niêm mạc họng, các vòng sụn khí quản và cột sống cổ. Giữ nguyên tên và số của 15 mốc.
 
 - Ở 00:42 trong phim thực hành và 00:35 trong hướng dẫn tương tác, dùng bản thu kết nối máy tính của phim tổng quan. Ví dụ thiếu trường luc2_N khoanh vùng gối phải F₂ và giắc mạch đọc. Trạm chỉ báo sụt áp khi có dữ liệu hỗ trợ.
