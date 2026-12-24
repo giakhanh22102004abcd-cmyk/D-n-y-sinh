@@ -3,7 +3,7 @@ const mediaM1=[
  {id:'m1-bantin',route:'#ban-tin',title:'Lực dồn về bên nào?',format:'Tổng quan',time:'01:40',
   desc:'M1 ghi lực lên hai gối khi luyện tập sơ cứu hóc dị vật trên nộm. Vị trí hợp lực là giá trị ước tính từ hai kênh đo. Thử nghiệm này chưa xác định mức lực an toàn trên người.',
   source:'<a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 · 17 nhịp ↗</a>',
-  steps:[[0.0, "Dự án TN03 · Bộ đo M1"], [6.0, "Câu hỏi nghiên cứu"], [10.0, "01  Đế và đai"], [15.0, "02  Ngàm"], [20.0, "03  Gối đo"], [25.0, "04  Tấm ép"], [30.0, "05  FSR"], [35.0, "06  Mạch đọc"], [40.0, "07  Hộp điều khiển"], [45.0, "Dây từ hai gối đo"], [48.0, "Dây cảm biến chạm"], [51.0, "Cáp dẹt qua bo nối"], [54.0, "Dây lên màn hình"], [57.0, "Lắp lại M1"], [64.0, "Gá M1 lên nộm"], [69.0, "Ảnh lắp thử"], [71.0, "So sánh R03 và R10"], [76.0, "Nhịp R03 · Lệch phải"], [79.0, "Nhịp R10 · Lệch trái"], [80.25, "Giới hạn phép đo"], [82.5, "Khám phá M1"], [88, "Lời cảm ơn"]]},
+  steps:[[0.0, "Dự án TN03 · Bộ đo M1"], [6.0, "Câu hỏi nghiên cứu"], [10.0, "01  Đế và đai"], [15.0, "02  Ngàm"], [20.0, "03  Gối đo"], [25.0, "04  Tấm ép"], [30.0, "05  FSR"], [35.0, "06  Mạch đọc"], [40.0, "07  Hộp điều khiển"], [45.0, "Dây từ hai gối đo"], [48.0, "Dây cảm biến chạm"], [51.0, "Cáp dẹt qua bo nối"], [54.0, "Dây lên màn hình"], [57.0, "Lắp lại M1"], [64.0, "Gá M1 lên nộm"], [65.5, "Gắn ba cảm biến sau lưng"], [69.0, "Ảnh lắp thử"], [71.0, "So sánh R03 và R10"], [76.0, "Nhịp R03 · Lệch phải"], [79.0, "Nhịp R10 · Lệch trái"], [80.25, "Giới hạn phép đo"], [82.5, "Khám phá M1"], [88, "Lời cảm ơn"]]},
  {id:'nguyen-mau',route:'#phim-that',title:'Nhìn gần nguyên mẫu M1',format:'Quay thực tế',time:'00:24',
   desc:'Cảnh quay ngày 02/12/2026 cho thấy hộp điều khiển, cáp dẹt và cụm ép trước khi gá lên nộm. Lời thuyết minh tiếng Việt được bổ sung sau khi quay.',
   source:'<a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Đối chiếu ảnh thật ↗</a>',
@@ -18,9 +18,9 @@ const mediaM1=[
   source:'<a href="?epnom=1#cau-tao">Ép nộm và xem lực</a><button type="button" class="link" data-use-m1="throat">15 mốc giải phẫu</button><a href="docs/giai-phau-m1.html" target="_blank" rel="noopener">Xem chậm từng khung hình</a><a href="docs/de-do-mach.html" target="_blank" rel="noopener">Xem đế đỡ hai bo</a><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>',
   steps:[[0, "Lời chào"], [7.0, "Cơ chế thở, nuốt và ho"], [12.0, "Đường khí đi vào"], [17.6, "Thở ra"], [21.2, "Lưỡi và viên thức ăn"], [26.9, "Khẩu cái mềm"], [30.3, "Đường thở tạm khép"], [32.8, "Thanh quản nâng lên"], [34.0, "Nắp thanh môn gập xuống"], [35.65, "Qua hầu thanh quản"], [37.54, "Đường vào thực quản"], [40.45, "Thở lại sau nuốt"], [43.8, "Dị vật chặn đường thở"], [49.0, "Tắc hoàn toàn"], [53.1, "Tắc một phần"], [56.7, "Tăng áp suất khi ho"], [61.05, "Đường thở mở khi ho"], [65.0, "M1 trên nộm"], [69.3, "Hai gối đo"], [72.8, "R03 · Lệch phải"], [75.8, "R10 · Lệch trái"], [79.65, "Giới hạn của M1"], [83, "Lời cảm ơn"]]},
  {id:'quy-trinh',route:'#quy-trinh',title:'Gắn máy, trừ bì và đo lực',format:'Thực hành 3D',time:'01:00',
-  desc:'Bảy bước thực hành trên nộm. Lực tại đỉnh của R03 và R10 lấy từ Bảng 6. Khi tay ép M1, nhìn mặt cắt bên cạnh để theo dõi dị vật tím đi qua hầu và ra khỏi miệng. Chuyển động này là minh họa. M1 chỉ đo lực và vùng chạm. Từ 00:42, xem ví dụ thiếu dữ liệu gối phải khi kết nối USB.',
-  source:'<button class="link" data-use-m1>Thực hành từng bước</button><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 ↗</a>',
-  steps:[[0, "Lời chào"], [6.3, "Gá máy"], [12.0, "Kết nối và trừ bì"], [18.0, "Nhịp R03"], [24.0, "Nhịp R10"], [30.0, "Kết quả"], [35.0, "So sánh R03 và R10"], [42.0, "Kiểm tra dữ liệu USB"], [48, "Lời cảm ơn"]]}
+  desc:'Từ giây 9,1, xem ba cảm biến sau lưng và dây dẫn lên vai. Lực tại đỉnh của R03 và R10 lấy từ Bảng 6. Khi tay ép M1, nhìn mặt cắt bên cạnh để theo dõi dị vật tím đi qua hầu và ra khỏi miệng. Chuyển động này là minh họa. M1 chỉ đo lực và vùng chạm. Từ 00:42, xem ví dụ thiếu dữ liệu gối phải khi kết nối USB.',
+  source:'<button class="link" data-use-m1>Thực hành từng bước</button><a href="media/gan-sau-lung.mp4?v=lung46" target="_blank" rel="noopener">Cận cảnh lưng nộm · 13,5 giây</a><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 ↗</a>',
+  steps:[[0, "Lời chào"], [6.3, "Gá máy"], [9.1, "Gắn ba cảm biến sau lưng"], [12.0, "Kết nối và trừ bì"], [18.0, "Nhịp R03"], [24.0, "Nhịp R10"], [30.0, "Kết quả"], [35.0, "So sánh R03 và R10"], [42.0, "Kiểm tra dữ liệu USB"], [48, "Lời cảm ơn"]]}
 ];
 // Legacy film indices and permalinks remain valid in the study and presentation tools.
 const guideFilms=[0,5,4];
@@ -141,7 +141,7 @@ function watchM1(id,start=0,playNow=false){
  id=mediaM1[id]?.redirect??id;
  const f=mediaM1[id];if(!f)return;
  document.querySelectorAll('.studyView video').forEach(v=>v.pause());
- const src='media/'+f.id, key='?v=nap45', voiceURL='media/thuyet-minh/'+f.id+'.mp3'+key;
+ const src='media/'+f.id, key='?v=lung46', voiceURL='media/thuyet-minh/'+f.id+'.mp3'+key;
  const previous=document.getElementById('filmPlayer');
  if(previous){previous.pause();previous.removeAttribute('src');previous.load()}
  const initial=Number.isFinite(start)?Math.max(0,start):0;
@@ -220,7 +220,11 @@ function openM1FilmRoute(){
  // Preserve existing bookmarks and QR links, without adding a browser history entry.
  if(location.hash==='#phim-m1')history.replaceState(history.state,'',mediaM1[0].route);
  const i=mediaM1.findIndex(f=>f.route===location.hash);
- if(i!==-1)watchM1(i);
+ if(i!==-1){
+   const rear=new URLSearchParams(location.search).get('canh')==='sau-lung';
+   const at=rear?mediaM1[i].steps.find(([s,t])=>t==='Gắn ba cảm biến sau lưng')?.[0]:0;
+   watchM1(i,at||0)
+ }
 }
 window.addEventListener('DOMContentLoaded',()=>{
  openM1FilmRoute();

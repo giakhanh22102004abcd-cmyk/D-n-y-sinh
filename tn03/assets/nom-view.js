@@ -8,7 +8,7 @@
   {id:'all',title:'Toàn cảnh',icon:'Boxes',at:8.25,view:[-.51,.22,53,119,-5,967],
    photo:'media/3d/m1-tren-nom.webp',hint:'Kéo để xoay nộm'},
   {id:'gan',title:'Gắn M1',icon:'Layers',at:0,start:0,end:9.4,
-   photo:'assets/photos/a05.jpeg',movie:'media/gan-m1.mp4?v=tn03-bio76'},
+   photo:'assets/photos/a05.jpeg',movie:'media/gan-m1.mp4?v=lung46'},
   {id:'press',title:'Ép bụng',icon:'Hand',at:pressStart,start:pressStart,end:pressEnd,
    photo:'media/3d/mo-phong-r03.webp?v=mouthsync'},
   {id:'lung',title:'Sau lưng',icon:'ScanLine',at:8.25,view:[Math.PI,.03,19,135,-215,285],
@@ -41,7 +41,7 @@
    '<button type="button" class="nvMore" '+throatLink+'>Giải phẫu họng '+icon('ArrowUpRight')+'</button></div>'+
    '<div class="nvModes" role="group" aria-label="Chọn cảnh">'+modes.map(button).join('')+'</div>'+
    '</div></div>'+
-   '<div class="nvFooter"><span>Minh họa 3D trên nộm · M1 ghi lực và vùng chạm.</span><a href="media/gan-m1.mp4?v=tn03-bio76" target="_blank" rel="noopener">Phim gắn M1 · 00:10 ↗</a><a href="docs/thiet-bi.html" target="_blank" rel="noopener">Ảnh nguyên mẫu ↗</a><a href="docs/de-do-mach.html" target="_blank" rel="noopener">Xem đế đỡ</a><a href="docs/giai-phau-m1.html" target="_blank" rel="noopener">Cơ chế thở, nuốt và ho</a></div>'
+   '<div class="nvFooter"><span>Minh họa 3D trên nộm · M1 ghi lực và vùng chạm.</span><a href="media/gan-m1.mp4?v=lung46" target="_blank" rel="noopener">Phim gắn M1 · 00:10</a><a href="media/gan-sau-lung.mp4?v=lung46" target="_blank" rel="noopener">Cận cảnh sau lưng</a><a href="docs/thiet-bi.html" target="_blank" rel="noopener">Ảnh nguyên mẫu ↗</a><a href="docs/de-do-mach.html" target="_blank" rel="noopener">Xem đế đỡ</a><a href="docs/giai-phau-m1.html" target="_blank" rel="noopener">Cơ chế thở, nuốt và ho</a></div>'
  }
  function openStudio(initial){
   if(dialog.open&&dialog.querySelector('.nv'))return;

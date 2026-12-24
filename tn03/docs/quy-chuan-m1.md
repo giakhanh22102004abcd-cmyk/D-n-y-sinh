@@ -40,6 +40,8 @@ Khối thức ăn màu tím nằm trên lưỡi trước khi nuốt. Theo dõi �
 
 ### M1 trên nộm
 
+- Trong cảnh gắn M1, chuyển sang góc sau lưng ở giây 9,1 của phim thực hành, giây 65,5 của phim tổng quan và giây 2,3 của clip 10 giây. Cho thấy ba cảm biến chạm trên ba miếng nền đen xếp dọc, phía trên hai đai ngang. Dẫn dây về vai. Đối chiếu ảnh A08 và A06. Kích thước, khoảng cách và thứ tự xuất hiện trong mô phỏng chỉ để quan sát. Các vùng này không quy định vị trí vỗ và tín hiệu chạm chưa cho biết lực vỗ.
+
 - Thể hiện đế đỡ bo, đường dây, đai, tấm ép và hộp hiển thị theo hình lắp đã duyệt. Tay ngoài giữ tay trong suốt nhịp ép và nhả. Ở góc nhìn từ trên xuống, kiểm tra hai tay khép sát nhau và tay trong chạm tấm ép khi chịu lực. Bảng số giữ giá trị tại đỉnh.
 - Trong **Ép nộm**, giữ góc nhìn suốt nhịp 6 giây. Tay ép vào tấm M1, lực tăng và hàm nộm mở. Đặt mặt cắt họng cạnh nộm. Đồng bộ cả hai hình khi tua, phát lại hoặc đổi nhịp R03 và R10.
 - Trong hướng dẫn ép, phim **Thực hành 3D** và phim **Giải phẫu 3D**, giữ hình nộm khi minh họa luồng khí đẩy khối tím qua hầu, ổ miệng và ra ngoài. Đối chiếu lúc qua môi ở 01:18,8–01:19,4 trong phim giải phẫu. Cảnh **Giới hạn của M1** bắt đầu ở 01:19,65.

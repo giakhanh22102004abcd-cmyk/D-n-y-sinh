@@ -1,5 +1,10 @@
 # Lịch sử cập nhật TN03
 
+## 24/12/2026 · Gắn cảm biến sau lưng nộm
+
+- Thêm góc nhìn phía sau vào ba phim gắn thiết bị, giữ nguyên thời lượng và âm thanh. Chọn cảnh “Gắn ba cảm biến sau lưng” trong phim thực hành và phim tổng quan.
+- [Clip cận cảnh 13,5 giây](media/gan-sau-lung.mp4) đối chiếu mô phỏng với ảnh A08 và A06.
+
 ## Bản trình bày dự án TN03 · M1
 
 - Khi nuốt, hai môi khép trước khi lưỡi nâng lên và giữ kín cho đến khi viên thức ăn đã đi qua họng. Phần nắp thanh môn thấy trong mặt cắt thu ngắn và bo tròn khi gập. Xem [hai tư thế](docs/doi-chieu-tho-nuot.html?v=nap45#nap-thanh-mon).

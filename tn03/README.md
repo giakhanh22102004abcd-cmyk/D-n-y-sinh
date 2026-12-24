@@ -44,6 +44,8 @@ Xem R03 ở 00:18, R10 ở 00:24 và cảnh so sánh ở 00:35. Cả hai nhịp 
 | :---: | :---: |
 | [![Ba miếng FSR dọc lưng](media/3d/m1-lung.webp)](index.html?nom=lung#cau-tao) | [![Miệng, hầu và thanh quản](media/3d/mat-cat-co.svg)](index.html?use=throat#cau-tao) |
 
+[Xem cận cảnh gắn sau lưng](media/gan-sau-lung.mp4) · [Phim thực hành từ giây 9,1](index.html?canh=sau-lung#quy-trinh) · [Phim tổng quan từ giây 65,5](index.html?canh=sau-lung#ban-tin)
+
 [Ảnh A08](docs/anh-thiet-bi.pdf#page=9) cho thấy vị trí ba cảm biến. Trong [Bảng 4](docs/bao-cao.pdf#page=9), khi lưng giữa đạt 2.593 mã ADC, lưng dưới cũng ghi 267. Một lần chạm có thể làm hai vùng cùng báo. Kích thước và khoảng cách giữa các miếng dán cần được đo lại.
 
 Ở [mặt cắt dọc](index.html?use=throat#cau-tao), chọn một trong 15 mốc để xem chi tiết, chẳng hạn **6 · Cơ cằm lưỡi**. M1 ghi lực và vùng chạm. Luồng khí và đường đi của dị vật chỉ là minh họa.
