@@ -2,7 +2,8 @@
 
 ## Bản trình bày dự án TN03 · M1
 
-- Làm rõ hai cung răng, nếp dưới lưỡi và phần cơ cằm lưỡi bám vào hàm dưới. Khi nuốt, thân nắp thanh môn hạ xuống và đầu tự do hơi nhấc lên. Chiều dài dọc phiến sụn và bề dày từng đoạn được giữ ổn định. Mũi chỉ số 8 di chuyển cùng phiến sụn.
+- Khi nuốt, hai môi khép trước khi lưỡi nâng lên và giữ kín cho đến khi viên thức ăn đã đi qua họng. Phần nắp thanh môn thấy trong mặt cắt thu ngắn và bo tròn khi gập. Xem [hai tư thế](docs/doi-chieu-tho-nuot.html?v=nap45#nap-thanh-mon).
+- Làm rõ hai cung răng, nếp dưới lưỡi và phần cơ cằm lưỡi bám vào hàm dưới.
 
 - Làm tròn đầu lưỡi và giảm độ tương phản ở răng phía trước. Nếp dưới lưỡi có một chóp ở giữa và hai bên thoải dần. Ba nếp lõm ở thành họng chạy xuống dưới. Ở cổ, mô ngoài, dải sụn và mặt trong của đường thở có sắc độ riêng. Cơ gáy chạy theo các mỏm gai.
 

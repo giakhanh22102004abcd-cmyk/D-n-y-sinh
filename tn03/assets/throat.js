@@ -1559,6 +1559,12 @@ void main(){
  if(abs(r-.388)<.00038){
     result=mix(result,tint*(.889+.17*nl+.093*facing+.62*grain),.61)*vec3(.99,.94,1.012);
  }
+ // The closed facial shell owns both vermilion borders and the motion of the chin.
+ float facialShell=smoothstep(0.,.46,0.0)*(1.-smoothstep(193.,215.,x))*smoothstep(179.,219.,y)*(1.-smoothstep(330.,370.,y));
+ vignette*=1.-facialShell;
+ float underJaw=352.+(x-225.)*.085;
+ vignette*=1.-0.0*smoothstep(underJaw-26.,underJaw+12.,y)*(1.-smoothstep(288.,338.,x));
+ if(abs(r-.681)<.00038) vignette*=1.-smoothstep(.03,.55,0.0);
 
  // Only the frontmost fragment is composited over the mannequin.
  gl_FragColor=vec4(pow(result,vec3(.454545)),clamp(vignette,0.,1.));
@@ -1848,6 +1854,7 @@ const fixed=cursor
 return t=>{
  cursor=fixed;
  const e=(a,b)=>ease((t-a)/(b-a)),pulse=(a,b,c,d)=>e(a,b)*(1-e(c,d))
+ const close=pulse(427/30,478/30,1002/30,1028/30);
  const lift=pulse(24.65,27.45,31.45,33.84),seal=pulse(19.56,22.66,30.4,33.08)+pulse(51.7,53.35,55.5,57.4)
  const flap=pulse(26.05,28.05,30.9,33.22),gl=pulse(24.15,25.59,31.98,33.62)+pulse(50,51.5,54,54.38)
  const ues=pulse(28.32,29.95,31.77,33.12)
@@ -1907,6 +1914,8 @@ return t=>{
  // developmental furrow between the buccal and lingual cusps.
  const upper=[[207.4,251.5,6.4,17.3],[221.7,244.4,6.9,20.12],[237.2,236.58,7.3,25],[255.25,226.3,7.47,27],[272,216.9,8.42,28],[290.4,211.75,8.68,28],[308.1,207.3,8.46,26]];
  const underside=[[203.5,265.2,4.84,7.4],[211.2,257.8,5.51,8.5],[222.52,251.11,6.28,8.9],[235.3,244.66,6.48,8.2],[248.1,239.31,6.68,7.75],[261.8,234.82,6.98,8],[275.32,231.71,6.6,8],[288.81,228.56,6.88,9],[303.2,226.77,9.,9.5]];
+ // Rotate the lower arch about the condyle. Keep a small occlusal clearance.
+ const mandibleRise=x=>close*(8.9+Math.min(4.4,Math.max(0,x-240)*.063));
  function crown(x,y,w,H,i,up){
   const fang=i===2, rear=i>2;
   sheet(up?'maxillary crown':'mandibular crown',(u,v)=>{
@@ -1923,14 +1932,14 @@ return t=>{
   },[0x906147,0xbb916f,0xceb192,0xe2ccb0,0xecd9c2,0xede2d0,0xf4ebdb,0xd8c7ad],37,31,up?.423:.422)
  }
  upper.forEach(([x,y,w,h],i)=>crown(x,y,w,h,i,true))
- underside.forEach(([x,y,w,h],i)=>crown(x,y+.68,w,h,i,false))
+ underside.forEach(([x,y,w,h],i)=>crown(x,y+.68-mandibleRise(x),w,h,i,false))
  span('reflected gingiva at the oral vestibule',[[192,239],[202,233],[215,225],[227,218],[240,214]],[[192,283],[205,287],[216,285],[226,279],[240,266]],[0xad7855,0x9c6552,0x7d4034,0x662921,0x7d3227,0x72241f],8.72,.51,38,29,.857)
  const ridgePath=curve([[193,283],[200,276],[207,269.4],[215,262],[227,255],[240,249],[253,243],[267,239],[283,235],[302,232],[313,230],[322,229],[339,230],[347,234]]);
  sheet('alveolar ridge and lower gingival cuff',(u,v)=>{
    const pt=ridgePath(u),x=pt.x;
    const depth=11.19+4.12*ease((v-.317)/.185)-19.11*ease((x-305)/31);
    const papilla=.92*cos(.43*(x-253)-.0019*(x-249)*(x-249));
-   return [x,pt.y+lerp(-6.84,14.1,v)+papilla*(1-v),depth,.74+.18*sin(v*PI)+.05*cos(x*.49)];
+   return [x,pt.y-mandibleRise(x)+lerp(-6.84,14.1,v)+papilla*(1-v),depth,.74+.18*sin(v*PI)+.05*cos(x*.49)];
  },[0x63201d,0x931f1c,0xb74837,0xa3382b,0x7d211d,0x41150e],109,16,.434)
  underside.forEach(([x,y,w,h],i)=>{
   sheet('mandibular occlusal surface',(u,v)=>{
@@ -1940,7 +1949,7 @@ return t=>{
     const cusps=gauss(s,-.43,.33)+gauss(s,.434,.264);
     const groove=gauss(s,.06+.12*t,.12)*gauss(t,-.11,.75);
     const rise=(.29*cusps-.41*valley-.24*groove)*ease((i-.8)/2.7);
-    return [x+w*.98*s-.33*t,y+1+(2.23+i*.252)*d*t-w*s*slope+.35*t*t-.44*cusps,
+    return [x+w*.98*s-.33*t,y-mandibleRise(x)+1+(2.23+i*.252)*d*t-w*s*slope+.35*t*t-.44*cusps,
      15.9+d*(1-t*t)*(.91+1.68*rise),.27+d**.68*(.81-.10*t*t+rise)];
   },[0xa6856c,0xd9c0a6,0xe9dfc9,0xece4d4,0xf5e6cf,0xd5c4ac,0xb69676],40,26,.421)
  });
@@ -1958,7 +1967,7 @@ return t=>{
  sheet('vestibule and cheek continuous with lower lip',(u,v)=>{
   const e=outer(u),b=innerEdge(u),pt=e.lerp(b,v);
   const angle=gauss(u,.642,.046);
-  return [pt.x,pt.y,42.36-43*ease((v-.235)/.7)-5*ease((u-.72)/.24),.89+.08*sin(PI*u)-.066*angle];
+  return [pt.x-close*9*ease((pt.y-217)/49),pt.y-close*38*ease((pt.y-225)/68),42.36-43*ease((v-.235)/.7)-5*ease((u-.72)/.24),.89+.08*sin(PI*u)-.066*angle];
  },[0xc98d69,0xe7ac7c,0xedbd90,0xe6b388,0xd7a579,0xe1ac83,0xddaf84],111,65,.698)
  // Continuous palatal muscle from the fixed palate into a mobile velum.
  const a=seal,uv=426+63*a,uy=241-45*a
@@ -2055,7 +2064,7 @@ return t=>{
     return [pt.x-squeeze(y)*.1,y,z,recess+crease];
  },[0x3c120f,0x61201b,0x782421,0x8e302d,0xa23c36,0xa13a35,0x8c2e2d,0x742622,0x57201a,0x35110e,0x200e0b,0x49241b],156,76,.794)
   // The lips close at the front of the food column.
- const close=pulse(14.64,17.54,32.5,34.14)
+
  span('upper lip',[[153,220],[162,193],[178,183],[210,180]],[[153,220],[167,227+31*close],[179,236+22*close],[210,220+15*close]],wall,5,4,26)
  span('lower lip',[[175-10*close,311-52*close],[184-6*close,300-42*close],[198-3*close,287-29*close],[211,291-28*close]],[[175,312],[186,329],[197,354],[222,368]],wall,13,5,28)
  // Tongue waves crest behind the bolus. The vallate area continues into
@@ -2084,7 +2093,7 @@ return t=>{
    // A semielliptical sagittal cap continues the upper and lower surfaces.
    const tip=1-ease(u/.265),curveTip=Math.min(1,v/.44),apex=266.4-38.3*m;
    const run=Math.min(1,u/.265);
-   const xLead=218+39*run-(9.4+1.1*m)*sin(PI*curveTip)*(1-ease(u/.179));
+   const xLead=218+close*(5+8.6*m)+39*run-(9.4+1.1*m)*sin(PI*curveTip)*(1-ease(u/.179));
    a.x=lerp(a.x,xLead,tip);b.x=lerp(b.x,xLead,tip);
    const tipY=apex-8.65*cos(PI*curveTip);
    const contour=tipY+(1-curveTip)*(-(12.6+8.6*m)*run)+curveTip*(1.8+2.2*m)*run;
@@ -2174,7 +2183,7 @@ return t=>{
     const pt=labialOuter(u).lerp(labialInner(u),v);
     const bulge=sin(PI*v)*sin(PI*u),uRed=gauss(u,.45,.187);
     const rail=gauss(u,.273+.035*sin(v*6),.045);
-    return [pt.x,pt.y,37.6+4.37*bulge+1.35*uRed-.25*rail,
+    return [pt.x-9*close-17*close*ease((pt.x-188)/32),pt.y-close*(44-13*ease((pt.y-300)/37)),37.6+4.37*bulge+1.35*uRed-.25*rail,
      .835+.184*bulge+.19*uRed-.28*rail+.016*cos(61*v+u*11)];
  },[0x623526,0x824828,0x94552f,0xc67a4f,0xd9a173,0xdbac80,0xdeb78d,0xe9c395,0xd8a982],81,53,.681)
  // Interlocking fascicles. The superior genial spine is fixed; the other
@@ -2205,11 +2214,12 @@ return t=>{
  sheet('inner and outer cortices of the mandible',(u,v)=>{
    let a=buccal(u),b=lingual(u),point=a.lerp(b,v),x=point.x,y=point.y;
    const edge=sin(PI*v),ends=sin(PI*u),radius=edge*ends;
+   y-=close*12*(1-ease((x-206)/50));
    const spicule=gauss(u,.457,.061)*gauss(v,.88,.225);
    const cancellous=ease((radius-.16)/.3)*(.072*cos(x*1.61+y*.36)+.061*sin(y*1.45-x*.37)
       +.065*cos(x*.91+y*1.93)+.088*sin(x*.55-y*.64)*cos(y*1.09));
    const opacity=.90+.091*edge+.072*ends+.094*spicule+cancellous;
-   return [x,y,38.3+1.23*edge+.88*spicule+2.81*radius+.03*cancellous,opacity];
+   return [x,y,38.3-close*21*(1-ease((y-277)/32))+1.23*edge+.88*spicule+2.81*radius+.03*cancellous,opacity];
  },[0xab835d,0xd3a375,0xe5b987,0xd7aa75,0xd6b381,0xd0a377,0xd5a473,0xe4bb84,0xd39975],127,59,.687)
  // Superior mental spine and the short tendon of the adjacent muscle.
  sheet('fibrous attachment on the inner mandibular cortex',(u,v)=>{
@@ -2350,23 +2360,29 @@ return t=>{
  // The oblique and transverse arytenoid fibres join the inlet to its posterior rim.
  span('posterior interarytenoid fibres',move([[435,400],[441,393],[451,388],[458,380],[463,370]]),move([[441,417],[449,415],[460,412],[467,411],[470,411]]),[0x732717,0xbd4a2c,0xe97344,0xe46a3c,0xd05232,0xbb4527,0x7e2918],23,1.7,68,36,.746)
   const f=flap
- // Trace a fixed-length midline from the petiole, then offset each side
- // along its local normal. A continuous bend keeps both surfaces ordered.
- const segments=152, bladeLength=59, centerline=[{x:375+X+9*f,y:367+Y}];
- const direction=(s)=>{
-   let rest= -1.079-.873*Math.pow(s,1.65);
-   let inverted=-.136+.195*ease(s/.25)-.78*ease((s-.125)/.838);
+ // The blade tilts out of the section plane during the closing rotation.
+ // Step in the tangent frame at constant material length, then project.
+ const segments=152,bladeLength=59,closed=ease((f-.08)/.91);
+ const centerline=[{x:375+X+9*f+13.9*closed,y:367+Y-1.9*closed,z:0}];
+ const direction=s=>{
+   const rest=-1.079-.873*Math.pow(s,1.65);
+   const inverted=.065+.093*ease(s/.27)-.737*ease((s-.18)/.78);
    return lerp(rest,inverted,f);
  };
  for(let k=1;k<=segments;k++){
-   const prev=centerline[k-1],theta=direction((k-.5)/segments);
-   centerline.push({x:prev.x+cos(theta)*bladeLength/segments,y:prev.y+sin(theta)*bladeLength/segments});
+   const last=centerline[k-1],s=(k-.5)/segments,th=direction(s);
+   const tilt=closed*(.895+.11*cos(PI*s));
+   const step=bladeLength/segments,run=step*cos(tilt);
+   centerline.push({x:last.x+cos(th)*run,y:last.y+sin(th)*run,z:last.z+sin(tilt)*step});
  }
  const alongLeaf=(s,v)=>{
-   const p=centerline[Math.round(s*segments)],theta=direction(s);
-   const width=(3.24+2.87*gauss(s,.56,.36)+1.29*gauss(s,.956,.26))*Math.sqrt(Math.max(0,1-Math.pow(2*s-1,8)));
-   const r=(v*2-1)*width;
-   return [p.x-r*sin(theta),p.y+r*cos(theta)]
+   const p=centerline[Math.round(s*segments)],th=direction(s);
+   const cap=Math.sqrt(Math.max(0,1-Math.pow(2*s-1,8)));
+   const narrow=3.24+2.87*gauss(s,.56,.36)+1.29*gauss(s,.956,.26);
+   const wide=4.45+3.74*gauss(s,.62,.46)+1.93*gauss(s,.998,.205);
+   const radius=Math.hypot(narrow*cos(closed*1.27),wide*sin(closed*1.27))*cap;
+   const r=(v*2-1)*radius;
+   return [p.x-r*sin(th),p.y+r*cos(th),p.z];
  };
  // The vallecula continues to the lingual side of the leaf.
  sheet('vallecular mucosa',(u,v)=>{
@@ -2381,17 +2397,27 @@ return t=>{
  span('laryngeal vestibule',move([[365,346],[371,360],[373,380],[380,397],[383,411]]),move([[384,332],[392,352],[395,370],[393,395],[383,411]]),[0xe09a78,0xc87859,0xa9503d,0x864027,0x6a301c],14,3,32)
  span('median glossoepiglottic fold',move([[332,344],[350,328],[366,314],[374,327],[376,337],[387,335+4*f]]),move([[332,344],[351,352],[363,349],[377,352],[385,347],[387,335+4*f]]),[0x84311e,0x71301b,0x542215,0x592415,0x71311e],27,1.4,65)
  span('lingual surface and petiole',move([[327,348],[346,348],[358,353],[365,368],[373,393],[384,406]]),move([[327,348],[370,335],[382,341],[388,357],[392,379],[384,406]]),[0x8c3c2a,0x97432b,0xab5333,0xb15943,0x843e32],18,2,48)
+ // The mucosal return covers the stalk as the blade lies down over the inlet.
+ sheet('aryepiglottic rim at closure',(u,v)=>{
+    const a=alongLeaf(.675+.249*v,.48),b=move([[446,357+18*v]])[0];
+    return [lerp(a[0],b[0],u),lerp(a[1],b[1],u)+1.74*sin(PI*u),
+       -64+closed*(88+1.7*sin(PI*v)),.83+.11*sin(PI*v)];
+ },[0x6a312b,0x73312a,0x8e4033,0xbd6256,0xc47969,0x792d23],30,16,.858).visible=closed>.65
  sheet('epiglottis',(u,v)=>{
    const p=alongLeaf(u,v);
    const belly=sin(PI*v)**.69*sin(PI*u)**.33;
    const highlight=gauss(v,.64,.119)*gauss(u,.82,.142)+.34*gauss(v,.48,.114)*gauss(u,.49,.29);
-   return [p[0],p[1],33.1+2.69*belly+.26*highlight-6.1*(1-ease(u/.126)),(.69+.39*belly+.22*gauss(u,.85,.16)+.73*highlight)*(1-.42*f)+.14*f*gauss(v,.79,.11)];
+   const rest=(.69+.39*belly+.22*gauss(u,.85,.16)+.73*highlight)*(1-.42*f)+.14*f*gauss(v,.79,.11);
+   const rim=gauss(v,.785,.103)*gauss(u,.51,.37);
+   const fold=.35+.23*belly+.455*rim+.21*gauss(v,.36,.25)*gauss(u,.32,.1)-.077*gauss(v,.37,.18)*gauss(u,.73,.17);
+   return [p[0],p[1],33.1+2.69*belly+.26*highlight-6.1*(1-ease(u/.126))+.102*p[2],lerp(rest,fold,closed)];
  },[0x411d1c,0x723633,0x964b46,0xac5e55,0xbe7566,0xd58578,0xf1a993,0xc67f6d,0x995046,0x512923],segments,50,.388);
  // Anterior epiglottic surface connects to the body of the hyoid below the vallecula.
  sheet('hyoepiglottic ligament',(u,v)=>{
    const base=alongLeaf(.335-.215*f-.096*v,.34);
    const x=lerp(341+X,base[0]+.6,u),y=lerp(352+Y+7*v,base[1]+6.5*v-2,u)-1.8*sin(PI*u);
-   return [x,y,31.1+1.17*sin(PI*v)-1.5*ease((u-.81)/.19),.93+.059*sin(PI*v)];
+   const tuck=closed*ease((u-.45)/.55);
+   return [x,y+1.75*tuck,31.1+1.17*sin(PI*v)-1.5*ease((u-.81)/.19),(.93+.059*sin(PI*v))*(1-.59*tuck)];
  },[0x80514a,0xc9907f,0xe0a494,0xad786c,0x69342e],42,17,.66)
  sheet('petiole and thyroid insertion',(u,v)=>{
    const a=alongLeaf(.008+.165*v,.28+.26*v);
@@ -2527,7 +2553,7 @@ return t=>{
   }catch(e){
    stage?.close();stage=null;console.warn('WebGL',e);
    ctrl('three').textContent='Ảnh nộm 3D';cv.hidden=true;
-   const still=document.createElement('img');still.className='neckStill';still.src='media/3d/m1-giai-phau.webp?v=fold43';still.alt='Hình 3D tĩnh khi thiết bị chưa hỗ trợ WebGL';
+   const still=document.createElement('img');still.className='neckStill';still.src='media/3d/m1-giai-phau.webp?v=nap45';still.alt='Hình 3D tĩnh khi thiết bị chưa hỗ trợ WebGL';
    cv.after(still);q('.neckList').hidden=true;select(0);q('.neckInfo p').textContent+=' Trình duyệt đang dùng ảnh tĩnh. Chọn “15 cấu trúc” để xem từng vị trí.'
   }}
   select(0);display(transport?.src.includes('/giai-phau-m1.mp4')?'study':'chart');

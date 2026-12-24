@@ -13,14 +13,14 @@
  ['nuot',848/30,'Đường thở được bảo vệ',[
  ['Khẩu cái mềm',294,140,'Khẩu cái mềm nâng lên và áp vào thành sau họng, khép đường thông lên khoang mũi.'],
  ['Rễ lưỡi',273,231,'Rễ lưỡi lùi về thành sau họng. Các cơ họng co phối hợp để đưa thức ăn xuống dưới.'],
- ['Nắp thanh môn',274,300,'Nắp thanh môn gập ra sau và xuống dưới, góp phần bảo vệ cửa vào thanh quản.'],
+ ['Nắp thanh môn',277,302,'Khi hai môi đã khép, nắp thanh môn gập ra sau và xuống dưới, góp phần bảo vệ cửa vào thanh quản. Ở góc nhìn này, phần đầu nắp trông ngắn và tròn.'],
  ['Viên thức ăn',333,280,'Khối tím đang qua hầu thanh quản. Hình nhìn nghiêng chiếu đường đi ở hai bên cửa vào thanh quản lên cùng một mặt phẳng.'],
  ['Sụn giáp',217,340,'Khi nuốt, sụn giáp di chuyển lên trên và ra trước cùng thanh quản.'],
  ['Hầu thanh quản',341,345,'Đoạn hầu ở sau và hai bên thanh quản dẫn thức ăn xuống thực quản.']]],
  ['xuong',30.8,'Thức ăn vào thực quản',[
  ['Khẩu cái mềm',294,143,'Sau khi viên thức ăn qua họng, khẩu cái mềm dần hạ xuống về tư thế nghỉ.'],
  ['Rễ lưỡi',256,231,'Lưỡi bắt đầu trở về tư thế nghỉ khi khối thức ăn rời họng.'],
- ['Nắp thanh môn',274,300,'Nắp vẫn gập ở khung hình này. Quan sát tiếp trong phim để thấy nắp trở lại tư thế dựng và nhịp thở tiếp tục.'],
+ ['Nắp thanh môn',277,302,'Nắp vẫn gập ở khung hình này. Quan sát tiếp trong phim để thấy nắp trở lại tư thế dựng và nhịp thở tiếp tục.'],
  ['Viên thức ăn',365,436,'Khối tím thuôn dài khi đi qua đoạn hẹp ở đầu thực quản. Nó nằm phía sau đường dẫn khí.'],
  ['Khí quản',299,439,'Ống phía trước dẫn không khí đến phổi. Viên thức ăn vẫn nằm bên ngoài ống này.'],
  ['Hầu thanh quản',342,350,'Phần thấp của hầu thanh quản tiếp nối với thực quản ở phía sau sụn nhẫn.']]]];
@@ -91,7 +91,7 @@
   function pose(i){
    state=i;
    const [image,bodyTime,title,rows]=views[i],time=bodyTime+7;
-   $('slice').src=media+(image.includes('/')?image:'hau-'+image)+'.webp?v=fold43';
+   $('slice').src=media+(image.includes('/')?image:'hau-'+image)+'.webp?v=nap45';
    $('slice').alt='Mặt cắt dọc vùng họng. '+title+'.';
    $('phaseTitle').textContent=title;
    const clock=String(Math.floor(time/60)).padStart(2,'0')+':'+(time%60).toFixed(2).padStart(5,'0').replace('.',',').replace(/,00$/,'').replace(/(,\d)0$/,'$1');

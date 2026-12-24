@@ -141,14 +141,14 @@ function watchM1(id,start=0,playNow=false){
  id=mediaM1[id]?.redirect??id;
  const f=mediaM1[id];if(!f)return;
  document.querySelectorAll('.studyView video').forEach(v=>v.pause());
- const src='media/'+f.id, key='?v=fold43', voiceURL='media/thuyet-minh/'+f.id+'.mp3'+key;
+ const src='media/'+f.id, key='?v=nap45', voiceURL='media/thuyet-minh/'+f.id+'.mp3'+key;
  const previous=document.getElementById('filmPlayer');
  if(previous){previous.pause();previous.removeAttribute('src');previous.load()}
  const initial=Number.isFinite(start)?Math.max(0,start):0;
  const tabs=(guideFilms.includes(id)?guideFilms:[id]).map(t=>'<button data-film="'+t+'" aria-pressed="'+(t===id)+'"><b>'+mediaM1[t].format+'</b> '+mediaM1[t].time+'</button>').join('');
  const chapters=f.steps.map(([s,t])=>'<button data-seek="'+s+'"><small>'+filmClock(s)+'</small><span>'+t+'</span></button>').join('');
  const captionsBase=src;
- const resources=(f.source||'')+'<a data-voice-link href="'+voiceURL+'" target="_blank" rel="noopener">Nghe riêng MP3 ↗</a>'+'<a href="'+captionsBase+'.txt'+key+'" download>Lời đọc</a><a href="'+captionsBase+'.vtt'+key+'" download>Phụ đề VTT</a><a href="media/voice-credit.txt?v=fold43" target="_blank" rel="noopener">Thông tin giọng đọc</a>';
+ const resources=(f.source||'')+'<a data-voice-link href="'+voiceURL+'" target="_blank" rel="noopener">Nghe riêng MP3 ↗</a>'+'<a href="'+captionsBase+'.txt'+key+'" download>Lời đọc</a><a href="'+captionsBase+'.vtt'+key+'" download>Phụ đề VTT</a><a href="media/voice-credit.txt?v=nap45" target="_blank" rel="noopener">Thông tin giọng đọc</a>';
  modal(f.title,'<div class="filmTabs" role="group" aria-label="Chọn phim">'+tabs+'</div>'+
  '<div class="filmTheater"><div class="filmStage"><div class="filmViewport"><video id="filmPlayer" aria-label="'+f.title+'" src="'+src+'.mp4'+key+'" poster="'+src+'.jpg'+key+'" preload="metadata" playsinline controls>'+filmTrack(f.id,true)+'</video>'+
  '<div class="filmContinue" hidden><span>DỰ ÁN TN03 · M1</span><strong>Trân trọng cảm ơn Ban giám khảo<br>và các bạn!</strong><div><button type="button" '+(id===3?'data-press>Thử ép với M1 3D':'data-use-m1>Thử trên nộm 3D')+'</button><button type="button" data-replay>Phát lại phim</button></div></div>'+'</div>'+
@@ -231,7 +231,7 @@ function manikinPanel(){
  return '<section id="nomM1" class="panel nomPanel" aria-labelledby="nomTitle">'+
  '<div class="nomHead"><div><div class="eyebrow">ẢNH THỰC NGHIỆM</div><h2 id="nomTitle">M1 trên nộm</h2></div><button class="btn blue" data-nom-view="studio">'+icon('Orbit')+'Nộm 3D</button><button class="btn" data-nom-view="gan">'+icon('Layers')+'Gắn M1</button><button class="btn" data-mount>'+icon('Box')+'Đối chiếu ảnh</button><button class="btn" data-film="0" data-start="69">'+icon('Play')+'Ảnh thật · 01:09</button><button class="btn" data-use-m1>Học cách dùng M1</button></div>'+
  '<div class="nomExplore"><button data-mount="lung"><img loading="lazy" src="media/3d/m1-lung.webp" alt=""><span><b>Ba điểm chạm sau lưng</b><small>Ảnh A08 và tín hiệu từng vùng</small></span>'+icon('ArrowRight')+'</button>'+
- '<button data-use-m1="throat"><img loading="lazy" src="media/3d/m1-giai-phau.webp?v=fold43" alt=""><span><b>Giải phẫu vùng họng</b><small>15 mốc giải phẫu và 6 cảnh phim</small></span>'+icon('ArrowRight')+'</button></div>'+
+ '<button data-use-m1="throat"><img loading="lazy" src="media/3d/m1-giai-phau.webp?v=nap45" alt=""><span><b>Giải phẫu vùng họng</b><small>15 mốc giải phẫu và 6 cảnh phim</small></span>'+icon('ArrowRight')+'</button></div>'+
  '<div class="nomGrid"><div>'+photo('setup','Gá cụm ép bằng dây đai và nối hộp hiển thị')+
  '<a href="docs/bao-cao.pdf#page=4" target="_blank" rel="noopener">Phụ lục IIIa · Hình 2 ↗</a></div>'+
  '<div><div class="nomPair">'+photo('hinh-8a','8a · Dải xanh')+photo('hinh-8b','8b · Dải đỏ')+'</div>'+
@@ -246,7 +246,7 @@ function filmCover(id){
    4:['media/hau-mieng.webp','Cơ chế thở, nuốt và ho']
  }[id];
  return `<button class="flowCover movie${id}" data-film="${id}" aria-label="Phát ${title} · ${f.time}">
-   <span class="coverArt"><img src="${still}?v=fold43" alt=""><span class="goMovie">${icon('Play')}</span><time>${f.time}</time></span>
+   <span class="coverArt"><img src="${still}?v=nap45" alt=""><span class="goMovie">${icon('Play')}</span><time>${f.time}</time></span>
    <span class="coverCopy"><small>${f.format}</small><strong>${title}</strong></span>
  </button>`;
 }
