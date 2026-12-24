@@ -120,6 +120,6 @@ Bản tra cứu TN03 ghi dự án cá nhân, lĩnh vực Vật lý kỹ thuật.
 <details>
 <summary>Lưu trữ phiên bản ban đầu</summary>
 
-[Tài liệu ban đầu](https://github.com/giakhanh22102004abcd-cmyk/D-n-y-sinh/blob/c3a5eb843dc18812c52031bcf26a104fcd4f5133/README.md) · [Công cụ dựng bản ban đầu](tools/) · [Kiểm thử của bản ban đầu](tests/). Các tệp gốc phục vụ đối chiếu lịch sử.
+[Tài liệu ban đầu](https://github.com/giakhanh22102004abcd-cmyk/D-n-y-sinh/blob/c3a5eb843dc18812c52031bcf26a104fcd4f5133/README.md) · [Công cụ dựng bản ban đầu](../tools/) · [Kiểm thử của bản ban đầu](../tests/). Các tệp gốc phục vụ đối chiếu lịch sử.
 
 </details>
