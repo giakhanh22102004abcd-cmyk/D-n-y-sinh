@@ -38,6 +38,7 @@
    <button class="epOrbit" data-ep="orbit" hidden>${icon('Orbit')} Xoay 3D</button>
    <p class="epError" hidden>Chưa tải được mô phỏng. <a href="media/ep-nom.mp4">Mở đoạn phim</a></p>
   </div>
+  <div class="epSection"></div>
   <div class="epPanel">
    <div class="epHeading"><strong>Ép nộm</strong>${tool('reset','Làm lại','RotateCcw')}${tool('full','Đổi kích thước','Expand')}${tool('back','Về mô hình M1','X')}</div>
    <div class="epRows" role="group" aria-label="Chọn nhịp mẫu"><button data-ep-row="0">R03</button><button data-ep-row="1">R10</button></div>
@@ -48,7 +49,7 @@
    </div>
    <div class="epTransport"><button type="button" data-ep="go"></button><input type="range" min="0" max="${duration}" step=".01" value="0" aria-label="Tua cảnh ép nộm và minh họa dị vật ra khỏi miệng"></div>
    <div class="epCaption"><div class="epStatus" role="status"></div>
-    <p class="epFine">M1 ghi lực và vùng chạm. Số chạy và dị vật màu tím là minh họa. Đỉnh từ <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>. <a href="docs/giai-phau-m1.html#atlas15" target="_blank" rel="noopener">15 mốc giải phẫu</a></p>
+    <p class="epFine">M1 đo lực và vùng chạm. Số chạy và dị vật là minh họa. Đỉnh từ <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>. <a href="docs/giai-phau-m1.html#atlas15" target="_blank" rel="noopener">15 mốc giải phẫu</a></p>
    </div>
   </div>`;
   stage.classList.add('epActive');
@@ -57,12 +58,14 @@
   const other=[...stage.querySelectorAll('.modes [data-do]')];
   other.forEach(b=>b.setAttribute("aria-pressed","false"));
   const q=s=>root.querySelector(s),op=id=>q('[data-ep="'+id+'"]'),cv=q('canvas'),film=q('video'),slider=q('input'),go=op('go');
+  const airway=window.makeM1Airway(q('.epSection'));
   const error=q('.epError'),controls=[...root.querySelectorAll('[data-ep-row]')];
   let index=0,t=0,playing=false,raf=0,last=0,v=null,disposed=false,serial=0;
   const tell=(sel,word)=>{const e=q(sel);if(e.textContent!==word)e.textContent=word};
   const display=time=>{
    t=Math.max(0,Math.min(duration,time));
    slider.value=t;
+   airway.seek(t);
    const r=reading(index,t);
    const phase=t===0?'M1 trên nộm':t<1.42?'Đặt tay':t<2.25?'Ép tấm M1':
     t<3.9?'Dị vật ra khỏi miệng':t<4.55?'Nhả tay':r.id+(r.e<0?' · Lệch trái':' · Lệch phải');

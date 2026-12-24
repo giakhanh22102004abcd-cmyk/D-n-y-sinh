@@ -27,11 +27,11 @@
    '<div class="nvChoices" hidden>'+cameraAngles.map(([name,deg])=>'<button type="button" data-yaw="'+deg+'">'+name+'</button>').join('')+'</div></div>'+
    action('labels','Eye','Ẩn chú thích')+
    '<div class="nvDegrees">'+action('left','ChevronLeft','Xoay trái 15°')+'<span aria-label="Góc xoay">0°</span>'+action('right','ChevronRight','Xoay phải 15°')+'</div></div>'+
-   '<div class="nvStage"><canvas tabindex="0" aria-label="Mô hình nộm và M1. Kéo hoặc dùng phím mũi tên để xoay, phím cộng và trừ để thu phóng."></canvas>'+
+   '<div class="nvStage"><div class="nvModel"><canvas tabindex="0" aria-label="Mô hình nộm và M1. Kéo hoặc dùng phím mũi tên để xoay, phím cộng và trừ để thu phóng."></canvas>'+
    '<div class="nvLabels" aria-hidden="true">'+[0,1,2].map(()=>'<span hidden><i></i><b></b></span>').join('')+'</div>'+
    '<img class="nvStill" alt="" hidden><video class="nvFilm" controls playsinline preload="none" hidden></video>'+
    '<video class="nvPress" aria-label="Nhịp R03 trên nộm. Minh họa dị vật màu tím ra khỏi miệng khi ép bụng." muted playsinline preload="auto" hidden></video>'+
-   '<a class="nvClipError" target="_blank" rel="noopener" hidden>Chưa phát được. Mở đoạn phim ↗</a></div>'+
+   '<a class="nvClipError" target="_blank" rel="noopener" hidden>Chưa phát được. Mở đoạn phim ↗</a></div><div class="nvCut" hidden></div></div>'+
    '<div class="nvTools">'+action('home','RotateCcw','Khôi phục góc nhìn')+action('in','ZoomIn','Phóng to')+action('out','ZoomOut','Thu nhỏ')+action('full','Expand','Toàn màn hình')+'</div>'+
    '<div class="nvControls">'+
    '<div class="nvRow">'+action('play','Play','Phát thao tác','Phát thao tác')+
@@ -52,6 +52,7 @@
   const phase=get('.nvPhase'),time=get('.nvTime'),choices=get('.nvChoices');
   const still=get('.nvStill'),film=get('.nvFilm'),layers=get('.nvLabels');
   const pressFilm=get('.nvPress'),error=get('.nvClipError');
+  const cut=get('.nvCut'),airway=window.makeM1Airway?.(cut);
   const labels=Array.from(layers.children),angle=get('.nvDegrees span');
   const watch=new MutationObserver(()=>{if(!root.isConnected)dispose()});
   const events=new AbortController(),on=(el,name,fn)=>el.addEventListener(name,fn,{signal:events.signal});
@@ -91,6 +92,8 @@
     time.textContent=stamp(elapsed)+' / '+stamp(span)+' s';
     range.setAttribute('aria-valuetext',stamp(elapsed)+' trên '+stamp(span)+' giây');
    }
+   // Use the same time as the mounted model (or its fallback recording).
+   if(press)airway?.seek(elapsed);
    const end=timed&&at>=mode.end;
    const label=playing?'Tạm dừng':end?'Phát lại':started?'Tiếp tục':!model&&mode.movie?'Xem video':'Phát thao tác';
    rename(key('play'),label,playing?'Pause':end?'RotateCcw':'Play');
@@ -98,7 +101,7 @@
    get('[data-mount]').hidden=mode.id!=='lung';
    get('[data-use-m1]').hidden=mode.id!=='all';
    const note=mount?(at<2.3?'Đặt đế lên bụng':at<3.3?'Luồn đai vai':at<5?'Cài đai bụng':at<8?'Nối cáp':'Trừ bì'):
-    press?(elapsed<1.42?'Đặt tay':elapsed<2.25?'Ép trên nộm':elapsed<3.9?'Dị vật ra khỏi miệng · Minh họa':elapsed<4.55?'Nhả tay':'R03 · Lệch phải'):mode.hint;
+    press?(elapsed<1.42?'Đặt tay':elapsed<2.25?'Ép trên nộm':elapsed<3.9?'Dị vật ra khỏi miệng':elapsed<4.55?'Nhả tay':'R03 · Lệch phải'):mode.hint;
    phase.textContent=!model&&!press&&(!mount||!film.hidden)?(film.hidden?'Ảnh đối chiếu':'Video minh họa'):note;
    if(!model&&mount&&film.hidden){
     const name=at<3.3?'a05.jpeg':at<5?'a07.jpeg':at<8?'z14.webp':'a01.jpeg';
@@ -196,6 +199,8 @@
    root.querySelectorAll('[data-nv-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nvMode===mode.id)));
    still.hidden=!!model||mode.id==='press';
    if(!still.hidden){still.src=mode.photo;still.alt=mode.title}
+   cut.hidden=mode.id!=='press'||!airway;
+   root.classList.toggle('nvPaired',!cut.hidden);
    pressFilm.hidden=!!model||mode.id!=='press';
    error.hidden=true;
    if(!pressFilm.hidden){
@@ -291,7 +296,7 @@
   });
   on(document,'fullscreenchange',fullLabel);
   on(document,'visibilitychange',()=>{if(document.hidden){pause();spinMode(false);refresh()}});
-  on(dialog,'close',dispose);watch.observe(dialog,{childList:true});
+  on(dialog,'close',()=>{if(!dialog.open)dispose()});watch.observe(dialog,{childList:true});
   key('labels').setAttribute('aria-pressed','true');menu(false);
   select(initial)
  }

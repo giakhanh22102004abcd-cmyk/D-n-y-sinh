@@ -19,10 +19,10 @@ Dùng ngôi “em”. Mở phim bằng logo TN03, logo GK kèm vai trò hỗ tr�
 | Phim | Thời lượng | Cảnh cần đối chiếu | Bắt đầu lời cảm ơn |
 | --- | --- | --- | --- |
 | Bộ đo lực ép bụng M1 | 01:40 | 01:11 so sánh R03 và R10 | 01:28 |
-| Gắn máy, trừ bì và đo lực | 01:00 | 00:18 nhịp R03, 00:24 nhịp R10, 00:35 so sánh và xem lại | 00:48 |
-| Cơ chế thở, nuốt và ho | 01:35 | 00:21 nuốt, 00:49 tắc hoàn toàn, 00:53 tắc một phần, 01:05 trở về nộm | 01:23 |
+| Gắn máy, trừ bì và đo lực | 01:00 | 00:06,3 gá máy, 00:18–00:24 R03, 00:24–00:30 R10, 00:35–00:42 so sánh | 00:48 |
+| Cơ chế thở, nuốt và ho | 01:35 | 00:21 nuốt, 00:49 tắc hoàn toàn, 00:53 tắc một phần, 01:05 trở về nộm, 01:12,8 R03, 01:15,8 R10 | 01:23 |
 
-Dùng giọng nam Anh Khôi của VieNeu-TTS. Sau lời chào, phim thứ ba mở đầu bằng câu “Em xin giới thiệu cơ chế thở, nuốt và ho.” Kiểm tra cả tiếng gốc trong MP4 và bản MP3 dự phòng. Đồng bộ lời đọc, phụ đề tiếng Việt, mục lục, liên kết từng cảnh và thanh thời gian. Các đoạn cận cảnh linh kiện dùng để tra cứu thêm ở phần cấu tạo.
+Dùng giọng nam Anh Khôi của VieNeu-TTS. Trong phim thực hành, chuyển từ lời chào sang bước gá máy ở giây 6,3. Ở khoảng giây 9,32, dùng lại câu “Vòng dây đai quanh thân và cài khóa.” từ phim tổng quan. Sau lời chào, phim thứ ba mở đầu bằng câu “Em xin giới thiệu cơ chế thở, nuốt và ho.” Kiểm tra cả tiếng gốc trong MP4 và bản MP3 dự phòng. Đồng bộ lời đọc, phụ đề tiếng Việt, mục lục, liên kết từng cảnh và thanh thời gian. Các đoạn cận cảnh linh kiện dùng để tra cứu thêm ở phần cấu tạo.
 
 ### Miệng, hầu và thanh quản
 
@@ -41,7 +41,8 @@ Khối thức ăn màu tím nằm trên lưỡi trước khi nuốt. Theo dõi �
 ### M1 trên nộm
 
 - Thể hiện đế đỡ bo, đường dây, đai, tấm ép và hộp hiển thị theo hình lắp đã duyệt. Tay ngoài giữ tay trong suốt nhịp ép và nhả. Ở góc nhìn từ trên xuống, kiểm tra hai tay khép sát nhau và tay trong chạm tấm ép khi chịu lực. Bảng số giữ giá trị tại đỉnh.
-- **Ép nộm** giữ góc nhìn suốt 6 giây. Số đo chạy cùng tay ép, hàm nộm mở và khối thức ăn tím bật ra trực tiếp từ miệng. Tua, phát lại và đổi R03/R10 vẫn giữ góc người xem đã chọn. Xem mặt cắt giải phẫu ở mục riêng. M1 không đo chuyển động của dị vật.
+- Trong **Ép nộm**, giữ góc nhìn suốt nhịp 6 giây. Tay ép vào tấm M1, lực tăng và hàm nộm mở. Đặt mặt cắt họng cạnh nộm. Đồng bộ cả hai hình khi tua, phát lại hoặc đổi nhịp R03 và R10.
+- Trong hướng dẫn ép, phim **Thực hành 3D** và phim **Giải phẫu 3D**, giữ hình nộm khi minh họa luồng khí đẩy khối tím qua hầu, ổ miệng và ra ngoài. Đối chiếu lúc qua môi ở 01:18,8–01:19,4 trong phim giải phẫu. Cảnh **Giới hạn của M1** bắt đầu ở 01:19,65.
 - Lấy số liệu từ Bảng 6, trang 11 của Phụ lục IIIa. Trong 17 nhịp đo trên nộm, R03 có tổng lực 64,62 N và lệch phải 5,16 mm. R10 có tổng lực 69,56 N và lệch trái 6,29 mm.
 - M1 ghi lực và vùng chạm. Hình giải phẫu, chuyển động và thời gian trong mô phỏng chỉ để minh họa. Không suy ra vị trí dị vật, áp suất đường thở hoặc mức lực an toàn trên người từ số đo này.
 - Giữ phần kiểm tra máy riêng. Ghi rõ dữ liệu nào đến từ USB, dữ liệu nào là mô phỏng. Nêu trường còn thiếu, phân biệt trường bắt buộc với kênh tùy chọn. Chỉ khoanh vùng linh kiện theo bằng chứng thực nhận và ghi rõ khi cần kỹ thuật viên xác minh.

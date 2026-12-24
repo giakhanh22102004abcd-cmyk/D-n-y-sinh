@@ -187,7 +187,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,video:focus-visibl
 <p>Từ ổ miệng, không khí và thức ăn cùng đi qua hầu miệng. Đến hầu thanh quản, hai đường tách ra. Trên hình, hãy tìm khí quản ở phía trước và thực quản ở phía sau.</p>
 </header>
 <div class="viewer" id="xem-phim">
-<video aria-label="Cơ chế thở, nuốt và ho ở người lớn. M1 đo lực trên nộm." id="bioFilm" src="../media/giai-phau-m1.mp4?v=mouthsync" poster="../media/giai-phau-m1.jpg?v=mouthsync" controls playsinline preload="metadata"><track kind="captions" label="Tiếng Việt" srclang="vi" src="../media/giai-phau-m1.vtt?v=m1credits"></video>
+<video aria-label="Cơ chế thở, nuốt và ho ở người lớn. M1 đo lực trên nộm." id="bioFilm" src="../media/giai-phau-m1.mp4?v=dualview" poster="../media/giai-phau-m1.jpg?v=dualview" controls playsinline preload="metadata"><track kind="captions" label="Tiếng Việt" srclang="vi" src="../media/giai-phau-m1.vtt?v=dualview"></video>
 <div id="study" class="study" hidden role="region" aria-label="Quan sát từng khung hình">
 <div class="transport">
 <div class="frames" role="group" aria-label="Dừng hình và di chuyển từng khung">
@@ -315,8 +315,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,video:focus-visibl
 <p>Các liên kết đến nguồn bên ngoài cần kết nối mạng. <a href="#dau">Về đầu trang ↑</a></p>
 </footer>
 </main>
-<script src="../assets/anatomy.js?v=m1credits"></script>
-<script src="../assets/pharynx.js?v=m1credits"></script>
+<script src="../assets/anatomy.js?v=dualview"></script>
+<script src="../assets/pharynx.js?v=dualview"></script>
 <script>
 (()=>{
  'use strict';
@@ -345,8 +345,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,video:focus-visibl
   [65,'M1 trên nộm','Tìm tấm ép ở bụng nộm và hộp hiển thị trên bàn. M1 đo lực trên nộm, không phát hiện dị vật.'],
   [69.3,'Hai gối đo','Dưới tấm ép có hai gối đo. Mỗi gối ghi phần lực tác dụng ở một bên.'],
   [72.8,'R03 · Lệch phải','Trong nhịp R03, bên phải ghi 45,14 N trên tổng lực 64,62 N. So sánh với nhịp R10 tiếp theo.'],
-  [75.1,'R10 · Lệch trái','Trong nhịp R10, bên trái ghi 51,62 N trên tổng lực 69,56 N. Hai nhịp có tổng lực gần nhau nhưng lệch về hai bên khác nhau.'],
-  [77.67,'Giới hạn của M1','Số đo trên hai gối cho biết lực ép trên nộm. Không thể suy ra áp suất trong đường thở hay mức lực an toàn trên người.'],
+  [75.8,'R10 · Lệch trái','Trong nhịp R10, bên trái ghi 51,62 N trên tổng lực 69,56 N. Hai nhịp có tổng lực gần nhau nhưng lệch về hai bên khác nhau.'],
+  [79.65,'Giới hạn của M1','Số đo trên hai gối cho biết lực ép trên nộm. Không thể suy ra áp suất trong đường thở hay mức lực an toàn trên người.'],
   [83,'Lời cảm ơn','Cảm ơn bạn đã theo dõi. Để xem lại cách M1 đo lực, chọn cảnh “M1 trên nộm” ở 01:05.']
  ];
  const starts=chapters.map(([time])=>Math.ceil(time*fps-1e-6));

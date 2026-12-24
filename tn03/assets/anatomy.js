@@ -63,8 +63,8 @@
     "Ống cơ tiếp nối hầu thanh quản, nằm sau khí quản ở cổ và dẫn thức ăn tới dạ dày."
   ]
 ];
- const xy=[[164,145],[277,168],[125,197],[189,216],[329,233],[177,271],[252,264],[267,280],[243,320],[355,356],[299,298],[239,376],[266,430],[320,505],[376,500]];
- const xyz=[[0,369,-34],[0,362,-67],[0,346,-34],[0,329,-33],[0,333,-91],[0,317,-21],[0,314,-63],[0,305,-70],[0,291,-59],[0,284,-103],[0,287,-84],[0,265,-66],[0,242,-72],[0,222,-85],[0,232,-106]];
+ const xy=[[164,145],[277,168],[136,199],[189,216],[329,233],[177,290],[252,264],[273,280],[243,320],[355,356],[299,298],[239,376],[266,430],[320,505],[376,500]];
+ const xyz=[[6.7, 376.0, -20.3], [6.7, 368.3, -58.0], [0.0, 358.0, -11.0], [10.7, 352.3, -28.7], [-4.0, 346.7, -75.3], [11.0, 327.7, -24.7], [10.0, 336.3, -49.7], [9.3, 331.0, -56.7], [10.7, 317.7, -46.7], [-4.0, 305.7, -84.0], [-1.7, 325.0, -65.3], [8.7, 299.0, -45.3], [8.7, 281.0, -54.3], [1.3, 256.0, -72.3], [-2.7, 257.7, -91.0]];
  const margin=[[37,94],[483,110],[37,185],[37,300],[483,236],[37,245],[37,328],[483,195],[37,418],[483,356],[483,220],[37,290],[37,392],[37,490],[483,471]];
  const groups=['Ổ miệng và hầu','Lưỡi và nắp thanh môn','Thanh quản và hai ống'];
  const shade=i=>i<5?'#065e55':i<10?'#a24b30':'#175b78';
@@ -73,17 +73,17 @@
   root.classList.add('m1Plate');
   root.innerHTML=(doc?'<h2>15 mốc trên cùng một mặt cắt</h2>':'')+
   '<div class="plColumns"><div class="plDiagram"><div class="plField">'+
-  '<img src="'+media+'hau-mieng.webp?v=m1credits" width="1040" height="1120" alt="Mặt cắt dọc, mặt hướng sang trái. Viên thức ăn tím ở trên lưỡi. Khí quản ở trước thực quản.">'+
+  '<img src="'+media+'hau-mieng.webp?v=dualview" width="1040" height="1120" alt="Mặt cắt dọc, mặt hướng sang trái. Viên thức ăn tím ở trên lưỡi. Khí quản ở trước thực quản.">'+
   '<svg viewBox="0 0 520 560" preserveAspectRatio="none" aria-hidden="true"></svg></div>'+
   '<div class="plTools"><span>Trước ← &nbsp; Mặt cắt dọc &nbsp; → Sau</span><button type="button" class="plZoom" aria-pressed="false">Phóng to 2×</button></div></div>'+
   '<div class="plAside"><div class="plGroups" role="group" aria-label="Chọn vùng">'+groups.map((n,i)=>'<button type="button"><span>0'+(i+1)+'</span>'+n+'</button>').join('')+'</div>'+
   '<div class="plRows" role="group" aria-label="Chọn cấu trúc"></div>'+
   '<div class="plDesc" aria-live="polite"><h3></h3><p></p></div>'+
-  '<div class="plFoot"><span>Viên thức ăn</span><a href="'+media+'3d/mat-cat-co.svg?v=m1credits" target="_blank" rel="noopener">Hình đủ 15 mốc ↗</a><a href="'+(doc?'':'docs/giai-phau-m1.html')+'#moc" '+(doc?'':'target="_blank" rel="noopener"')+'>Đọc chi tiết</a></div></div></div>';
+  '<div class="plFoot"><span>Viên thức ăn</span><a href="'+media+'3d/mat-cat-co.svg?v=dualview" target="_blank" rel="noopener">Hình đủ 15 mốc ↗</a><a href="'+(doc?'':'docs/giai-phau-m1.html')+'#moc" '+(doc?'':'target="_blank" rel="noopener"')+'>Đọc chi tiết</a></div></div></div>';
   const all=document.createElement('div');
   all.className='goldAtlas';
-  all.innerHTML='<div class="goldScroll"><div class="goldImage"><img width="2048" height="1540" src="'+media+'3d/mat-cat-co.svg?v=m1credits" alt="Miệng, hầu và thanh quản. Mặt cắt dọc giữa hướng sang trái, có 15 mốc. Lưỡi đỡ khối thức ăn màu tím. Khí quản ở trước thực quản."></div></div>'+
-    '<div class="goldTools"><span>Chọn tên trên hình để xem gần.</span><button type="button" class="goldEnlarge" aria-pressed="false">Phóng to</button><a target="_blank" rel="noopener" href="'+media+'3d/mat-cat-co.svg?v=m1credits">Mở hình gốc ↗</a></div>';
+  all.innerHTML='<div class="goldScroll"><div class="goldImage"><img width="2048" height="1540" src="'+media+'3d/mat-cat-co.svg?v=dualview" alt="Miệng, hầu và thanh quản. Mặt cắt dọc giữa hướng sang trái, có 15 mốc. Lưỡi đỡ khối thức ăn màu tím. Khí quản ở trước thực quản."></div></div>'+
+    '<div class="goldTools"><span>Chọn tên trên hình để xem gần.</span><button type="button" class="goldEnlarge" aria-pressed="false">Phóng to</button><a target="_blank" rel="noopener" href="'+media+'3d/mat-cat-co.svg?v=dualview">Mở hình gốc ↗</a></div>';
   root.prepend(all);
   const diagram=root.querySelector('.plColumns');
   const goBack=document.createElement('button');goBack.type='button';goBack.className='goldBack';goBack.textContent='← Hình đủ 15 mốc';
@@ -140,7 +140,12 @@
   zoom.onclick=()=>{big=!big;show(region)};
   buttons.forEach((b,k)=>b.onclick=()=>show(k*5));
   show(0);overview();root.hidden=false;
-  return {select:show,overview,selected:()=>region}
+  return {select:show,overview,selected:()=>region,
+   locate(i){
+    if(!Number.isInteger(i)||!terms[i])return;
+    big=true;detail(i)
+   }
+  }
  }
  window.M1Anatomy={terms,xyz,mount,shade};
 })();

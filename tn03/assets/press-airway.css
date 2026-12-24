@@ -1,0 +1,37 @@
+/* The visible frame is never cropped, even in a narrow portrait view. */
+.m1Airway{
+ display:grid;grid-template-rows:minmax(0,1fr) auto;container:airway / size;
+ min-height:0;min-width:0;width:100%;height:100%;margin:0;overflow:hidden;
+ background:#dcebf4;color:#f5fcff;border-radius:14px;isolation:isolate;
+}
+.m1Airway .m1AirwayView{
+ container-type:size;position:relative;display:grid;place-items:center;
+ background:linear-gradient(#c7deed,#eff6fa);overflow:hidden;min-height:0;min-width:0;
+}
+.m1Airway .m1AirwayCrop{position:relative;width:min(100cqw,106.12245cqh);aspect-ratio:416/392;overflow:hidden}
+.m1Airway .m1AirwayCrop img{
+ display:block;position:absolute;left:0;top:0;width:1000%;height:600%;max-width:none;max-height:none;
+ pointer-events:none;transition:none;transform-origin:top left;
+}
+.m1Airway .m1AirwayView>span{position:absolute;inset:0;display:grid;place-items:center;padding:.6em;background:#deedf5;color:#27465c;text-align:center;font-size:13px;line-height:1.35}
+.m1Airway .m1AirwayView>span[hidden],.m1Airway[hidden]{display:none!important}
+.m1Airway figcaption{
+ display:flex;flex-direction:column;justify-content:center;gap:2px;border:1px solid #9dc4df40;border-top:none;
+ background:#102c44;color:#f5fcff;padding:9px 12px;line-height:1.35;min-width:0;border-radius:0 0 14px 14px;
+}
+.m1Airway figcaption span{font-size:12px;font-weight:500;color:#90efe2}
+.m1Airway figcaption strong{font-size:clamp(13px,5.5cqw,18px);font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+@container airway (max-width:216px){
+ .m1Airway figcaption{padding:6px 8px}
+ .m1Airway figcaption span{font-size:11px}
+ .m1Airway figcaption strong{font-size:12px;min-height:2.7em}
+}
+@container airway (max-height:195px){
+ .m1Airway figcaption{padding:4px 6px;gap:1px}
+ .m1Airway figcaption strong{font-size:11px}
+ .m1Airway figcaption span{font-size:10px}
+}
+/* Keep the image still as the short captions change. */
+@container airway (min-width:217px) and (max-width:305px){
+ .m1Airway figcaption strong{font-size:13px;min-height:1.35em}
+}

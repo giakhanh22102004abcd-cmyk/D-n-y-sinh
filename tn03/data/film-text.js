@@ -7,14 +7,19 @@ const filmSpeech = {
    "Kính chào Ban giám khảo và các bạn."
   ],
   [
-   2.65,
-   5.620000000000001,
+   3.01,
+   5.48,
    "Em xin trình bày cách dùng M1 trên nộm."
   ],
   [
-   7.61,
-   10.34,
+   6.3,
+   8.65,
    "Đầu tiên, em cố định M1 vào bụng nộm."
+  ],
+  [
+   9.25,
+   11.24,
+   "Vòng dây đai quanh thân và cài khóa."
   ],
   [
    12.17,

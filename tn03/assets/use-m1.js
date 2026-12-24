@@ -11,7 +11,7 @@
  const steps=[
   ['Gá máy','Cố định M1 trên nộm','Đặt đế lên bụng nộm. Luồn đai qua vai và quanh thân, cài khóa. Kiểm tra đai giữ chắc đế và để tấm ép tự do.','setup'],
   ['Kết nối','Nối cáp và trừ bì','Nối mạch đọc với hộp bằng cáp dẹt. Kết nối máy tính qua USB. Sau khi gá và phủ áo, nhấc tay khỏi tấm ép rồi trừ bì để đặt mốc 0.','z14'],
-  ['Nhịp R03','Quan sát một lần ép','Theo dõi bàn tay và miệng nộm cùng lúc. Khối thức ăn tím bật ra khi tay ép tấm M1. Đây là chuyển động minh họa.','z02'],
+  ['Nhịp R03','Quan sát một lần ép','Theo dõi khối màu tím đi từ cửa vào thanh quản qua hầu rồi ra khỏi miệng. Chuyển động là minh họa.','z02'],
   ['Nhịp R10','So lại hai gối đo','Ở nhịp R10, gối trái nhận phần lực lớn hơn. M1 chỉ đo lực và vùng chạm. Chuyển động của dị vật là minh họa.','z04'],
   ['Kết quả','Lực dồn về bên nào?','Các số đo tại đỉnh lấy từ Bảng 6. Mỗi thanh thể hiện phần lực của gối trái và gối phải.','setup'],
   ['So sánh','So sánh R03 và R10','Chọn một nhịp để xem lại lúc ép. Dị vật ra ngoài là minh họa. M1 chỉ đo lực và vùng chạm.','setup'],
@@ -249,11 +249,12 @@
   modal('Cách dùng M1 trên nộm',
    '<div class="mu"><div class="muSteps">'+steps.map(([label],i)=>'<button data-lesson="'+i+'"><b>'+(i+1)+'</b>'+label+'</button>').join('')+'</div>'+
    '<div class="muScene"><canvas aria-label="Mô phỏng M1 trên nộm. Kéo để xoay hoặc dùng các phím mũi tên." tabindex="0"></canvas><div class="muPin" hidden><i></i><b></b></div><span class="muBadge">MINH HỌA 3D</span><div class="muEnd" hidden><div><small>MÔ PHỎNG TRÊN NỘM</small><strong>Dự án TN03 · M1</strong><p>Hai gối đo cho thấy lực dồn về bên nào.</p><div class="muBy"><img alt="GK" src="assets/logo-GK.svg"><b>Đặng Gia Khánh<br>Hỗ trợ kỹ thuật website và giải phẫu</b></div></div></div><strong class="muPhase"></strong><button class="muVoice" data-op="voice" type="button"></button><button class="muFocus" title="Về góc máy hướng dẫn" aria-label="Về góc máy hướng dẫn">'+icon('Focus')+'</button></div>'+
-   '<div class="muText"><div class="muTitle" aria-live="polite"><h3></h3><p></p></div><div class="muDetails"></div></div>'+
+   '<div class="muText"><div class="muCut" hidden></div><div class="muTitle" aria-live="polite"><h3></h3><p></p></div><div class="muDetails"></div></div>'+
    '<div class="muBar"><button data-op="back" title="Bước trước" aria-label="Bước trước">'+icon('ChevronLeft')+'</button><button data-op="play"></button><button data-op="next" title="Bước tiếp" aria-label="Bước tiếp">'+icon('ChevronRight')+'</button><input type="range" min="0" max="'+end+'" value="0" step=".01" aria-label="Tua mô phỏng"><span class="muClock"></span><button data-op="reset" aria-label="Phát lại từ đầu" title="Phát lại từ đầu">'+icon('RotateCcw')+'</button></div>'+
    '<div class="muNote"><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 · Phụ lục IIIa ↗</a> · <a href="media/cach-dung.txt?v=mouthsync" target="_blank" rel="noopener">Lời đọc ↗</a> · <a href="docs/thiet-bi.html#hop" target="_blank" rel="noopener">Ảnh hộp thật ↗</a> · Thử nghiệm trên nộm. Các đỉnh lực lấy từ hồ sơ. Người và chuyển động là minh họa 3D.</div></div>','wide muDialog');
   const root=dialog.querySelector('.mu'),get=s=>root.querySelector(s),cv=get('canvas'),range=get('input'),btn=get('[data-op="play"]');
   const chips=[...root.querySelectorAll('[data-lesson]')],detail=get('.muDetails'),phaseHint=get('.muPhase');
+  const cut=get('.muCut'),airway=window.makeM1Airway?.(cut);
   let viewer3D=null,at=0,index=-1,playing=false,last,raf=0,closed=false,details='';
   // Narration is opt-in on direct links. Using the audio clock keeps the
   // hands in time even if the GPU misses frames during a camera change.
@@ -370,6 +371,7 @@
    if(id==='4')return gauge(rows[0],0)+gauge(rows[1],1)+'<p class="muDiff">Chênh <b>'+num(Math.abs(rows[0].total-rows[1].total))+' N</b> về tổng lực. Hai vị trí hợp lực cách nhau <b>'+num(Math.abs(rows[0].e-rows[1].e))+' mm</b>. <a href="docs/phuong-phap.html" target="_blank" rel="noopener">Cách làm tròn ở R10 ↗</a></p>';
    if(id==='5')return gauge(rows[0],0)+gauge(rows[1],1)+'<p class="muDiff">R03 lệch phải. R10 lệch trái. <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Xem Bảng 6 ↗</a></p>';
    if(id==='6')return '<button class="muAction" data-op="reset">'+icon('RotateCcw')+' Xem lại từ đầu</button><a class="muAction secondary" href="#ban-tin">'+icon('Play')+' Xem bản tin M1</a>';
+   if(id.length===1&&airway)return '<div class="muTip"><span><b>'+rows[Number(id)-2].id+' · Ép trên nộm</b>Quan sát khối màu tím trong họng và miệng nộm. M1 ghi lực và vùng chạm.</span></div>';
    if(id.length===1)return '<div class="muTip">'+icon('Hand')+'<span>Mũi tên chỉ chiều ép. Số đo của từng bên hiện khi lực đạt đỉnh.</span></div>';
    return gauge(rows[Number(id[0])-2],Number(id[0])-2)+'<p class="muDiff">Đỉnh lực trong Bảng 6. Độ lệch chỉ là ước tính, chưa xác định vị trí bàn tay.</p>'
   }
@@ -381,6 +383,8 @@
     index=i;labelVoice();chips.forEach((c,k)=>c.setAttribute('aria-pressed',String(i===k)));
     get('.muTitle h3').textContent=s[1];get('.muTitle p').textContent=s[2];
     get('[data-op="back"]').disabled=i===0;get('[data-op="next"]').disabled=i===steps.length-1;
+    cut.hidden=!airway||(i!==2&&i!==3);
+    root.classList.toggle('muPaired',!cut.hidden);
     const done=i===6;
     root.classList.toggle('muFinal',done);
     get('.muEnd').hidden=!done;
@@ -390,6 +394,9 @@
      photo.hidden=done||i===2||i===3;get('.muBadge').textContent=i===2||i===3?'MINH HỌA 3D':'ẢNH ĐỐI CHIẾU';photo.src='assets/photos/'+s[3]+'.webp';
     }
    }
+   // Guide time drives both the internal view and the visible manikin.
+   // For the second press restart the same six-second sequence from zero.
+   if(!cut.hidden)airway.seek(bpm(at));
    const id=String(i)+((i===2||i===3)&&bpm(at)>=2.62?'f':'');
    if(id!==details){details=id;detail.innerHTML=events(id)}
    if(i===5){
@@ -460,10 +467,11 @@
    if(preview){preview.onloadedmetadata=null;preview.pause();preview.removeAttribute("src");preview.load()}
    voice.pause();voice.removeAttribute("src");voice.load();
    if(localVoice)URL.revokeObjectURL(localVoice);
-   watch.disconnect();dialog.removeEventListener('close',clean);
+   watch.disconnect();dialog.removeEventListener('close',closeIfDismissed);
    root.onclick=root.onkeydown=range.oninput=null;viewer3D?.close();viewer3D=null
   }
-  watch.observe(dialog,{childList:true});dialog.addEventListener('close',clean,{once:true});
+  function closeIfDismissed(){if(!dialog.open)clean()}
+  watch.observe(dialog,{childList:true});dialog.addEventListener('close',closeIfDismissed);
   update(start,true);play(withVoice||!matchMedia('(prefers-reduced-motion: reduce)').matches)
  }
  window.openM1Press=(withVoice=false)=>open(withVoice,marks[2]);

@@ -2,9 +2,11 @@ TN03   /   M1     ·     Gắn máy, trừ bì và đo lực   ·   01:00
 
 [00:00:00.630 – 00:00:02.600]  Kính chào Ban giám khảo và các bạn.
 
-[00:00:02.650 – 00:00:05.620]  Em xin trình bày cách dùng M1 trên nộm.
+[00:00:03.010 – 00:00:05.480]  Em xin trình bày cách dùng M1 trên nộm.
 
-[00:00:07.610 – 00:00:10.340]  Đầu tiên, em cố định M1 vào bụng nộm.
+[00:00:06.300 – 00:00:08.650]  Đầu tiên, em cố định M1 vào bụng nộm.
+
+[00:00:09.250 – 00:00:11.240]  Vòng dây đai quanh thân và cài khóa.
 
 [00:00:12.170 – 00:00:17.061]  Nối cáp dẹt với hộp điều khiển, rồi kết nối máy tính. Nhấc tay khỏi tấm ép và trừ bì để đặt mốc 0.
 

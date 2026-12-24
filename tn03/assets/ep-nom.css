@@ -3,7 +3,7 @@
 #stage .modes [data-epnom][aria-pressed=true]{background:#b9f7f9;color:#0b2b3b}
 #stage .modes [data-epnom][aria-pressed=true] .icon{color:#0f5961}
 body:not(.inspecting):not(.m1Start) #stage [data-epnom]{display:none}
-#stage.epActive:not(.large){height:clamp(510px,63vh,680px);min-height:0}
+#stage.epActive:not(.large){min-height:0}
 #stage.epActive> :not(.epLab,.modes){visibility:hidden!important;pointer-events:none!important}
 #stage.epActive>.modes{left:50%!important;display:flex;z-index:6}
 #stage.epActive .modes [data-do][aria-pressed=true]{background:transparent;color:#e5f0ff}
@@ -59,30 +59,6 @@ body:not(.inspecting):not(.m1Start) #stage [data-epnom]{display:none}
  #stage .modes button .icon{display:none}
  #stage .modes button{padding-inline:6px;font-size:11px}
 }
-@media(max-width:720px),(min-width:751px) and (max-width:1000px){
- #stage.epActive:not(.large){height:clamp(585px,78dvh,726px)}
- #stage:not(.large) .epLab{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
- #stage:not(.large) .epPanel{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;align-items:center}
- #stage:not(.large) .epHeading{grid-column:1;grid-row:1}
- #stage:not(.large) .epRows{grid-column:2;grid-row:1}
- #stage:not(.large) .epGauges{grid-column:1/-1;grid-template-columns:repeat(3,1fr);gap:12px;align-items:center}
- #stage:not(.large) .epGauges>div{flex-direction:column;align-items:flex-start;gap:3px}
- #stage:not(.large) .epGauges strong{font-size:18px}
- #stage:not(.large) .epTransport{grid-column:1/-1;flex-direction:row;align-items:center;gap:15px}
- #stage:not(.large) .epTransport button{flex:none;padding-inline:14px;font-size:14px;min-height:38px}
- #stage:not(.large) .epCaption{grid-column:1/-1}
- #stage:not(.large) .epFine{font-size:11px}
-}
-@media(max-width:720px) and (orientation:portrait){
- #stage.large .epLab{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;bottom:60px}
- #stage.large .epPanel{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
- #stage.large .epGauges{grid-column:1/-1;grid-template-columns:repeat(3,1fr);gap:8px}
- #stage.large .epGauges>div{flex-direction:column;align-items:flex-start}
- #stage.large .epGauges strong{font-size:18px}
- #stage.large .epTransport{grid-column:1/-1;flex-direction:row;align-items:center}
- #stage.large .epTransport button{flex:none;padding-inline:14px}
- #stage.large .epCaption{grid-column:1/-1}
-}
 @media(max-width:560px){
  #stage .modes,#stage.large .modes{max-width:99%;width:max-content;gap:1px;padding:3px}
  #stage .modes button,#stage.large .modes button,#stage:not(.large) .modes button{padding-inline:5px;font-size:clamp(9px,2.7vw,11.5px)}
@@ -99,15 +75,6 @@ body:not(.inspecting):not(.m1Start) #stage [data-epnom]{display:none}
  #stage .epGauges strong{font-size:15px!important}
  .epStatus{font-size:13px}
 }
-@media(max-height:540px) and (orientation:landscape){
- #stage.large .epLab{top:6px;bottom:54px;grid-template-columns:minmax(0,1fr) 222px}
- #stage.large .epPanel{gap:5px;padding:8px;overflow:auto;justify-content:start}
- #stage.large .epGauges{gap:4px}
- #stage.large .epFine{font-size:10px}
- #stage.large .epTransport{flex-direction:row;align-items:center}
- #stage.large .epTransport button{flex:none;min-height:34px;font-size:14px}
-}
-
 #stage .epTransport button:not(:disabled):hover{background:#b7f7ea;color:#062b38}
 #stage .epRows [aria-pressed=true]:not(:disabled):hover{color:#c4fff9}
 #stage .epFine a:hover{color:white}
@@ -118,3 +85,90 @@ body:not(.inspecting):not(.m1Start) #stage [data-epnom]{display:none}
 
 #stage .epFrame [hidden]{display:none!important}
 .epFrame .epError{background:#f8fbffed;padding:10px;border-radius:10px}
+
+/* The lab can be a narrow column of a wide page. Make decisions based on
+   its own dimensions, never let the anatomy float over the manikin. */
+#stage.epActive{container:m1press / size}
+#stage.epActive:not(.large){height:clamp(565px,68dvh,710px)}
+#stage.epActive .epLab{
+ grid-template-columns:minmax(0,1.46fr) minmax(0,1fr) clamp(228px,23cqw,290px);
+ grid-template-rows:minmax(0,1fr);gap:clamp(8px,1cqw,14px)
+}
+#stage.epActive .epSection{min-width:0;min-height:0}
+#stage.epActive .epPanel{min-height:0;overflow:auto;gap:clamp(8px,2.2cqh,20px);padding:clamp(12px,1.4cqw,20px);justify-content:safe center}
+#stage.epActive .epFrame video{object-fit:contain}
+#stage.epActive .epFine{font-size:12px}
+#stage.epActive .epStatus{line-height:1.35}
+@container m1press (max-width:955px) and (min-height:481px){
+ #stage.epActive .epLab{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ #stage.epActive .epPanel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;padding:12px 14px;align-items:center}
+ #stage.epActive .epHeading{grid-column:1;grid-row:1}
+ #stage.epActive .epRows{grid-column:2;grid-row:1}
+ #stage.epActive .epGauges{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:center}
+ #stage.epActive .epGauges>div{flex-direction:row;gap:3px}
+ #stage.epActive .epGauges span{font-size:12px}
+ #stage.epActive .epGauges strong{font-size:18px}
+ #stage.epActive .epGauges b{font-size:14px}
+ #stage.epActive .epCaption{grid-column:1/-1;display:flex;gap:16px;align-items:center;justify-content:space-between}
+ #stage.epActive .epFine{font-size:11px}
+ #stage.epActive .epStatus{font-size:13px;margin:0;flex:none}
+ #stage.epActive .epTransport{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px}
+ #stage.epActive .epTransport button{flex:none;padding-inline:20px;min-height:36px;font-size:14px}
+}
+@container m1press (max-width:525px) and (min-height:481px){
+ #stage.epActive .epLab{
+  grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);
+  grid-template-rows:minmax(130px,1fr) 32px minmax(164px,33cqh) auto auto;
+  gap:7px 10px;bottom:calc(51px + var(--pad))
+ }
+ #stage.epActive .epFrame{grid-column:1/-1;grid-row:1}
+ #stage.epActive .epSection{grid-column:1;grid-row:3}
+ #stage.epActive .epPanel{display:contents}
+ #stage.epActive .epHeading{grid-column:1;grid-row:2;gap:4px}
+ #stage.epActive .epHeading strong{display:none}
+ #stage.epActive .epHeading button{width:31px;min-height:30px}
+ #stage.epActive .epRows{grid-column:2;grid-row:2;padding:2px}
+ #stage.epActive .epRows button{padding:4px 7px;min-height:28px}
+ #stage.epActive .epGauges{grid-column:2;grid-row:3;display:flex;flex-direction:column;gap:10px;align-items:stretch;justify-content:center;padding:10px 9px;background:#0d2339ed;border:1px solid #b5e2ff2b;border-radius:14px}
+ #stage.epActive .epGauges>div{flex-direction:row;align-items:center}
+ #stage.epActive .epTotal span{width:100%}
+ #stage.epActive .epTotal strong{font-size:20px!important}
+ #stage.epActive .epGauges b{font-size:13px}
+ #stage.epActive .epTransport{grid-column:1/-1;grid-row:4;gap:12px}
+ #stage.epActive .epTransport button{padding-inline:10px;min-height:36px}
+ #stage.epActive .epCaption{display:block;grid-column:1/-1;grid-row:5}
+ #stage.epActive .epFine{font-size:11px;line-height:1.4}
+ #stage.epActive .epStatus{margin:0 0 3px}
+}
+@container m1press (max-height:480px){
+ #stage.epActive .epLab{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) clamp(178px,28cqw,240px);grid-template-rows:minmax(0,1fr);gap:6px;inset:6px 7px 60px}
+ #stage.epActive .epPanel{display:flex;gap:6px;padding:8px;justify-content:safe center}
+ #stage.epActive .epHeading strong{font-size:13px}
+ #stage.epActive .epHeading button{width:24px;min-height:25px}
+ #stage.epActive .epHeading .icon{width:14px;height:14px}
+ #stage.epActive .epRows button{min-height:25px;padding:2px}
+ #stage.epActive .epGauges{gap:3px}
+ #stage.epActive .epGauges b{font-size:13px}
+ #stage.epActive .epGauges strong{font-size:16px}
+ #stage.epActive .epGauges span{font-size:11px}
+ #stage.epActive .epTransport{flex-direction:column;align-items:stretch;gap:3px}
+ #stage.epActive .epTransport button{min-height:31px;font-size:14px}
+ #stage.epActive .epStatus{font-size:12px}
+ #stage.epActive .epFine{font-size:10px;line-height:1.32}
+}
+/* Keep the controls clear of the mouth, the hands and the measurement box. */
+#stage.epActive.large .modes{bottom:6px}
+@container m1press (max-width:525px) and (min-height:481px){
+ #stage.epActive .epFrame .epTools{right:5px;top:5px;bottom:auto;flex-direction:column}
+ #stage.epActive .epTools button{width:26px;min-height:26px}
+ #stage.epActive .epOrbit{top:6px;bottom:auto;right:6px}
+ #stage.epActive .epFine a{white-space:nowrap}
+
+}
+@container m1press (max-height:480px){
+ #stage.epActive .epTools{right:5px;bottom:5px}
+ #stage.epActive .epTools button{width:26px;min-height:26px}
+}
+@media (max-width:580px) and (orientation:portrait){
+ #stage.epActive:not(.large){height:clamp(581px,79dvh,684px)}
+}

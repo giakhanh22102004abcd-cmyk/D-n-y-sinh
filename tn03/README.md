@@ -10,9 +10,9 @@
 
 [Phim 3D 01:35 · 23 cảnh](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/#giai-phau-m1) · [So sánh sáu mặt cắt](docs/giai-phau-m1.html#doi-chieu) · [Nguồn y khoa](docs/giai-phau-m1.html#nguon) · [Đế đỡ hai bo mạch](docs/de-do-mach.html)
 
-Từ **00:21**, theo dõi khối thức ăn tím đi vào thực quản. So sánh hai ví dụ tắc hoàn toàn ở **00:49** và tắc một phần ở **00:53**. Từ **01:05**, phim chuyển sang hai nhịp ép R03 và R10 trên nộm.
+Từ **00:21**, theo dõi khối thức ăn tím đi vào thực quản. So sánh hai ví dụ tắc hoàn toàn ở **00:49** và tắc một phần ở **00:53**. Từ **01:05**, phim chuyển sang M1. Chọn **R10 · Lệch trái** rồi dừng ở **01:19** để đối chiếu lúc dị vật ra khỏi miệng nộm với hình bên trong họng.
 
-[**Ép nộm 3D**](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?epnom=1#cau-tao) · Chọn R03 hoặc R10 rồi bấm **Nhấn ép**. Trong một nhịp 6 giây, tay ép tấm M1, lực tăng và khối thức ăn tím bật ra khỏi miệng nộm. Góc nhìn giữ nguyên. Đường đi của dị vật là minh họa. Mô phỏng dùng số đo tại đỉnh trong [Bảng 6](docs/bao-cao.pdf#page=11).
+[**Ép nộm 3D**](https://tn03-kiem-tra-m1.ai-fafe.chatgpt.site/tn03/?epnom=1#cau-tao) · Chọn R03 hoặc R10 rồi bấm **Nhấn ép**. Theo dõi khối tím qua hầu, ổ miệng và ra ngoài trên mặt cắt cạnh nộm. Kéo thanh thời gian để tua cả hai hình trong một nhịp 6 giây. Góc nhìn giữ nguyên. Đường đi của dị vật là minh họa. Mô phỏng dùng số đo tại đỉnh trong [Bảng 6](docs/bao-cao.pdf#page=11).
 
 ## Kiểm tra thiết bị
 
@@ -34,7 +34,7 @@ Bản tin đi từ bảy cụm của M1 đến lắp máy trên nộm. Xem ảnh
 
 [Xem phim 01:00](media/quy-trinh.mp4) · [Thực hành từng bước](index.html?use=1#cau-tao) · [Phụ đề](media/quy-trinh.vtt) · [Quy chuẩn nội dung](docs/quy-chuan-m1.md)
 
-Xem R03 ở 00:18 và R10 ở 00:24. Hai nhịp đo trên nộm có tổng lực chênh nhau 4,94 N. Phân bố lực trái và phải thay đổi theo từng nhịp.
+Xem R03 ở 00:18, R10 ở 00:24 và cảnh so sánh ở 00:35. Cả hai nhịp đều có mặt cắt họng chạy cùng thao tác ép. Hai nhịp đo trên nộm có tổng lực chênh nhau 4,94 N. Phân bố lực trái và phải thay đổi theo từng nhịp.
 
 ## Quan sát nộm từ hai phía
 
@@ -46,7 +46,7 @@ Xem R03 ở 00:18 và R10 ở 00:24. Hai nhịp đo trên nộm có tổng lực
 
 [Ảnh A08](docs/anh-thiet-bi.pdf#page=9) cho thấy vị trí ba cảm biến. Trong [Bảng 4](docs/bao-cao.pdf#page=9), khi lưng giữa đạt 2.593 mã ADC, lưng dưới cũng ghi 267. Một lần chạm có thể làm hai vùng cùng báo. Kích thước và khoảng cách giữa các miếng dán cần được đo lại.
 
-Ở [mặt cắt dọc](index.html?use=throat#cau-tao), chọn một trong 15 mốc để xem chi tiết. Hình mô phỏng sinh lý được tách khỏi số liệu đo trên nộm.
+Ở [mặt cắt dọc](index.html?use=throat#cau-tao), chọn một trong 15 mốc để xem chi tiết, chẳng hạn **6 · Cơ cằm lưỡi**. M1 ghi lực và vùng chạm. Luồng khí và đường đi của dị vật chỉ là minh họa.
 
 ## M1 dưới bốn góc nhìn
 

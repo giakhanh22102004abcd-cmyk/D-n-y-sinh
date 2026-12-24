@@ -2,6 +2,9 @@
 
 ## Bản trình bày dự án TN03 · M1
 
+- Đồng bộ mặt cắt họng với nộm trong [hướng dẫn ép](index.html?use=press#cau-tao), [Thực hành 3D](index.html#quy-trinh) và [Giải phẫu 3D](index.html#giai-phau-m1). Ở 01:19 trong phim giải phẫu, hai hình cùng cho thấy dị vật qua môi. Chuyển động chỉ là minh họa.
+- Phim thực hành bắt đầu bước gá máy ở giây 6,3. Đã khôi phục câu “Vòng dây đai quanh thân và cài khóa.” bằng giọng Anh Khôi từ phim tổng quan.
+
 - Bổ sung phần hỗ trợ giải phẫu của Đặng Gia Khánh bên cạnh kỹ thuật website. Thống nhất lời mở đầu phim thứ ba và chỉ giữ tên bên cạnh 15 mốc trên hình giải phẫu.
 
 - [Ép nộm](index.html?epnom=1#cau-tao) giữ cùng góc nhìn suốt nhịp ép. Hai tay giữ sát nhau, lực tăng và dị vật màu tím bật ra từ miệng nộm trong cùng khung hình. Phim thực hành và chế độ dự phòng dùng chung chuyển động này.

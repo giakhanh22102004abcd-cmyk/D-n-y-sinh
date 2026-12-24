@@ -160,3 +160,51 @@ dialog.muDialog{width:min(1160px,96vw);padding:18px 22px;max-height:96dvh;oversc
 @media(max-width:450px){.mu .muEnd:not([hidden]){padding:10px 5%}.muEnd small{font-size:10px}.muEnd strong{margin:4px 0}.muEnd .muBy{margin-top:7px;padding-top:7px}.muFinal .muScene{min-height:220px}}
 .muScene .muPress{position:absolute;inset:0;width:100%;height:100%;background:#dfebf4;object-fit:contain}
 .muScene .muPress[hidden]{display:none}
+
+/* Reserve space for the result so the cutaway stays still at peak force. */
+.muPaired .muText{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 121px;gap:10px;padding:0;min-width:0}
+.muPaired .muCut{min-width:0;min-height:0}
+.muPaired .muTitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.muPaired .muDetails{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.muPaired .muDetails .muDiff{display:none}
+.muPaired .muGauge{gap:5px;padding:9px 13px}
+.muPaired .muTip{padding:10px 13px;line-height:1.5}
+.muPaired .muTip b{display:block;color:#103558;margin-bottom:3px}
+@media(max-width:800px) and (min-height:501px),(max-width:649px){
+ .muPaired .muText{grid-row:3;grid-template-columns:minmax(0,1.38fr) minmax(125px,1fr);grid-template-rows:minmax(0,1fr);gap:8px;height:clamp(205px,29dvh,273px)}
+ .muPaired .muBar{grid-row:4}
+ .muPaired .muTip{padding:9px;font-size:12px;line-height:1.5}
+ .muPaired .muGauge{padding:9px;gap:7px}
+ .muPaired .muGauge span{flex-wrap:wrap;gap:4px;font-size:12px}
+ .muPaired .muGauge span strong{font-size:15px}
+ .muPaired .muBadge{display:none}
+ .muPaired .muScene{min-height:clamp(190px,30dvh,320px)}
+}
+@media(max-width:400px){
+ .muPaired .muGauge span{flex-direction:column;align-items:flex-start}
+ .muPaired .muScene .muVoice{font-size:10px;padding:6px;min-height:26px;right:6px;top:6px}
+ .muPaired .muGauge small{font-size:11px}
+ .muPaired .muPhase{font-size:12px}
+}
+@media(max-height:500px) and (min-width:650px){
+ .muPaired{grid-template-columns:minmax(0,1.7fr) minmax(150px,1.15fr) minmax(140px,1fr)}
+ .muPaired .muText{display:contents}
+ .muPaired .muCut{grid-column:2;grid-row:2}
+ .muPaired .muDetails{grid-column:3;grid-row:2}
+ .muPaired .muTip,.muPaired .muGauge{font-size:12px;padding:9px}
+ .muPaired .muGauge span{flex-wrap:wrap;gap:4px;font-size:12px}
+ .muPaired .muGauge span strong{font-size:15px}
+ .muPaired .muBadge{display:none}
+ .muPaired .muPhase{font-size:12px;padding:8px}
+}
+
+@media(min-width:650px) and (max-width:800px) and (min-height:501px){
+ .muPaired{grid-template-columns:minmax(0,1.7fr) minmax(218px,1fr);align-items:stretch;column-gap:12px}
+ .muPaired .muScene{min-height:clamp(365px,53dvh,485px)}
+ .muPaired .muText{grid-row:2;grid-column:2;height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 116px}
+ .muPaired .muBar{grid-column:1/-1;grid-row:3}
+}
+@media(max-height:500px) and (min-width:650px){
+ .muPaired .muScene .muVoice{font-size:10px;min-height:25px;padding:4px 7px;top:5px;right:auto;left:5px}
+ .muPaired .muPhase{font-size:10px;bottom:5px;left:5px;padding:6px}
+}

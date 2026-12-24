@@ -118,3 +118,29 @@
 }
 
 .nvFooter{flex-wrap:wrap;row-gap:6px}
+
+/* The same canvas keeps its camera as the airway advances beside it. */
+.nvModel{position:relative;height:100%;min-width:0;min-height:0;overflow:hidden;border-radius:inherit}
+.nvPaired .nvStage{display:grid;grid-template-columns:minmax(0,1fr) 36%;grid-template-rows:minmax(0,1fr);gap:12px;margin-left:0;margin-right:calc(var(--nv-rail) + 5px)}
+.nvCut{min-width:0;min-height:0}
+.nvPaired .nvPhase{width:156px;text-align:center;padding:0;white-space:nowrap}
+.nvPaired.nvFallback .nvModel{background:#e1edf3}
+@media(max-width:850px){
+ .nvPaired .nvStage{margin-right:46px;gap:8px}
+}
+@media(max-width:670px) and (orientation:portrait){
+ .nvPaired .nvStage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.14fr) minmax(0,1fr);margin-right:0}
+ .nvPaired .nvModel{margin-inline:38px}
+ .nvPaired.nvFallback .nvModel{margin-left:0}
+ .nvPaired .nvTools{top:max(123px,calc(24% - 6px))}
+ .nvPaired .nvTools button{min-height:33px;padding-block:6px}
+ .nvPaired.nvFallback .nvTools{top:20%}
+ .nvPaired .m1Airway{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .nvPaired .m1Airway figcaption{padding:10px;gap:6px;line-height:1.45;border-radius:0 14px 14px 0}
+ .nvPaired .m1Airway figcaption span{font-size:11px}
+ .nvPaired .m1Airway figcaption strong{font-size:14px}
+}
+@media(max-height:535px) and (orientation:landscape){
+ .nvPaired .nvStage{margin-right:38px;gap:6px}
+ .nvPaired:not(.nvFallback) .nvStage{margin-top:36px}
+}

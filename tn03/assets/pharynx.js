@@ -6,7 +6,7 @@
  ['tho',8,'Đường thở đang mở',[
  ['Khẩu cái mềm',271,169,'Phần sau của vòm miệng nối tiếp khẩu cái cứng. Khi thở, bờ tự do của khẩu cái mềm hướng xuống phía họng.'],
  ['Rễ lưỡi',251,264,'Phía sau lưỡi là hầu miệng. Khi hít vào bằng miệng, không khí đi qua khoảng trống này.'],
- ['Nắp thanh môn',267,282,'Nắp thanh môn ở tư thế dựng. Không khí đi qua cửa vào thanh quản rồi xuống khí quản.'],
+ ['Nắp thanh môn',273,282,'Nắp thanh môn ở tư thế dựng. Không khí đi qua cửa vào thanh quản rồi xuống khí quản.'],
  ['Khẩu cái cứng',164,145,'Phần trước của vòm miệng có nền xương, phía sau nối tiếp với khẩu cái mềm.'],
  ['Khí quản',309,445,'Trong hình, khí quản nằm phía trước, về bên trái thực quản. Các vòng sụn giúp giữ ống này mở.'],
  ['Thực quản',366,445,'Ống dẫn thức ăn nằm sau khí quản. Thực quản tiếp nối với hầu thanh quản.']]],
@@ -39,7 +39,7 @@
  ['ho',55,'Luồng khí đẩy dị vật lên họng',[
   ['Khẩu cái mềm',293,144,'Khẩu cái mềm nâng lên trong cảnh này, giúp hướng luồng khí ra miệng.'],
   ['Rễ lưỡi',251,264,'Dị vật đang di chuyển từ vùng họng về phía miệng, qua phía sau lưỡi.'],
-  ['Nắp thanh môn',267,282,'Nắp thanh môn đang dựng. Quan sát phần mở của thanh quản bên dưới khi khí thoát nhanh ra ngoài.'],
+  ['Nắp thanh môn',273,282,'Nắp thanh môn đang dựng. Quan sát phần mở của thanh quản bên dưới khi khí thoát nhanh ra ngoài.'],
   obstruction(304,239,'Dị vật đang đi lên trong một ví dụ ho có hiệu quả. Ho không phải lúc nào cũng tống được dị vật.'),
   ['Khí quản',309,445,'Khi đường thở mở, khí từ phổi thoát nhanh lên qua khí quản.'],
   ['Cửa vào thanh quản',299,302,'Khi ho có hiệu quả, luồng khí từ khí quản đi lên qua thanh quản và hầu rồi thoát ra miệng.']]] );
@@ -91,7 +91,7 @@
   function pose(i){
    state=i;
    const [image,bodyTime,title,rows]=views[i],time=bodyTime+7;
-   $('slice').src=media+(image.includes('/')?image:'hau-'+image)+'.webp?v=mouthsync';
+   $('slice').src=media+(image.includes('/')?image:'hau-'+image)+'.webp?v=dualview';
    $('slice').alt='Mặt cắt dọc vùng họng. '+title+'.';
    $('phaseTitle').textContent=title;
    const clock=String(Math.floor(time/60)).padStart(2,'0')+':'+(time%60).toFixed(2).padStart(5,'0').replace('.',',').replace(/,00$/,'').replace(/(,\d)0$/,'$1');
