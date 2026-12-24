@@ -26,7 +26,7 @@ Dùng giọng nam Anh Khôi của VieNeu-TTS. Trong phim thực hành, chuyển 
 
 ### Miệng, hầu và thanh quản
 
-Dùng mặt cắt dọc giữa hướng mặt sang trái, liên tục từ ổ miệng xuống khí quản và thực quản. Không thể hiện xoang mũi. Giữ nguyên màu mô, vị trí, thứ tự và tên gọi trên bảng chuẩn. Trên hình chỉ ghi tên bộ phận cạnh số mốc. Phần giải thích hiện riêng khi chọn từng mốc.
+Dùng hình cắt dọc hướng mặt sang trái, liên tục từ khoang mũi và ổ miệng qua hầu xuống khí quản và thực quản. Minh họa thêm thành bên để thấy các cuốn mũi và răng hàm. Không thể hiện các xoang cạnh mũi. Khoang mũi không có số riêng. Giữ nguyên màu mô, vị trí, thứ tự và tên gọi trên bảng chuẩn. Trên hình chỉ ghi tên bộ phận cạnh số mốc. Phần giải thích hiện riêng khi chọn từng mốc.
 
 | Số | Mốc giải phẫu | Số | Mốc giải phẫu | Số | Mốc giải phẫu |
 | --- | --- | --- | --- | --- | --- |

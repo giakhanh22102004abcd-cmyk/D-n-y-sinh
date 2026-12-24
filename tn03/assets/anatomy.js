@@ -1,14 +1,14 @@
-// Same sagittal positioning and 520 × 560 coordinates as the film plates.
+// Same sagittal positioning and 576 × 560 coordinates as the film plates.
 (()=>{
  'use strict';
  const terms=[
   [
     "Khẩu cái cứng",
-    "Phần trước của vòm miệng có xương nâng đỡ. Khi nuốt, lưỡi ép thức ăn vào vòm này rồi đẩy ra sau."
+    "Mỏm khẩu cái của xương hàm trên và mảnh ngang của xương khẩu cái tạo nên vòm xương ngăn ổ miệng với khoang mũi. Phần xương bao quanh chân răng là mỏm huyệt răng của xương hàm trên."
   ],
   [
     "Khẩu cái mềm",
-    "Phần sau của vòm miệng nối tiếp khẩu cái cứng. Khi nuốt, phần này nâng lên và áp vào thành sau họng, giúp thức ăn đi xuống."
+    "Phần di động nối tiếp khẩu cái cứng ở phía sau. Khi nuốt, khẩu cái mềm nâng lên và áp vào thành sau họng, giúp ngăn thức ăn đi lên khoang mũi."
   ],
   [
     "Ổ miệng",
@@ -63,9 +63,9 @@
     "Ống cơ tiếp nối hầu thanh quản, nằm sau khí quản ở cổ và dẫn thức ăn tới dạ dày."
   ]
 ];
- const xy=[[164,145],[277,168],[136,199],[189,216],[329,233],[177,290],[252,264],[273,280],[243,320],[355,356],[299,298],[239,376],[266,430],[320,505],[376,500]];
- const xyz=[[6.7, 376.0, -20.3], [6.7, 368.3, -58.0], [0.0, 358.0, -11.0], [10.7, 352.3, -28.7], [-4.0, 346.7, -75.3], [11.0, 327.7, -24.7], [10.0, 336.3, -49.7], [9.3, 331.0, -56.7], [10.7, 317.7, -46.7], [-4.0, 305.7, -84.0], [-1.7, 325.0, -65.3], [8.7, 299.0, -45.3], [8.7, 281.0, -54.3], [1.3, 256.0, -72.3], [-2.7, 257.7, -91.0]];
- const margin=[[37,94],[483,110],[37,185],[37,300],[483,236],[37,245],[37,328],[483,195],[37,418],[483,356],[483,220],[37,290],[37,392],[37,490],[483,471]];
+ const xy=[[164,145],[277,168],[136,199],[189,216],[329,233],[169,283],[252,264],[273,280],[243,320],[355,356],[299,298],[239,376],[266,430],[320,505],[376,500]];
+ const xyz=[[6.7, 376.0, -20.3], [6.7, 368.3, -58.0], [0.0, 358.0, -11.0], [10.7, 352.3, -28.7], [-4.0, 346.7, -75.3], [11.0, 330.0, -22.0], [10.0, 336.3, -49.7], [9.3, 331.0, -56.7], [10.7, 317.7, -46.7], [-4.0, 305.7, -84.0], [-1.7, 325.0, -65.3], [8.7, 299.0, -45.3], [8.7, 281.0, -54.3], [1.3, 256.0, -72.3], [-2.7, 257.7, -91.0]];
+ const margin=[[37,94],[539,110],[37,185],[37,300],[539,236],[37,245],[37,328],[539,195],[37,418],[539,356],[539,220],[37,290],[37,392],[37,490],[539,471]];
  const groups=['Ổ miệng và hầu','Lưỡi và nắp thanh môn','Thanh quản và hai ống'];
  const shade=i=>i<5?'#065e55':i<10?'#a24b30':'#175b78';
  const anchors=[[1, -1, 266], [3, -1, 405], [4, -1, 541], [6, -1, 673], [9, -1, 812], [12, -1, 956], [13, -1, 1078], [14, -1, 1198], [2, 1, 280], [5, 1, 427], [7, 1, 568], [8, 1, 706], [11, 1, 847], [10, 1, 1004], [15, 1, 1180]];
@@ -73,17 +73,17 @@
   root.classList.add('m1Plate');
   root.innerHTML=(doc?'<h2>15 mốc trên cùng một mặt cắt</h2>':'')+
   '<div class="plColumns"><div class="plDiagram"><div class="plField">'+
-  '<img src="'+media+'hau-mieng.webp?v=dualview" width="1040" height="1120" alt="Mặt cắt dọc, mặt hướng sang trái. Viên thức ăn tím ở trên lưỡi. Khí quản ở trước thực quản.">'+
-  '<svg viewBox="0 0 520 560" preserveAspectRatio="none" aria-hidden="true"></svg></div>'+
+  '<img src="'+media+'hau-mieng.webp?v=nasal15" width="1152" height="1120" alt="Mặt cắt dọc, mặt hướng sang trái. Khoang mũi nằm trên vòm miệng. Viên thức ăn tím ở trên lưỡi. Khí quản ở trước thực quản.">'+
+  '<svg viewBox="0 0 576 560" preserveAspectRatio="none" aria-hidden="true"></svg></div>'+
   '<div class="plTools"><span>Trước ← &nbsp; Mặt cắt dọc &nbsp; → Sau</span><button type="button" class="plZoom" aria-pressed="false">Phóng to 2×</button></div></div>'+
   '<div class="plAside"><div class="plGroups" role="group" aria-label="Chọn vùng">'+groups.map((n,i)=>'<button type="button"><span>0'+(i+1)+'</span>'+n+'</button>').join('')+'</div>'+
   '<div class="plRows" role="group" aria-label="Chọn cấu trúc"></div>'+
   '<div class="plDesc" aria-live="polite"><h3></h3><p></p></div>'+
-  '<div class="plFoot"><span>Viên thức ăn</span><a href="'+media+'3d/mat-cat-co.svg?v=dualview" target="_blank" rel="noopener">Hình đủ 15 mốc ↗</a><a href="'+(doc?'':'docs/giai-phau-m1.html')+'#moc" '+(doc?'':'target="_blank" rel="noopener"')+'>Đọc chi tiết</a></div></div></div>';
+  '<div class="plFoot"><span>Viên thức ăn</span><a href="'+media+'3d/mat-cat-co.svg?v=nasal15" target="_blank" rel="noopener">Hình đủ 15 mốc ↗</a><a href="'+(doc?'':'docs/giai-phau-m1.html')+'#moc" '+(doc?'':'target="_blank" rel="noopener"')+'>Đọc chi tiết</a></div></div></div>';
   const all=document.createElement('div');
   all.className='goldAtlas';
-  all.innerHTML='<div class="goldScroll"><div class="goldImage"><img width="2048" height="1540" src="'+media+'3d/mat-cat-co.svg?v=dualview" alt="Miệng, hầu và thanh quản. Mặt cắt dọc giữa hướng sang trái, có 15 mốc. Lưỡi đỡ khối thức ăn màu tím. Khí quản ở trước thực quản."></div></div>'+
-    '<div class="goldTools"><span>Chọn tên trên hình để xem gần.</span><button type="button" class="goldEnlarge" aria-pressed="false">Phóng to</button><a target="_blank" rel="noopener" href="'+media+'3d/mat-cat-co.svg?v=dualview">Mở hình gốc ↗</a></div>';
+  all.innerHTML='<div class="goldScroll"><div class="goldImage"><img width="2048" height="1540" src="'+media+'3d/mat-cat-co.svg?v=nasal15" alt="Khoang mũi, miệng, hầu và thanh quản. Mặt cắt dọc hướng sang trái, có 15 mốc. Lưỡi đỡ khối thức ăn màu tím. Khí quản ở trước thực quản."></div></div>'+
+    '<div class="goldTools"><span>Chọn tên trên hình để xem gần.</span><button type="button" class="goldEnlarge" aria-pressed="false">Phóng to</button><a target="_blank" rel="noopener" href="'+media+'3d/mat-cat-co.svg?v=nasal15">Mở hình gốc ↗</a></div>';
   root.prepend(all);
   const diagram=root.querySelector('.plColumns');
   const goBack=document.createElement('button');goBack.type='button';goBack.className='goldBack';goBack.textContent='← Hình đủ 15 mốc';
@@ -118,9 +118,9 @@
   const axis=(x,w)=>big?Math.max(w-2*w,Math.min(0,w/2-x*2)):0;
   function show(i){
    region=i;
-   const group=Math.floor(i/5),[fx,fy]=xy[i],dx=axis(fx,520),dy=axis(fy,560),scale=big?2:1;
+   const group=Math.floor(i/5),[fx,fy]=xy[i],dx=axis(fx,576),dy=axis(fy,560),scale=big?2:1;
    buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===group));
-   q('.plField img').style.transform='translate('+dx/520*100+'%,'+dy/560*100+'%) scale('+scale+')';
+   q('.plField img').style.transform='translate('+dx/576*100+'%,'+dy/560*100+'%) scale('+scale+')';
    let lines='';
    for(let k=0;k<list.length;k++){
     const picked=k===region,other=Math.floor(k/5)!==group;
@@ -128,8 +128,8 @@
     for(const b of [list[k],pins[k]])b.setAttribute('aria-pressed',picked);
     if(pins[k].hidden)continue;
     const x=xy[k][0]*scale+dx,y=xy[k][1]*scale+dy,[left,top]=margin[k],u=big?Math.max(75,Math.min(485,y-90)):top;
-    pins[k].style.left=left/520*100+'%';pins[k].style.top=u/560*100+'%';
-    const d='M'+left+' '+u+' H'+(left<260?72:448)+' L'+x+' '+y;
+    pins[k].style.left=left/576*100+'%';pins[k].style.top=u/560*100+'%';
+    const d='M'+left+' '+u+' H'+(left<288?72:504)+' L'+x+' '+y;
     const markup='<g class="'+(picked?'chosen':'quiet')+'"><path d="'+d+'"/><path d="'+d+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(picked?5.4:3.8)+'"/></g>';
     lines=picked?lines+markup:markup+lines
    }

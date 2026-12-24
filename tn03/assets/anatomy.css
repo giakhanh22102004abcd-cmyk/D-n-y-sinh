@@ -5,7 +5,7 @@
 .m1Plate button:focus-visible{outline:3px solid #1a65bc;outline-offset:2px}
 .plColumns{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(16px,2.4cqw,34px);align-items:center}
 .plDiagram{width:100%;max-width:clamp(386px,59vh,570px);margin:auto}
-.plField{position:relative;aspect-ratio:13/14;overflow:hidden;border-radius:18px;background:#e2eef5}
+.plField{position:relative;aspect-ratio:36/35;overflow:hidden;border-radius:18px;background:#e2eef5}
 .plField>img,.plField>svg{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none;transform-origin:0 0;max-width:none}
 .plField>svg{fill:none;stroke:#102c40;stroke-linejoin:round;stroke-width:3}
 .plField .quiet{opacity:.92}

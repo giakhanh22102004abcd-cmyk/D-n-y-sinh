@@ -302,7 +302,7 @@ void main(){
    float glint=(.046*pow(shine,41.)+.11*pow(shine,163.))*(.95+.14*(r3-.5));
    float top=pow(max(0.,dot(n,normalize(vec3(1.,.19,.09)))),44.);
    float dorsal=smoothstep(192.,248.,y)*(1.-smoothstep(246.,284.,y));
-   result*=1.-.2*dorsal;
+   result*=1.-.2*dorsal*(1.-smoothstep(376.,414.,x));
    result+=oralMask*vec3(.92,.8,.72)*(glint+.011*top);
    vec3 knee=vec3(.698,.462,.353);
    result=mix(result,min(knee,result)+.21*(1.-exp(-max(vec3(0.),result-knee)*4.76)),oralMask);
@@ -366,6 +366,1076 @@ void main(){
   float low=smoothstep(310.,350.,y)*(1.-smoothstep(378.,408.,y));
   float veil=low*(1.-smoothstep(261.,336.,x))*.65;
   result=mix(result,vec3(.78,.41,.188)*(1.+grain),veil*(1.-origin*.96));
+ }
+
+ // The retropharyngeal soft tissues abut the anterior cervical fascia.
+ if(r>.8305&&r<.837 || x>466.&&z> -11.&&z<0.&&y>190.&&abs(r-.66)<.0004){
+  float skinEdge=655.+.115*max(0.,y-330.)+29.*(1.-smoothstep(110.,226.,y));
+  float upperF=smoothstep(12.-.025*(x-503.),94.-.028*(x-503.),y);
+  float neckMask=upperF*(1.-smoothstep(skinEdge-46.,skinEdge,x)) * fadeB;
+  if(r>.8305&&r<.837){
+   vignette=neckMask*smoothstep(365.,493.,x);
+   vignette*=1.-.34*smoothstep(564.,612.,x)*(1.-smoothstep(33.,122.,y));
+   vignette*=1.-.23*smoothstep(486.,640.,y);
+   float por=noise2(xy*.792)*.64+noise2(xy*.139)*.36;
+   float grainN=.065*(por-.49)+.045*(r3-.5);
+   float strandN=sin(x*1.68-y*.37+3.*r2);
+   float tract=sin(x*.404-y*.073+2.23*r2+.8*sin(y*.064));
+   float fibre=sin(x*1.65-y*.26+3.*r2);
+   float fib=.029*strandN+.077*(noise2(vec2(x*.34-y*.063,y*.081))-.5);
+   vec3 litN=tint*vec3(1.,.94,.91)*(.89+.13*nl+.09*fd+.05*n.y);
+   litN*=1.+grainN;
+   if(abs(r-.831)<.0003){
+    float nMuscle=.061*tract+.034*fibre+.087*(noise2(vec2(x*.062-y*.014,y*.017))-.5);
+    litN*=1.+fib+nMuscle;
+    litN=mix(litN,vec3(.76,.391,.246),(.9-.6*smoothstep(54.,153.,y))*.23);
+   }
+   if(abs(r-.833)<.0003||abs(r-.834)<.0003){
+    float trab=smoothstep(.524,.79,por);
+    litN*=vec3(1.,.953,.945)*(1.-.14*trab);
+    litN=mix(litN,vec3(.7,.31,.205),.14*trab);
+   }
+   if(abs(r-.836)<.0003)litN*=.94+.025*strandN;
+   result=mix(max(litN,vec3(0.)),result,.13);
+  }else if(x>469.){
+   float continuity=smoothstep(190.,204.,y);
+   vignette=max(vignette,neckMask*smoothstep(471.,495.,x)*continuity);
+   float seam=503.+28.5*smoothstep(206.,424.,y)+.135*max(0.,y-438.);
+   float wallD=seam-x;
+   float shape=smoothstep(-9.,7.,wallD)*(1.-smoothstep(9.,21.,wallD));
+   vec3 tissueN=mix(vec3(.77,.425,.285),vec3(.485,.07,.025),shape)*(.95+.07*nl+.07*r1);
+   tissueN*=1.+.065*sin(y*.34+x*.1)+.035*sin(y*.87-x*.14);
+   result=mix(result,tissueN,continuity*smoothstep(4.,20.,29.-wallD)*.96);
+  }
+ }
+ // Gradient of the oblique cut from the intact external nose to the lateral nasal wall.
+ if(r>.7615&&r<.7705){
+   float lead=211.+.35*(158.-y)+17.*(1.-smoothstep(58.,119.,y));
+   float skinMix=smoothstep(lead-7.,lead+86.,x);
+   float cheekFade=smoothstep(174.,262.,x);
+   float topLimit=34.+.0029*(x-347.)*(x-347.);
+   float roofCover=smoothstep(topLimit-19.,topLimit+28.,y);
+   vignette=skinMix*mix(roofCover,smoothstep(20.,74.,y),smoothstep(413.,492.,x));
+   float w=.73+.18*nl+.19*facing;
+   result=tint*w*vec3(1.007,.988,.971)*(1.+.58*grain+.026*noise2(xy*1.18));
+   result+=vec3(.055,.032,.025)*pow(shine,42.)*(.44+r2);
+   float lower=1.-smoothstep(.0001,.0005,abs(r-.765));
+   float front=(1.-smoothstep(254.,361.,x));
+   float side=smoothstep(308.,383.,x);
+   vec3 sand=vec3(.632,.401,.208)*(1.+grain*.56);
+   float bal=front*.54+.13;
+   if(r>.7645 && r<.7675){
+     float mid=1.-smoothstep(.0001,.0004,abs(r-.766));
+     float y0=89.+.00163*(x-285.)*(x-285.);
+     float seam=exp(-pow(abs((y-y0)/3.5),2.));
+     float low=exp(-pow(abs((y-146.+.0013*(x-324.)*(x-324.))/4.8),2.));
+     float hi=1.-smoothstep(62.,91.,y);
+     bal*=.77;
+     bal+=mid*(.57*hi+.23*front)+.52*smoothstep(.7665,.7668,r);
+     bal*=1.-.62*max(seam,low)*side;
+     result*=1.-.37*low*lower;
+   }
+   if(r<.7625)result*=.62;
+   if(r<.7635||r>.7695)bal=front*.73;
+   result=mix(result,sand,clamp(bal,0.,.97));
+ }
+ if(r>.7615&&r<.771 && y>139. && x>391.){
+   float j=smoothstep(144.,218.,y);
+   result=mix(result,vec3(.151,.036,.014)*(1.+.6*grain),j*(1.-smoothstep(439.,466.,x))*.97);
+ }
+ // Uninterrupted fascia down from the clivus to the posterior wall of the pharynx.
+ if(x>429.&&x<514.&&y>82.&&y<305.&&z<3.&&z> -40.&&r<.8){
+    float join=smoothstep(88.,141.,y)*(1.-smoothstep(216.,286.,y));
+    float inner=473.-.00295*pow(abs(min(0.,y-191.)),2.)+.071*(y-204.);
+    float edge=x-inner;
+    float f=smoothstep(-24.,2.,edge);
+    float rim=smoothstep(0.,10.,edge)*(1.-smoothstep(21.,35.,edge));
+    vec3 shell=mix(vec3(.139,.033,.013),vec3(.055,.013,.007),f);
+    shell=mix(shell,vec3(.66,.157,.065),smoothstep(-1.,14.,edge));
+    shell=mix(shell,vec3(.825,.478,.324),smoothstep(17.,30.,edge));
+    shell*=1.+.061*rim+grain*.6;
+    float alphaJoin=join*smoothstep(429.,455.,x);
+    result=mix(result,shell,alphaJoin);
+    vignette=max(vignette,alphaJoin);
+ }
+ if(abs(r-.66)<.0004&&x>460.&&y>144.&&z> -11.&&z<0.)vignette=1.;
+ if(r>.8305&&r<.837){
+    result=mix(result,vec3(.956,.654,.606)*(1.+grain*.45),.30);
+    if(abs(r-.831)<.0004)result*=vec3(.93,.69,.63);
+    if(abs(r-.836)<.0003)result=mix(result,vec3(.98,.633,.546),.50);
+    if(abs(r-.834)<.0004)result=mix(result,vec3(.881,.391,.309),.32);
+    vignette*=1.-.81*smoothstep(533.,658.,x)*(1.-smoothstep(60.,164.,y));
+ }
+ if(abs(r-.769)<.0004){
+    float lane=93.+.0017*(x-276.)*(x-276.);
+    float dark=exp(-pow(abs((y-lane)/9.8),2.))+exp(-pow(abs((y-150.+.00146*(x-322.)*(x-322.))/5.5),2.));
+    vec3 t=mix(vec3(.385,.124,.065),vec3(.024,.006,.003),clamp(dark,0.,1.));
+    float wing=smoothstep(300.,394.,x);
+    result=mix(result,t*(1.+grain),smoothstep(223.,308.,x));
+    result=mix(result,vec3(.071,.015,.009)*(1.+grain),smoothstep(355.,390.,x)*smoothstep(110.,151.,y));
+ }
+ if(abs(r-.770)<.0004){
+  result*=.52;
+  result=mix(result,vec3(.063,.015,.009),smoothstep(415.,450.,x));
+ }
+ if(abs(r-.767)<.0004)result=mix(result,vec3(.632,.401,.208)*(1.+grain*.56),.74);
+ if(r>.7685&&r<.7725){
+   float m=1.-smoothstep(.0001,.00045,abs(r-.769));
+   float grainV=grain*(.43+.22*smoothstep(397.,446.,x));
+   float plane=smoothstep(225.,319.,x);
+   if(m>.5){
+     float p=94.+.00173*(x-276.)*(x-276.);
+     float q=148.-.00112*(x-321.)*(x-321.);
+     float d=pow(abs((y-p)/7.),2.);
+     float light=max(exp(-d),exp(-pow(abs((y-q)/4.8),2.)));
+     light=max(light,smoothstep(353.,373.,x)*(1.-smoothstep(376.,388.,x)));
+     result=mix(vec3(.44,.171,.088),vec3(.021,.005,.002),light)*(1.+grainV);
+     result=mix(vec3(.626,.407,.222),result,plane);
+   }else{
+     vignette=smoothstep(236.,339.,x)*smoothstep(9.,52.,y);
+     result=tint*vec3(1.024,.986,.994)*(.928+.088*nl+grainV);
+     if(abs(r-.770)<.0004){
+        float edge=380.+.032*(135.-y)-.017*pow(abs(y-115.),2.);
+        result*=.96-.59*exp(-pow(abs((x-edge)/4.6),2.))*(1.-smoothstep(139.,163.,y));
+        result=mix(result,vec3(.118,.023,.009)*(1.+grainV),smoothstep(139.,228.,y)*smoothstep(394.,461.,x));
+     }
+     if(abs(r-.771)<.0004){
+       float por=.18*smoothstep(.56,.77,noise2(xy*.64))+.09*smoothstep(.61,.76,noise2(xy*1.3));
+       result*=vec3(1.,1.-por,1.-por)*vec3(1.,1.044,1.087);
+     }
+     if(r<.7714){
+        float outer=473.+.106*(y-192.);
+        float edge=x-outer;
+        float ratio=smoothstep(146.,217.,y);
+        vec3 shell=mix(vec3(.139,.033,.013),vec3(.055,.013,.007),smoothstep(-24.,2.,edge));
+        shell=mix(shell,vec3(.66,.157,.065),smoothstep(-1.,14.,edge));
+        shell=mix(shell,vec3(.825,.478,.324),smoothstep(17.,30.,edge));
+        result=mix(result,shell*(1.+grainV),ratio);
+     }
+   }
+ }
+ if(abs(r-.764)<.0004) {
+   float loc=153.-.00068*(x-340.)*(x-340.);
+   vec3 f=vec3(.42,.138,.066);
+   result=mix(result,f,.84*smoothstep(271.,336.,x));
+   result*=1.-.47*exp(-pow(abs((y-loc)/4.3),2.));
+ }
+ if(abs(r-.765)<.0004||abs(r-.766)<.0004){
+   float tip=1.-smoothstep(367.,375.,x);
+   float rim=smoothstep(350.,374.,x);
+   if(r<.7655)result*=1.-.66*rim;
+ }
+ if(abs(r-.764)<.0004){
+   float arch=156.5+.0012*pow(abs(min(x-355.,0.)),2.)+.0083*pow(abs(max(x-367.,0.)),2.);
+   float delta=y-arch;
+   float edge=1.-smoothstep(385.,429.,x);
+   vec3 natural=mix(vec3(.17,.052,.023),vec3(.58,.248,.141),smoothstep(-6.,4.,delta));
+   natural=mix(natural,vec3(.105,.024,.011),smoothstep(3.,9.,delta));
+   result=mix(natural,vec3(.188,.053,.021),smoothstep(382.,431.,x))*(1.+grain*.5);
+   result=mix(result,vec3(.64,.396,.222)*(1.+.64*grain),1.-smoothstep(198.,310.,x));
+ }
+ if(r>.7685&&r<.7725){
+   float q=smoothstep(164.,214.,y)*(1.-smoothstep(220.,262.,y));
+   float d=x-(473.+.05*(y-190.));
+   vec3 seam=mix(vec3(.106,.028,.009),vec3(.057,.014,.007),smoothstep(-26.,0.,d));
+   seam=mix(seam,vec3(.614,.147,.062),smoothstep(-1.,14.,d));
+   seam=mix(seam,vec3(.839,.473,.321),smoothstep(17.,30.,d));
+   result=mix(result,seam*(1.+grain*.55),q*smoothstep(410.,448.,x));
+   if(r>.7715)result=mix(vec3(.689,.42,.24)*(1.+.31*grain),result,smoothstep(301.,359.,x)*.9);
+   if(r>.7705&&r<.7715){
+    result=mix(result,vec3(.643,.411,.25),1.-smoothstep(263.,357.,x));
+   }
+ }
+ if(y>=202.&&y<=300.&&z> -16.&&z<4.&&x>439.&&x<522.&&r<.80){
+   float d=x-(473.+.068*(y-190.));
+   vec3 seam=mix(vec3(.106,.028,.009),vec3(.057,.014,.007),smoothstep(-26.,0.,d));
+   seam=mix(seam,vec3(.614,.147,.062),smoothstep(-1.,14.,d));
+   seam=mix(seam,vec3(.839,.473,.321),smoothstep(17.,30.,d));
+   result=mix(result,seam*(1.+grain*.55),smoothstep(439.,453.,x)*smoothstep(202.,220.,y)*(1.-smoothstep(222.,295.,y)));
+ }
+ if(abs(r-.763)<.0004&&y<110.)result=mix(result,vec3(.64,.4,.22),1.-smoothstep(292.,377.,x));
+ if(abs(r-.764)<.0004){
+   float join=mix(151.,157.,smoothstep(260.,366.,x))+.0092*pow(max(0.,x-368.),2.);
+   float e=smoothstep(304.,402.,x);
+   float seam=exp(-pow(abs((y-join)/4.8),2.));
+   result=mix(result,mix(vec3(.411,.135,.065),vec3(.247,.071,.034),e)*(1.+grain*.46),.88*e);
+   result=mix(result,vec3(.082,.016,.007),.82*seam*smoothstep(304.,384.,x));
+ }
+ if(abs(r-.769)<.0004 || abs(r-.770)<.0004){
+    float q=149.-.00068*(x-333.)*(x-333.);
+    float d=exp(-pow(abs((y-q)/4.6),2.));
+    float e=exp(-pow(abs((y-104.-.175*(x-355.))/6.2),2.));
+    float sig=exp(-pow(abs((x-377.+.012*pow(abs(y-123.),2.))/6.),2.))*smoothstep(84.,119.,y);
+    vec3 wall=mix(vec3(.668,.33,.192),vec3(.181,.048,.014),smoothstep(347.,391.,x));
+    float rt=clamp(1.-.96*max(max(d,e),sig),.09,1.);
+    float core=smoothstep(311.,354.,x)*(1.-smoothstep(376.,404.,x))*smoothstep(99.,113.,y)*(1.-smoothstep(149.,158.,y));
+    result=mix(result,wall*rt*(1.+grain*.45),core*.83);
+ }
+ if(abs(r-.772)<.0004)result=mix(vec3(.679,.418,.247),result,smoothstep(302.,365.,x)*.83);
+ if(abs(r-.765)<.0004||abs(r-.766)<.0004)result=mix(result,vec3(.608,.381,.209)*(1.+.55*grain),.37*(1.-smoothstep(260.,319.,x)));
+ if(abs(r-.834)<.0004)result=mix(result,vec3(.869,.425,.343),.32*smoothstep(596.,682.,x));
+ // Lateral pharyngeal wall and palatopharyngeal arch. Tone follows the chord
+ // from the choana to the velum instead of dividing into component patches.
+ if(x>318.&&y>44.&&y<275.&&z<11.&&z> -37.&&r<.8&&r>.4){
+  float lower=162.+.0081*pow(max(x-365.,0.),2.);
+  float upper=89.+.42*(x-380.)+.0055*pow(max(x-401.,0.),2.);
+  float v=clamp((y-upper)/max(22.,lower-upper),0.,1.);
+  float s=clamp((x-368.)/106.,0.,1.);
+  float realEdge=374.-.0095*pow(abs(y-110.),2.)-3.*smoothstep(101.,146.,y);
+  float turn=smoothstep(realEdge-12.,realEdge+7.,x);
+  float bend=sin(3.14159*v);
+  float wet=exp(-pow(abs((v-.49)/.245),2.));
+  float rr= .95-.48*smoothstep(398.,472.,x);
+  vec3 arch=mix(vec3(.105,.024,.009),vec3(.51,.198,.11),smoothstep(.0,.49,v));
+  arch=mix(arch,vec3(.677,.313,.187),.43*wet);
+  arch=mix(arch,vec3(.243,.06,.019),smoothstep(.71,1.,v));
+  arch*=rr*(.55+.45*smoothstep(.025,.21,v))*(.38+.62*(1.-smoothstep(.86,1.,v)));
+  float recess=exp(-pow(abs((x-realEdge-2.)/4.8),2.))*smoothstep(89.,127.,y);
+  arch*=1.-.44*recess;
+  float wallI=smoothstep(323.,381.,x)*smoothstep(56.,90.,y)*(1.-smoothstep(450.,478.,x));
+  float upperShade=1.-smoothstep(upper-9.,upper+2.,y);
+  float lowerShade=smoothstep(lower-1.,lower+11.,y);
+  float weight=(1.-upperShade)*(1.-lowerShade)*(1.-smoothstep(197.,238.,y));
+  float m=max(0.,min(1.,max(turn*weight,.2*wallI*weight)));
+  if(r>.7685||r<.7645 ||r<.7)result=mix(result,arch*(1.+.47*grain),m*smoothstep(330.,359.,x));
+  if(abs(r-.769)<.0004){
+    float end=exp(-pow(abs((x-353.)/10.),2.)-pow(abs((y-133.)/17.),2.));
+    result*=1.-.84*end;
+  }
+ }
+ if(abs(r-.771)<.0004&&x>312.){
+   float y1=89.+.42*(x-380.)+.0055*pow(max(x-401.,0.),2.);
+   float d=y1-y;
+   float edge=1.-smoothstep(2.,21.,d);
+   float f=smoothstep(310.,370.,x)*(1.-smoothstep(439.,480.,x));
+   vec3 sk=mix(vec3(.973,.688,.593),vec3(.889,.327,.169),edge*.8);
+   sk=mix(sk,vec3(.049,.01,.006),1.-smoothstep(2.,11.,d));
+   result=mix(result,sk*(1.+.78*grain),f);
+ }
+ if(x>333.&&x<514.&&y>26.&&y<285.&&z> -28.&&z<11.&&r<.8){
+   float lower=162.+.0081*pow(max(x-365.,0.),2.);
+   float upper=89.+.454*(x-380.)+.0056*pow(max(x-401.,0.),2.);
+   float v=clamp((y-upper)/max(22.,lower-upper),0.,1.);
+   float s=clamp((x-368.)/101.,0.,1.);
+   float wallQ=exp(-pow(abs((v-.345)/.134),2.));
+   float archF=exp(-pow(abs((v-.608)/.212),2.));
+   float fan=smoothstep(371.,398.,x)*(1.-smoothstep(433.,468.,x));
+   float rear=smoothstep(386.,454.,x);
+   result*=1.-fan*(.26*wallQ+.21*exp(-pow(abs((v-.84)/.089),2.)))*(1.-smoothstep(158.,202.,y))*smoothstep(0.,.2,v);
+   result+=vec3(.09,.027,.015)*archF*fan*(1.-smoothstep(159.,193.,y));
+   float g=479.-.00835*pow(abs(min(0.,y-187.)),2.)+.074*(y-190.);
+   float x1=x-g;
+   float fade=smoothstep(105.,179.,y);
+   float match=smoothstep(-36.,-7.,x1)*fade*(1.-smoothstep(219.,280.,y));
+   vec3 m=mix(vec3(.137,.028,.01),vec3(.037,.007,.003),smoothstep(-27.,-7.,x1));
+   m=mix(m,vec3(.692,.164,.064),smoothstep(-4.,11.,x1));
+   m=mix(m,vec3(.806,.414,.278),smoothstep(11.,27.,x1));
+   result=mix(result,m*(1.+grain*.56),match);
+   float d=upper-y;
+   float shadowLine=exp(-pow(abs((d-1.)/4.4),2.));
+   float f=smoothstep(328.,373.,x)*(1.-smoothstep(423.,464.,x));
+   result=mix(result,vec3(.028,.006,.002),.74*shadowLine*f);
+   float rim=exp(-pow(abs((d-17.)/8.4),2.));
+   result=mix(result,vec3(.877,.316,.165)*(1.+grain*.58),.5*rim*f);
+   float turn=370.-.0105*pow(abs(y-109.),2.);
+   float border=abs(x-turn);
+   float j=exp(-pow(border/4.8,2.))*smoothstep(85.,112.,y)*(1.-smoothstep(157.,168.,y));
+   if(r<.765||r>.767)result*=1.-.44*j;
+ }
+ if(abs(r-.655)<.0004&&x>320.&&y>176.){
+  result=mix(result,vec3(.144,.031,.016)*(1.+.36*grain),.55*exp(-pow(abs((y-219.-.38*(x-390.))/36.),2.)));
+ }
+ if(abs(r-.423)<.0005)result*=vec3(.88,.88,.90);
+ if((abs(r-.66)<.0004||abs(r-.698)<.0004)&&x<248.&&y>211.&&y<274.&&z<16.)vignette*=smoothstep(197.,247.,x);
+ if(abs(r-.715)<.0015&&x>330.&&x<376.){
+    result=mix(result,mix(vec3(.954,.836,.733),result,smoothstep(345.,363.,x)),smoothstep(333.,347.,x)*.59);
+ }
+ if(x>203.&&x<445.&&y>37.&&y<184.&&z<10.&&z> -15.&&r<.8){
+    float lip=372.-.009*pow(abs(y-107.),2.);
+    float l=exp(-pow(abs(x-lip)/5.7,2.))*smoothstep(86.,104.,y)*(1.-smoothstep(144.,158.,y));
+    float edge=exp(-pow(abs((y-148.+.0016*pow(abs(x-320.),2.))/4.7),2.));
+    float rim=exp(-pow(abs((y-96.-.157*(x-300.))/4.2),2.));
+    float layer=smoothstep(302.,361.,x)*(1.-smoothstep(347.,374.,x));
+    result*=1.-.59*l-.26*edge*layer;
+    result*=1.-.24*rim*layer;
+    float lane=smoothstep(119.,154.,y)*(1.-smoothstep(162.,180.,y));
+    result=mix(result,vec3(.627,.404,.241)*(1.+grain*.6),.78*(1.-smoothstep(204.,290.,x))*lane);
+    if(r>.7655&&r<.7665)result*=1.-.48*smoothstep(330.,372.,x);
+    if(r>.7695&&r<.7705){
+      float curve=116.+.372*(x-396.)+.0062*pow(max(0.,x-391.),2.);
+      float ca=exp(-pow(abs((y-curve)/6.5),2.));
+      result*=1.-.25*ca*smoothstep(371.,400.,x);
+    }
+ }
+ if(abs(r-.421)<.0004){
+   result*=vec3(.57,.625,.69);
+   vignette*=smoothstep(192.,259.,x);
+ }
+ if(abs(r-.423)<.0004&&y>252.-.313*(x-222.))result*=vec3(.86,.83,.84);
+ if(abs(r-.66)<.0004&&z<6.&&x>197.&&x<388.&&y>189.&&y<254.){
+    float line=201.+.0038*pow(max(0.,272.-x),2.)-.14*(x-277.);
+    float upper=1.-smoothstep(line+7.,line+18.,y);
+    result=mix(result,vec3(.034,.012,.009),.67*upper);
+ }
+ if(x>151. && x<253. && y>158. && y<291. && z<19.){
+    float stepOral=221.-.22*(y-238.);
+    float shade=smoothstep(169.,210.,y)*(1.-smoothstep(252.,291.,y));
+    vignette*=mix(1.,smoothstep(stepOral-19.,stepOral+20.,x),shade);
+ }
+ if(x>183.&&x<278.&&y>164.&&y<211.&&z>-6.&&z<22.){
+    float cut=smoothstep(198.,277.,x);
+    result=mix(vec3(.66,.423,.231)*(1.+grain),result,cut*.95+.05);
+ }
+ if(x>161.&&x<304.&&y>123.&&y<190.&&z>-2.&&z<11.){
+    float cut=smoothstep(203.,290.,x);
+    result=mix(vec3(.655,.404,.217)*(1.+.55*grain),result,cut);
+ }
+ if(r>.713&&r<.717){
+   float b=smoothstep(332.,352.,x)* (1.-smoothstep(349.,362.,x));
+   result=mix(result,vec3(.956,.667,.486)*(1.+grain*.42),b*.5);
+ }
+ if(abs(r-.66)<.0004&&x>313.&&x<413.&&y>191.&&y<289.&&z<6.&&z> -5.){
+  result=mix(result,vec3(.146,.034,.016)*(1.+grain),smoothstep(358.,398.,x)*.86);
+ }
+ if(y>233.&&y<276.&&z>2.&&z<8.&&abs(r-.423)<.0004)result*=vec3(.73,.70,.71);
+ if(abs(r-.425)<.0004){
+   float rear=smoothstep(350.,406.,x);
+   float y0=219.-.19*(x-306.)+.0038*pow(max(0.,x-305.),2.)+11.*smoothstep(355.,394.,x);
+   float d=y-y0;
+   float s=exp(-pow(abs((d-2.)/7.5),2.));
+   float valley=exp(-pow(abs((d-11.)/3.5),2.));
+   float redShift=1.-smoothstep(303.,351.,x);
+   vec3 gums=mix(vec3(.126,.028,.017),vec3(.285,.041,.035),smoothstep(-14.,1.,d));
+   gums*=1.+s*.22-.38*valley+.3*grain;
+   gums=mix(gums,vec3(.092,.019,.013),smoothstep(1.,14.,d));
+   gums=mix(gums,vec3(.164,.042,.026),rear);
+   float top=1.-smoothstep(185.,212.,y);
+   gums*=1.-.49*top;
+   result=gums;
+   vignette=smoothstep(191.,255.,x);
+ }
+ if(abs(r-.427)<.0004){
+   vignette=smoothstep(201.,245.,x);
+   result*=vec3(.52,.67,.83);
+ }
+ if(abs(r-.423)<.0004){
+    float overlap=smoothstep(221.,277.,x);
+    float lower=smoothstep(222.,232.,y+.23*(x-300.));
+    result*=mix(vec3(1.),vec3(.68,.76,.86),lower);
+    vignette=smoothstep(209.,251.,x);
+ }
+ if(abs(r-.421)<.0004)result*=vec3(.91,.94,1.04);
+ if(y>184.&&y<281.&&x<280.&&x>144.&&z<32.&&r>.4&&r<.72){
+    float slope=255.-.83*(y-197.);
+    float l=smoothstep(slope-25.,slope+18.,x);
+    float e=smoothstep(179.,201.,y)*(1.-smoothstep(259.,281.,y));
+    vignette*=1.-(1.-l)*e;
+ }
+ if(abs(r-.425)<.0004){
+   float arcY=y-(220.-.144*(x-309.)+.0047*pow(max(0.,x-314.),2.));
+   float inner=1.-smoothstep(268.,340.,x);
+   result*=vec3(.81,.75,.65)*(.94+.16*inner);
+   result=mix(result,vec3(.067,.014,.01),.71*exp(-pow(abs((arcY-12.)/3.),2.)));
+   result*=1.-.34*exp(-pow(abs((arcY+11.)/4.8),2.));
+   result=mix(result,vec3(.155,.042,.021)*(1.+grain),smoothstep(338.,389.,x));
+ }
+ if(abs(r-.423)<.0004)result*=vec3(.98,1.024,1.06);
+ if(abs(r-.427)<.0004)result=mix(result,vec3(.078,.022,.011),.64);
+ if(abs(r-.655)<.0004&&x>330.){
+   float f=smoothstep(332.,363.,x)*(1.-smoothstep(370.,402.,x))*(1.-smoothstep(227.,281.,y));
+   result=mix(result,vec3(.136,.034,.02)*(1.+grain*.47),.85*f);
+ }
+ if(x<236. && y>222. && y<289. && z<31. && r>.401&&r<.721){
+    float w=smoothstep(158.,219.,x)*(1.-smoothstep(247.,284.,y));
+    result=mix(result,vec3(.631,.4,.222)*(1.+grain*.51),w*(1.-smoothstep(197.,239.,x))*.56);
+ }
+ if(r>.713&&r<.717){
+   float basal=1.-smoothstep(316.,350.,x);
+   float end=smoothstep(412.,444.,x);
+   float tone=smoothstep(230.,318.,x)*(1.-smoothstep(337.,352.,x));
+   result=mix(result,vec3(.984,.807,.707)*(1.+grain*.42),.66*tone);
+   result=mix(result,vec3(.724,.259,.119)*(1.+grain*.46),.19*(1.-tone)*smoothstep(324.,371.,x));
+   result=mix(result,vec3(.808,.409,.227)*(1.+grain*.65),.58*end);
+   if(r>.7155)result*=vec3(.89,.867,.794);
+   if(r<.7145)result*=.93;
+ }
+ if(abs(r-.425)<.0004){
+    float d=y-(218.-.154*(x-308.)+.0057*pow(max(0.,x-317.),2.));
+    float s=exp(-pow(abs((d+3.)/11.),2.));
+    float mid=smoothstep(311.,341.,x)*(1.-smoothstep(348.,392.,x));
+    float d2=exp(-pow(abs((d-7.)/3.4),2.));
+    vec3 baseP=mix(vec3(.082,.019,.014),vec3(.232,.046,.039),s);
+    baseP*=1.-.51*d2;
+    result=mix(result,baseP,mid*.74);
+ }
+ if(abs(r-.655)<.0004&&y<259.&&x>305.&&x<410.){
+   float u=smoothstep(313.,369.,x)*(1.-smoothstep(373.,408.,x))*(1.-smoothstep(210.,269.,y));
+   float a=exp(-pow(abs((y-214.-.24*(x-344.))/12.),2.));
+   result=mix(result,mix(vec3(.086,.024,.016),vec3(.176,.042,.024),a),u*.93);
+ }
+ if(abs(r-.764)<.0004)result=mix(result,vec3(.251,.082,.049),.76*smoothstep(263.,335.,x));
+
+ if(z<11.&&z> -36.&&y>128.&&y<247.&&x>200.&&x<500.&&r<.8){
+   float roofLine=161.+.0023*pow(max(0.,337.-x),2.)+.0093*pow(max(0.,x-349.),2.);
+   float edge=y-roofLine;
+   float rear=smoothstep(353.,441.,x);
+   vec3 surface=mix(vec3(.326,.13,.069),vec3(.091,.018,.008),rear);
+   surface=mix(surface,vec3(.038,.009,.004),.83*exp(-pow(abs((edge+1.)/4.),2.)));
+   surface=mix(surface,vec3(.135,.029,.013),smoothstep(4.,17.,edge));
+   float weight=smoothstep(-12.,-4.,edge)*(1.-smoothstep(13.,34.,edge))*smoothstep(229.,322.,x)*(1.-smoothstep(421.,459.,x));
+   if(r<.7645||r>.768)result=mix(result,surface*(1.+.53*grain),weight);
+ }
+ if(abs(r-.427)<.0004&&x>257.)result=mix(result,vec3(.038,.009,.006),.6);
+ if(r>.7135&&r<.7165){
+   float k=smoothstep(270.,334.,x)*(1.-smoothstep(333.,352.,x));
+   result=mix(result,vec3(.925,.734,.626),k*.27);
+   float c=smoothstep(339.,404.,x);
+   result=mix(result,vec3(.644,.247,.138),.10*c);
+ }
+ if(r>.7135&&r<.7165){
+  float k=smoothstep(305.,332.,x)*(1.-smoothstep(334.,357.,x));
+  float y0=174.5-.014*(x-335.);
+  float w=exp(-pow(abs((y-y0)/9.8),4.));
+  vec3 join=mix(vec3(.944,.824,.757),vec3(.859,.473,.29),smoothstep(324.,351.,x));
+  result=mix(result,join,k*w*.8);
+  float e=smoothstep(373.,431.,x);
+  result*=vec3(1.-.085*e,1.-.104*e,1.-.065*e);
+ }
+ if(r>.7135&&r<.7165&&y<204.){
+   float edge=161.+.0023*pow(max(0.,337.-x),2.)+.0093*pow(max(0.,x-349.),2.);
+   float d=y-edge;
+   if(r<.7145)result*=1.-.39*exp(-pow(abs(d)/4.8,2.))*smoothstep(245.,293.,x);
+ }
+ if(abs(r-.718)<.0004 && !obj){
+   float rise=exp(-pow(abs((x-409.)/21.),2.)-pow(abs((y-260.)/17.),2.));
+   float crease=exp(-pow(abs((y-224.+.84*(x-398.))/3.8),2.))*smoothstep(367.,392.,x)*(1.-smoothstep(394.,408.,x));
+   float u=1.-smoothstep(374.,411.,x);
+   result=mix(tint,vec3(.176,.045,.026),.44);
+   result*=1.-.31*crease+.39*rise+.70*grain;
+   result*=1.-.31*u;
+   float trail=smoothstep(255.,302.,y);
+   result=mix(result,vec3(.166,.04,.017),trail);
+   vignette=1.;
+ }
+ if(r>.7135&&r<.7165&&x>382.){
+   float tip=smoothstep(388.,434.,x)*smoothstep(206.,236.,y);
+   result=mix(result,vec3(.792,.375,.221)*(1.+.44*grain),.58*tip);
+   if(r<.7145)result*=1.-.084*tip;
+ }
+ if(y>161.&&y<266.&&x>316.&&x<478.&&z<10.&&r<.7185){
+   float parallel=187.+.0027*pow(max(0.,x-344.),2.)+.77*max(0.,x-378.);
+   float shadow=exp(-pow(abs((y-parallel)/5.9),2.));
+   result*=1.-.71*shadow*smoothstep(334.,381.,x)*(1.-smoothstep(421.,448.,x));
+ }
+
+ if(abs(r-.727)<.0004)result=mix(result,tint*vec3(1.07,1.08,1.065)*(.94+.075*nl)*(1.+grain*.7),.58*smoothstep(399.,488.,y));
+ if(abs(r-.423)<.0005){
+  result*=vec3(.55,.62,.76)*(.74+.25*smoothstep(213.,263.,x));
+  vignette*=smoothstep(199.,268.,x);
+ }
+ if(r>.7135 && r<.7165){
+  vignette*=smoothstep(197.,271.,x);
+  result=mix(result,tint*(1.+.39*grain)*vec3(.99,1.,.99),.69);
+ }
+ if(abs(r-.655)<.0005){
+   float na=smoothstep(382.,414.,x)*(1.-smoothstep(462.,481.,x));
+   float bump=exp(-pow(abs((x-433.+8.*sin(.057*y))/21.),2.)-pow(abs((y-278.)/40.),2.));
+   result*=1.+na*(.08-.12*bump+.09*cos(y*.18+.05*x));
+ }
+  if(x>355.&&x<481.&&y>171.&&y<356.&&z<10.&&z>-37.&&r<.8&&!obj){
+   float right=smoothstep(400.,433.,x);
+   float bottom=smoothstep(232.,262.,y);
+   float w=max(right*smoothstep(202.,225.,y),bottom*smoothstep(360.,385.,x))*(1.-smoothstep(449.,475.,x))*(1.-smoothstep(307.,350.,y));
+   vec3 amber=mix(vec3(.16,.046,.026),vec3(.076,.015,.009),smoothstep(423.,459.,x));
+   float a=exp(-pow(abs((x-409.)/23.),2.)-pow(abs((y-259.)/16.),2.));
+   float slit=exp(-pow(abs((y-221.-.98*(x-410.))/6.),2.))*smoothstep(398.,428.,x)*(1.-smoothstep(437.,449.,x));
+   result=mix(result,amber*(1.+.6*grain+.68*a-.71*slit),w);
+ }
+ if(x<290.&&y>143.&&y<293.&&z<25.&&z>-37.&&!obj){
+   float edge=232.-.29*(y-206.);
+   float w=(1.-smoothstep(edge-22.,edge+22.,x))*smoothstep(149.,172.,y)*(1.-smoothstep(249.,281.,y));
+   result=mix(result,vec3(.664,.423,.247)*(1.+grain*.52),w);
+ }
+ if(r>.420&&r<.428&&x<288.){
+   float edge=233.-.29*(y-205.);
+   vignette*=smoothstep(edge-26.,edge+15.,x);
+ }
+ if((abs(r-.425)<.0004||abs(r-.718)<.0004)&&x>331.&&x<414.&&y>196.&&y<281.){
+   float j=smoothstep(334.,374.,x)*(1.-smoothstep(378.,405.,x))*smoothstep(196.,218.,y)*(1.-smoothstep(251.,276.,y));
+   float rim=exp(-pow(abs((y-212.-.0023*(x-310.)*(x-310.))/10.),2.))*(1.-smoothstep(349.,382.,x));
+   float d=exp(-pow(abs((x-377.+.012*(y-239.)*(y-239.))/5.),2.));
+   result=mix(result,mix(vec3(.095,.025,.017),vec3(.221,.043,.038),rim)*(1.-.19*d+.52*grain),j);
+ }
+ // Reveal the mesial crowns through a narrow, graduated cheek cut.
+ if(x<300.&&x>164.&&y>164.&&y<280.&&!obj&&z<24.&&z>-39.){
+   float line=241.-.47*(y-205.);
+   float front=1.-smoothstep(249.,290.,x);
+   float exposure=smoothstep(line-26.,line+16.,x);
+   float k=front*smoothstep(165.,187.,y)*(1.-smoothstep(249.,276.,y));
+   if(abs(r-.423)<.00045){
+      float lower=1.-smoothstep(217.,235.,y-.33*(258.-x));
+      vec3 crown=tint*vec3(.314,.378,.429)*(.61+.28*nl+.12*facing+.62*grain);
+      crown*=mix(.62,1.,smoothstep(194.,222.,y+.41*(x-256.)));
+      result=mix(result,crown,k);
+      vignette=mix(vignette,exposure,k);
+   }else if(abs(r-.421)<.00045){
+      result=mix(result,tint*vec3(.19,.224,.267)*(.87+.22*nl+.48*grain),k);
+      vignette=mix(vignette,exposure,k);
+   }else if((r>.424&&r<.428)||z<13.){
+      vec3 shade=mix(vec3(.036,.008,.005),vec3(.24,.033,.033),smoothstep(226.,243.,y+.39*(x-246.)))*(1.+.68*grain);
+      result=mix(result,shade,k);
+      vignette=mix(vignette,exposure,k);
+   }
+ }
+ if(x>182.&&x<359.&&y>77.&&y<172.&&r>.76&&r<.775){
+   float under=exp(-pow(abs((y-149.+.00146*pow(abs(x-321.),2.))/5.3),2.))+exp(-pow(abs((y-94.-.0015*(x-285.)*(x-285.))/6.3),2.));
+   float j=smoothstep(219.,274.,x)*(1.-smoothstep(306.,359.,x));
+   result*=1.-j*(.16+.39*under);
+   vignette=max(vignette,j*.89*smoothstep(78.,103.,y));
+ }
+ 
+ if(abs(r-.427)<.00045){
+    float h=181.+.00555*pow(max(0.,303.-x),2.);
+    float dy=y-h;
+    float blend=smoothstep(215.,284.,x);
+    float sh=smoothstep(-16.,-3.,dy);
+    vec3 cheek=vec3(.64,.42,.214);
+    vec3 mucosa=mix(vec3(.726,.425,.28),vec3(.117,.049,.031),smoothstep(171.,202.,y));
+    mucosa=mix(mucosa,vec3(.036,.013,.008),sh);
+    float p=smoothstep(231.,282.,x-0.12*(y-207.));
+    float below=smoothstep(h-13.,h,y);
+    mucosa=mix(mucosa,vec3(.025,.006,.004),p*.73*smoothstep(181.,189.,y));
+    float cut=smoothstep(208.,257.,x+.44*(y-207.));
+    result=mix(cheek,mucosa,mix(cut,1.,below*.79))*(1.+.67*grain);
+    vignette=smoothstep(204.,243.,x+.60*(y-202.))*(1.-smoothstep(322.,350.,x));
+ }
+ if(!obj&&x<277.&&x>157.&&y>170.&&y<286.&&z<22.&&z>-39.){
+    float k=smoothstep(177.,199.,y)*(1.-smoothstep(249.,279.,y));
+    float l=smoothstep(206.,242.,x+.24*(y-220.));
+    vignette*=mix(1.,l,k);
+    result=mix(result,vec3(.615,.393,.218)*(1.+grain*.52),.65*(1.-l)*k);
+ }
+ if(!obj&&y>194.&&y<296.&&x>334.&&x<399.&&z<10.&&z>-40.&&r<.76){
+   float h=y-219.-.0052*(x-330.)*(x-330.);
+   float u=smoothstep(337.,359.,x)*(1.-smoothstep(377.,399.,x));
+   u*=smoothstep(194.,208.,y)*(1.-smoothstep(256.,293.,y));
+   float rid=exp(-pow(abs(h/10.),2.))*(1.-smoothstep(341.,383.,x));
+   float crease=exp(-pow(abs((x-373.+.017*(y-244.)*(y-244.))/4.),2.));
+   vec3 p=mix(vec3(.111,.028,.017),vec3(.207,.036,.032),rid);
+   result=mix(result,p*(1.+.56*grain-.32*crease),u);
+ }
+ 
+ if(abs(r-.423)<.00038&&y<242.){
+    float w=smoothstep(225.,271.,x)*(1.-smoothstep(312.,324.,x));
+    float p=clamp((y-182.+.43*(x-290.))/30.,0.,1.);
+    float len=exp(-pow(abs((y-212.+.413*(x-282.))/9.9),2.));
+    vec3 enamel=tint*vec3(.38,.43,.5)*(.49+.3*nl+.28*facing);
+    enamel*=.74+.46*smoothstep(.22,.65,p);
+    result=mix(result,enamel*(1.+grain*.91),w*.61);
+    result*=1.-.28*pow(1.-facing,1.1);
+ }
+ if(abs(r-.421)<.00038){
+    result=mix(result,tint*vec3(.38,.41,.46)*(.65+.32*nl+.14*facing),.69);
+ }
+ if(abs(r-.425)<.00038&&x<331.&&y>186.){
+    float top=214.-.397*(x-282.)+.0028*pow(max(0.,x-302.),2.);
+    float t=y-top;
+    float w=smoothstep(232.,259.,x)*(1.-smoothstep(309.,331.,x));
+    vec3 g=mix(vec3(.029,.009,.006),vec3(.21,.036,.033),smoothstep(-6.,5.,t));
+    g*=1.-.32*smoothstep(4.,16.,t);
+    result=mix(result,g*(1.+grain*.61),w*.9);
+ }
+ if(r>.7355&&r<.7385){
+   float face=smoothstep(181.,257.,x);
+   float front=1.-smoothstep(229.,290.,x);
+   float rear=smoothstep(292.,347.,x);
+   float high=165.2-.00147*pow(max(0.,278.-x),2.)+.008*pow(max(x-348.,0.),2.);
+   float floor=181.+.00468*pow(max(0.,299.-x),2.);
+   float v=clamp((y-high)/max(11.,floor-high),0.,1.);
+   float noiseCoarse=noise2(vec2(.45*x,.52*y));
+   float trab=abs(noiseCoarse+.21*noise2(xy*1.23)-.59);
+   float spic=exp(-pow(trab/.078,2.));
+   float network=.61*noiseCoarse+.26*noise2(xy*1.74)+.13*noise2(xy*4.1);
+   float mar=exp(-pow(abs((v-.5)/.296),2.))*(.18+.82*front);
+   vec3 core=mix(vec3(.975,.877,.804),vec3(.859,.566,.406),mar*.77);
+   core=mix(core,vec3(.49,.232,.118),smoothstep(.53,.95,network)*mar*.83);
+   core+=vec3(.095,.116,.112)*spic*mar;
+   float cortex=exp(-pow(abs((v-.156)/.10),2.))+.86*exp(-pow(abs((v-.787)/.147),2.));
+   core=mix(core,vec3(.981,.907,.858),.78*cortex);
+   float notch=exp(-pow(abs((v-.68)/.205),2.))*front;
+   float relief=.08*notch*cos((x-236.)*.36-.17*(y-198.));
+   vec3 bony=mix(tint,core,.62);
+   bony*=.844+.13*nl+.09*facing+relief+.63*grain;
+   bony=mix(bony,vec3(.48,.202,.143),.62*(1.-smoothstep(.015,.17,v)));
+   bony=mix(bony,vec3(.25,.086,.052),.63*smoothstep(.84,1.05,v));
+   if(r>.7375)bony=mix(tint,vec3(.079,.023,.012),.29)*(.76+.16*nl+grain);
+   if(r>.7365&&r<.7375)bony*=.85;
+   vec3 skinTone=vec3(.645,.409,.242)*(.99+.49*grain);
+   result=mix(skinTone,bony,smoothstep(191.,256.,x+.062*(y-180.)));
+   vignette=smoothstep(181.,240.,x+.24*(y-204.));
+ }
+ if(r>.7135&&r<.7165&&x<369.){
+    float h=158.3+.0087*pow(max(0.,x-347.),2.);
+    float d=y-h;
+    float k=smoothstep(216.,271.,x);
+    vec3 base=mix(vec3(.44,.139,.074),vec3(.839,.412,.245),smoothstep(0.,10.,d));
+    float line=exp(-pow(abs((d+.4)/3.2),2.));
+    base=mix(base,vec3(.034,.008,.004),line*(.37+.55*smoothstep(266.,333.,x)));
+    base=mix(base,vec3(.758,.222,.102),smoothstep(10.,17.,d));
+    base=mix(base,vec3(.197,.047,.021),smoothstep(19.,26.,d));
+    result=mix(result,base*(1.+.47*grain),1.-smoothstep(346.,369.,x));
+    vignette=mix(vignette,k,1.-smoothstep(275.,340.,x));
+ }
+ if(r>.760&&r<.77&&y>119.&&y<176.&&x>188.&&x<382.){
+   float h=148.4-.00146*(x-325.)*(x-325.);
+   float d=y-h;
+   float line=exp(-pow(abs(d/4.23),2.));
+   float fade=smoothstep(213.,307.,x)*(1.-smoothstep(350.,379.,x));
+   float k=smoothstep(-13.,-3.,d)*(1.-smoothstep(8.,26.,d))*fade;
+   vec3 under=mix(vec3(.523,.191,.116),vec3(.024,.006,.004),line*(.58+.41*fade));
+   result=mix(result,under*(1.+.56*grain),k);
+ }
+ if(!obj&&x>167.&&x<389.&&y>130.&&y<199.&&z<23.){
+    float rear=smoothstep(275.,348.,x);
+    float entry=smoothstep(209.,292.,x);
+    float y0=157.+1.38*cos(.028*(x-281.))+.0098*pow(max(0.,x-341.),2.);
+    float d=y-y0;
+    float l=exp(-pow(abs((d+.8)/3.11),2.));
+    float rise=exp(-pow(abs((d-7.1)/4.8),2.));
+    float k=smoothstep(-7.,-.6,d)*(1.-smoothstep(5.,11.,d));
+    float fil=exp(-pow(abs((y-149.+.00128*(x-321.)*(x-321.))/3.5),2.));
+    vec3 rim=mix(vec3(.453,.159,.088),vec3(.81,.372,.21),rise);
+    rim=mix(rim,vec3(.018,.004,.003),l*(.31+.69*rear));
+    vec3 skin=vec3(.64,.414,.248)*(1.+grain*.48);
+    vec3 band=mix(skin,rim*(1.+grain*.51),entry);
+    float blend=(1.-smoothstep(351.,388.,x))*smoothstep(170.,211.,x);
+    if(r<.7355||r>.7385) {
+      result=mix(result,band,k*blend);
+      vignette=mix(vignette,1.,k*blend);
+      float overlay=exp(-pow(abs((x-356.)/11.),2.)-pow(abs((y-147.)/11.),2.));
+      result=mix(result,vec3(.32,.102,.056)*(1.-.93*fil+.49*grain),overlay*.78);
+    }
+    float feather=smoothstep(325.,347.,x)*(1.-smoothstep(349.,365.,x))*smoothstep(161.,169.,y)*(1.-smoothstep(180.,187.,y));
+    vec3 join=mix(vec3(.953,.776,.665),vec3(.803,.257,.12),smoothstep(338.,356.,x));
+    join=mix(join,vec3(.163,.041,.016),smoothstep(176.,186.,y));
+    result=mix(result,join*(1.+grain*.56),feather*.18);
+ }
+ if(r>.7355&&r<.7385){
+    float k=1.-smoothstep(205.,249.,x+.35*(y-212.));
+    result=mix(result,vec3(.633,.411,.228)*(1.+.5*grain),k*.88);
+    vignette*=1.-k*.71;
+ }
+ if(x>308.&&x<372.&&y>176.&&y<207.&&z<12.&&z>-30.&&!obj&&r<.72){
+    float wid=smoothstep(312.,332.,x)*(1.-smoothstep(349.,371.,x))*smoothstep(176.,184.,y)*(1.-smoothstep(191.,205.,y));
+    result=mix(result,vec3(.077,.018,.010)*(1.+.34*grain),wid);
+ }
+ if(x>142.&&x<288.&&y>97.&&y<185.&&z<24.&&z>-32.){
+    float smoothIn=1.-smoothstep(192.,256.,x);
+    float domain=smoothstep(122.,150.,y)*(1.-smoothstep(163.,185.,y));
+    vignette*=1.-domain*smoothIn;
+ }
+ if(abs(r-.421)<.0004||abs(r-.423)<.0004){
+   float bite=smoothstep(193.,207.,y)*(1.-smoothstep(233.,249.,y));
+   result*=1.+.088*bite;
+ }
+ if(r>.7355&&r<.7375&&x>214.&&x<312.){
+   float depth=smoothstep(219.,247.,x)*(1.-smoothstep(267.,303.,x));
+   vec3 core=vec3(.918,.719,.605)*(1.+.83*grain+.08*(noise2(xy*.65)-.5));
+   result=mix(result,core,.29*depth*smoothstep(164.,174.,y)*(1.-smoothstep(184.,199.,y)));
+ }
+ // The palate is a fixed plate up to the posterior nasal spine. Only
+ // the velum turns superiorly during swallowing.
+ if(!obj&&x>207.&&x<458.&&y>110.&&y<269.&&z<26.&&z>-40.){
+    float s=x-350.;
+    float shoulder=157.6+.62*cos((x-283.)*.04)+.0134*pow(max(0.,s),2.)-.000041*pow(max(0.,s),3.);
+    float d=y-shoulder+0.0*max(0.,min(36.,(x-344.)*.56));
+    float f=smoothstep(241.,314.,x);
+    float halo=exp(-pow(abs(d/5.05),2.));
+    float dark=exp(-pow(abs(d/2.82),2.));
+    float roof=148.8-.00148*(x-323.)*(x-323.);
+    float line=exp(-pow(abs((y-roof)/3.08),2.));
+    float bend=x-357.+.016*(y-128.)*(y-128.);
+    float pinch=exp(-pow(abs(bend/4.37),2.))*smoothstep(113.,125.,y)*(1.-smoothstep(140.,153.,y));
+    float end=smoothstep(329.,355.,x)*(1.-smoothstep(355.,367.,x));
+    if((r<.7135||r>.7385)&&y<229.){
+      float b=max(line*(1.-smoothstep(346.,361.,x)),pinch);
+      float m=smoothstep(241.,326.,x)*(1.-smoothstep(370.,381.,x));
+      result=mix(result,vec3(.019,.004,.002)*(1.+.64*grain),b*.86*m);
+      float opening=smoothstep(336.,359.,x)*(1.-smoothstep(368.,386.,x))*smoothstep(126.,149.,y)*(1.-smoothstep(156.,170.,y));
+      float tissue=exp(-pow(abs((bend-7.)/5.),2.));
+      result*=1.+opening*(.25*tissue-.36*pinch);
+    }
+    if(r>.7355&&r<.7385){
+      float start=smoothstep(293.,333.,x);
+      float nail=165.-.034*(x-323.)+.029*pow(max(0.,x-351.),2.);
+      float base=181.-.046*(x-321.)-.43*max(0.,x-339.);
+      float dist=clamp((y-nail)/max(3.,base-nail),0.,1.);
+      float rim=exp(-pow(abs((dist-.45)/.39),2.));
+      vec3 bony=mix(vec3(.781,.465,.346),vec3(.981,.927,.88),rim);
+      bony+=vec3(.026,.026,.024)*exp(-pow(abs((dist-.3)/.1),2.));
+      if(r>.7375)bony=mix(vec3(.344,.113,.057),vec3(.034,.007,.004),smoothstep(177.,184.,y));
+      if(r>.7365&&r<.7375)bony=mix(bony,vec3(.603,.227,.124),.22);
+      result=mix(result,bony*(1.+.64*grain),start*.87);
+    }
+    if(r>.7135&&r<.7165){
+      float pre=smoothstep(308.,339.,x)*(1.-smoothstep(367.,394.,x));
+      float m=x-344.;
+      float rd=y+0.0*max(0.,min(36.,(x-344.)*.52))-172.1-.0087*pow(max(m,0.),2.);
+      float fascia=exp(-pow(abs((rd+.1)/6.45),2.));
+      vec3 curtain=mix(vec3(.402,.098,.052),vec3(.844,.264,.142),fascia);
+      curtain=mix(curtain,vec3(.941,.561,.382),exp(-pow(abs((rd+5.)/2.8),2.))*.78);
+      curtain=mix(curtain,vec3(.159,.047,.025),smoothstep(5.,14.,rd));
+      result=mix(result,curtain*(1.+.7*grain),pre*.8);
+    }
+    float vis=(1.-smoothstep(371.,423.,x))*(1.-0.0*smoothstep(341.,379.,x));
+    if(r>.7355&&r<.7385)vis*=.24;
+    float j=smoothstep(230.,316.,x)*vis;
+    float shade=clamp((.53*halo+.56*dark)*j,0.,.96);
+    result=mix(result,vec3(.026,.005,.003)*(1.+.46*grain),shade);
+    if(r>.7135&&r<.7165&&x>307.){
+       float bot=183.9-0.0*max(0.,min(39.,(x-341.)*.59))-.052*(x-337.)+.0138*pow(max(0.,x-348.),2.);
+       float contour=exp(-pow(abs((y-bot)/2.97),2.))*smoothstep(307.,338.,x)*(1.-smoothstep(386.,419.,x));
+       result=mix(result,vec3(.031,.006,.003),contour*.87);
+    }
+ }
+ if(x>326.&&x<380.&&y>139.&&y<192.&&z<24.&&z>-33.&&!obj){
+   float back=exp(-pow(abs((x-357.)/7.6),2.)-pow(abs((y-170.+.56*(x-357.))/5.9),2.));
+   result=mix(result,mix(vec3(.959,.771,.639),vec3(.842,.31,.148),smoothstep(351.,363.,x))*(1.+.4*grain),back*.72);
+ }
+ if(abs(r-.741)<.0004){
+    float shiftY=y+6.*0.0;
+    float q=x-406.+.24*(shiftY-254.);
+    float v=shiftY-254.-.24*(x-406.);
+    float rise=exp(-pow(abs(q/25.),2.)-pow(abs(v/16.),2.));
+    float pit=exp(-pow(abs((v-16.-.009*q*q)/5.1),2.))*exp(-pow(abs(q/25.),2.));
+    float ridge=exp(-pow(abs((q-22.+.006*v*v)/5.8),2.))*exp(-pow(abs(v/30.),2.));
+    float shade=exp(-pow(abs((q-33.+.018*v*v)/4.2),2.));
+    float rim=smoothstep(374.,393.,x)*(1.-smoothstep(426.,450.,x))*smoothstep(218.,244.,shiftY)*(1.-smoothstep(274.,306.,shiftY));
+    float inner=exp(-pow(abs((v+2.)/6.7),2.)-pow(abs((q+7.)/16.),2.));
+    vec3 soft=mix(tint*.87,vec3(.151,.041,.019),.29);
+    soft+=vec3(.096,.046,.032)*rise+vec3(.041,.018,.011)*inner;
+    soft*=1.-.31*pit-.38*shade+.23*ridge+.051*cos(shiftY*.28+x*.13)+.68*grain;
+    vec3 base=mix(vec3(.13,.034,.017),vec3(.056,.013,.006),smoothstep(421.,451.,x));
+    float groove=exp(-pow(abs((shiftY-225.-.842*(x-415.))/6.),2.));
+    base*=1.-.71*groove;
+    result=mix(base*(1.+.67*grain),soft,rim);
+    vignette=1.;
+ }
+ if(r>.7425&&r<.75){
+    float stria=sin(.51*x+1.17*y+noise2(.48*xy));
+    result=mix(tint*(.88+.155*nl+.049*facing+.58*grain),result,.08);
+    if(r<.7435)result*=vec3(1.01,.69,.78);
+    else if(r<.7445)result=mix(result*vec3(1.13,.99,1.16),vec3(.738,.377,.407),.28);
+    else if(r<.7455)result=mix(result*vec3(1.1,.99,1.19),vec3(.562,.281,.274),.16);
+    else if(r<.7465)result*=vec3(1.21,.86,.88)*(1.+.096*stria+.05*cos(x*.25+y*.80));
+    else if(r<.7475)result*=vec3(1.34,.79,.84);
+    else if(r<.7485)result*=vec3(1.16,.82,.9);
+    else result*=vec3(1.09,.99,1.09);
+    if(r<.7465)result*=.84+.2*facing;
+    vignette=fadeB;
+ }
+ // Soften the transition between the lateral ridge and the posterior lining.
+ if(!obj&&y>194.&&y<355.&&x>321.&&x<482.&&z<19.&&z>-39.&&r<.742){
+    float q=y+6.*0.0;
+    float u=smoothstep(338.,378.,x)*(1.-smoothstep(456.,480.,x));
+    float t=smoothstep(201.,239.,y)*(1.-smoothstep(305.,350.,y));
+    float outwards=smoothstep(425.,451.,x);
+    float base=smoothstep(268.,295.,q);
+    float v=max(max(base,outwards),1.-smoothstep(366.,393.,x));
+    float shadow=exp(-pow(abs((y-228.-.968*(x-417.))/6.9),2.))*(1.-0.0);
+    vec3 tissue=mix(vec3(.144,.041,.022),vec3(.085,.018,.007),smoothstep(417.,465.,x));
+    float crease=exp(-pow(abs((x-428.+.012*(q-265.)*(q-265.))/6.1),2.));
+    tissue*=1.-.25*crease-.73*shadow+.064*sin(.153*x+.06*q)+.51*grain;
+    float f=v;
+    if(abs(r-.741)<.0004)f=max(v,1.-smoothstep(7.24,8.5,z));
+    result=mix(result,tissue,u*t*f);
+ }
+ if(abs(r-.748)<.0004){
+   vignette=fadeB;
+   result=mix(vec3(.119,.034,.019)*(1.+.48*grain),result,smoothstep(.35,5.9,z));
+ }
+ if(abs(r-.749)<.0004){
+   float k=smoothstep(.04,1.91,z);
+   result=mix(vec3(.096,.018,.009)*(1.+grain),result,k);
+   vignette=fadeB;
+ }
+ if(abs(r-.743)<.0004||abs(r-.744)<.0004){
+   result*=mix(vec3(.68,.47,.58),vec3(1.1,1.05,1.1),smoothstep(19.5,23.,z));
+ }
+ if(abs(r-.748)<.0004)result=mix(vec3(.123,.031,.017)*(1.+.41*grain),result,smoothstep(0.,5.6,z));
+ if(abs(r-.749)<.0004)result=mix(result,vec3(.779,.399,.291),.46*smoothstep(.55,2.1,z));
+ if(abs(r-.743)<.0004||abs(r-.744)<.0004)result*=.8+.25*facing;
+ if(r>.7475&&r<.7485)result=mix(vec3(.139,.039,.017)*(1.+.52*grain),result,smoothstep(.12,4.85,z));
+ if(r>.7455&&r<.7465)result=mix(result,vec3(.971,.357,.249)*(1.+.09*sin(.51*x+1.17*y)),.22);
+ // Raised upper pole, recessed inferior margin, and the returning fold
+ // around the tongue base. The deep points vary with the deglutitive wave.
+ if(!obj&&x>346.&&x<480.&&y>188.&&y<365.&&z<24.&&z>-39.&&r<.742){
+   float vert=y+10.*0.0;
+   float row=x+6.*0.0;
+   float q=row-405.+.18*(vert-251.);
+   float h=vert-252.-.257*(row-405.);
+   float rise=exp(-pow(abs((q+1.)/21.),2.)-pow(abs((h+3.3)/11.6),2.));
+   float throat=exp(-pow(abs((h-12.6-.025*q*q)/4.3),2.))*exp(-pow(abs((q+3.)/19.),2.));
+   float low=exp(-pow(abs((q-1.5)/10.1),2.)-pow(abs((h-24.2)/10.),2.));
+   float flank=exp(-pow(abs((q-21.+.011*h*h)/5.1),2.))*exp(-pow(abs((h-24.)/19.3),2.));
+   float arch=exp(-pow(abs((q-29.5+.014*h*h)/5.8),2.)-pow(abs((h-22.)/21.),2.));
+   float vallecula=exp(-pow(abs((q+20.-.007*h*h)/4.6),2.)-pow(abs((h-10.)/19.),2.));
+   float sliver=exp(-pow(abs((q+3.-.22*h)/5.),2.)-pow(abs((h-28.)/12.),2.));
+   float pin=exp(-pow(abs((h+4.9)/6.4),2.)-pow(abs((q+5.)/12.7),2.));
+   float u=smoothstep(363.,392.,row)*(1.-smoothstep(438.,463.,row))*smoothstep(217.,245.,vert)*(1.-smoothstep(290.,327.,vert));
+   vec3 surf=vec3(.147,.037,.018)+vec3(.149,.074,.052)*rise+vec3(.077,.041,.032)*pin;
+   surf+=vec3(.089,.035,.02)*flank+vec3(.057,.028,.016)*sliver;
+   surf*=1.-.59*throat-.29*low-.53*arch-.74*vallecula;
+   float trail=exp(-pow(abs((vert-230.-.839*(row-416.))/6.6),2.));
+   surf*=1.-.67*trail;
+   surf*=1.+grain*.92+.038*sin(vert*.4+row*.24)+.024*cos(.74*row+3.*sin(.13*vert));
+   result=mix(result,max(vec3(.009,.001,.0008),surf),u*.88);
+ }
+
+ if(r>.8375&&r<.8425){
+   float cape=657.5+26.*exp(-pow(abs(y-114.)/88.,2.))+23.*smoothstep(278.,483.,y)+.048*max(0.,y-481.);
+   float rear=(1.-smoothstep(cape-4.,cape+8.,x))*smoothstep(85.,150.,y);
+   if(r>.8415)rear=smoothstep(86.,141.,y);
+   float stem=1.-smoothstep(85.,155.,y);
+   float upperR=(1.-smoothstep(638.,683.,x))*smoothstep(16.,85.,y);
+   vignette=mix(rear,upperR,stem)*fadeB*(1.-.1*smoothstep(510.,670.,y));
+   float d=x-.099*y+2.5*sin(y*.032)+.75*r2;
+   float fibres=.046*sin(d*2.35)+.063*sin(d*.87+2.*r2)+.14*(noise2(vec2(.51*d,.048*y))-.5);
+   float boneDust=noise2(xy*.6)*.7+noise2(xy*.13)*.3;
+   vec3 dy=tint*vec3(1.,.969,.934)*(.89+.129*nl+.087*fd+.05*n.y);
+   if(r>.8385&&r<.8405)dy*=1.+fibres;
+   if(r>.8385&&r<.8415){
+     float tissueAngle=x+.34*y+.84*r1;
+     float sMuscle=sin(tissueAngle*1.8)+.91*sin(tissueAngle*.81+2.*r2);
+     float dist=clamp((cape-x-13.)/40.,0.,1.);
+     dy*=1.+.048*sMuscle*dist+.025*dist*sin(tissueAngle*.37+r2);
+   }
+   dy=mix(dy,vec3(.408,.188,.109),stem*.72);
+   if(r>.8415)dy*=1.-.14*smoothstep(.48,.84,boneDust);
+   result=dy*(1.+.58*grain);
+ }
+
+ if(r>.8375&&r<.8425){
+   float w=smoothstep(110.,161.,y);
+   if(r<.8385 || r>.8415){
+      float root=569.8+.115*(y-215.)+19.8*exp(-pow(abs((y-114.)/49.),2.))+3.55*sin((y-256.)*.015);
+      float edge=x-root;
+      float white=exp(-pow(abs((edge+.5)/2.35),2.));
+      float rose=exp(-pow(abs((edge-3.)/2.4),2.));
+      float fleck=.63*noise2(xy*.66)+.37*noise2(xy*.26);
+      float pore=smoothstep(.52,.8,fleck);
+      vec3 palette=vec3(.982,.787,.74);
+      float bony=r>.8415?1.:0.;
+      palette-=vec3(.023,.092,.082)*pore*(.45+.55*bony);
+      palette*=.988+.035*nl+.016*n.y+.35*grain;
+      palette=mix(palette,vec3(.946,.664,.627),rose*.47);
+      palette=mix(palette,vec3(1.,.954,.922),white);
+      palette=mix(palette,vec3(.922,.594,.529),.25*(1.-bony));
+      result=mix(result,palette,w*.965);
+   }else if(r<.8405){
+      float ribbon=x+.019*y-.00122*pow(max(y-244.,0.),2.);
+      vec3 muscle=mix(vec3(.441,.083,.058),vec3(.766,.195,.119),.46+.21*sin(ribbon*.173)+.11*sin(.427*ribbon+.03*y));
+      result=mix(result,muscle*(1.+.96*grain),.54*w);
+   }else result=mix(result,vec3(.704,.429,.209)*(1.+.54*grain),.51*w);
+ }
+ if(r>.8315&&r<.8369&&x>490.){
+    float soft=smoothstep(107.,190.,y)*smoothstep(493.,526.,x);
+    if(abs(r-.833)<.00038)result=mix(result,vec3(.992,.782,.753)*(1.+.59*grain),soft*.53);
+    if(abs(r-.835)<.00038)result=mix(result,vec3(.972,.739,.691)*(1.+.41*grain),soft*.38);
+ }
+
+ if(abs(r-.844)<.0004){
+    float root=532.+.108*(y-454.)+.047*max(0.,y-595.);
+    float u=x-root;
+    float trac=u+.028*(y-480.)+1.8*sin(y*.026);
+    float fine=sin(trac*2.83+.033*y+.24*r1)+.47*cos(trac*1.31+.01*y);
+    float wet=smoothstep(442.,446.,y+.108*u);
+    float shift=21.+8.*tanh((508.-y)/11.)+.025*(y-500.);
+    float sw=smoothstep(474.,519.,y)*(1.-smoothstep(534.,615.,y));
+    float glint=exp(-pow(abs((u-shift)/2.66),2.))*sw;
+    float belly=exp(-pow(abs((u-shift-6.)/7.14),2.))*sw;
+    vec3 sheet=tint*vec3(.986,1.025,1.088)*(.97+.032*nl+.022*fine+.47*grain);
+    sheet=mix(sheet,vec3(.542,.362,.314),.47*glint);
+    sheet=mix(sheet,vec3(.864,.524,.459),.54*belly);
+    result=sheet;
+    vignette=fadeB;
+ }
+ if(r>.83&&r<.844&&x>572.&&y>427.){
+   float f=smoothstep(438.,574.,y)*smoothstep(574.,607.,x)*(1.-smoothstep(635.,663.,x));
+   float u=x-.183*(y-468.);
+   vec3 pale=mix(vec3(.971,.79,.742),vec3(.77,.449,.267),smoothstep(598.,651.,u))*(1.+.016*sin(u*2.37)+.43*grain);
+   result=mix(result,pale,f*.91);
+ }
+ if(abs(r-.687)<.00042||abs(r-.756)<.0004){
+   float k=smoothstep(201.,259.,x);
+   float u=smoothstep(292.,318.,y)*(1.-smoothstep(347.,369.,y));
+   float ox=267.-.42*(y-319.)-6.9*exp(-pow(abs((y-315.)/2.4),2.));
+   float distance=ox-x;
+   float core=smoothstep(3.,11.,distance)*(1.-smoothstep(48.,76.,distance))*u;
+   float lattice=.43*noise2(vec2(x*.49,y*.46))+.31*noise2(vec2(x*.71+y*.67,y*.72-x*.48))+.26*noise2(xy*1.95);
+   float trabeculae=smoothstep(.49,.76,lattice);
+   float pores=sin(x*.78+y*.34)*cos(y*.89-x*.18);
+   vec3 bone=mix(vec3(.959,.774,.707),vec3(.849,.616,.493),core);
+   bone=mix(bone,vec3(.526,.251,.169),.42*core*trabeculae);
+   bone+=.085*core*(1.-smoothstep(.012,.087,abs(lattice-.485)))+.034*pores*core;
+   bone=mix(bone,vec3(.934,.704,.607),smoothstep(-1.,3.,-distance));
+   bone*=.91+.13*nl+.68*grain;
+   result=mix(vec3(.654,.417,.238)*(1.+.52*grain),bone,.12+.88*k);
+   vignette=smoothstep(191.,239.,x)*(.77+.23*u);
+ }
+ if(abs(r-.56)<.0004||abs(r-.64)<.0004){
+    float x0=x-256.,y0=y-326.;
+    float theta=atan(y0,max(4.,x0));
+    float band=theta*33.+.098*x0+2.5*sin(.035*x0+theta);
+    float striation=.5+.5*cos(band);
+    float thin=cos(4.02*band+noise2(xy*.33)*.32);
+    float anterior=smoothstep(229.,265.,x)*(1.-smoothstep(281.,353.,x));
+    float u=smoothstep(293.,314.,y+0.0*15.)*(1.-smoothstep(338.,356.,y+0.0*19.));
+    float fibre=.79+.19*striation+.035*thin+.106*grain;
+    vec3 meat=mix(vec3(.625,.056,.048),vec3(.302,.024,.021),smoothstep(257.,325.,x));
+    float value=abs(r-.64)<.0004?.84:1.;
+    result=mix(result,(.62*meat+.38*tint*vec3(1.52,1.29,1.42))*fibre*value,anterior*(.65+.35*u));
+    vignette=max(vignette,anterior*smoothstep(291.,317.,y+0.0*10.));
+ }
+ if(r>.7505&&r<.7555){
+   result=tint*(.8+.15*nl+.11*facing+.6*grain);
+   if(r>.7515&&r<.7545){
+      float j=smoothstep(232.,271.,x)*(1.-smoothstep(306.,367.,x));
+      float rib=sin(.27*x-1.7*y+.26*sin(.21*x));
+      if(r<.7525)result*=vec3(1.33,.89,.93);
+      if(r>.7525&&r<.7535)result=mix(result,vec3(.773,.252,.153),.65)*(1.+.08*rib);
+      if(r>.7535)result=mix(result,vec3(.81,.396,.232),.61)*(1.+.06*rib);
+      vignette=smoothstep(207.,255.,x)*(1.-.68*smoothstep(349.,379.,y));
+   }else if(r>.7545){
+      result=mix(result,vec3(.982,.721,.539),.42);
+      vignette=1.;
+   }else vignette=.97;
+ }
+ if(abs(r-.254)<.0004){
+    float w=smoothstep(219.,282.,x)*(1.-smoothstep(343.,393.,x));
+    result*=mix(vec3(1.),vec3(.886,.852,1.08),w);
+ }
+
+ if(!obj&&x<320.&&x>160.&&y>264.&&y<395.&&z>10.&&z<43.){
+   float line=286.2+.0022*pow(max(0.,x-221.),2.);
+   float dist=y-line;
+   float front=smoothstep(192.,250.,x)*(1.-smoothstep(262.,304.,x));
+   if(abs(r-.687)<.0004||abs(r-.756)<.0004){
+     float p=smoothstep(223.,277.,x);
+     float shade=exp(-pow(abs((dist-4.)/4.5),2.));
+     result=mix(result,vec3(.41,.179,.132),.43*shade*p);
+     float u=1.-smoothstep(198.,248.,x+.28*(y-328.));
+     result=mix(result,vec3(.631,.402,.222)*(1.+grain*.73),.74*u);
+     vignette*=1.-.55*(1.-smoothstep(194.,229.,x))*smoothstep(303.,371.,y);
+   }
+   if(abs(r-.751)<.0004){
+      float stria=.74+.21*cos(.68*y+.29*x)+.06*grain;
+      result=mix(result,vec3(.551,.041,.033)*stria,.7);
+      vignette=smoothstep(246.,260.,x)*(1.-smoothstep(278.,288.,x))*smoothstep(302.,310.,y);
+   }
+   if(r>.7525&&r<.7545)result*=vec3(1.12,.93,.96);
+   if(abs(r-.254)<.00045){
+      float crease=exp(-pow(abs((dist+1.2)/4.7),2.));
+      result=mix(result,vec3(.048,.009,.008),.46*front*crease);
+   }
+ }
+ if(abs(r-.757)<.0004){
+    float trab=noise2(xy*.62)*.74+.26*noise2(xy*.19);
+    vec3 ivory=mix(vec3(.966,.801,.748),vec3(.548,.274,.183),smoothstep(.41,.85,trab)*.65);
+    result=mix(tint,ivory,.35)*(.85+.144*nl+.087*facing+.82*grain);
+    vignette=1.;
+ }
+ if(abs(r-.758)<.0004){
+    result=tint*vec3(.88,.98,1.163)*(.637+.181*nl+.102*facing+.86*grain);
+    vignette=smoothstep(248.,274.,x);
+ }
+ if(abs(r-.759)<.0004){
+    result=tint*vec3(1.03,1.024,1.045)*(.89+.208*nl+.16*facing+.75*grain);
+    vignette=smoothstep(238.,250.,x);
+ }
+ if((abs(r-.56)<.00042||abs(r-.64)<.00042||abs(r-.751)<.0004)&&x>271.){
+   result=mix(result,vec3(.325,.154,.128)*(1.+grain*.89),smoothstep(291.,321.,x)*.86);
+ }
+ if(abs(r-.254)<.0004){
+    float v=smoothstep(219.,280.,x)*(1.-smoothstep(349.,382.,x));
+    result*=mix(vec3(1.),vec3(.967,.901,1.098),v);
+ }
+ if(abs(r-.753)<.0004||abs(r-.754)<.0004){
+   float mask=smoothstep(236.,297.,x);
+   result=mix(result,vec3(.727,.293,.173)*(1.+grain*.52),.61*mask);
+   vignette*=1.-.63*smoothstep(352.,376.,y);
+ }
+ if(abs(r-.759)<.0004){
+   float fibre=.041*sin(2.97*y+.52*x)+.067*cos(.85*y+.28*x);
+   result=mix(result,vec3(.526,.043,.032),.27)*(1.+fibre);
+ }
+ if(abs(r-.758)<.0004){
+   float t=smoothstep(221.,265.,x)*(1.-smoothstep(326.,384.,x));
+   float ridge=296.+.174*(x-271.)-11.*0.0;
+   float w=exp(-pow(abs((y-ridge)/2.3),2.));
+   result=mix(result,vec3(.645,.215,.178),t*w*.57);
+   result=mix(result,vec3(.13,.055,.049)*(1.+grain),.24*t);
+ }
+ if(r>.7945&&r<.7975){
+   float hair=sin(y*1.54+.3*x);
+   result=tint*(.891+.11*nl+.048*hair+.75*grain);
+   if(r>.7965)result*=vec3(1.14,1.,1.05);
+   vignette=smoothstep(227.,253.,x);
+ }
+ if(abs(r-.757)<.0004){
+   result=mix(result,vec3(.834,.596,.545)*(1.+grain*.39),.34);
+   vignette*=smoothstep(309.,334.,x+12.*0.0);
+ }
+ if((abs(r-.56)<.00042||abs(r-.64)<.00042||abs(r-.751)<.0004)&&x>219.){
+   result=mix(result,vec3(.485,.229,.171)*(1.+grain),smoothstep(294.,311.,y)*.8);
+ }
+ if(abs(r-.797)<.0004){
+   float f=smoothstep(265.,291.,x);
+   float hi=1.-smoothstep(317.,322.,y);
+   float mixBone=1.-smoothstep(249.+(1.-hi)*12.,256.+(1.-hi)*15.,x);
+   result=mix(result,vec3(.579,.054,.045)*(1.+.1*sin(1.32*y+.4*x)+grain),.46*f);
+   result=mix(result,vec3(.824,.514,.424),mixBone*.62);
+ }
+ if(abs(r-.756)<.00041||abs(r-.687)<.00041){
+   result=mix(result,vec3(.738,.503,.361)*(1.+grain),.39*(1.-smoothstep(215.,250.,x))*smoothstep(341.,379.,y));
+ }
+ 
+ if(abs(r-.794)<.0004){
+    float start=smoothstep(271.,305.,x),end=smoothstep(357.,389.,x);
+    float edge=237.5+.0051*pow(abs(x-308.),2.)-3.8*0.0;
+    float low=exp(-pow(abs((edge-y-3.3)/3.5),2.));
+    float roll=exp(-pow(abs((edge-y-13.5)/9.3),2.));
+    float high=exp(-pow(abs((edge-y-27.)/7.2),2.));
+    vec3 mus=mix(vec3(.083,.021,.016),vec3(.302,.045,.042),roll);
+    mus=mix(mus,vec3(.117,.029,.02),high*.74);
+    mus=mix(mus,vec3(.021,.006,.005),low*.97);
+    vec3 inner=mix(tint*vec3(.92,.89,.964),mus,.43);
+    vec3 back=mix(vec3(.127,.025,.016),vec3(.19,.024,.019),smoothstep(213.,232.,y+.34*(x-272.)));
+    result=mix(back,inner,start);
+    result=mix(result,vec3(.14,.036,.018),end*.96);
+    result*=1.+.77*grain;
+    vignette=smoothstep(224.,268.,x);
+ }
+  
+ if(abs(r-.727)<.00038&&y<451.){
+    float l=smoothstep(287.,348.,y)*(1.-smoothstep(411.,450.,y));
+    vec3 lining=tint*vec3(1.043,1.154,1.24)*(.92+.08*nl+.42*grain);
+    result=mix(result,lining,l*.87);
+ }
+ if(abs(r-.798)<.00039){
+    result=tint*(.836+.151*nl+.083*facing+.49*grain);
+    vignette=smoothstep(207.,233.,x)*(1.-smoothstep(351.,378.,x));
+ }
+ if(abs(r-.254)<.0004){
+   float side=smoothstep(215.,266.,x)*(1.-smoothstep(350.,380.,x));
+   result*=mix(vec3(1.),vec3(1.073,1.045,1.082),side);
+   result=mix(result,vec3(.721,.275,.247)*(1.+grain),.128*side);
+ }
+ if(abs(r-.758)<.0004){
+   result=mix(result,vec3(.143,.059,.05)*(1.+grain*.76),.31);
+ }
+ if(abs(r-.796)<.0004){
+   result=mix(result,vec3(.792,.354,.208)*(1.+grain*.62),.37);
  }
 
  // Only the frontmost fragment is composited over the mannequin.
@@ -455,13 +1525,13 @@ function curve(points){
  const c=new T.CatmullRomCurve3(p)
  return u=>c.getPoint(C(u))
 }
-function span(name,A,B,cs,d,h=4,n=65,k=22){
+function span(name,A,B,cs,d,h=4,n=65,k=22,rough=.66){
  const l=curve(A),r=curve(B)
  return sheet(name,(u,v)=>{
   let a=l(u),b=r(u)
   let P=a.lerp(b,v)
   return [P.x,P.y,P.z+d+h*Math.pow(sin(PI*v),.7),.90+.1*sin(PI*u)]
- },cs,n,k)
+ },cs,n,k,rough)
 }
 function value(points,t){
  let j=0;while(j<points.length-2&&points[j+1][0]<t)j++
@@ -485,12 +1555,172 @@ span('deep cervical tissue',[[152,12],[141,151],[179,223],[172,331],[245,427],[3
 span('lower dental arch',[[193,291],[235,296],[275,307],[304,314],[343,333],[368,346]],[[191,365],[235,391],[290,384],[329,388],[356,373],[371,347]],flesh,-46,6)
 span('mandible',[[197,304],[220,328],[241,363],[292,375],[319,374]],[[198,333],[213,372],[241,391],[294,384],[319,374]],bone,-30,4)
 
+
+// Parametric median section of the craniovertebral junction, cervical column and nape.
+// Coordinates are referenced to the same posterior pharyngeal wall as the moving soft tissue.
+{
+ const rim=y=>value([[15,340],[51,430],[79,470],[118,491],[146,500],[175,503],[218,503],[317,519],[374,527],[454,532],[508,538],[602,549],[757,573]],y)[1]
+ const column=(name,a,b,h,inks,r,d=-45)=>{
+   sheet(name,(u,v)=>{
+    const y=14+u*(tail-14),x=rim(y),l=a(y),q=b(y)
+    return [x+lerp(l,q,v),y,d+h*sin(v*PI),.9+.1*sin(v*PI)]
+   },inks,102,Math.max(10,inks.length*3),r)
+ }
+ const bend=y=>85*gauss(y,39,66)+25*gauss(y,112,51)
+ const space=y=>39+.010*(y-220)+bend(y)*.48
+ const arch=y=>space(y)+24.4+.33*bend(y)
+ column('deep nuchal muscle and fascia',y=>-12,y=>245+bend(y),4,
+   [0x91432f,0xdb8056,0xb96044,0xd58064,0xd28469,0xc36154,0xaf4136,0xc85446,0xe47b64,0xdb7451,0xe09367,0xd69a71,0xe2aa78,0xcf986f,0xcd9066],.831,-63)
+ column('prevertebral fascia and longus colli',y=>-19,y=>6,3,
+  [0x82301f,0xb1462c,0xda6647,0xea9470,0xc26a59,0xcf7e68],.832,-41)
+ column('vertebral ligament',y=>-1,y=>space(y)+2,2,
+  [0xa75248,0xe49b84,0xeac6af,0xc99479,0xe5a985,0xce8073],.832,-37)
+ column('dura and subarachnoid space',y=>space(y)-1,y=>arch(y)+3,2,
+  [0xab5847,0xb96b59,0xe1987c,0xffe5c9,0xffded1,0xffddcc,0xf6d2c4,0xb87265,0x85462e],.832,-35)
+ column('cervical cord',y=>space(y)+4,y=>arch(y)-4,2.3,
+   [0xdd9d93,0xffd7c9,0xffe7dc,0xffdcd7,0xf7d0be,0xda9589],.835,-29)
+
+ // Ligamenta flava bridge the laminae, with interspinous connective tissue posteriorly.
+ const napeRoot=y=>rim(y)+arch(y)
+ const skinLine=y=>657.5+26*gauss(y,114,88)+23*ease((y-278)/205)+.048*Math.max(0,y-481)
+ const skyline=y=>Math.max(skinLine(y),napeRoot(y)+34)
+ const fascia=y=>skyline(y)-16-4*gauss(y,215,80)
+ const lam=y=>napeRoot(y)+11.4+3*gauss(y,372,103)
+ function nape(name,A,B,d,h,palette,material,n=155,k=30){
+  sheet(name,(u,v)=>{
+   const y=17+(tail-17)*u;
+   let x=lerp(A(y),B(y),v),curve=Math.pow(sin(v*PI),.59)
+   return [x,y,d+h*curve, .84+.16*curve+.019*sin(y*.06+v*6)]
+  },palette,n,k,material)
+ }
+ nape('interlaminar fascia',y=>napeRoot(y)-3.5,y=>lam(y)+3.4,-34,1.6,[0xe4b199,0xf7d5be,0xf6d5c1,0xedc2ab,0xeebea8,0xe1a489,0xd38c72,0xc5674f],.838)
+ nape('deep paraspinal layer',y=>lam(y)-.2,y=>lerp(lam(y),fascia(y),.63),-47,2.6,[0x8a3028,0xb9543b,0xe27c52,0xc05842,0xb34331,0x97382e,0xa04438],.839)
+ nape('outer nuchal layer',y=>lerp(lam(y),fascia(y),.61),y=>fascia(y)+1,-44,1.9,[0xeea377,0xb8422d,0xc6573a,0xac3426,0xc0402c,0xd75f40,0x9e4431],.84)
+ nape('subcutaneous tissue and posterior skin',y=>fascia(y),y=>skyline(y)+8,-42,2.1,[0xce775b,0xf8b983,0xf5ca90,0xeac58f,0xdfb483,0xe8bc89,0xd8a372,0xbe8b66,0xbf8961,0xc68c65],.841)
+
+ sheet('longitudinal fascial plane at the cervicothoracic transition',(u,v)=>{
+     let y=444.35+u*(tail-444.35);
+     let a=rim(y),b=a+space(y);
+     let band=gauss(y,520,31)*gauss(v,.58,.33);
+     return [lerp(a-1.85,b+1.1,v),y-4.3*v,-19.9+2.45*sin(v*PI)+.75*band,.96+.032*sin(v*117-.02*y)];
+ },[0xba7565,0xe7a596,0xffcfbd,0xffe1d6,0xffe9e2,0xffe4d9,0xfbd5cc,0xf0b3a2,0xc98680],193,56,.844)
+ const compact=[0xe1a585,0xe7b599,0xffdac0,0xffe7d9,0xffe4d3,0xffe2cd,0xfbe1ca,0xefc2ad,0xd3907c]
+ const cortex=(name,a,b,r,h=3,n=28,base=-28)=>{
+  const A=curve(a),B=curve(b)
+  sheet(name,(u,v)=>{
+   let p=A(u).lerp(B(u),v),thick=sin(PI*v)**.54*sin(PI*u)**.45
+   return [p.x,p.y,base+h*thick,1-.08*cos(2*PI*u)]
+  },compact,n,20,r)
+ }
+ cortex('clivus and basiocciput',[[335,16],[392,36],[455,63],[484,98],[495,132],[511,150],[530,145]],[[411,12],[431,16],[480,43],[507,71],[523,104],[539,136],[530,145]],.833,3,55)
+ cortex('occipital squama at foramen magnum',[[585,129],[600,111],[615,99],[642,90],[675,77],[697,61]],[[588,135],[607,129],[628,118],[648,111],[682,98],[700,87]],.834,3,42,-25)
+ cortex('anterior arch of atlas',[[496,151],[498,163],[496,177],[502,186]],[[513,151],[515,163],[514,175],[511,186]],.833)
+ cortex('odontoid of axis',[[525,139],[517,155],[517,178],[513,196],[512,205]],[[527,139],[535,153],[536,178],[537,196],[537,205]],.833)
+ // The posterior arch at C1 is distinct from the taller spinous processes below.
+
+ function spin(y,len,drop,k){
+  // Rounded section contours, separate from their neighbours across the interlaminar intervals.
+  const tip=[0,19,26,23.6,24,26,31,36,38,39,42,44][k]||31
+  const down=drop*.79
+  const h0=k===1?19.5:(k===2?23.4:23+Math.min(2,(k-3)*.6))
+  const thick=k===1?8.5:6.4
+  sheet('lamina and spinous base '+k,(u,v)=>{
+    const t=2*u-1;
+    const w=tip+3.7*Math.sqrt(Math.max(0,1-t*t));
+    let bulge=1.9*Math.pow(Math.abs(t),5)
+    const left=-3.2+bulge+.3*sin(4*t)
+    const half=lerp(h0,thick,ease((v-.18)/.7))+1.8*gauss(v,.84,.1)
+    const yy=y+t*half+down*ease((v-.17)/.83)
+    const xx=napeRoot(yy)+lerp(left,w,v)+.48*sin(v*PI)*sin(t*PI)
+    const q=sin(PI*v)**.55*Math.max(0,1-t*t)**.46
+    return [xx,yy,-28+2.5*q,.88+.16*q+.11*gauss(Math.abs(t),.79,.105)]
+  },[0xe4aa93,0xf8cdb1,0xf6ceb8,0xffdcc2,0xffdeca,0xffdfc7,0xffd6bd,0xf2c9b2,0xecbd9d],34,32,.842)
+ }
+ spin(157,25,1,1)
+ let levels=[189,239,290,342,396,450,507,566,629,698,768]
+ for(let j=0;j<levels.length-1;j++){
+  let A=levels[j],B=levels[j+1],height=B-A
+  let w=space((A+B)*.5),tilt=.11+.054*cos(j*.6)
+  function block(name,start,end,d,r,inks,depth){
+   sheet(name,(u,v)=>{
+    let endp=Math.abs(2*u-1),side=Math.abs(2*v-1)
+    let x=lerp(.5,w-1,v)+(.5-v)*(d+4.7*endp**7+2.2*cos(endp*3.14))
+    let y=lerp(start,end,u)-(2*u-1)*(2.5*side**8)-tilt*x+.85*sin(v*PI)
+    let shell=1-.14*endp**10-.06*side**6+.102*gauss(endp,.77,.091)+.095*gauss(side,.82,.068)
+    let plump=(1-endp**5)*(1-side**5)
+    return [rim(y)+x,y,depth+1.35*plump,shell*(1+.025*cos(33*v-7*u)*sin(17*u))]
+   },inks,20,24,r)
+  }
+  block('vertebral body '+(j+2),A,B-8,0,.833,compact,-24)
+  block('intervertebral disc '+(j+2),B-8.8,B+.85,1,.836,[0xc69a8f,0xc7a29d,0xcda599,0xdbc0b9,0xd6b5aa,0xd7b7aa,0xd7a698],-26)
+  spin(A+height*.36,[20,24,29,36,44,46,52,56,56,56][j],[9,11,12,14,18,24,25,28,29,30][j],j+2)
+ }
+}
+
 // Anterior oral floor, symphysis and the superior mental spine, in relation to the tongue.
 span('anterior floor and chin',[[190,311],[203,302],[235,311],[255,325],[320,349],[363,350]],[[195,350],[206,385],[234,411],[279,409],[328,386],[366,373]],[0x895235,0xc38c60,0xdfa875,0xe9b57f,0xcc905f,0xb27847],3,5)
 span('symphysis of mandible',[[208,293],[211,326],[215,354],[220,375],[236,390],[251,390]],[[211,293],[234,319],[241,335],[236,361],[247,378],[251,390]],bone,18,4,48)
 span('genial tubercle',[[231,334],[236,336],[238,338]],[[231,343],[236,342],[238,338]],cart,24,2,20,8)
 span('gingiva at the lower incisors',[[192,305],[207,295],[228,300],[247,314]],[[191,323],[201,355],[231,351],[247,314]],wall,11,2,28,14)
-ellipse('lower central incisor',211,294,25,7.55,15,3,0xe5c499,-.31,.65,.66)
+
+// Lateral nasal wall visible in a parasagittal window. The septum is removed
+// for this view. The lower airway continues behind the moving soft palate.
+{
+ const shell=(name,top,under,palette,d,h,r,k=102,l=34,tex=0)=>{
+  const contour=pts=>pts.map(([x,y])=>[x-(r===.765?15:r===.766?16:0)*ease((x-288)/80),y+(r===.765?-.9:0)]);
+  const A=curve(contour(top)),B=curve(contour(under));
+  sheet(name,(u,v)=>{
+    let pt=A(u).lerp(B(u),v);
+    const roll=Math.pow(sin(PI*v),.61)*Math.pow(sin(PI*u),.38);
+    const ridge=gauss(v,.73,.105)*gauss(u,.54,.38);
+    const striae=(sin(87*v+4*sin(u*9.4))+.3*cos(161*v+.28*pt.x))*.016*tex;
+    return [pt.x,pt.y,d+pt.z+h*roll+.53*ridge+striae,
+        (.86+.14*sin(u*PI)+.12*roll+.14*ridge+striae-.06*cos(9*u+6*v))];
+  },palette,k,l,r)
+ };
+ // Mucosal bed, posterior choana and deep nasopharyngeal roof.
+ const A=curve([[138,162],[173,110],[223,60],[274,35],[326,27],[370,26],[402,36],[437,49],[469,73],[495,112],[505,145],[508,175],[510,205],[501,236]]);
+ const B=curve([[138,162],[183,179],[223,188],[273,178],[325,177],[369,187],[401,207],[424,232],[441,244],[452,248],[463,248],[477,244],[491,240],[501,236]]);
+ sheet('nasal vestibule, lateral recesses and nasopharynx',(u,v)=>{
+  let pt=A(u).lerp(B(u),v),x=pt.x,y=pt.y;
+  const border=value([[25,331],[38,385],[61,422],[87,452],[113,465],[145,469],[209,470],[240,474]],y)[1];
+  const edge=x-border;
+  let light=1-.41*gauss(y,154,13)-.23*gauss(y,115,17)+.16*gauss(edge,-15,21)+.065*cos(.09*y+.067*x);
+  return [x,y,-9+3.6*gauss(edge,-2,11)+1.3*sin(PI*u)*sin(PI*v)-26*ease((y-178)/54),light]
+ },[0xba5a38,0x973e1b,0x753518,0x452211,0x592418,0x652c1a,0x4a1e14,0x2d100b,0x542417],174,76,.762)
+ shell('posterior choanal roof and pharyngeal mucosa',
+ [[204,78],[250,41],[305,24],[351,19],[402,31],[445,53],[477,81],[495,118],[503,146],[506,173],[507,193],[508,216]],
+ [[204,78],[250,59],[303,53],[344,56],[383,72],[417,95],[437,115],[453,146],[462,170],[466,184],[470,202],[472,216]],
+ [0xc28359,0xf5bc87,0xe59861,0xd67745,0xac4f2c,0x903e24,0x682816,0x46180e,0x341409],-4,4.4,.763,144,46,1)
+ const turb=[0x31120a,0x4c1e13,0x683125,0xa75946,0xd6826d,0xe7927d,0xf8a991,0xffb9a0,0xffc2a9,0xffc8b0,0xe1a78b,0xa86855,0x59281a,0x280c07];
+ shell('inferior nasal concha and inferior meatus',
+ [[183,102],[205,99],[231,96],[255,95],[282,97],[306,100],[328,105],[350,111],[364,119],[370,125],[373,131],[371,136]],
+ [[183,102],[206,123],[231,133],[255,140],[284,144],[307,146],[328,148],[348,148],[361,146],[367,143],[370,140],[372,137]],
+ turb,1.3,4.35,.765,147,49,.23)
+ shell('middle nasal concha',
+ [[220,52],[231,47],[249,39],[267,37],[290,36],[310,40],[323,47],[338,61],[352,73],[367,85],[383,96],[387,102]],
+ [[220,52],[231,71],[249,81],[268,85],[287,88],[308,91],[325,94],[341,98],[358,104],[372,108],[384,105],[387,102]],
+ [0xce955e,0xdf9c73,0xe5a878,0xe9aa7e,0xe8a878,0xeaad83,0xe4a47f,0xbe7252,0x8d4127,0x502114,0x280f08],1.4,2.4,.766,118,51,.26)
+ // The posterior nasal lining curls around the free tip of the inferior concha.
+ shell('lateral nasal mucosa beneath the conchae',
+ [[173,118],[210,81],[246,41],[285,24],[311,38],[337,48],[358,64],[384,88],[392,102],[388,124],[379,143],[369,151]],
+ [[176,184],[210,180],[245,174],[282,168],[317,161],[335,158],[350,155],[358,154],[362,153],[365,153],[368,152],[369,151]],
+ [0x945138,0xb96d50,0xd99877,0xe89e79,0xd68b68,0xbe7154,0xba6c53,0xe79675,0xe2a37c,0xac5940],-1,.71,.769,127,66,.4)
+ // Roof of the nasal pharynx continuously slopes beneath the skull base.
+ shell('posterior choanal contour',
+ [[302,31],[323,40],[343,52],[367,68],[392,82],[415,97],[437,112],[452,134],[463,158],[470,183],[474,211],[474,237]],
+ [[302,31],[316,52],[350,75],[368,92],[381,103],[375,129],[359,149],[361,164],[391,169],[425,193],[455,222],[474,237]],
+ [0x401208,0x351009,0x441609,0x742712,0x954123,0xb36244,0xd0845c,0xe29873,0xce815d,0xc37553,0xbc714e,0x99492c,0x522015],1.48,1.28,.770,161,63,.35)
+ shell('nasal roof and cut surface of skull base',
+ [[278,14],[318,8],[365,13],[410,25],[444,48],[477,81],[491,120],[501,152],[504,188],[507,223]],
+ [[278,14],[312,50],[342,72],[394,90],[426,108],[448,127],[463,155],[470,182],[473,202],[475,223]],
+ [0xf0bd9d,0xf3c4a9,0xffdcc6,0xfbd7be,0xffe1c9,0xf5b7a3,0xf09a79,0xdb774a,0xa9512e,0x502013,0x2a0d06],4.1,1.38,.771,164,57,.5)
+ shell('deep tissue over the posterior nasal roof',
+ [[315,45],[328,32],[348,20],[374,17],[394,24],[404,37],[404,48],[399,54]],
+ [[315,45],[329,59],[346,67],[363,68],[378,67],[391,63],[397,58],[399,54]],
+ [0xeacfaa,0xe2b08b,0xe19474,0xe28d6d,0xe58066,0xe9856e,0xe77e66,0xed967a,0xf2ad91,0xffdfc9],8,1.5,.772,77,38,.3)
+}
+
 const fixed=cursor
 return t=>{
  cursor=fixed;
@@ -521,7 +1751,7 @@ return t=>{
  sheet('posterior constrictors',(u,v)=>{
    let y=144+u*(tail-144),x=posterior(y)-7*seal*gauss(y,193,22)-7*(1-ease((y-335)/76))
    return [x+v*(postBase(y)+37-x),y,-10+9*sin(PI*v)-23*(1-ease(v/.19)),1+.045*sin(y*.32+x*.09)+.028*sin(y*.52)]
- },[0x69351d,0x984623,0xc26d3b,0xeeaa6c,0xf7c386,0xe5af79,0xeac493],130,20)
+ },[0x6b2c16,0xa04b34,0xc46043,0xed8a66,0xf7ad8f,0xd98c71,0xd37561],130,20)
  // Lateral cheek, gums and tonsillar region sit behind the tongue.
  span('buccal sulcus',[[170,208],[235,177],[283,176],[336,170],[394,177],[415,209],[421,273],[406,317]],[[188,312],[234,321],[301,336],[332,354],[368,352],[397,344],[405,332],[406,317]], [0x592419,0x732b20,0x9a422e,0x833721,0xa74a31,0x592518],-20,4,68)
  const archOuter=curve([[315,184],[349,192-10*seal],[396,212-26*seal],[437,238-24*seal],[459,267-12*seal],[470,298],[480,331],[483,352],[470,376+Y],[452+X,392+Y]]);
@@ -531,24 +1761,63 @@ return t=>{
   const furrow=gauss(v,.795,.1)*gauss(u,.56,.323),ridge=gauss(v,.17,.11)*gauss(u,.346,.18);
   return [pt.x-squeeze(pt.y)*.54*v,pt.y,-6+5.3*sin(PI*v)*sin(PI*u)+7.9*bump-4.5*furrow+3.4*ridge-27*ease((v-.69)/.31)-22*ease((u-.73)/.27),
   (.75+.28*sin(PI*v)+.26*bump-.22*furrow-.09*cos(u*34+v*.4))*(1-.59*gauss(u,.88,.134)*gauss(v,.31,.21))];
- },[0x572011,0x7b341f,0x90401d,0x934623,0x994924,0x873e1e,0x783218,0x6e2b11,0x521e0e,0x481b0c],121,80,.655)
- span('maxillary gingiva',[[193,184],[243,172],[293,170],[341,177]],[[202,214],[244,206],[291,197],[347,191]],wall,-1,4)
- // Cervical shadow between the upper crowns, enamel and gingival margin.
- const margin=i=>212-5.18*i+.32*i*i;
- for(let i=0;i<5;i++){
-  const x=210+16.1*i,y=margin(i),wide=8.04-.25*(i===2);
-  ellipse('cervical dentine',x,y+3,.3,wide+.76,13.9,5,0x966b4d,-.16,.69,.67)
-  sheet('enamel of upper dental arch',(u,v)=>{
-    const a=(u-.5)*PI,r=Math.sin(a),cut=1-Math.pow(Math.abs(r),4.1);
-    const Y=y-4.7+(28.16-i*1.15+1.47*Math.cos(PI*i))*v;
-    const X=x+wide*r*(.96-.06*cos(PI*v)+.03*sin(PI*i));
-    const depth=(1-Math.pow(Math.abs(r),2.7))**.64;
-    return [X-.14*(Y-y),Y-4.0*(1-cut)*v+.55*cos(u*11)*v,4+4.1*depth+1.2*sin(PI*v),
-      (.73+.31*depth+.1*gauss(u,.27,.165))*(.72+.32*ease(v/.5))];
-  },[0x845733,0xab815c,0xc19c76,0xd0b690,0xd3bb95,0xe6cca3,0xc89b78],28,21,.47)
-  ellipse('mandibular tooth',205+i*15.9,285-4*i,-3,8.3,10,5,0xd6ab8a,-.13,.72,.62)
+ },[0x572011,0x763323,0x93412c,0xa75533,0xbb744c,0x9c5132,0x783321,0x682315,0x521e0e,0x481b0c],121,80,.655)
+
+ // Far dental arcade in relief, angulated and foreshortened in the cutaway.
+ // Incisors have blunted cutting edges, the canine a single cusp, the
+ // posterior crowns display paired cusps separated by a developmental groove.
+ // The opposite arch is seen in perspective behind the oral section.
+ const gumTop=curve([[183,224],[218,216],[243,203],[270,182],[295,180],[324,183],[355,187],[381,197],[398,216],[409,244],[409,271]]);
+ const gumBottom=curve([[183,274],[218,271],[243,266],[270,260],[295,257],[324,261],[355,271],[377,284],[389,301],[394,307],[397,311]]);
+ sheet('continuous gingiva and palatoglossal pillar',(u,v)=>{
+   let p=gumTop(u).lerp(gumBottom(u),v);
+   const x=p.x,y=p.y;
+   const arch=219-.19*(x-306)+.0038*Math.max(0,x-305)**2+11*ease((x-355)/39);
+   const dist=y-arch;
+   const val=gauss(dist,0,8.5),relief=gauss(dist+8,4,16);
+   const back=ease((x-348)/52);
+   return [x,y,1.6+2.2*val-.95*gauss(dist,9,7)-18*back,.86+.25*val-.26*gauss(dist,11,4.4)+.08*relief+.029*cos(.49*x+.61*y)];
+ },[0x2e0e09,0x3b110b,0x43170d,0x532017,0x702320,0x8d302c,0x973531,0x872d2a,0x72201b,0x531914,0x401712,0x300e09],146,72,.425)
+ function crown(x,y,w,H,i,up){
+  const dir=up?1:-1, fang=i===2, rear=i>2;
+  const z0=(up?6.1:3.58)-.37*i
+  sheet(up?'maxillary crown':'mandibular crown',(u,v)=>{
+   const z=sin((u-.5)*PI),r=Math.abs(z),rim=ease((v-.815)/.185);
+   const D=1-Math.pow(r,2.9),base=1-ease(v/.56),edge=1-ease((r-.74)/.27);
+   const tilt=up? .269+.021*i:.061;
+   const cusp=fang?1.6*(gauss(z,-.083,.51)-.36):rear? .80*cos(PI*(2*z+.92))+.35*z-.11*sin(i):.49*cos(PI*(1.83*z+.2));
+   const end=(w*(i<3?.32:.55))*Math.pow(r,i<3?4.:3.75);
+   const yy=dir*((v-1)*H+(cusp-end)*ease(v)+(1.7-3.1*r*r)*base);
+   const xx=w*z*(.91+.11*sin(v*2.9)-.21*base-(i<4?.17:0)*ease((v-.61)/.39));
+   const striae=.06*cos(z*10+.75)*ease(v/.4)*D;
+   const depth=z0+(2.28+1.77*sin(PI*v)+.7*v)*Math.pow(D,.79)-.62*rim+striae;
+   const face=.69+.22*D+.048*edge+.127*gauss(z,-.37,.19)+.038*cos(z*9+.61*v)-.047*i;
+   const lum=(up? .846:.717)*face*(.45+.54*ease((v-.06)/.71)-.09*rim);
+   return [x+xx+tilt*yy,y+yy-.323*xx-.37*sin(PI*v)*z,depth,lum*(up?1.10:.85)];
+  },[0x955f46,0xb8906d,0xcdb28d,0xd7c4aa,0xdfd1b7,0xe8dcc7,0xf0e3cd,0xb9a186],48,33,.423)
  }
- const open=pulse(50.76,54.45,57.62,59.21);
+ const upper=[[213,249,6.2,13],[227,240,6.6,14],[239.7,233.2,6.15,19],[254.9,225.7,6.51,22],[271.7,217.4,8.47,24],[290.3,212.5,8.25,24],[307,205.6,7.95,23]];
+ const underside=[[216,259,5.93,4],[228,252,6.1,5],[240,244.7,5.9,5],[253,239.3,6.5,4],[267,235.4,7.4,5],[282,230.8,7.7,5.5],[299,226,9.24,6]];
+ upper.forEach(([x,y,w,h],i)=>crown(x,y,w,h+4,i,true))
+ underside.forEach(([x,y,w,h],i)=>crown(x,y+.52,w,h,i,false))
+ // Posterior enamel seen obliquely above the tongue. Each occlusal surface
+ // is a short raised saddle, with two asymmetric cusps and a fissure.
+ underside.forEach(([x,y,w,h],i)=>{
+  sheet('mandibular occlusal surface',(u,v)=>{
+    let s=(u-.5)*2,t=(v-.5)*2;
+    let d=Math.sqrt(Math.max(0,1-s*s));
+    let cusp=.67+.3*gauss(s,-.32,.24)+.36*gauss(s,.447,.23)-.24*gauss(t,.05+.26*s,.26);
+    return [x+w*.96*s-.6*t,y+1.37+(3.14+i*.138)*d*t-2.04*s+.46*t*t-.22*cos(6*s),10+1.65*d*(1-t*t)*cusp,.23+1.09*d*(1-.44*t*t)*cusp];
+  },[0x776450,0xb9a489,0xcbbaa2,0xe7dcc2,0xcbb599,0xaa957a,0x685641],49,23,.421)
+ });
+ // Short papillae meet the root margins, following the curvature of the alveolus.
+ sheet('gingival margin of opposite dental arcade',(u,v)=>{
+  let x=183+147*u;
+  let y0=181.6+.00545*Math.pow(Math.max(0,303-x),2);
+  let y=lerp(169+.00074*Math.pow(Math.max(0,274-x),2),y0+1.05*cos(2*PI*(x-279)/17.4)+1.7,v);
+  return [x,y,11.52+1.2*sin(v*PI),.81+.14*sin(v*PI)];
+ },[0x72311c,0x793d2d,0x763c2b,0x471b15,0x29100b,0x321412],98,14,.427)
+  const open=pulse(50.76,54.45,57.62,59.21);
  // Form an uninterrupted commissure up to the visible oral vestibule.
  const outer=curve([[163,189],[160,208],[156,217],[166+3*open,222],[174+4*open,230],[179+7*open,240],[185+8*open,254],[188+6*open,265],[189+4*open,273],[189+1*open,281],[188,287],[188,292]]);
  const innerEdge=curve([[187,184],[195,193],[209,203],[211,215],[213,224],[215,236],[220,245],[220,254],[221,263],[213,272],[205,280],[188,292]]);
@@ -559,12 +1828,95 @@ return t=>{
  },[0xc98d69,0xe7ac7c,0xedbd90,0xe6b388,0xd7a579,0xe1ac83,0xddaf84],111,65,.698)
  // Continuous palatal muscle from the fixed palate into a mobile velum.
  const a=seal,uv=426+63*a,uy=241-45*a
- const roof=[[155,196],[203,176],[256,164],[315,162],[350,162],[379+4*a,168-11*a],[406+22*a,187-24*a],[424+39*a,215-44*a],[uv+5,uy-8],[uv+1,uy+1]]
- const lip=[[155,196],[203,211],[256,196],[315,189],[350,190],[375+8*a,198-12*a],[393+33*a,213-29*a],[408+50*a,231-43*a],[uv-7,uy],[uv+1,uy+1]]
- span('hard and soft palate',roof,lip,[0x7d2e17,0xb77249,0xf8d6a6,0xde8f56,0xb14a28,0xd66a35,0xe79246,0xffcb8a,0x7d2a1b],12,4,118,32)
- span('velar muscle',[[344,175],[364,174-5*a],[388+13*a,184-16*a],[410+27*a,205-32*a],[uv-1,uy-4]],[[344,180],[365,182-6*a],[387+13*a,194-16*a],[405+27*a,213-32*a],[uv-1,uy-4]],[0x9a3c25,0xdc622b,0xe87730,0xf7a34d,0x903a25],18,1.5,56,11)
- span('palatine process of maxilla',[[176,202],[223,182],[273,174],[316,172],[343,174],[360,177]],[[176,202],[223,196],[273,186],[316,183],[343,182],[360,177]],bone,18,2)
- // The lips close at the front of the food column.
+ const roof=[[164,173],[210,155],[260,157],[304,158],[330,157.6],[348,157-2*a],[361+3*a,159-7*a],[377+6*a,166-10*a],[397+13*a,182-18*a],[415+24*a,198-31*a],[426+33*a,207-35*a],[432+36*a,215-37*a],[436+37*a,224-41*a],[437+39*a,231-42*a],[436+41*a,235-43*a],[433+44*a,237-45*a]]
+ const lip=[[164,173],[210,182],[260,183],[304,183],[330,183],[348,183-4*a],[361+4*a,185-8*a],[371+12*a,192-12*a],[389+20*a,203-18*a],[404+33*a,216-28*a],[412+41*a,222-30*a],[419+43*a,228-34*a],[424+45*a,233-39*a],[428+45*a,236-42*a],[431+44*a,237-44*a],[433+44*a,237-45*a]]
+ const upperP=curve(roof),lowerP=curve(lip);
+ // Lateral mucosal fossa bounded by the two posterior pillars. These
+ // are continuous with the inferior margin of the mobile soft palate.
+ const pharynxA=curve([[301,186],[340,187-4*a],[363,190-5*a],[385,196-7*a],[401,206-10*a],[416,218-11*a],[428,227-10*a],[442,239-9*a],[450,255],[455,270],[464,301]]);
+ const pharynxB=curve([[301,198],[337,199],[356,204],[369,211],[376,223],[377,236],[376,251],[384,267],[397,283],[415,300],[442,316]]);
+ sheet('mucosal arch and tonsillar fossa',(u,v)=>{
+    let f=pharynxA(u).lerp(pharynxB(u),v);
+    const smooth=sin(u*PI)*sin(v*PI),rel=gauss(v,.74,.156)*gauss(u,.53,.19);
+    const mound=gauss(u,.787,.108)*gauss(v,.58,.292);
+    const arch=gauss(v,.58,.108)*gauss(u,.61,.093);
+    return [f.x-squeeze(f.y)*.36,f.y,4.47+1.67*smooth+2.18*mound-.83*arch+.94*rel-21*ease((u-.73)/.27),
+    .87+.22*rel+.29*mound-.30*arch-.11*gauss(u,.692,.037)+.032*cos(84*u+v*19)+.029*cos(u*99-v*12)];
+ },[0x310e08,0x572416,0x753a22,0x8e4a2f,0x9f5a3f,0x9a5438,0x7b3e2c,0x713120,0x542415,0x38140d],118,69,.718)
+ // The anterior and posterior pillars enclose the lateral tonsillar bed.
+ // A mucosal cap is drawn in front of the fossa but behind the tongue and bolus.
+ const antPillar=curve([[366,202],[371,209],[373,220],[375,234],[371,245],[370,260],[376,272],[380,286],[381,301],[389,315],[407,329]]);
+ const postPillar=curve([[366,202],[394,205],[417,221],[428,233],[438,242],[450,255],[459,270],[463,286],[462,307],[444,326],[407,329]]);
+ sheet('lateral tonsillar tissue and palatoglossal folds',(u,v)=>{
+    let p=antPillar(u).lerp(postPillar(u),v);
+    let x=p.x,y=p.y;
+    let qx=x-406+.24*(y-254),qy=y-254-.24*(x-406);
+    let margin=gauss(qy,13+.018*qx*qx,4.4)*gauss(qx,-5,18);
+    let skin=gauss(qx,27-.010*qy*qy,5.75)*gauss(qy,21,25);
+    let surface=gauss(qx,-1,22)*gauss(qy,-2,12.1);
+    let glint=gauss(qx,-7,14)*gauss(qy,-3,6);
+    let fold=gauss(qy,18+.008*qx*qx,4.8);
+    let rise=gauss(qx,24-.009*qy*qy,5);
+    let ridge=gauss(qx,-23+.009*qy*qy,6.5);
+    let soft=sin(PI*u)*sin(PI*v);
+    return [x-.36*squeeze(y)-4.2*lift*surface-3.4*surface+2.45*margin, y-11*lift-6*a*(1-u)+1.1*surface, 7.21+soft*(.9+12.1*surface+3.2*skin-2.45*margin+2.75*rise+2.1*ridge-1.14*fold),
+       .72+1.03*surface+.34*glint-.37*margin+.27*skin-.24*fold+.33*rise+.11*ridge+.063*cos(29*v-3*sin(11*u))+.021*cos(x*.58+y*.41)];
+ },[0x40150e,0x652a1a,0x8a4930,0x9d5a40,0x9b573c,0x91482e,0x853e28,0x9d593b,0x813921,0x4a160b],133,83,.741)
+ sheet('hard and soft palate',(u,v)=>{
+    let p=upperP(u).lerp(lowerP(u),v);
+    const fiber=.023*sin(54*v+3.8*cos(u*7)+1.7*sin(14*u)), lateral=sin(PI*v)**.74;
+    return [p.x,p.y,13+3.4*lateral+fiber,.93+.09*sin(u*PI)+.049*sin(v*6+.2)+fiber];
+ },[0x28150d,0x502315,0xa35630,0xffcba6,0xf89d72,0xf28250,0xf17e4d,0xfdaa7b,0xe5aa83,0x995029,0x622e1b,0x35160c],131,53,.714)
+ // Continuous maxilla, alveolar process, palatine process and horizontal
+ // plate. Two faces and the rolled outer edge form a volumetric bone.
+ // The superior edge follows the nasal floor. The dependent anterior
+ // surface arches over the roots, reducing into the posterior plate.
+ {
+ const vault=curve([[174,190],[179,166],[191,156],[208,155],[227,157],[250,162],[271,164],[296,165],[319,165.4],[337,164.7],[349,164.2],[358,165.6],[361,168.4]]);
+ const alveoli=curve([[174,190],[179,214],[192,226],[210,228],[228,213],[248,199.4],[267,188.6],[293,182.3],[318,180.6],[333,180.7],[344,179.2],[350,175.4],[361,168.4]]);
+ const bony=(u,v,external)=>{
+    let p=vault(u).lerp(alveoli(u),v);
+    const axis=p.x, rim=Math.pow(Math.max(0,sin(PI*v)*sin(PI*u)),.47);
+    const body=gauss(axis,227,48),fossa=gauss(axis,228,15)*gauss(v,.45,.28);
+    const dent=gauss(v,.81,.20)*gauss(axis,247,35);
+    const root=gauss(axis,225,4.4)+gauss(axis,239,4.5)+gauss(axis,254,5)+gauss(axis,271,6);
+    const z=12.2+(external?1:-1)*rim*(9.5+7.6*body+2.23*root*dent-2.2*fossa);
+    const weave=.028*sin(axis*3.7+p.y*2.3)*cos(p.y*1.84+axis*.4)+.013*cos(p.y*5-axis*4.5);
+    return [p.x,p.y+(.64*cos((axis-220)*.398)+.21*sin(axis*.7))*ease((v-.58)/.42)*body,z+.046*weave,
+       .995+weave+.049*root*dent-.08*fossa-.21*gauss(v,.95,.075)];
+ };
+ const bone=[0x965244,0xdc9274,0xffddc6,0xfff0df,0xf5d4c0,0xf4c2aa,0xf6cbb9,0xffe8ce,0xfff1e8,0xe4b295,0x9e5641];
+ sheet('maxilla: anterior alveolar process and palatal vault',(u,v)=>bony(u,v,true),bone,183,58,.736);
+ sheet('maxilla: return of the far bony cortex',(u,v)=>bony(1-u,v,false),bone,81,31,.737);
+ // Gingival cuff follows the curved alveolar crest, and becomes the palatal lining.
+ sheet('attached maxillary gingiva and palatal mucoperiosteum',(u,v)=>{
+   const a=alveoli(u),x=a.x,fr=gauss(x,238,48);
+   const shift=(2.99+2.26*fr+fr*1.03*cos(.41*(x-217)))*ease(u*8)*(1-ease((u-.78)/.21));
+   return [x,a.y-2.6+v*(shift+2.6),12+4.65*sin(PI*v)+.9*sin(PI*u)-9*ease((u-.79)/.14),.74+.24*sin(PI*v)+.12*fr];
+ },[0x885244,0xefaf93,0xd08066,0x8a4133,0x5c2720,0x341410],167,19,.738)
+ }
+ sheet('velar muscle',(u,v)=>{
+   let s=.328+.647*u, taper=Math.pow(sin(PI*u),.34);
+   let p=upperP(s).lerp(lowerP(s),.512+(.63*v-.315)*taper);
+   return [p.x,p.y,15.99+.43*sin(v*PI)-2.8*(1-ease(u/.09)),.89+.22*sin(u*PI)+.04*cos(61*v+u*4)];
+ },[0xffdbbe,0xfda779,0xf38254,0xd86339,0xe26c3e,0xf3895b,0xf4b488],101,32,.716)
+
+ // Far buccal mucosa beyond the molars, just behind the alveolar margin.
+ // Its inferior recess follows the side of the tongue, then rises into the fauces.
+ const vestibuleTop=curve([[252,222],[267,216],[282,210],[297,205],[314,201],[331,201],[348,205],[367,214],[378,227],[386,242],[389,258],[388,269]]);
+ const vestibuleEdge=curve([[252,247],[267,244],[282,239],[297,238],[314,237],[331,239],[348,242],[364,248],[375,255],[383,263],[388,268],[388,269]]);
+ sheet('inner cheek and gingivobuccal sulcus',(u,v)=>{
+    const pt=vestibuleTop(u).lerp(vestibuleEdge(u),v);
+    const bow=sin(PI*u)*sin(PI*v);
+    const body=gauss(v,.54,.223),sulcus=gauss(v,.852,.071);
+    const fold=gauss(v,.7,.098),crease=.03*cos(17*u+3*sin(4*v))+.014*cos(121*u-26*v);
+    const gum=gauss(v,.342,.28),recess=.67+.27*gum+.16*fold-.26*sulcus+.09*body;
+    let y=pt.y-(pulse(17.56,20.28,29.9,32.44)*3.4+lift*3.8)*v-.82*sin(PI*u);
+    let z=7.14+1.19*body+1.14*bow+1.25*fold-1.8*sulcus;
+    z-=5.2*(1.-ease((pt.x-296)/20));
+    return [pt.x-squeeze(y)*.1,y,z,recess+crease];
+ },[0x3c120f,0x61201b,0x782421,0x8e302d,0xa23c36,0xa13a35,0x8c2e2d,0x742622,0x57201a,0x35110e,0x200e0b,0x49241b],156,76,.794)
+  // The lips close at the front of the food column.
  const close=pulse(14.64,17.54,32.5,34.14)
  span('upper lip',[[153,220],[162,193],[178,183],[210,180]],[[153,220],[167,227+31*close],[179,236+22*close],[210,220+15*close]],wall,5,4,26)
  span('lower lip',[[175-10*close,311-52*close],[184-6*close,300-42*close],[198-3*close,287-29*close],[211,291-28*close]],[[175,312],[186,329],[197,354],[222,368]],wall,13,5,28)
@@ -579,14 +1931,14 @@ return t=>{
  const A=curve(top),B=curve(core),D=curve(root)
  // A single curved tongue, from the free tip to the vallecula. The inferior
  // contour and lingual floor follow the same boundary during elevation.
- const ventral=curve([[205,276-41*m],[216,284-35*m],[239,287-29*m],[260,283-30*m],
-   [282,278-34*m],[305,277-34*m],[324,281-28*m],[334+3*q,286-21*m],[340+7*q,294-22*h-6*m],
+ const ventral=curve([[205,276-41*m],[216,277-35*m],[239,276-29*m],[260,274-30*m],
+   [282,272-34*m],[305,272-34*m],[321,276-28*m],[330+3*q,281-21*m],[338+7*q,286-22*h-6*m],
    [358+8*q,298-20*h-3*m],[366+6*q,313-22*h],[gx,gy]]);
- const crease=curve([[205,276-41*m],[218,286-34*m],[239,290-22*m],[257,296-16*m],
-   [277,302-18*m],[299,304-18*m],[318,307-17*m],[335,303-18*h-5*m],[345+5*q,300-19*h-6*m],
+ const crease=curve([[205,276-41*m],[218,284-34*m],[239,288-22*m],[257,290-16*m],
+   [277,293-18*m],[299,295-18*m],[318,307-17*m],[335,303-18*h-5*m],[345+5*q,299-19*h-6*m],
    [358+8*q,300-19*h-3*m],[365+3*q,314-19*h],[gx,gy]]);
- const inner=curve([[205,276-41*m],[220,288-33*m],[238,298-15*m],[260,301-12*m],
-   [281,307-11*m],[299,313-12*m],[320,314-13*m],[335+2*q,312-13*h],[350+7*q,305-16*h],
+ const inner=curve([[205,276-41*m],[220,286-33*m],[238,294-15*m],[260,298-12*m],
+   [281,302-11*m],[299,305-12*m],[320,314-13*m],[335+2*q,312-13*h],[350+7*q,305-16*h],
    [362+3*q,314-16*h],[gx,gy]]);
  const row=(u,v)=>{
    const R=[A(u),ventral(u),crease(u),inner(u),D(u)];
@@ -612,6 +1964,17 @@ return t=>{
   return [p.x,p.y,z,(.71+.214*roll+.47*light+.31*gauss(v,.725,.039)-.59*fold+pores+film)
     *(1-.17*gauss(u,.886,.064))];
  },[0x804d36,0xbd7856,0xd18e6c,0xe79b77,0xe39774,0xd88769,0xe89572,0xf9b695,0xb86c4d,0x602918,0x452015,0x723c2a,0xbb5a4b,0x8c3029,0x78251f,0x843328,0x67221a],219,136,.254);
+ // Separate reflected mucosal margin beneath the free tongue. Its specular
+ // line follows the fold rather than forming a second muscular mass.
+ sheet('reflected margin of the sublingual fold',(u,v)=>{
+   const k=.032+.851*u;
+   const depth=sin(PI*u);
+   let pc=crease(k),pt=ventral(k),lever=ease((k-.485)/.27);
+   let h=1.2+4.1*Math.pow(depth,.7)+2.35*lever;
+   const y=pc.y-1.1+(.1+.04*m)*(pt.y-pc.y)+(2*v-1)*h;
+   let z=39.86+1.17*sin(v*PI)*depth-4.4*ease((u-.865)/.135);
+   return [pc.x,y,z,.91+.096*cos(.031*pc.x)+.093*sin(PI*v)+.07*cos(u*43+v*.81)];
+ },[0x391d1d,0x512520,0x803935,0xbb6257,0xffc7b9,0xe69284,0xab544b,0x904439,0x693027,0x462321],188,41,.798)
  // Genioglossus: anterior fibers rise toward the tip, central fibers
  // fan into the tongue body, inferior fibers continue toward the hyoid.
  // The fan and the floor share an insertion line that travels with the lower tongue.
@@ -649,11 +2012,11 @@ return t=>{
  // Interlocking fascicles. The superior genial spine is fixed; the other
  // boundary is shared with the moving floor and base. A single smooth muscle
  // envelope carries the shorter relief, avoiding detached ends or air gaps.
- const insertion=curve([[255,309-11*m],[263,311-10*m],[273,314-11*m],[283,316-12*m],
+ const insertion=curve([[274,308-3*m],[282,307-4*m],[287,310-6*m],[292,314-8*m],
    [298+X*.1,317-11*m],[318+X*.24,322-14*h],[333+X*.52,331-18*h],
    [334+X*.64,337-21*h],[319+X*.8,342-24*h],[305+X,354+Y]]);
  sheet('contiguous deep oblique genioglossal fascicles',(s,t)=>{
-  let end=insertion(t),rootX=229+3.1*sin(PI*t),rootY=320+18.4*t;
+  let end=insertion(t),rootX=257+2.9*sin(PI*t),rootY=312+28*t;
   const turn=sin(PI*s),swell=sin(PI*t),mid=turn**.9*swell**.77;
   let x=lerp(rootX,end.x,s)+turn*(3.5+1.9*cos(PI*t)),
       y=lerp(rootY,end.y,s)+turn*(3.7*t+.25-1.9*h-1.3*sin(7*t));
@@ -669,8 +2032,8 @@ return t=>{
  },[0x501f17,0x652219,0x7e2218,0x8e231a,0x92281d,0x99251a,0x9a2a1f,0x97281f,0x90271b,0x842722,0x7d281e,0x762b1b],109,159,.64)
  // Section through the mandibular symphysis anterior to the muscle.
  // The superior mental spine projects backwards on the inner cortex.
- const buccal=curve([[207,298],[204,306],[202,319],[203,331],[205,344],[209,354],[213,363],[219,367],[224,368],[231,367],[235,365],[238,362]]);
- const lingual=curve([[207,298],[219,300],[223,309],[226,318],[230,323],[235,325],[234,328],[234,333],[235,338],[236,346],[235,355],[238,362]]);
+ const buccal=curve([[199,287],[192,290],[186,300],[186,320],[189,337],[193,350],[198,361],[205,370],[216,376],[228,377],[239,373],[246,367]]);
+ const lingual=curve([[199,287],[219,287],[233,290],[249,293],[267,299],[279,304],[275,309],[262,322],[257,336],[254,345],[249,357],[246,367]]);
  sheet('inner and outer cortices of the mandible',(u,v)=>{
    let a=buccal(u),b=lingual(u),point=a.lerp(b,v),x=point.x,y=point.y;
    const edge=sin(PI*v),ends=sin(PI*u),radius=edge*ends;
@@ -678,13 +2041,37 @@ return t=>{
    const cancellous=ease((radius-.16)/.3)*(.072*cos(x*1.61+y*.36)+.061*sin(y*1.45-x*.37)
       +.065*cos(x*.91+y*1.93)+.088*sin(x*.55-y*.64)*cos(y*1.09));
    const opacity=.90+.091*edge+.072*ends+.094*spicule+cancellous;
-   return [x,y,36.1+1.1*edge+.82*spicule+2.61*radius+.03*cancellous,opacity];
- },[0xab835d,0xd3a375,0xe5b987,0xd7aa75,0xd6b381,0xd0a377,0xd5a473,0xe4bb84,0xd39975],111,54,.687)
+   return [x,y,38.3+1.23*edge+.88*spicule+2.81*radius+.03*cancellous,opacity];
+ },[0xab835d,0xd3a375,0xe5b987,0xd7aa75,0xd6b381,0xd0a377,0xd5a473,0xe4bb84,0xd39975],127,59,.687)
+ // Superior mental spine and the short tendon of the adjacent muscle.
+ sheet('fibrous attachment on the inner mandibular cortex',(u,v)=>{
+    let y=308+u*38,x=272-21*u-16*gauss(u,.192,.072)-3.4*gauss(u,.635,.058);
+    const ray=gauss(u,.24,.054)+gauss(u,.47,.062)+gauss(u,.735,.103);
+    return [x+(8.5+9*ray)*v,y-(1.1+3.5*ray)*v,37.7+1.5*sin(v*PI)-3.4*v,.85+.19*ray+.053*sin(u*143+v*3.6)];
+ },[0xe59988,0xb2483e,0xae2924,0xbf332c,0xb62a26,0x982422],89,31,.751)
+ // Buccal side of the mandibular body continues under the oral floor.
+ const basalMandible=curve([[198,286],[206,287],[222,287],[236,289],[254,291],[268,294],[281,297],[292,302],[296,304]]);
+ const distalMandible=curve([[198,286],[205,367],[224,374],[240,364],[250,347],[259,335],[268,319],[285,308],[296,304]]);
+ sheet('lateral continuation of the mandibular body',(u,v)=>{
+    let q=basalMandible(u).lerp(distalMandible(u),v);
+    let roll=Math.pow(sin(PI*v)*sin(PI*u),.55);
+    let pore=.022*cos(q.x*1.13+q.y*.72)*cos(.39*q.x-.81*q.y);
+    return [q.x,q.y,37.5+4.5*roll+.4*cos(v*2.4),.98+roll*.025+pore]
+ },[0xa95c49,0xe6a695,0xf7d8ca,0xfddac6,0xf7d7c8,0xefc2ad,0xe09b82,0xad6e5a],129,65,.756)
+ // Fine anterior bands terminate on the inner cortex.
+ for(let f=0;f<3;f++){
+   const ends=[250,267,262],mid=[315,325,335];
+   sheet('anterior attachment '+f,(u,v)=>{
+     const x=lerp(ends[f],289+5*f,u),y0=mid[f]-(6+f)*u+.7*sin(PI*u);
+     const w=(1.46+1.45*u+.42*sin(PI*u))*(.76+.24*ease(u*12));
+     return [x,y0+(2*v-1)*w-ease(u)*(9*m+6*h),42.86+.32*sin(PI*v)-2.2*ease(u),.77+.16*sin(v*PI)+.05*cos(19*v)]
+   },[0x812f2a,0xbc3e39,0xc34740,0xb13630,0x9c302a],63,19,.797);
+ }
  // Inferior mucosa and floor are blended into the mandible, leaving the
  // inset from the overlying ventral tongue clearly visible as it elevates.
- span('interwoven floor and mandibular insertion',[[222,312],[239,321],[257,327-5*h],[284+X*.5,327-13*h],[310+X*.7,331-19*h],[339+X,342+Y],[370+X,335+Y]],[[223,348],[252,365-7*h],[267,363-9*h],[281,364-11*h],[303+X*.6,365-18*h],[338+X,361+Y],[370+X,336+Y]],[0x89322a,0x8e3421,0xb64123,0xd47954,0xe5a864,0xedb97e],27.2,1,63,25)
- span('mylohyoid',[[232,355],[259,358-7*h],[299+X*.46,361-21*h],[340+X,359+Y]],[[232,364],[267,372-11*h],[303+X*.46,377-23*h],[340+X,361+Y]],[0x8d512f,0xbc7e54,0xb57849,0xaa6538,0xa9633d],10,3,48,18)
- span('geniohyoid',[[234,344],[264,347-9*h],[295+X/2,351+Y*.6],[333+X,353+Y]],[[234,350],[264,358-9*h],[300+X/2,363+Y*.6],[336+X,360+Y]],[0x965933,0xb87e50,0xb27349,0x905029],24,1.8,46,14)
+ span('interwoven floor and mandibular insertion',[[222,312],[239,321],[257,327-5*h],[284+X*.5,327-13*h],[310+X*.7,331-19*h],[339+X,342+Y],[370+X,335+Y]],[[223,348],[252,365-7*h],[267,363-9*h],[281,364-11*h],[303+X*.6,365-18*h],[338+X,361+Y],[370+X,336+Y]],[0x89322a,0x8e3421,0xb64123,0xd47954,0xe5a864,0xedb97e],27.2,1,83,32,.752)
+ span('mylohyoid',[[232,355],[259,358-7*h],[299+X*.46,361-21*h],[340+X,359+Y]],[[232,364],[267,372-11*h],[303+X*.46,377-23*h],[340+X,361+Y]],[0x8d512f,0xbc7e54,0xb57849,0xaa6538,0xa9633d],27.8,3,65,24,.754)
+ span('geniohyoid',[[216,367],[259,350-6*h],[295+X/2,344+Y*.58],[333+X,353+Y]],[[216,372],[264,361-6*h],[300+X/2,360+Y*.6],[336+X,360+Y]],[0x965933,0xb87e50,0xb27349,0x905029],38.1,1.8,58,22,.753)
  // Continuous mucosal highlights, fading near the root and the free margin.
  sheet('dorsal mucosa',(u,v)=>{
    const k=.018+.96*u,p=row(k,.008+.034*v);
@@ -702,16 +2089,42 @@ return t=>{
     .9+.11*sin(v*PI)+.045*cos(u*19+v*4)];
  },[0xb88350,0xc4905d,0xd9a36d,0xe5ab72,0xe4a068,0xe29961,0xdb8f64,0xc27c54,0xae6841,0x914424],115,54,.675)
  span('submental fold',move([[248,343],[282,334],[306,333],[336,341],[363,340],[380,342]]),move([[248,343],[282,365],[314,379],[351,377],[375,363],[380,342]]),[0x833a26,0xab5a37,0xc78352,0xe2a270,0xe9ab72],24,1.32,65,29)
- span('hyoid bone',move([[317,358],[325,354],[339,352],[352,350],[360,347]]),move([[317,358],[326,362],[341,360],[355,354],[360,347]]),[0x7b341b,0xa96741,0xc38d5e,0xb77c54,0xb3734f,0x813b21],32,1.4,49,18)
- span('thyrohyoid membrane',move([[327,356],[341,356],[354,365],[353,382],[347,395]]),move([[327,356],[359,351],[375,358],[368,378],[347,395]]),[0xbe6642,0xe9a97c,0xe4b78c,0xdca57a,0xbf7352,0x88351f],25,1.9,44,28)
+ // Hyoid body in profile. The greater horn returns towards the root of the tongue.
+ span('hyoid body and elongated greater horn',move([[322,346],[323,343],[330,341],[338,341],[345,341],[354,341],[360,342],[366,343]]),
+    move([[322,346],[326,348],[333,350],[342,351],[349,350],[357,348],[363,347],[366,343]]),
+    [0xb57866,0xf0c3b5,0xffe7d8,0xe8b8a4,0xf3cab5,0xffddc4,0xd99779,0x904e3b],38.46,2.79,86,41,.757)
+ span('fascial plane beneath ventral tongue',[[230,289-7*m],[248,291-9*m],[266,294-10*m],[287,299-10*m],[302,302-11*m],[317,306-12*m],[330,307-15*h],[345+X*.18,305-16*h],[356+X*.3,305-16*h],[365+X*.6,316-24*h],[369+X*.72,334-30*h]],
+ [[230,291-7*m],[249,300-7*m],[267,302-8*m],[285,306-9*m],[305,313-12*m],[315+X*.24,317-14*h],[324+X*.42,322-18*h],[334+X*.65,327-22*h],[350+X*.86,331-27*h],[361+X*.9,333-28*h],[369+X*.72,334-30*h]],[0x4b221e,0x8d4a41,0xd48376,0xbf7766,0x985b50,0x66453e,0x4d3432,0x724842,0x925b54,0x915f56],38.52,1.45,146,58,.758)
+ span('connective tissue around the hyoid',[[283,320-11*m],[296,316-12*m],[312+X*.35,319-15*h],[323+X*.63,329-19*h],[337+X*.78,334-26*h],[349+X*.94,338-29*h],[360+X,340+Y]],[[283,320-11*m],[291+X*.22,333-7*h],[303+X*.49,335-14*h],[318+X*.59,338-21*h],[329+X*.75,342-28*h],[347+X*.91,344-31*h],[360+X,340+Y]],[0x844a41,0xbe8d7b,0xb88673,0xd1a795,0xb77c69,0x995d47],37.45,1.48,102,33,.795)
+ span('suprahyoid floor',[[224,366],[241,354-2*h],[257,345-4*h],[279,338-9*h],[304,334-15*h],[322+X*.65,336-21*h],[334+X*.95,339-29*h],[341+X,348+Y]],[[224,367],[247,368-2*h],[266,364-6*h],[284,360-10*h],[305,361-17*h],[322+X*.74,365-25*h],[336+X*.95,359-29*h],[341+X,348+Y]],[0xa96547,0xe48c68,0xee9b75,0xf7aa7f,0xf2a076,0xde8d61,0xc98967],37.7,1.71,133,38,.796)
+{
+    const root=[[285,305],[277,308],[270,310],[271,312],[276,315],[271,321],[268,327],[264,334],[258,342]];
+    const distal=[[285,305],[295,306],[298,308],[303,311],[304,315],[300,320],[293,326],[281,331],[258,341]];
+    const leftEdge=curve(root),rightEdge=curve(distal);
+    sheet('short genioglossal fascicles at the anterior insertion',(u,v)=>{
+    const pt=leftEdge(v).lerp(rightEdge(v),u);
+    const groove=.5+.5*cos(v*29+.34*sin(u*PI));
+    const dx=ease((pt.x-246)/60);
+    return [pt.x-.34*lift*dx*18,pt.y-(10*m+8*lift)*dx,41.55+1.3*sin(PI*u)*sin(PI*v)-.44*groove+1.31*(1-u),
+      .76+.13*sin(PI*u)+.14*groove+.04*sin(142*v-3*u)];
+ },[0x6a2421,0xad342f,0xb83a35,0xc33f38,0xb33230,0xcb4137,0xc43a30,0xb93b2a,0x8d3326],84,45,.759)
+ }
+  span('thyrohyoid membrane',move([[327,356],[341,356],[354,365],[353,382],[347,395]]),move([[327,356],[359,351],[375,358],[368,378],[347,395]]),[0xbe6642,0xe9a97c,0xe4b78c,0xdca57a,0xbf7352,0x88351f],25,1.9,44,28)
  span('cricothyroid membrane',move([[360,420],[365,440],[370,459],[383,468]]),move([[380,426],[389,439],[396,455],[393,470]]),[0xb5613f,0xd3885f,0xe0a075,0xdb9966,0x84402d],24,1.3,38,18)
  span('thyroid cartilage',move([[360,378],[350,383],[345,394],[348,410],[356,430],[364,441],[372,445],[383,443]]),move([[360,378],[366,381],[371,389],[377,404],[384,422],[385,432],[384,440],[383,443]]),[0xb7744b,0xd19c66,0xdfb486,0xe4b98b,0xe3b68b,0xe5b38d,0xdca976,0xab7044,0x7f432b],26.5,1.48,63,29)
  span('thyroepiglottic ligament',move([[363,381],[373,377],[379,373],[384,367]]),move([[369,394],[379,391],[389,383],[384,367]]),[0x94492e,0xce8358,0xc08056,0x9a452d],26,1.07,32,17)
  sheet('laryngeal lumen and trachea',(u,v)=>{
   const y=303+Y+u*(tail-303-Y),x=trX(y),b=trR(y)
   const l=1-ease((y-268-Y)/104)
-  return [lerp(x-6*l,b+2*l,v),y,-45*l+1+5*sin(PI*v),.74+.23*sin(PI*v)+.06*sin(y*.29)*ease((y-440)/90)]
- },[0x371612,0x793d25,0x95512c,0x6a3522,0x572818,0x71381f,0x391915],86,26)
+  const arch=sin(PI*v), band=(y-488-Y*(1-ease((y-469-Y)/112))+4.9*v-2.9*arch)/22;
+  const rings=(.5+.5*cos(2*PI*band)), contrast=ease((y-451-Y)/32);
+  const rY=y-Y+3.4*gl,edge=7.3*v+1.1*sin(PI*v);
+  const life=ease((v+.04)/.18)*(1-.56*ease((v-.82)/.18));
+  const topFold=gauss(rY-edge,378.,1.65),lowFold=gauss(rY-edge*1.12,390.,1.77);
+  const val=gauss(rY-edge,375.6,1.53)+gauss(rY-edge*1.12,387.6,1.5);
+  const creases=(1.23*topFold+1.62*lowFold-.32*val)*life;
+  return [lerp(x-6*l,b+2*l,v),y,-45*l+1.6+3*arch+1.45*contrast*rings, (.73+.18*arch)*(1.+creases)+contrast*(.18+.57*rings**.46+.13*arch-.21*gauss(rings,.04,.12))]
+ },[0x3d1b13,0x75402b,0x885037,0x77402d,0x753f2b,0x7d4934,0x482014],518,46,.727)
  sheet('anterior wall of trachea',(u,v)=>{
   let y=394+Y+u*(tail-394-Y),x=trX(y)
   let wave=cos((y-490-Y*Math.max(0,1-(y-469-Y)/110))*PI/11)
@@ -720,17 +2133,26 @@ return t=>{
  sheet('posterior tracheal wall and oesophageal muscle',(u,v)=>{
    let y=361+Y+u*(tail-361-Y),x=trR(y)
    return [lerp(x,Math.max(x+5,frontOes(y)),v),y,-15+26*ease((y-348-Y)/15)+6*sin(PI*v),.89+.11*sin(PI*v)+.036*sin(29*v-y*.04)]
- },[0x542114,0x973e29,0xd88167,0xeaac80,0xc7654b,0xe87d61,0x6c291b],109,24)
- span('aryepiglottic fold',move([[437,343],[433,365],[435,384],[448,413],[456,429]]),move([[437,343],[453,362],[460,382],[466,410],[467,431]]),[0x552211,0x7d3917,0x8e4924,0x834120,0x783115,0x562014],16,3,36)
- span('arytenoid cartilage',move([[444,366],[441,378],[448,393],[455,394]]),move([[444,366],[450,376],[453,381],[455,394]]),[0x934622,0xac5527,0xb76035,0xb6674c],20,3,24,14)
- for(let i=0;i<2;i++){
-  let y=393+20*i,w=41+gl*11,sloped=i?1:2
-  const u=move([[373,y-9],[395,y-11],[390+w*.82,y-sloped-3],[390+w,y-sloped]])
-  const v=move([[373,y-9],[397,y-3],[390+w*.76,y-sloped+1],[390+w,y-sloped]])
-  span(i?'vocal fold':'vestibular fold',u,v,i?[0x874429,0xb47953,0xc7936e,0xb67751,0x824123]:[0x70391c,0xae7147,0xac6a4c,0x924f31,0x6d381f],26,.86,42,17)
- }
+ },[0x6e2d24,0xb36650,0xeeb798,0xd67c61,0xad462f,0xe18271,0x7a271d],189,47,.747)
+ span('aryepiglottic fold',move([[449,334],[444,341],[442,370],[437,387],[446,412],[457,431]]),move([[449,334],[454,341],[457,365],[462,382],[465,404],[467,431]]),[0x653023,0x985336,0xd7855c,0xf1b798,0xf1b394,0xcd7851,0x7e3122],16,3,56,22,.743)
+ span('arytenoid cartilage',move([[449,335],[445,339],[443,363],[440,374],[438,387],[447,395],[460,390]]),move([[449,335],[452,339],[453,356],[454,370],[455,378],[459,385],[460,390]]),[0xa55042,0xd78b74,0xffcaaf,0xeba487,0xac5941],20,3,48,26,.744)
  span('cricoid arch',move([[378,461],[380,454],[387,451],[397,453],[398,461]]),move([[378,461],[381,471],[391,474],[396,470],[398,461]]),[0xb8734a,0xc28459,0xdba97a,0xc98e5f,0xa96037],28,1.8,34,18)
- span('posterior lamina of cricoid',move([[452,414],[450,424],[453,451],[458,467],[467,469]]),move([[452,414],[462,417],[469,442],[473,465],[467,469]]),[0x874522,0xcc8751,0xe7bd91,0xc48d66,0xa96235],21,2.2,37,16)
+ span('posterior lamina of cricoid',move([[442,411],[444,422],[450,448],[455,462],[466,463]]),move([[442,411],[465,405],[470,438],[473,454],[466,463]]),[0xa3594e,0xc57f6b,0xdca995,0xc58169,0x873a2a],21,2.2,51,27,.745)
+ // Paired muscular walls diverge around the cervical oesophagus as it opens.
+ sheet('cervical oesophagus, posterior lining',(u,v)=>{
+  let y=272+Y+u*(tail-272-Y),x=posterior(y);
+  let w=(10.1+8*ease((y-337-Y)/93))*ease((y-272-Y)/70);
+  return [x+(v*w)-2*ease((y-272-Y)/70),y,6*ease(u/.21)+2.88*sin(PI*v)*ease(u/.21),.94+.11*sin(v*PI)+.03*sin(.29*y+v*5)];
+ },[0x43120f,0x982c20,0xc4533b,0x8b241c,0x632318,0xae4735,0xe09676,0xe1775b],163,27,.748)
+ sheet('oesophageal mucosa in lumen',(u,v)=>{
+   let y=329+Y+u*(tail-329-Y),x=posterior(y),l=frontOes(y);
+   let gate=ease((y-329-Y)/64);
+   l=lerp(x-1,l,gate);
+   let z=(1+2*sin(v*PI))*gate;
+   return [lerp(l-1,x,v),y,z,.79+.2*sin(v*PI)];
+ },[0x721912,0xc44836,0xf19d83,0xffc8b9,0xfab39b,0x9d4130,0x4d120b],164,36,.749)
+ // The oblique and transverse arytenoid fibres join the inlet to its posterior rim.
+ span('posterior interarytenoid fibres',move([[435,400],[441,393],[451,388],[458,380],[463,370]]),move([[441,417],[449,415],[460,412],[467,411],[470,411]]),[0x732717,0xbd4a2c,0xe97344,0xe46a3c,0xd05232,0xbb4527,0x7e2918],23,1.7,68,36,.746)
  for(let j=0;j<10;j++){
   let y=487+Y*Math.max(0,1-j/5)+22*j
   const xx=trX(y)-12
@@ -767,7 +2189,7 @@ return t=>{
   return [x,y,53+14*cos(alpha)*sin(beta)*size,.74+.28*cos(alpha)]
  },[0x541ca5,0x7826e4,0x7320cd,0x6032d7,0x5421ba],40,36,.45).visible=size>.005
  const path2=t<46?[[36.78,308,221,21,17,0],[37,308,221,21,17,0],[38.3,366,226,22,18,.44],[39.28,431,270,24,21,.92],[40.4,421,342,29,24,1.1]]:
- [[46,438,339,15,12,-.28],[54.4,438,339,15,12,-.28],[54.85,432,285,16,12,-.66],[55.21,412,257,17,13,-1.25],[55.65,366,228,16,12,-2.15],[56,319,219,17,13,-3.55],[56.39,227,246,17,13,-4.6],[56.71,163,263,17,13,-5.1],[57.49,25,292,17,13,-6.75],[58,-58,355,17,13,-7.85]]
+ [[46,438,339,15,12,-.28],[54.4,438,339,15,12,-.28],[54.85,432,285,16,12,-.66],[55.21,412,257,17,13,-1.25],[55.65,366,228,16,12,-2.15],[56,319,219,17,13,-3.55],[56.39,227,242,17,9.5,-3.4],[56.71,163,263,17,13,-5.1],[57.49,25,292,17,13,-6.75],[58,-58,355,17,13,-7.85]]
  let [,xx,yy,l,b,r]=value(path2,t)
  ellipse('foreign body',xx,yy,64,l,b,18,0x7826e4,r,.47,.84).visible=t>=37
  while(cursor<pool.length)pool[cursor++].visible=false
@@ -885,7 +2307,7 @@ return t=>{
   }catch(e){
    stage?.close();stage=null;console.warn('WebGL',e);
    ctrl('three').textContent='Ảnh nộm 3D';cv.hidden=true;
-   const still=document.createElement('img');still.className='neckStill';still.src='media/3d/m1-giai-phau.webp?v=dualview';still.alt='Hình 3D tĩnh khi thiết bị chưa hỗ trợ WebGL';
+   const still=document.createElement('img');still.className='neckStill';still.src='media/3d/m1-giai-phau.webp?v=nasal15';still.alt='Hình 3D tĩnh khi thiết bị chưa hỗ trợ WebGL';
    cv.after(still);q('.neckList').hidden=true;select(0);q('.neckInfo p').textContent+=' Trình duyệt đang dùng ảnh tĩnh. Chọn “15 cấu trúc” để xem từng vị trí.'
   }}
   select(0);display(transport?.src.includes('/giai-phau-m1.mp4')?'study':'chart');

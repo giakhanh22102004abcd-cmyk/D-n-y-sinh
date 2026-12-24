@@ -11,7 +11,7 @@
   [2.75,'Đường thở đã thông']
  ];
  const source=new URL('../media/hau-ep.webp',document.currentScript?.src||new URL('assets/press-airway.js',document.baseURI));
- source.searchParams.set('v','dualview');
+ source.searchParams.set('v','nasal15');
  window.makeM1Airway=function makeM1Airway(host){
   const element=document.createElement('figure');
   element.className='m1Airway';

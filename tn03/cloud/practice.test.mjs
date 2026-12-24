@@ -47,7 +47,7 @@ async function runSequence(engine,index){
   assert.equal(d.querySelectorAll('.epLab video').length,1);
   assert.equal(airway.hidden,false);
  };
- assert.equal(airway.querySelector('img').src,'https://example.test/tn03/media/hau-ep.webp?v=dualview');
+ assert.equal(airway.querySelector('img').src,'https://example.test/tn03/media/hau-ep.webp?v=nasal15');
  expectAirway(0,'Dị vật ở cửa vào thanh quản');
  for(const [at,caption] of [[1.46,'Khí đẩy dị vật lên'],[1.75,'Dị vật qua hầu'],[2.08,'Dị vật qua ổ miệng'],[2.25,'Dị vật qua môi'],[3.7,'Đường thở đã thông'],[1.73,'Dị vật qua hầu']]){
   seek(at);expectAirway(at,caption)
