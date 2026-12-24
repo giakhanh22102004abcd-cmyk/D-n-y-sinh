@@ -52,9 +52,9 @@ const filmSpeech = {
    "Cảnh dị vật ra ngoài chỉ là minh họa. M1 đo lực và vùng chạm."
   ],
   [
-   42.815,
-   45.657,
-   "Cùng xem lại hai nhịp ép, để thấy lực dồn về bên nào."
+   42.57,
+   45.74,
+   "Nối cáp với hộp điều khiển, rồi kết nối máy tính để lưu dữ liệu."
   ],
   [
    48.3,

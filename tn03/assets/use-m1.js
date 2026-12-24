@@ -15,7 +15,7 @@
   ['Nhịp R10','So lại hai gối đo','Ở nhịp R10, gối trái nhận phần lực lớn hơn. M1 chỉ đo lực và vùng chạm. Chuyển động của dị vật là minh họa.','z04'],
   ['Kết quả','Lực dồn về bên nào?','Các số đo tại đỉnh lấy từ Bảng 6. Mỗi thanh thể hiện phần lực của gối trái và gối phải.','setup'],
   ['So sánh','So sánh R03 và R10','Chọn một nhịp để xem lại lúc ép. Dị vật ra ngoài là minh họa. M1 chỉ đo lực và vùng chạm.','setup'],
-  ['Kết luận','Hai nhịp, hai hướng dồn lực','R03 và R10 có tổng lực gần nhau. Nhờ hai gối đo, ta thấy lực dồn sang phải ở R03 và sang trái ở R10. Hai kênh vẫn cần hiệu chuẩn riêng.','setup']
+  ['USB','Thiếu số đo gối phải','Ví dụ khi truyền qua USB, trường luc2_N bị thiếu. Kiểm tra hai đầu dây F₂ xem giắc có lỏng hoặc chưa cắm. Chỉ báo sụt áp khi có số đo hoặc cảnh báo từ bo.','setup']
  ];
  const marks=[0,5,11,17,23,28,35,41],end=marks.at(-1);
  const stepAt=t=>marks.slice(1,-1).filter(v=>t>=v).length;
@@ -248,17 +248,17 @@
   if(typeof viewer!=='undefined')viewer?.spin?.(false);
   modal('Cách dùng M1 trên nộm',
    '<div class="mu"><div class="muSteps">'+steps.map(([label],i)=>'<button data-lesson="'+i+'"><b>'+(i+1)+'</b>'+label+'</button>').join('')+'</div>'+
-   '<div class="muScene"><canvas aria-label="Mô phỏng M1 trên nộm. Kéo để xoay hoặc dùng các phím mũi tên." tabindex="0"></canvas><div class="muPin" hidden><i></i><b></b></div><span class="muBadge">MINH HỌA 3D</span><div class="muEnd" hidden><div><small>MÔ PHỎNG TRÊN NỘM</small><strong>Dự án TN03 · M1</strong><p>Hai gối đo cho thấy lực dồn về bên nào.</p><div class="muBy"><img alt="GK" src="assets/logo-GK.svg"><b>Đặng Gia Khánh<br>Hỗ trợ kỹ thuật website và giải phẫu</b></div></div></div><strong class="muPhase"></strong><button class="muVoice" data-op="voice" type="button"></button><button class="muFocus" title="Về góc máy hướng dẫn" aria-label="Về góc máy hướng dẫn">'+icon('Focus')+'</button></div>'+
+   '<div class="muScene"><canvas aria-label="Mô phỏng M1 trên nộm. Kéo để xoay hoặc dùng các phím mũi tên." tabindex="0"></canvas><div class="muPin" hidden><i></i><b></b></div><span class="muBadge">MINH HỌA 3D</span><div class="muEnd" hidden><div class="muUsb"><small>DỰ ÁN TN03 · M1</small><strong>Kiểm tra dữ liệu USB</strong><img class="usbPair" src="media/3d/goi-phai-usb.png" alt="Vùng cần kiểm tra trên gối phải F₂ và giắc mạch đọc"><div class="muBy"><img alt="GK" src="assets/logo-GK.svg"><b>Đặng Gia Khánh<br>Hỗ trợ kỹ thuật website và giải phẫu</b></div></div></div><strong class="muPhase"></strong><button class="muVoice" data-op="voice" type="button"></button><button class="muFocus" title="Về góc máy hướng dẫn" aria-label="Về góc máy hướng dẫn">'+icon('Focus')+'</button></div>'+
    '<div class="muText"><div class="muCut" hidden></div><div class="muTitle" aria-live="polite"><h3></h3><p></p></div><div class="muDetails"></div></div>'+
    '<div class="muBar"><button data-op="back" title="Bước trước" aria-label="Bước trước">'+icon('ChevronLeft')+'</button><button data-op="play"></button><button data-op="next" title="Bước tiếp" aria-label="Bước tiếp">'+icon('ChevronRight')+'</button><input type="range" min="0" max="'+end+'" value="0" step=".01" aria-label="Tua mô phỏng"><span class="muClock"></span><button data-op="reset" aria-label="Phát lại từ đầu" title="Phát lại từ đầu">'+icon('RotateCcw')+'</button></div>'+
-   '<div class="muNote"><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 · Phụ lục IIIa ↗</a> · <a href="media/cach-dung.txt?v=mouthsync" target="_blank" rel="noopener">Lời đọc ↗</a> · <a href="docs/thiet-bi.html#hop" target="_blank" rel="noopener">Ảnh hộp thật ↗</a> · Thử nghiệm trên nộm. Các đỉnh lực lấy từ hồ sơ. Người và chuyển động là minh họa 3D.</div></div>','wide muDialog');
+   '<div class="muNote"><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 · Phụ lục IIIa ↗</a> · <a href="media/cach-dung.txt?v=usb42" target="_blank" rel="noopener">Lời đọc ↗</a> · <a href="docs/thiet-bi.html#hop" target="_blank" rel="noopener">Ảnh hộp thật ↗</a> · Thử nghiệm trên nộm. Các đỉnh lực lấy từ hồ sơ. Người và chuyển động là minh họa 3D.</div></div>','wide muDialog');
   const root=dialog.querySelector('.mu'),get=s=>root.querySelector(s),cv=get('canvas'),range=get('input'),btn=get('[data-op="play"]');
   const chips=[...root.querySelectorAll('[data-lesson]')],detail=get('.muDetails'),phaseHint=get('.muPhase');
   const cut=get('.muCut'),airway=window.makeM1Airway?.(cut);
   let viewer3D=null,at=0,index=-1,playing=false,last,raf=0,closed=false,details='';
   // Narration is opt-in on direct links. Using the audio clock keeps the
   // hands in time even if the GPU misses frames during a camera change.
-  const voice=new Audio('media/cach-dung.mp3?v=mouthsync'),toggle=get('.muVoice');
+  const voice=new Audio('media/cach-dung.mp3?v=usb42'),toggle=get('.muVoice');
   voice.preload='metadata';
   let speaking=withVoice,serial=0,localVoice='',fetching=false;
   const audioAbort=new AbortController();
@@ -369,7 +369,7 @@
    if(id==='0')return '<div class="muTip">'+icon('Info')+'<span>Mô hình đặt mạch đọc sát cạnh phải của đế. Hộp hiển thị đặt riêng trên bàn. Kéo mô hình để nhìn từ bên cạnh.</span></div>';
    if(id==='1')return '<div class="muTip">'+icon('Gauge')+'<span>Trừ bì lấy mốc không tải. Hai kênh vẫn cần hiệu chuẩn riêng. Mô hình ẩn áo phủ để thấy rõ linh kiện.</span></div>';
    if(id==='4')return gauge(rows[0],0)+gauge(rows[1],1)+'<p class="muDiff">Chênh <b>'+num(Math.abs(rows[0].total-rows[1].total))+' N</b> về tổng lực. Hai vị trí hợp lực cách nhau <b>'+num(Math.abs(rows[0].e-rows[1].e))+' mm</b>. <a href="docs/phuong-phap.html" target="_blank" rel="noopener">Cách làm tròn ở R10 ↗</a></p>';
-   if(id==='5')return gauge(rows[0],0)+gauge(rows[1],1)+'<p class="muDiff">R03 lệch phải. R10 lệch trái. <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Xem Bảng 6 ↗</a></p>';
+   if(id==='5')return gauge(rows[0],0)+gauge(rows[1],1)+'<p class="muDiff">R03 lệch phải. R10 lệch trái. Cần hiệu chuẩn riêng từng kênh. <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Xem Bảng 6 ↗</a></p>';
    if(id==='6')return '<button class="muAction" data-op="reset">'+icon('RotateCcw')+' Xem lại từ đầu</button><a class="muAction secondary" href="#ban-tin">'+icon('Play')+' Xem bản tin M1</a>';
    if(id.length===1&&airway)return '<div class="muTip"><span><b>'+rows[Number(id)-2].id+' · Ép trên nộm</b>Quan sát khối màu tím trong họng và miệng nộm. M1 ghi lực và vùng chạm.</span></div>';
    if(id.length===1)return '<div class="muTip">'+icon('Hand')+'<span>Mũi tên chỉ chiều ép. Số đo của từng bên hiện khi lực đạt đỉnh.</span></div>';

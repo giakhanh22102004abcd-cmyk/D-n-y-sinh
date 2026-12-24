@@ -18,9 +18,9 @@ const mediaM1=[
   source:'<a href="?epnom=1#cau-tao">Ép nộm và xem lực</a><button type="button" class="link" data-use-m1="throat">15 mốc giải phẫu</button><a href="docs/giai-phau-m1.html" target="_blank" rel="noopener">Xem chậm từng khung hình</a><a href="docs/de-do-mach.html" target="_blank" rel="noopener">Xem đế đỡ hai bo</a><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>',
   steps:[[0, "Lời chào"], [7.0, "Cơ chế thở, nuốt và ho"], [12.0, "Đường khí đi vào"], [17.6, "Thở ra"], [21.2, "Lưỡi và viên thức ăn"], [26.9, "Khẩu cái mềm"], [30.3, "Đường thở tạm khép"], [32.8, "Thanh quản nâng lên"], [34.0, "Nắp thanh môn gập xuống"], [35.65, "Qua hầu thanh quản"], [37.54, "Đường vào thực quản"], [40.45, "Thở lại sau nuốt"], [43.8, "Dị vật chặn đường thở"], [49.0, "Tắc hoàn toàn"], [53.1, "Tắc một phần"], [56.7, "Tăng áp suất khi ho"], [61.05, "Đường thở mở khi ho"], [65.0, "M1 trên nộm"], [69.3, "Hai gối đo"], [72.8, "R03 · Lệch phải"], [75.8, "R10 · Lệch trái"], [79.65, "Giới hạn của M1"], [83, "Lời cảm ơn"]]},
  {id:'quy-trinh',route:'#quy-trinh',title:'Gắn máy, trừ bì và đo lực',format:'Thực hành 3D',time:'01:00',
-  desc:'Bảy bước thực hành trên nộm. Lực tại đỉnh của R03 và R10 lấy từ Bảng 6. Khi tay ép M1, nhìn mặt cắt bên cạnh để theo dõi dị vật tím đi qua hầu và ra khỏi miệng. Chuyển động này là minh họa. M1 chỉ đo lực và vùng chạm.',
+  desc:'Bảy bước thực hành trên nộm. Lực tại đỉnh của R03 và R10 lấy từ Bảng 6. Khi tay ép M1, nhìn mặt cắt bên cạnh để theo dõi dị vật tím đi qua hầu và ra khỏi miệng. Chuyển động này là minh họa. M1 chỉ đo lực và vùng chạm. Từ 00:42, xem ví dụ thiếu dữ liệu gối phải khi kết nối USB.',
   source:'<button class="link" data-use-m1>Thực hành từng bước</button><a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6 ↗</a>',
-  steps:[[0, "Lời chào"], [6.3, "Gá máy"], [12.0, "Kết nối và trừ bì"], [18.0, "Nhịp R03"], [24.0, "Nhịp R10"], [30.0, "Kết quả"], [35.0, "So sánh R03 và R10"], [42.0, "Kết luận"], [48, "Lời cảm ơn"]]}
+  steps:[[0, "Lời chào"], [6.3, "Gá máy"], [12.0, "Kết nối và trừ bì"], [18.0, "Nhịp R03"], [24.0, "Nhịp R10"], [30.0, "Kết quả"], [35.0, "So sánh R03 và R10"], [42.0, "Kiểm tra dữ liệu USB"], [48, "Lời cảm ơn"]]}
 ];
 // Legacy film indices and permalinks remain valid in the study and presentation tools.
 const guideFilms=[0,5,4];
@@ -141,7 +141,7 @@ function watchM1(id,start=0,playNow=false){
  id=mediaM1[id]?.redirect??id;
  const f=mediaM1[id];if(!f)return;
  document.querySelectorAll('.studyView video').forEach(v=>v.pause());
- const src='media/'+f.id, key='?v=dualview', voiceURL='media/thuyet-minh/'+f.id+'.mp3?v=dualview';
+ const src='media/'+f.id, key=f.id==='quy-trinh'?'?v=usb42':'?v=dualview', voiceURL='media/thuyet-minh/'+f.id+'.mp3'+key;
  const previous=document.getElementById('filmPlayer');
  if(previous){previous.pause();previous.removeAttribute('src');previous.load()}
  const initial=Number.isFinite(start)?Math.max(0,start):0;
