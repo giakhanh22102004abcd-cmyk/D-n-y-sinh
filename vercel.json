@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "mkdir -p dist && cp -R tn03/index.html tn03/luyen-tap.html tn03/assets tn03/data tn03/docs tn03/media tn03/slides dist/",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/tn03", "destination": "/", "permanent": false },
+    { "source": "/tn03/:path*", "destination": "/:path*", "permanent": false }
+  ]
+}
