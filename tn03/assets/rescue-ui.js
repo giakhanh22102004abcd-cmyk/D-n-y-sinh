@@ -3,10 +3,10 @@
  'use strict';
  const frames=[
   [0,0,'Toàn cảnh','Bối cảnh','Người bị hóc đưa tay về phía cổ. Bác sĩ đứng sau để hỗ trợ.'],
-  [4.45,9.10,'Ép bụng','Ép bụng','Bác sĩ ép bụng trong tình huống giả định.'],
+  [4.45,9.10,'Ép bụng','Ép bụng','Minh họa riêng cho người lớn. Không áp dụng cảnh này cho trẻ em hay trẻ sơ sinh.'],
   [9.68,10.28,'Trong miệng','Dị vật','Góc quay chậm cho thấy mẩu thức ăn trong miệng.'],
-  [10.57,11.35,'Dị vật bật ra','Bật ra','Mẩu thức ăn màu tím bật ra khỏi miệng.'],
-  [12.55,14.17,'Sau hỗ trợ','Sau đó','Người được hỗ trợ quay lại và gật đầu với bác sĩ.']
+  [10.57,11.35,'Dị vật bật ra','Bật ra','Mẩu thức ăn bật ra theo kịch bản. Kết quả thực tế có thể khác.'],
+  [12.55,14.17,'Sau hỗ trợ','Sau đó','Sau khi được ép bụng, người bị hóc cần đi khám để kiểm tra tổn thương.']
  ];
  const limit=(v,min,max)=>Math.max(min,Math.min(max,v));
  const clock=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
@@ -23,7 +23,7 @@
   modal('Hóc dị vật ở người lớn','<div class="rx">'+
    '<div class="rxView"><strong>Minh họa 3D · Người lớn</strong>'+button('full','Move3d','Xem toàn thân','Toàn thân')+'</div>'+
    screen+playbar+'<div class="rxAside"><strong>Chọn cảnh để dừng hình</strong><div class="rxKey" role="group" aria-label="Dừng hình từng cảnh">'+keys+'</div><p class="rxCaption" aria-live="polite"></p></div>'+
-   '<div class="rxEnd"><p>M1 chỉ thử trên nộm. Minh họa không thay thế hướng dẫn sơ cứu. <a href="docs/tai-lieu-tham-khao.html#nguoi-lon" rel="noopener" target="_blank">Nguồn tham khảo ↗</a></p>'+film+'</div></div>','rxModal');
+   '<div class="rxEnd"><p>M1 chỉ thử trên nộm. Cảnh này không dùng M1 và không trình bày đầy đủ quy trình sơ cứu. <a href="docs/tai-lieu-tham-khao.html#nguoi-lon" rel="noopener" target="_blank">Nguồn tham khảo ↗</a></p>'+film+'</div></div>','rxModal');
   const root=dialog.querySelector('.rx'),q=s=>root.querySelector(s),canvas=q('canvas'),ring=q('.rxRing'),bar=q('input'),play=q('[data-rx="play"]'),full=q('[data-rx="full"]'),list=[...root.querySelectorAll('[data-pose]')];
   let v,playing=false,dead=false,frame=0,last=0,t=0,index=-1,controls=defaults(),drag=null;
   const watch=new MutationObserver(()=>{if(!root.isConnected)close()});

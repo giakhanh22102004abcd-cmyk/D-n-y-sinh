@@ -1,0 +1,138 @@
+/* The same reading order is used in the slide deck and in the standalone view. */
+#slides #demoTools [data-talk=evidence],#slides #demoTools [data-talk=evidence] svg{background:#b8f5e6;color:#0a393d}
+#slides #demoTools [data-talk=evidence]:hover{background:white}
+.m1Start #hero .intro .firstLinks [data-review]{color:#00665f;font-weight:700}
+.pvFoot [data-review],#view .pvLaunch[data-review]{font-weight:600;color:#00655e}
+.pvFoot [data-review]{gap:2px}
+#view .pvLaunch+.pvLaunch{margin-left:18px}
+dialog.reviewDialog{
+ width:min(1050px,96vw);max-width:97vw;padding:0;max-height:95dvh;border:0;background:#fff;border-radius:20px;
+ color:#122a40;overscroll-behavior:contain;scrollbar-width:thin;--rvPad:clamp(16px,2.4vw,30px);
+ font-variant-numeric:tabular-nums;line-height:1.5;
+}
+.reviewDialog .modalbar{
+ padding:13px var(--rvPad);position:sticky;top:0;z-index:2;color:white;background:#112e43;gap:10px;margin-bottom:0
+}
+.reviewDialog .modalbar h3{font-size:clamp(17px,1.65vw,21px);color:inherit}
+.reviewDialog .modalbar button{border:1px solid #577181;background:#264558;color:white}
+.reviewDialog .modalbar button:hover{background:#446074;color:#fff}
+.reviewDialog :is(select,a,button,input):focus-visible{outline:3px solid #2084de;outline-offset:2px}
+.rv{font-size:15px;padding-inline:var(--rvPad)}
+.rvTabs,.rvButtons,.rvFilters,.rvLine,.rvCounts,.rvChoice,.rvActions,.rvFoot,.rv a,.rv label,.rvScale,.rvSlider label{
+ display:flex;align-items:center;gap:10px;flex-wrap:wrap
+}
+.rvFilters,.rvLine,.rvScale,.rvSlider label{justify-content:space-between}
+.rvTabs{border-bottom:1px solid #cddde5;gap:clamp(14px,3vw,38px)}
+.rvTabs button{padding:13px 2px 10px;font-weight:600;color:#536779;border-bottom:3px solid transparent;font-size:15px}
+.rvTabs [aria-pressed=true]{border-color:#007568;color:#00675e}
+.rvSource{font-size:13px;color:#506476;margin:14px 0 9px}
+.rvBody h2{font-size:clamp(18px,2vw,25px);letter-spacing:-.028em;line-height:1.35;margin:0;color:#10283d}
+.rvBody h3{font-size:16px;margin:0;color:#10283d;line-height:1.38}
+.rvBody p{font-size:14px;line-height:1.58;margin:10px 0 0;color:#3b5365}
+.rvGrid,.rvScope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,2vw,26px);margin-top:18px}
+.rvGrid>*{min-width:0}
+.rv label{font-size:14px;gap:7px;cursor:pointer;font-weight:500}
+.rv input{accent-color:#007667;cursor:pointer;margin:0}
+.rv input[type=checkbox]{width:18px;height:18px;flex:none}
+.rv select{padding:8px 23px 8px 9px;border:1px solid #b7cdd7;background-color:white;border-radius:8px;font-size:14px;height:41px;color:#15374a;max-width:100%}
+.rv option{font-size:14px}
+.rvFilters{font-size:14px}
+.rvButtons{gap:5px;margin-top:7px}
+.rvButtons button,.rvActions button{border-radius:9px;min-height:39px;padding:6px 12px;border:1px solid #c4d7e0;color:#1a475a;background:white;font-size:14px;font-weight:600}
+.rvButtons button{min-width:56px}
+.rvButtons button:hover,.rvActions button:hover{background:#e4f4f0;border-color:#0f7e74;color:#0c4a44}
+.rvButtons button[aria-pressed=true],.rvActions .rvPrimary{background:#006a62;color:white;border-color:#006a62}
+.rvActions .rvPrimary:hover{background:#084e49;color:white}
+.rvFilters>label{margin-top:28px}
+.rvCounts{border-block:1px solid #d9e6ec;margin:16px 0 14px;padding:12px 0;display:grid;grid-template-columns:1fr 1fr 1.2fr}
+.rvCounts span{color:#486073;font-size:13px;line-height:1.4}
+.rvCounts b{display:block;font-size:clamp(23px,2.2vw,30px);font-weight:700;line-height:1.15;margin-top:5px;color:#10293d}
+.rvCounts span:last-child b{color:#007163}
+.rvChoice{gap:10px 14px}
+.rvChoice label:first-child{display:grid;gap:4px;font-size:13px}
+.rvChoice label+label{margin-top:20px}
+.rvGraph{padding:18px clamp(14px,2vw,24px);background:#102d43;color:#fff;border-radius:16px;overflow:hidden}
+.rvReading>div:first-child,.rvCols{display:grid;grid-template-columns:.72fr 1fr 1fr;gap:8px;align-items:center}
+.rvCols,.rvScale{color:#bbd1df;font-size:13px}
+.rvCols span:not(:first-child),.rvReading :is(span,strong){text-align:right}
+.rvReading{font-size:clamp(16px,1.5vw,20px);margin-top:13px}
+.rvReading strong{color:#8ef3d8}
+.rvRail{width:100%;height:6px;margin:12px auto;background:linear-gradient(to right,#628198 49.65%,white 49.65% 50.35%,#628198 50.35%);position:relative;border-radius:4px}
+.rvRail i{position:absolute;top:50%;transform:translate(-50%,-50%) rotate(45deg);height:15px;width:15px;border:2px solid #08283f;background:#8ef3d8}
+.rvScale{position:relative;margin-top:10px}
+.rvScale span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.rvSummary{border-top:1px solid #385569;padding-top:11px;margin-top:13px;font-size:15px;color:#d2e4ec;line-height:1.55}
+.rvSummary b{color:white}
+.rvActions{margin-top:13px;gap:8px}
+.rvActions button{gap:4px}
+.rvActions .icon{width:16px}
+.rvBody .rvWarn,.rvBody .rvNote{padding:11px 14px;border-radius:11px;margin-top:16px;background:#eef5f7;color:#274759}
+.rvBody .rvWarn{background:#fff4df;color:#74460a}
+.rvBody .rvWarn+.rvNote{margin-top:7px}
+.rvBeam{width:100%;display:block;height:auto}
+.rvSteps section+section{border-top:1px solid #d8e4ea;padding-top:13px;margin-top:13px}
+.rvSteps strong{display:block;font-size:18px;line-height:1.4;color:#00675f;margin-top:7px}
+.rvSteps p,.rvScope p{margin:5px 0 0}
+.rvHyp{font-size:14px;font-weight:600;color:#864f06;display:inline-block;padding:5px 10px;background:#fff1d8;border-radius:8px}
+.rvSlider{margin:14px 0;border-block:1px solid #d6e5ed;padding:10px 0}
+.rvSlider label{font-weight:600}
+.rvSlider output{color:#00675f;font-size:20px}
+.rvSlider input{display:block;width:100%;min-height:34px}
+.rvSlider .rvScale{margin-top:0;color:#425970}
+.rvScope{gap:14px}
+.rvScope article{padding:16px 18px;background:#f6f9fc;border:1px solid #d7e5ed;border-radius:14px}
+.rv a{display:inline-flex;gap:4px;color:#00685d;font-size:14px;font-weight:600}
+.rv a:hover{text-decoration:underline;text-underline-offset:3px}
+.rv a .icon{width:16px;height:16px}
+.rvScope a{margin-top:9px}
+.rvFoot{gap:6px 24px;margin:15px 0;padding-top:10px;border-top:1px solid #d7e5ed}
+.rvFoot a{min-height:32px}
+@media(max-width:945px){
+ .rvChoice label+label,.rvFilters>label{margin-top:0}
+ .rvReading{font-size:15px}
+ .rvButtons button,.rvActions button{font-size:13px;min-width:0;padding:7px 10px}
+ .rv select{padding-right:8px}
+}
+@media(max-width:790px){
+ .rvGrid,.rvScope{grid-template-columns:1fr;gap:13px;margin-top:12px}
+ .rvFilters>label,.rvChoice label+label{margin-top:19px}
+ .rvCounts{margin:11px 0;padding:9px 0}
+ .rvTabs{justify-content:space-between;gap:5px}
+ .rvTabs button,.rvSource,.rvFoot a{font-size:13px}
+ .rvBody h3,.rvSummary{font-size:15px}
+ .rvBeam{height:min(205px,46vw)}
+ .rvActions{margin-top:10px}
+ .rvFoot{gap:6px 15px}
+ #view .pvLaunch+.pvLaunch{margin-left:0;display:flex;width:fit-content}
+}
+@media(max-width:520px){
+ dialog.reviewDialog{--rvPad:13px;border-radius:15px}
+ .reviewDialog .modalbar{padding-block:9px}
+ .rvTabs{display:grid;grid-template-columns:1.2fr 1.2fr .96fr .9fr;gap:0}
+ .rvTabs button{font-size:12px;min-height:48px;padding:8px 2px;line-height:1.35}
+ .rvSource{font-size:12px;margin:9px 0 7px}
+ .rvBody p,.rv label,.rv a,.rvChoice label:first-child{font-size:13px}
+ .rvFilters>label,.rvChoice label+label{margin:0}
+ .rvChoice label:first-child{display:flex}
+ .rvFilters{gap:9px}
+ .rvButtons button,.rvActions button{padding:6px 9px}
+ .rvCounts{grid-template-columns:1fr 1fr 1.1fr;gap:6px;align-items:end}
+ .rvCounts span,.rvCols,.rvScale{font-size:12px}
+ .rvReading{font-size:14px}
+ .rvReading>div:first-child,.rvCols{grid-template-columns:.6fr 1fr 1.15fr;gap:2px}
+ .rvGraph{padding:14px 12px}
+ .rvSummary{font-size:14px}
+ .rvBody .rvNote,.rvBody .rvWarn{padding:10px}
+ .rvFoot{display:grid;grid-template-columns:1fr 1fr}
+ .rvActions{gap:6px}
+ .rvScope article{padding:12px}
+}
+@media(max-width:375px){
+ .rvTabs{grid-template-columns:1fr 1fr}
+ .rvTabs button{min-height:36px}
+ .rvActions button{padding:6px 7px}
+ .rvActions .icon{display:none}
+ .rvCounts{gap:5px}
+ .rvScale{font-size:11px}
+}
+@media(max-height:540px){.reviewDialog .modalbar{padding-block:6px}.rvTabs button{padding-block:7px}}

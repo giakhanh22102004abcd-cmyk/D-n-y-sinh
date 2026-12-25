@@ -125,7 +125,7 @@
   }catch(error){dispose();throw error}
  }
 
- function open(ids){
+ function open(ids,review){
   if(dialog.open&&dialog.classList.contains('pairDialog'))return;
   if(!find(ids?.[0])||!find(ids?.[1])||ids[0]===ids[1])ids=first.slice();
   modal('So sánh lực trên hai gối đo',markup(),'pairDialog');
@@ -133,6 +133,11 @@
   const selects=all('select'),columns=all('.pvColumn'),ports=all('.pvPort'),cv=q('canvas');
   const op=key=>q('[data-pv="'+key+'"]');
   let data,model,raf=0,closed=false,plate=false,yaw=.34,pitch=.28,zoom=1,drag=null;
+  const cycle=review?.cycle||pairs;
+  if(review){
+   q('.pvHint').prepend(review.label+' ');
+   op('next').title='Chuyển đến cặp tiếp theo trong bộ lọc';
+  }
   let cursor,areas;
   const options=rows.map(r=>'<option value="'+r.id+'">'+r.id+'</option>').join('');
   for(const select of selects)select.innerHTML=options;
@@ -173,7 +178,7 @@
    schedule()
   }
   function render(){
-   data=ids.map(find);cursor=pairs.indexOf(pairKey(...ids));
+   data=ids.map(find);cursor=cycle.indexOf(pairKey(...ids));
    const [a,b]=data;
    columns.forEach((col,i)=>{
     const r=data[i],other=data[1-i];
@@ -190,7 +195,13 @@
    });
    const message=a.e*b.e<0?'Lệch về hai phía':a.e*b.e>0?'Lệch cùng phía':'Có nhịp ở tâm';
    q('.pvSummary').innerHTML='<b>'+message+'</b><span>Chênh tổng lực <strong>'+fmt(Math.abs(a.total-b.total))+' N</strong> · Hai vị trí hợp lực cách nhau <strong>'+fmt(Math.abs(a.e-b.e))+' mm</strong></span>';
-   op('next').querySelector('span').textContent=cursor<0?'Xem '+pairs.length+' cặp trái dấu':'Cặp trái dấu '+(cursor+1)+' / '+pairs.length;
+   if(review&&cursor>=0)review.select(cycle[cursor]);
+   const next=op('next');
+   next.querySelector('span').textContent=review?
+    (cursor<0?'Về các cặp đã lọc':'Cặp đã lọc '+(cursor+1)+' / '+cycle.length):
+    (cursor<0?'Xem '+pairs.length+' cặp trái dấu':'Cặp trái dấu '+(cursor+1)+' / '+pairs.length);
+   next.disabled=op('prev').disabled=cycle.length===1&&cursor>=0;
+   if(review)q('.pvHint').firstChild.nodeValue=(cursor<0?'Cặp đang xem nằm ngoài bộ lọc. ':'')+review.label+' ';
    const note=q('.pvWarn');
    note.hidden=!ids.includes(source.warn?.id);
    note.textContent=note.hidden?'':source.warn.id+' có cảnh báo ở gối phải khi nhả lực ('+fmt(source.warn.v)+' N). Hình trên dùng số đo tại đỉnh lực.';
@@ -200,7 +211,7 @@
   function command(key){
    if(key==='next'||key==='prev'){
     const n=key==='next'?1:-1;
-    ids=pairs[cursor<0?(n>0?0:pairs.length-1):(cursor+n+pairs.length)%pairs.length].split('-');
+    ids=cycle[cursor<0?(n>0?0:cycle.length-1):(cursor+n+cycle.length)%cycle.length].split('-');
     render();return
    }
    if(key==='plate')plate=!plate;
@@ -247,12 +258,20 @@
   const sourceType=entry.dataset.pairView;
   if(stage.classList.contains('epActive'))stage.querySelector('[data-ep=back]')?.click();
   let ids=first.slice();
+  if(/^R\d{2}-R\d{2}$/.test(sourceType))ids=sourceType.split('-');
   if(sourceType==='table'&&data===source)ids=chosen.map(r=>r.id);
   if(sourceType==='active'){
    const id=rows[+document.getElementById('peakId').value]?.id;
    if(id)ids=[id,id===first[1]?first[0]:first[1]]
   }
-  open(ids)
+  const review=entry.hasAttribute('data-rv-compare')&&window.getM1ReviewPairs?.();
+  open(ids,review);
+  if(review){
+   const btn=document.createElement('button');
+   btn.type='button';btn.dataset.review='back';btn.innerHTML=icon('ChevronLeft')+' Kiểm chứng';
+   dialog.querySelector('.pvFoot').prepend(btn);
+   dialog.querySelector('.modalbar button').focus({preventScroll:true})
+  }
  });
  const url=new URL(location.href);
  if(url.searchParams.get('cap')&&!dialog.open){

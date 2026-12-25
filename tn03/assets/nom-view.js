@@ -88,7 +88,7 @@
  const wireSteps=[[0,'Ba dây riêng'],[.32,'Qua vai'],[.67,'Dây ra trước']].map(([u,s])=>[u*rearDuration,s]);
  const capital=s=>s[0].toUpperCase()+s.slice(1);
  const photos=[
-  ['A08','Ba điểm chạm','Mỗi miếng đen giữ một cảm biến tiếp xúc (FSR). Chọn từng vùng để xem dây riêng.'],
+  ['A08','Ba điểm chạm','Ấn lên màng FSR làm điện trở giảm. M1 ghi tín hiệu tiếp xúc, chưa quy đổi ra lực vỗ.'],
   ['A06','Dây qua vai','Ba dây đi qua vai, được quấn băng vàng rồi vòng ra trước về phía hộp.']
  ];
  const mountSteps=[[0,'Đặt đế lên bụng'],[2.3,'Luồn đai vai'],[3.3,'Cài đai bụng'],[fastened,'Xoay ra sau'],
@@ -161,6 +161,10 @@
   let custom=false,labelsOn=true;
   function reference(){
    const rear=mode.id==='lung',shoulder=part===3;
+   if(model)dialog.querySelector('.nvFooter span').textContent=mode.id==='press'?
+    'Đỉnh R03 đo trên nộm. Cảnh dị vật bật ra không xác định lực ép an toàn.':
+    rear?'Ba màng FSR ghi tín hiệu chạm. Mã ADC chưa quy đổi ra lực vỗ.':
+     'Minh họa 3D trên nộm · M1 ghi lực và vùng chạm.';
    back.hidden=!rear;
    ref.hidden=!rear||!paired;
    root.classList.toggle('nvCompare',!ref.hidden);
@@ -182,7 +186,7 @@
    link.textContent=code+' · '+name+' ↗';link.href='docs/thiet-bi.html#'+code;
    ref.classList.toggle('nvShoulder',shoulder);
    ref.querySelector('p').textContent=lens?
-    'Điểm '+(part+1)+' trên ảnh. Từ miếng đen, theo dây riêng đến chỗ gom dây số 4.':text;
+    'Điểm '+(part+1)+' trên ảnh. Theo dây từ màng FSR đến số 4. Mã ADC cho biết tín hiệu chạm.':text;
    const src='assets/photos/'+code.toLowerCase()+'.jpeg';
    for(const img of [photo.querySelector('img'),large.querySelector('img')]){
     img.src=src;img.alt=code+' · '+title+'. '+text
@@ -241,7 +245,7 @@
     const next=mode.steps.findIndex(([s])=>s>at);
     step.selectedIndex=next<0?mode.steps.length-1:next-1
    }
-   const note=press?(elapsed<1.42?'Đặt tay':elapsed<2.25?'Ép trên nộm':elapsed<3.9?'Dị vật ra khỏi miệng':elapsed<4.55?'Nhả tay':'R03 · Lệch phải'):mode.hint;
+   const note=press?(elapsed<1.42?'Đặt tay':elapsed<2.25?'Ép trên nộm':elapsed<3.9?'Minh họa dị vật ra':elapsed<4.55?'Nhả tay':'R03 · Đỉnh trên nộm'):mode.hint;
    phase.textContent=!model&&!press?(film.hidden?'Ảnh đối chiếu':'Video minh họa'):note||'';
    if(!model&&mount&&film.hidden){
     const name=at<3.3?'a05.jpeg':at<5?'a07.jpeg':at<8?'z14.webp':'a01.jpeg';

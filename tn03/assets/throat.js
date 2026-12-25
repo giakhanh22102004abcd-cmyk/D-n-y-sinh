@@ -2654,7 +2654,7 @@ return build
   {time:30.8,title:'Vào thực quản'}
  ];
  const points=[
-  ['Dị vật',[21,322,-71],'Khối thức ăn màu tím mắc ở cửa vào thanh quản, ngay sau nắp thanh môn. Nếu lối này bị bít, không khí khó đi xuống khí quản.'],
+  ['Dị vật',[21,322,-71],'Khối tím minh họa dị vật ở cửa vào thanh quản. Nếu dị vật bít kín đường thở, không khí không qua được và người bị hóc không thể ho hiệu quả.'],
   ...window.M1Anatomy.terms.map(([title,desc],i)=>[title,window.M1Anatomy.xyz[i],desc])
  ];
  // Project time is in frames of the 30 fps source, excluding the 7 s title.
@@ -2685,11 +2685,11 @@ return build
    '<button data-neck="focus" aria-pressed="false">'+icon('Focus')+'<span>Xem gần mốc này</span></button></div>'+
    '<div class="neckSwallow" hidden><div class="eyebrow">Ba thời điểm khi nuốt</div>'+poses.map(({title},i)=>'<button data-phase="'+i+'"><b>'+(i+1)+'</b>'+title+'</button>').join('')+
    '<button data-neck="film">'+icon('Play')+'<span>Xem trong phim</span></button>'+
-   '<p class="neckNote">Khối tím là viên thức ăn. Hình nhìn nghiêng chiếu đường đi ở hai bên cửa vào thanh quản lên cùng một mặt phẳng.</p></div>'+
+   '<p class="neckNote"></p></div>'+
    '<div class="neckInfo" aria-live="polite"><h3></h3><p></p></div>'+
-   '<a class="btn blue" href="docs/giai-phau-m1.html#doi-chieu" style="color:white" target="_blank" rel="noopener">Xem chậm từng cảnh ↗</a><button class="btn" data-nom-view="gan">Gắn M1 lên nộm</button>'+
-   '<p class="neckLimit">Bật “Dị vật” để xem vị trí có thể bị bít. M1 không đo được độ tắc đường thở.</p>'+
-   '<a href="docs/tai-lieu-tham-khao.html#duong-tho" target="_blank" rel="noopener">Nguồn giải phẫu và giới hạn ↗</a></aside></div>','wide neckView');
+   '<a class="btn blue" href="docs/giai-phau-m1.html?v=studio50#doi-chieu" style="color:white" target="_blank" rel="noopener">Xem chậm từng cảnh ↗</a><button class="btn" data-nom-view="gan">Gắn M1 lên nộm</button>'+
+   '<p class="neckLimit">Mặt cắt minh họa vị trí các cấu trúc. M1 đo lực trên nộm, không đo mức độ tắc đường thở.</p>'+
+   '<a href="docs/giai-phau-m1.html?v=studio50#nguon" target="_blank" rel="noopener">Nguồn giải phẫu và sinh lý ↗</a></aside></div>','wide neckView');
   const grid=dialog.querySelector('.neckGrid'),q=s=>grid.querySelector(s),cv=q('canvas'),tag=q('.neckPin');
   const study=dialog.querySelector('#neckStudy'),plate=dialog.querySelector('#regionAtlas');
   const focus=window.M1Anatomy.mount(plate);
@@ -2777,6 +2777,17 @@ return build
   const player=q('.neckPlayer'),slider=ctrl('scrub'),speed=ctrl('speed'),play=ctrl('play');
   const scenes=(mediaM1[4]?.steps||[]).filter(([s])=>s>=first/FPS+7&&s<=last/FPS+7);
   const featureButtons=swallow.querySelectorAll('[data-phase]');
+  // Film chapter times locate the illustration. They are not physiological durations.
+  const note=swallow.querySelector('.neckNote');
+  const cues=[
+   [21.2,'Viên tím nằm trên lưỡi. Theo dõi lưỡi áp vào khẩu cái và đẩy thức ăn ra sau. Phim đã làm chậm động tác nuốt.'],
+   [26.9,'Khẩu cái mềm nâng lên, cùng với thành hầu khép đường lên hầu mũi. Rễ lưỡi lùi về phía thành sau hầu.'],
+   [30.3,'Nhịp thở tạm dừng. Hai dây thanh khép lại và thanh quản dịch lên, ra trước. Mặt cắt không thể hiện riêng chuyển động của từng dây thanh.'],
+   [34,'Nắp thanh môn gập ra sau và xuống dưới. Hai dây thanh và tiền đình thanh quản cùng khép để bảo vệ đường thở.'],
+   [35.65,'Thức ăn có thể đi qua hai bên cửa vào thanh quản. Khi nhìn nghiêng, hình viên tím có thể chồng lên bờ thanh quản.'],
+   [37.54,'Cơ thắt thực quản trên giãn. Viên tím đi vào thực quản phía sau khí quản. Tìm các vòng sụn ở ống phía trước để phân biệt.'],
+   [40.45,'Khi viên thức ăn đã qua hầu, thanh quản hạ xuống và đường thở mở lại. Sau khi nuốt, ta thường thở ra.']
+  ];
   const sceneTitle=player.querySelector('b'),clock=player.querySelector('span'),filmLabel=ctrl('film').querySelector('span');
   let frame=first,playing=false,tick=0,position=0,stamp=null,seeking=false;
   const filmTime=()=>frame/FPS+7;
@@ -2791,6 +2802,9 @@ return build
    let scene='Diễn tiến nuốt';
    for(const [start,title] of scenes){if(time<start)break;scene=title}
    if(sceneTitle.textContent!==scene)sceneTitle.textContent=scene;
+   let cue=cues[0][1];
+   for(const [start,text] of cues){if(time<start)break;cue=text}
+   if(note.textContent!==cue)note.textContent=cue;
    slider.value=String(frame);
    slider.setAttribute('aria-valuetext',label+' · '+scene);
    clock.textContent='Phim '+label;

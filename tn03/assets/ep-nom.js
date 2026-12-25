@@ -33,7 +33,7 @@
   const tool=(id,label,image)=>'<button type="button" data-ep="'+id+'" aria-label="'+label+'" title="'+label+'">'+icon(image)+'</button>';
   root.innerHTML=`<div class="epFrame">
    <canvas tabindex="0" aria-label="Nộm và M1. Kéo để xoay, dùng phím cộng và trừ để phóng to, thu nhỏ."></canvas>
-   <video hidden playsinline muted preload="metadata" aria-label="Ép nộm với M1. Khối thức ăn màu tím ra khỏi miệng nộm trong lúc ép."></video>
+   <video hidden playsinline muted preload="metadata" aria-label="Cảnh dựng trên nộm. Dị vật màu tím di chuyển theo kịch bản, độc lập với lực đo."></video>
    <div class="epTools">${tool('focus','Góc nhìn ban đầu','Focus')}${tool('zoom','Phóng to','ZoomIn')}${tool('out','Thu nhỏ','ZoomOut')}</div>
    <button class="epOrbit" data-ep="orbit" hidden>${icon('Orbit')} Xoay 3D</button>
    <p class="epError" hidden>Chưa tải được mô phỏng. <a href="media/ep-nom.mp4">Mở đoạn phim</a></p>
@@ -41,15 +41,15 @@
   <div class="epSection"></div>
   <div class="epPanel">
    <div class="epHeading"><strong>Ép nộm</strong>${tool('reset','Làm lại','RotateCcw')}${tool('full','Đổi kích thước','Expand')}${tool('back','Về mô hình M1','X')}</div>
-   <div class="epRows" role="group" aria-label="Chọn nhịp mẫu"><button data-ep-row="0">R03</button><button data-ep-row="1">R10</button></div>
-   <div class="epGauges" aria-label="Lực minh họa">
-    <div class="epTotal"><span>Tổng lực</span><strong></strong></div>
+   <div class="epRows" role="group" aria-label="Chọn nhịp thử trên nộm"><button data-ep-row="0">R03</button><button data-ep-row="1">R10</button></div>
+   <div class="epGauges" role="group" aria-label="Tổng lực và lực trên hai gối tại cùng một thời điểm">
+    <div class="epTotal"><span>Tổng mô phỏng</span><strong></strong></div>
     <div class="epLeft"><span>Trái</span><b></b><i><i></i></i></div>
     <div class="epRight"><span>Phải</span><b></b><i><i></i></i></div>
    </div>
    <div class="epTransport"><button type="button" data-ep="go"></button><input type="range" min="0" max="${duration}" step=".01" value="0" aria-label="Tua cảnh ép nộm và minh họa dị vật ra khỏi miệng"></div>
    <div class="epCaption"><div class="epStatus" role="status"></div>
-    <p class="epFine">M1 đo lực và vùng chạm. Số chạy và dị vật là minh họa. Đỉnh từ <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>. <a href="docs/giai-phau-m1.html#atlas15" target="_blank" rel="noopener">15 mốc giải phẫu</a></p>
+    <p class="epFine">Số chạy nội suy từ đỉnh đo trên nộm người lớn (<a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>). Cảnh dị vật bật ra chỉ minh họa, không chỉ định lực ép. <a href="docs/giai-phau-m1.html#atlas15" target="_blank" rel="noopener">15 mốc giải phẫu</a></p>
    </div>
   </div>`;
   stage.classList.add('epActive');
@@ -70,9 +70,11 @@
    const phase=t===0?'M1 trên nộm':t<1.42?'Đặt tay':t<2.25?'Ép tấm M1':
     t<3.9?'Dị vật ra khỏi miệng':t<4.55?'Nhả tay':r.id+(r.e<0?' · Lệch trái':' · Lệch phải');
    tell('.epStatus',phase);
-   const spoken=r.id+' · '+phase+' · '+format(t)+' giây';
+   // The readout latches the observed peak after the hands let go.
+   const label=r.peak?(t>=3.42?'Giữ đỉnh ':'Đỉnh ')+r.id:'Tổng mô phỏng';
+   const spoken=phase+' · '+format(t)+' giây · '+label+' '+format(r.total)+' N';
    if(slider.getAttribute('aria-valuetext')!==spoken)slider.setAttribute('aria-valuetext',spoken);
-   tell('.epTotal span',r.peak?'Đỉnh '+r.id:'Tổng lực');
+   tell('.epTotal span',label);
    tell('.epTotal strong',format(r.total)+' N');
    for(const [s,n] of [['.epLeft',r.f1],['.epRight',r.f2]]){
     tell(s+' b',format(n)+' N');

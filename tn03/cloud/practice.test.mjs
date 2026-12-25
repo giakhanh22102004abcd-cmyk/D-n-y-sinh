@@ -49,7 +49,7 @@ async function runSequence(engine,index){
  };
  assert.equal(airway.querySelector('img').src,'https://example.test/tn03/media/hau-ep.webp?v=nap45');
  expectAirway(0,'Dị vật ở cửa vào thanh quản');
- for(const [at,caption] of [[1.46,'Khí đẩy dị vật lên'],[1.75,'Dị vật qua hầu'],[2.08,'Dị vật qua ổ miệng'],[2.25,'Dị vật qua môi'],[3.7,'Đường thở đã thông'],[1.73,'Dị vật qua hầu']]){
+ for(const [at,caption] of [[1.46,'Dị vật di chuyển lên'],[1.75,'Dị vật qua hầu'],[2.08,'Dị vật qua ổ miệng'],[2.25,'Dị vật qua môi'],[3.7,'Dị vật đã ra ngoài'],[1.73,'Dị vật qua hầu']]){
   seek(at);expectAirway(at,caption)
  }
  const choose=n=>d.querySelector('[data-ep-row="'+n+'"]').click();
@@ -79,12 +79,12 @@ async function runSequence(engine,index){
  assert.equal(text('.epRight b'),index?'17,95 N':'45,14 N');
  if(engine)assert(models.pressReading.peak);
  go.click();assert(!film.isPlaying);assert.equal(queue.size,0);
- seek(4.1);expectAirway(4.1,'Đường thở đã thông');assert.equal(text('.epStatus'),'Nhả tay');
+ seek(4.1);expectAirway(4.1,'Dị vật đã ra ngoài');assert.equal(text('.epStatus'),'Nhả tay');
  seek(2.32);expectAirway(2.32,'Dị vật qua môi');assert.equal(text('.epStatus'),'Dị vật ra khỏi miệng');
  if(engine)assert.equal(lastPose,offset+2.32);
  else assert.equal(film.currentTime,2.32);
  go.click();await tick(78);
- assert.equal(go.textContent,'Ép lại');assert.equal(+range.value,6);expectAirway(6,'Đường thở đã thông');
+ assert.equal(go.textContent,'Ép lại');assert.equal(+range.value,6);expectAirway(6,'Dị vật đã ra ngoài');
  assert.equal(text('.epTotal strong'),peak);
  assert.equal(text('.epStatus'),index?'R10 · Lệch trái':'R03 · Lệch phải');
  assert.equal(film.hidden,engine);

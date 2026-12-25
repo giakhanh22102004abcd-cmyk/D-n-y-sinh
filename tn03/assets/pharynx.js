@@ -6,22 +6,22 @@
  ['tho',8,'Đường thở đang mở',[
  ['Khẩu cái mềm',271,169,'Phần sau của vòm miệng nối tiếp khẩu cái cứng. Khi thở, bờ tự do của khẩu cái mềm hướng xuống phía họng.'],
  ['Rễ lưỡi',251,264,'Phía sau lưỡi là hầu miệng. Khi hít vào bằng miệng, không khí đi qua khoảng trống này.'],
- ['Nắp thanh môn',264,294,'Nắp thanh môn ở tư thế dựng. Không khí đi qua cửa vào thanh quản rồi xuống khí quản.'],
+ ['Nắp thanh môn',264,294,'Nắp thanh môn ở tư thế dựng. Khi hít vào, hai dây thanh tách ra. Không khí qua cửa vào thanh quản, qua khe thanh môn rồi xuống khí quản.'],
  ['Khẩu cái cứng',164,145,'Lần theo khối xương phía trên chân răng đến phần vòm mỏng hơn ở phía sau. Khẩu cái cứng ngăn ổ miệng với khoang mũi.'],
- ['Khí quản',309,445,'Trong hình, khí quản nằm phía trước, về bên trái thực quản. Các vòng sụn giúp giữ ống này mở.'],
+ ['Khí quản',309,445,'Khí quản nằm trước thực quản. Vì mặt hướng sang trái, phía trước cơ thể nằm bên trái hình. Các vòng sụn giúp giữ khí quản mở.'],
  ['Thực quản',369,445,'Ống dẫn thức ăn nằm sau khí quản. Thực quản tiếp nối với hầu thanh quản.']]],
  ['nuot',848/30,'Đường thở được bảo vệ',[
- ['Khẩu cái mềm',294,140,'Khẩu cái mềm nâng lên và áp vào thành sau họng, khép đường thông lên khoang mũi.'],
+ ['Khẩu cái mềm',294,140,'Khẩu cái mềm nâng lên, phối hợp với thành hầu để khép đường lên hầu mũi.'],
  ['Rễ lưỡi',273,231,'Rễ lưỡi lùi về thành sau họng. Các cơ họng co phối hợp để đưa thức ăn xuống dưới.'],
- ['Nắp thanh môn',277,302,'Khi hai môi đã khép, nắp thanh môn gập ra sau và xuống dưới, góp phần bảo vệ cửa vào thanh quản. Ở góc nhìn này, phần đầu nắp trông ngắn và tròn.'],
- ['Viên thức ăn',333,280,'Khối tím đang qua hầu thanh quản. Hình nhìn nghiêng chiếu đường đi ở hai bên cửa vào thanh quản lên cùng một mặt phẳng.'],
+ ['Nắp thanh môn',277,302,'Nắp gập ra sau và xuống dưới nên đầu nắp nhìn ngắn và tròn. Hai dây thanh khép lại, tiền đình thanh quản cũng khép. Các động tác này phối hợp bảo vệ đường thở.'],
+ ['Viên thức ăn',333,280,'Viên tím qua hầu thanh quản. Thức ăn có thể đi hai bên cửa vào thanh quản. Hình nhìn nghiêng chồng hai bên lên nhau nên không cho biết bên nào nhận nhiều hơn.'],
  ['Sụn giáp',217,340,'Khi nuốt, sụn giáp di chuyển lên trên và ra trước cùng thanh quản.'],
  ['Hầu thanh quản',341,345,'Đoạn hầu ở sau và hai bên thanh quản dẫn thức ăn xuống thực quản.']]],
  ['xuong',30.8,'Thức ăn vào thực quản',[
  ['Khẩu cái mềm',294,143,'Sau khi viên thức ăn qua họng, khẩu cái mềm dần hạ xuống về tư thế nghỉ.'],
  ['Rễ lưỡi',256,231,'Lưỡi bắt đầu trở về tư thế nghỉ khi khối thức ăn rời họng.'],
  ['Nắp thanh môn',277,302,'Nắp vẫn gập ở khung hình này. Quan sát tiếp trong phim để thấy nắp trở lại tư thế dựng và nhịp thở tiếp tục.'],
- ['Viên thức ăn',365,436,'Khối tím thuôn dài khi đi qua đoạn hẹp ở đầu thực quản. Nó nằm phía sau đường dẫn khí.'],
+ ['Viên thức ăn',365,436,'Viên tím đi sau sụn nhẫn vào thực quản. Cơ thắt thực quản trên giãn, đồng thời thanh quản dịch lên và ra trước, giúp mở lối vào thực quản.'],
  ['Khí quản',299,439,'Ống phía trước dẫn không khí đến phổi. Viên thức ăn vẫn nằm bên ngoài ống này.'],
  ['Hầu thanh quản',342,350,'Phần thấp của hầu thanh quản tiếp nối với thực quản ở phía sau sụn nhẫn.']]]];
  const common=views[0][3];
@@ -33,20 +33,20 @@
   obstruction(299,310,'Khối thức ăn màu tím bít lối vào thanh quản. Khi đường thở tắc hoàn toàn, không khí không qua được để tạo cơn ho hiệu quả.'),
   ['Khí quản',309,445,'Đoạn khí quản bên dưới vẫn mở, nhưng dòng khí bị chặn từ phía trên.'],inlet]],
  ['khe',48,'Vẫn còn khe cho khí đi qua',[
-  common[0],common[1],common[2],
-  obstruction(316,307,'Đây là tình huống khác. Dị vật nhỏ hơn, lệch sang một bên. Nếu còn đủ luồng khí, người bị hóc có thể ho.'),
+  common[0],common[1],['Nắp thanh môn',264,294,'Nắp thanh môn ở tư thế dựng. Khe bên cạnh khối tím là khoảng còn lại giữa dị vật và thành đường thở.'],
+  obstruction(316,307,'Dị vật chỉ che một phần cửa vào thanh quản. Nếu còn đủ luồng khí, người bị hóc có thể ho. Hình này không cho biết mức độ tắc trên người thật.'),
   ['Khí quản',309,445,'Khi ho, không khí đi từ phổi lên khí quản, qua thanh quản và hướng ra miệng.'],['Cửa vào thanh quản',295,318,'Trong tình huống này vẫn còn một khe hở bên cạnh dị vật để không khí đi qua.']]],
  ['ho',55,'Luồng khí đẩy dị vật lên họng',[
   ['Khẩu cái mềm',293,144,'Khẩu cái mềm nâng lên trong cảnh này, giúp hướng luồng khí ra miệng.'],
   ['Rễ lưỡi',251,264,'Dị vật đang di chuyển từ vùng họng về phía miệng, qua phía sau lưỡi.'],
   ['Nắp thanh môn',264,294,'Nắp thanh môn đang dựng. Quan sát phần mở của thanh quản bên dưới khi khí thoát nhanh ra ngoài.'],
   obstruction(304,239,'Dị vật đang đi lên trong một ví dụ ho có hiệu quả. Ho không phải lúc nào cũng tống được dị vật.'),
-  ['Khí quản',309,445,'Khi đường thở mở, khí từ phổi thoát nhanh lên qua khí quản.'],
+  ['Khí quản',309,445,'Trong một cơn ho điển hình, hai dây thanh khép lại khi áp suất trong lồng ngực tăng. Lúc khe thanh môn mở nhanh, khí từ phổi thoát ra qua khí quản và thanh quản.'],
   ['Cửa vào thanh quản',299,314,'Khi ho có hiệu quả, luồng khí từ khí quản đi lên qua thanh quản và hầu rồi thoát ra miệng.']]] );
  const names=['Khi thở','Khi nuốt','Vào thực quản','Tắc hoàn toàn','Tắc một phần','Khi ho'];
  function mount(atlas,{media,onTime,documentMode=false,at=0}){
   const intro=documentMode?'<div class="atlasIntro"><h2>Điều gì thay đổi khi thở, nuốt và ho?</h2><span>Chọn số trên hình hoặc tên bên cạnh.</span></div>':'';
-  const refs=documentMode?'<sup><a href="#n2">[2]</a> <a href="#n3">[3]</a> <a href="#n5">[5]</a> <a href="#n8">[8]</a></sup>':'';
+  const refs=documentMode?'<sup><a href="#n2">[2]</a> <a href="#n3">[3]</a> <a href="#n5">[5]</a> <a href="#n6">[6]</a> <a href="#n7">[7]</a> <a href="#n8">[8]</a></sup>':'';
   atlas.classList.add('m1Atlas');
   atlas.innerHTML=intro+`
    <div class="poses" role="group" aria-label="Chọn thời điểm">${names.map(n=>'<button type="button">'+n+'</button>').join('')}</div>
@@ -55,10 +55,10 @@
     <div class="atlasNote"><h3 id="phaseTitle"></h3><div class="markList" role="group" aria-label="Tên các bộ phận"></div>
      <p class="focusNote" id="focusNote" aria-live="polite"></p>
      <div class="atlasPlay"><button type="button" class="jumpLink" id="toFrame"></button>${documentMode?'':'<button type="button" class="atlasAll" data-film="4">Xem từ đầu</button>'}</div>
-     ${documentMode?'':'<div class="atlasExtra"><a href="docs/giai-phau-m1.html#doi-chieu" target="_blank" rel="noopener">Xem chậm và tra nguồn ↗</a><button type="button" data-nom-view="studio">M1 trên nộm</button></div>'}
+     ${documentMode?'':'<div class="atlasExtra"><a href="docs/giai-phau-m1.html?v=studio50#doi-chieu" target="_blank" rel="noopener">Xem chậm và tra nguồn ↗</a><button type="button" data-nom-view="studio">M1 trên nộm</button></div>'}
     </div>
    </div>
-   <p id="hintAtlas">Mặt hướng sang trái. Số 1–15 chỉ các cấu trúc giải phẫu. Màu tím chỉ khối thức ăn. A là khi nuốt, B là khi thức ăn trở thành dị vật đường thở. ${refs}</p>`;
+   <p id="hintAtlas">Mặt hướng sang trái. Số 1–15 chỉ các cấu trúc giải phẫu. Màu tím chỉ khối thức ăn. A là viên thức ăn khi nuốt. B là dị vật trong tình huống hóc riêng. ${refs}</p>`;
   const $=id=>atlas.querySelector('#'+id),diagram=atlas.querySelector('.anatomy'),legend=atlas.querySelector('.markList');
   const states=[...atlas.querySelectorAll('.poses button')];
   const pins=[],items=[];

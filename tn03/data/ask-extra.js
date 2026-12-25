@@ -2,13 +2,68 @@ window.M1_EXTRA = [
   {
     id:'throat',q:'Trong phim 3D, nuốt và hóc khác nhau ở đâu?',
     keys:['hầu họng','giải phẫu vùng họng','mặt cắt vùng cổ','phim giải phẫu','phim 3d','phim thở nuốt và ho','cơ chế thở nuốt và ho','thở nuốt và ho','đường thở và đường nuốt','khối thức ăn màu tím','viên màu tím','đường đi của thức ăn','ho đẩy dị vật','M1 có phát hiện dị vật không','tắc một phần','tắc hoàn toàn','cửa vào thanh quản','thức ăn đi đâu'],
-    answer:'Khi nuốt, thức ăn màu tím đi vào thực quản, phía sau khí quản. Khi hóc, khối thức ăn màu tím có thể chặn cửa vào thanh quản. Trong phim 01:35, hãy so sánh cảnh tắc hoàn toàn ở 00:49 với ví dụ tắc một phần ở 00:53,1.',
+    answer:'Khi nuốt, viên tím qua hầu rồi vào thực quản phía sau khí quản. Trong cảnh hóc riêng, dị vật mắc ở cửa vào thanh quản và cản luồng khí. Phim minh họa một vị trí có thể bị tắc. M1 không xác định được vị trí dị vật.',
     simple:'Ống phía trước dẫn khí. Ống phía sau dẫn thức ăn. Dị vật có thể chặn lối vào đường thở.',
-    why:'Trong cảnh tắc một phần, không khí vẫn đi qua khe cạnh dị vật. Ho mạnh có thể đẩy dị vật ra ngoài.',
+    why:'Ở 00:49, dị vật bít kín đường thở. Ở 00:53,1, phim chuyển sang ví dụ tắc một phần, vẫn còn khe cho khí đi qua. Ho mạnh có thể đẩy dị vật ra ngoài.',
     fact:'Từ 01:05, phim chuyển sang M1. Máy đo lực ép trên nộm, không phát hiện dị vật hoặc đo áp suất đường thở.',
     source:['So sánh mặt cắt vùng họng','docs/giai-phau-m1.html#doi-chieu'],
     refs:[['Cơ chế thở, nuốt và ho · 23 cảnh','#giai-phau-m1'],['15 mốc giải phẫu','?use=throat#cau-tao'],['Liên hệ giữa các cấu trúc','docs/giai-phau-m1.html#moc'],['Bảng 6 · IIIa','docs/bao-cao.pdf#page=11']],
-    next:['learn','pair','limits']
+    next:['swallow','signs','modelEvidence']
+  },
+  {
+    id:'webAI',tag:'Hỏi đáp · TN03',q:'AI trong phần hỏi đáp có phải AI trên M1 không?',
+    keys:['AI trên web','AI trong web','AI hỏi đáp','GPT trên web','chatbot M1'],
+    answer:'Hai phần có chức năng khác nhau. Mục hỏi đáp tra cứu hồ sơ có sẵn và có tùy chọn kết nối GPT. Trên bo ESP32-S3, TN03 mới thử thời gian chạy một cây quyết định mẫu.',
+    simple:'Web giúp tìm thông tin. Thử nghiệm trên bo mới đo thời gian tính.',
+    why:'Các cảnh báo hiện tại dựa trên quy tắc phần mềm. Câu trả lời của GPT có thể sai, cần đối chiếu bảng số liệu và nguồn gốc.',
+    fact:'Bảng 5 ghi thời gian chạy qua 1.000 lượt. Chưa có kết quả kiểm tra độ chính xác của AI khi chấm động tác.',
+    source:['Bảng 5 · IIIa','docs/bao-cao.pdf#page=10'],
+    refs:[['Hỏi đáp và GPT','docs/gpt-usb.html']],
+    next:['m18','modelEvidence','proof']
+  },
+  {
+    id:'swallow',tag:'Giải phẫu · TN03',q:'Khi nuốt, đường thở được bảo vệ thế nào?',
+    keys:['vì sao nuốt không bị sặc','nắp thanh môn có tác dụng gì','khép dây thanh','thanh quản khi nuốt','khẩu cái mềm khi nuốt'],
+    answer:'Khi nuốt, nhịp thở tạm dừng. Thanh quản nâng lên và dịch ra trước. Hai dây thanh và tiền đình thanh quản khép lại, nắp thanh môn gập ra sau và xuống dưới. Các động tác này phối hợp bảo vệ đường thở.',
+    simple:'Khi nuốt, nhiều phần của thanh quản cùng khép lại. Thức ăn đi qua hầu vào thực quản.',
+    why:'Khẩu cái mềm nâng lên để khép đường lên hầu mũi. Ở phía dưới, viên thức ăn có thể đi hai bên cửa vào thanh quản rồi xuống thực quản.',
+    fact:'Hình chiếu nghiêng gộp hai bên lên cùng mặt phẳng. Vì vậy, hình viên tím có thể chồng lên bờ thanh quản dù thức ăn đi bên cạnh.',
+    source:['Cơ chế nuốt · Matsuo và Palmer','docs/giai-phau-m1.html#n2'],
+    refs:[['Xem động tác nuốt 3D','?use=throat&goc=3d&nuot=1#cau-tao'],['So sánh khi thở và nuốt','docs/doi-chieu-tho-nuot.html#nap-thanh-mon']],
+    next:['throat','signs','modelEvidence']
+  },
+  {
+    id:'signs',tag:'Nhận biết hóc dị vật',q:'Dấu hiệu nào gợi ý tắc đường thở nặng?',
+    keys:['dấu hiệu tắc','triệu chứng hóc','làm sao biết bị hóc','không nói được','ho yếu','không thở được','không ho được','tắc đường thở nặng'],
+    answer:'Khi bị hóc, nếu người đó đột ngột không thở được, ho yếu, không ho được hoặc không thể nói, hãy gọi cấp cứu ngay. Ở người lớn, ho mạnh và còn nói được cho thấy khí vẫn đi qua.',
+    simple:'Không nói được, không thở được hoặc không ho hiệu quả khi hóc là dấu hiệu nguy hiểm. Hãy gọi cấp cứu ngay.',
+    why:'Tắc một phần vẫn có thể nguy hiểm. Khi đường thở bị bít kín, không khí không qua được để tạo cơn ho hiệu quả.',
+    fact:'Phim minh họa hai tình huống khác nhau. M1 đo lực trên nộm và không đánh giá mức độ tắc đường thở trên người.',
+    source:['Dấu hiệu cấp cứu và nguồn y khoa','docs/giai-phau-m1.html#phim'],
+    refs:[['MedlinePlus và Hội Chữ thập đỏ Hoa Kỳ','docs/giai-phau-m1.html#n8'],['Hóc dị vật ở người lớn','docs/tai-lieu-tham-khao.html#nguoi-lon']],
+    next:['ageScope','throat','modelEvidence']
+  },
+  {
+    id:'ageScope',tag:'Phạm vi thử nghiệm · TN03',q:'M1 dùng cho trẻ nhỏ hay người lớn?',
+    keys:['trẻ em','trẻ nhỏ','trẻ sơ sinh','trẻ dưới một tuổi','trẻ dưới 1 tuổi','trẻ và người lớn','M1 dùng cho người lớn không','độ tuổi phù hợp'],
+    answer:'TN03 chỉ thử M1 trên nộm người lớn. Không dùng nguyên mẫu trên người. Không suy ra cách sơ cứu trẻ nhỏ từ cảnh minh họa người lớn.',
+    simple:'M1 chỉ được thử trên nộm người lớn. Không dùng M1 trên trẻ em hoặc người lớn.',
+    why:'Dữ liệu của dự án không xác định lực ép an toàn hay hiệu quả cho bất kỳ lứa tuổi nào. Chỉ dùng nguyên mẫu để tập trên nộm có hướng dẫn.',
+    fact:'Bảng 6 ghi 17 lần ép trên nộm, không phải thử nghiệm trên 17 người.',
+    source:['Phạm vi theo lứa tuổi','docs/tai-lieu-tham-khao.html#gioi-han-tuoi'],
+    refs:[['Bảng 6 · IIIa','docs/bao-cao.pdf#page=11'],['Giới hạn của M1','docs/bao-cao.pdf#page=13']],
+    next:['signs','m20','modelEvidence']
+  },
+  {
+    id:'modelEvidence',tag:'Minh họa và số đo · TN03',q:'Cảnh dị vật bật ra có phải kết quả đo của M1 không?',
+    keys:['dị vật bật ra thật không','M1 có đẩy dị vật ra không','cảnh 3D có thật không','phân biệt mô phỏng và kết quả đo','mô phỏng hay thật','hiệu quả tống dị vật','R03 có đẩy được dị vật không'],
+    answer:'Không. Đường đi của dị vật trong cảnh 3D do người dựng phim minh họa. M1 ghi lực ở hai gối đo và tín hiệu chạm trên nộm. Máy không phát hiện dị vật hay đo áp suất đường thở.',
+    simple:'Số đo trên nộm là dữ liệu thử nghiệm. Viên tím di chuyển theo kịch bản minh họa.',
+    why:'Hai cảnh xuất hiện cùng lúc để tiện theo dõi. Chưa có bằng chứng rằng mức lực của R03 hoặc R10 có thể đẩy dị vật ra trên người.',
+    fact:'Bảng 6 ghi tổng lực đỉnh R03 là 64,62 N và R10 là 69,56 N. Hai con số này dùng để so sánh các nhịp trên nộm.',
+    source:['Bảng 6 · IIIa','docs/bao-cao.pdf#page=11'],
+    refs:[['Giới hạn của phép đo','docs/giai-phau-m1.html#luc'],['Cảnh minh họa người lớn','docs/tai-lieu-tham-khao.html#nguoi-lon']],
+    next:['pair','m20','m18']
   },
   {
     "id": "x1",

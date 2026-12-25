@@ -4,11 +4,11 @@
  const terms=[
   [
     "Khẩu cái cứng",
-    "Mỏm khẩu cái của xương hàm trên và mảnh ngang của xương khẩu cái tạo nên vòm xương ngăn ổ miệng với khoang mũi. Phần xương bao quanh chân răng là mỏm huyệt răng của xương hàm trên."
+    "Phần xương ở phía trước vòm miệng, do mỏm khẩu cái của hai xương hàm trên và mảnh ngang của hai xương khẩu cái tạo nên. Lưỡi tựa vào đây khi đẩy thức ăn ra sau."
   ],
   [
     "Khẩu cái mềm",
-    "Phần di động nối tiếp khẩu cái cứng ở phía sau. Khi nuốt, khẩu cái mềm nâng lên và áp vào thành sau họng, giúp ngăn thức ăn đi lên khoang mũi."
+    "Phần di động ở sau khẩu cái cứng. Khi nuốt, khẩu cái mềm nâng lên và phối hợp với thành hầu để khép đường lên hầu mũi."
   ],
   [
     "Ổ miệng",
@@ -24,7 +24,7 @@
   ],
   [
     "Cơ cằm lưỡi",
-    "Cơ hình quạt từ mặt trong xương hàm dưới, tỏa vào lưỡi và tới xương móng. Khi hai bên cùng co, cơ giúp đưa lưỡi ra trước và hạ phần giữa lưỡi."
+    "Từ gai cằm trên ở mặt trong xương hàm dưới, các thớ cơ tỏa hình quạt vào lưỡi và tới xương móng. Cơ giúp đưa lưỡi ra trước và hạ phần giữa lưỡi."
   ],
   [
     "Rễ lưỡi",
@@ -32,7 +32,7 @@
   ],
   [
     "Nắp thanh môn",
-    "Lá sụn đàn hồi nằm sau rễ lưỡi. Khi nuốt, nắp gập ra sau và xuống dưới, góp phần bảo vệ cửa vào thanh quản."
+    "Lá sụn đàn hồi sau rễ lưỡi. Khi nuốt, nắp gập ra sau và xuống dưới. Hai dây thanh và tiền đình thanh quản cùng khép để bảo vệ đường thở."
   ],
   [
     "Dây chằng móng – nắp thanh môn",
@@ -40,15 +40,15 @@
   ],
   [
     "Hầu thanh quản",
-    "Đoạn hầu nằm sau và hai bên thanh quản. Thức ăn có thể đi hai bên cửa vào thanh quản rồi xuống thực quản."
+    "Phần hầu ở sau và hai bên thanh quản. Thức ăn có thể đi qua các ngách ở hai bên cửa vào thanh quản để xuống thực quản."
   ],
   [
     "Cửa vào thanh quản",
-    "Lối thông từ hầu thanh quản vào thanh quản, ngay sau nắp thanh môn. Không khí qua đây để đi xuống khí quản."
+    "Lối từ hầu thanh quản vào tiền đình thanh quản. Nắp thanh môn tạo bờ trước của cửa này. Khe thanh môn nằm sâu hơn, giữa hai dây thanh ở phía trước và hai sụn phễu ở phía sau."
   ],
   [
     "Sụn giáp",
-    "Hai lá sụn gặp nhau ở phía trước, tạo thành tấm chắn bảo vệ thanh quản. Sụn giáp ở trên sụn nhẫn, phía trong là chỗ bám của cuống nắp thanh môn."
+    "Hai lá sụn gặp nhau phía trước, che chở thanh quản. Dây chằng giáp – nắp thanh môn nối cuống nắp thanh môn với mặt trong sụn giáp."
   ],
   [
     "Sụn nhẫn",
@@ -56,11 +56,11 @@
   ],
   [
     "Khí quản",
-    "Ống dẫn khí tiếp nối thanh quản ngay dưới sụn nhẫn. Khí quản nằm trước thực quản và dẫn khí về phía phổi."
+    "Ống dẫn khí tiếp nối thanh quản dưới sụn nhẫn, nằm trước thực quản ở cổ. Các vòng sụn hình chữ C hở phía sau giúp giữ lòng khí quản mở."
   ],
   [
     "Thực quản",
-    "Ống cơ tiếp nối hầu thanh quản, nằm sau khí quản ở cổ và dẫn thức ăn tới dạ dày."
+    "Ống cơ nối tiếp hầu thanh quản ở ngang bờ dưới sụn nhẫn. Ở cổ, thực quản nằm sau khí quản. Khi nuốt, cơ thắt thực quản trên giãn để thức ăn đi qua."
   ]
 ];
  const xy=[[164,145],[277,168],[136,199],[189,216],[329,233],[164,288],[252,264],[264,294],[243,320],[355,356],[299,298],[239,376],[266,430],[320,505],[376,500]];
@@ -73,16 +73,16 @@
   root.classList.add('m1Plate');
   root.innerHTML=(doc?'<h2>15 mốc trên cùng một mặt cắt</h2>':'')+
   '<div class="plColumns"><div class="plDiagram"><div class="plField">'+
-  '<img src="'+media+'hau-mieng.webp?v=nap45" width="1152" height="1120" alt="Mặt cắt dọc, mặt hướng sang trái. Khoang mũi nằm trên vòm miệng. Viên thức ăn tím ở trên lưỡi. Khí quản ở trước thực quản.">'+
+  '<img src="'+media+'hau-mieng.webp?v=nap45" width="1152" height="1120" alt="Mặt cắt dọc, mặt hướng sang trái. Viên thức ăn tím trên lưỡi, dưới khẩu cái cứng. Khí quản ở trước thực quản.">'+
   '<svg viewBox="0 0 576 560" preserveAspectRatio="none" aria-hidden="true"></svg></div>'+
   '<div class="plTools"><span>Trước ← &nbsp; Mặt cắt dọc &nbsp; → Sau</span><button type="button" class="plZoom" aria-pressed="false">Phóng to 2×</button></div></div>'+
   '<div class="plAside"><div class="plGroups" role="group" aria-label="Chọn vùng">'+groups.map((n,i)=>'<button type="button"><span>0'+(i+1)+'</span>'+n+'</button>').join('')+'</div>'+
   '<div class="plRows" role="group" aria-label="Chọn cấu trúc"></div>'+
   '<div class="plDesc" aria-live="polite"><h3></h3><p></p></div>'+
-  '<div class="plFoot"><span>Viên thức ăn</span><a href="'+media+'3d/mat-cat-co.svg?v=nap45" target="_blank" rel="noopener">Hình đủ 15 mốc ↗</a><a href="'+(doc?'':'docs/giai-phau-m1.html')+'#moc" '+(doc?'':'target="_blank" rel="noopener"')+'>Đọc chi tiết</a></div></div></div>';
+  '<div class="plFoot"><span>Viên thức ăn</span><a href="'+media+'3d/mat-cat-co.svg?v=nap45" target="_blank" rel="noopener">Hình đủ 15 mốc ↗</a><a href="'+(doc?'':'docs/giai-phau-m1.html?v=studio50')+'#moc" '+(doc?'':'target="_blank" rel="noopener"')+'>Đọc chi tiết</a></div></div></div>';
   const all=document.createElement('div');
   all.className='goldAtlas';
-  all.innerHTML='<div class="goldScroll"><div class="goldImage"><img width="2048" height="1540" src="'+media+'3d/mat-cat-co.svg?v=nap45" alt="Khoang mũi, miệng, hầu và thanh quản. Mặt cắt dọc hướng sang trái, có 15 mốc. Lưỡi đỡ khối thức ăn màu tím. Khí quản ở trước thực quản."></div></div>'+
+  all.innerHTML='<div class="goldScroll"><div class="goldImage"><img width="2048" height="1540" src="'+media+'3d/mat-cat-co.svg?v=nap45" alt="Miệng, hầu và thanh quản. Mặt cắt dọc hướng sang trái, có 15 mốc. Lưỡi đỡ khối thức ăn màu tím. Khí quản ở trước thực quản."></div></div>'+
     '<div class="goldTools"><span>Chọn tên trên hình để xem gần.</span><button type="button" class="goldEnlarge" aria-pressed="false">Phóng to</button><a target="_blank" rel="noopener" href="'+media+'3d/mat-cat-co.svg?v=nap45">Mở hình gốc ↗</a></div>';
   root.prepend(all);
   const diagram=root.querySelector('.plColumns');

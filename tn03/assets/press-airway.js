@@ -4,11 +4,11 @@
  'use strict';
  const stages=[
   [0,'Dị vật ở cửa vào thanh quản'],
-  [1.42,'Khí đẩy dị vật lên'],
+  [1.42,'Dị vật di chuyển lên'],
   [1.55,'Dị vật qua hầu'],
   [1.92,'Dị vật qua ổ miệng'],
   [2.25,'Dị vật qua môi'],
-  [2.75,'Đường thở đã thông']
+  [2.75,'Dị vật đã ra ngoài']
  ];
  const source=new URL('../media/hau-ep.webp',document.currentScript?.src||new URL('assets/press-airway.js',document.baseURI));
  source.searchParams.set('v','nap45');

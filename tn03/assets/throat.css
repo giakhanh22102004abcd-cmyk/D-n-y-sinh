@@ -146,4 +146,6 @@ dialog.neckView{width:min(1180px,96vw);max-height:96dvh;padding:20px 24px}
 @media(orientation:landscape) and (max-height:520px) and (min-width:630px){
  .neckGrid:has(.neckPlayer:not([hidden])) .neckBox{height:max(182px,calc(100dvh - 268px))}
 }
-.neckSwallow .neckNote{grid-column:1/-1;font-size:13px;line-height:1.5;color:#405a6e;margin:4px 0 0}
+.neckSwallow .neckNote{grid-column:1/-1;font-size:14px;line-height:1.5;min-height:7.5em;color:#294b60;margin:4px 0 0;text-wrap:pretty}
+@media(max-width:800px){.neckSwallow .neckNote{font-size:13px;min-height:6em}}
+@media(orientation:landscape) and (max-height:520px){.neckSwallow .neckNote{min-height:0}}
