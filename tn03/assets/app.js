@@ -147,9 +147,9 @@ function compare(){
 function results(){
  let d=data,n=d.rows.length,s=d.stats;
  return sourceTag()+title('Dữ liệu thực nghiệm','Loạt đo trên nộm ngày '+d.pressDate+' · '+n+' nhịp được ghi','<div class="actions">'+button('import','Nhập Excel','Upload')+button('csv','Xuất CSV','Download')+'</div>')+chartCards()+metrics()+
- '<article class="panel explainer"><h3>So sánh hai nhịp tại đỉnh lực</h3>'+(d===SAMPLE_TN03?'<button type="button" class="pvLaunch" data-pair-view="table">'+icon('Boxes')+' Xem cặp đã chọn trong 3D</button><button type="button" class="pvLaunch" data-review="cap" aria-haspopup="dialog">'+icon('ChartColumn')+' Kiểm chứng Bảng 6</button>':'')+'<div id="compare"></div><p>Với '+n+' nhịp có '+s.pairs+' cặp khác nhau. Có '+s.near+' cặp chênh tổng lực không quá '+Number(d.x.limit).toLocaleString('vi-VN')+' N, trong đó '+s.opp+' cặp lệch trái dấu. Các cặp có thể dùng chung một nhịp. Đây là thống kê mô tả với ngưỡng chọn sau đo.</p></article>'+
+ '<article class="panel explainer"><h3>So sánh hai nhịp tại đỉnh lực</h3>'+(d===SAMPLE_TN03?'<button type="button" class="pvLaunch" data-pair-view="table">'+icon('Boxes')+' Xem cặp đã chọn trong 3D</button><button class="pvLaunch" data-review="loat">'+icon('ChartColumn')+' Cả loạt 17 nhịp</button><button type="button" class="pvLaunch" data-review="cap" aria-haspopup="dialog">'+icon('ChartColumn')+' Kiểm chứng Bảng 6</button>':'')+'<div id="compare"></div><p>Với '+n+' nhịp có '+s.pairs+' cặp khác nhau. Có '+s.near+' cặp chênh tổng lực không quá '+Number(d.x.limit).toLocaleString('vi-VN')+' N, trong đó '+s.opp+' cặp lệch trái dấu. Các cặp có thể dùng chung một nhịp. Đây là thống kê mô tả với ngưỡng chọn sau đo.</p></article>'+
  '<article class="panel explainer"><div class="row"><h3>Số đo từng nhịp</h3>'+caption()+'</div><div class="tablewrap"><table><thead><tr><th>Nhịp</th><th>F₁ trái (N)</th><th>F₂ phải (N)</th><th>Tổng (N)</th><th>eₓ (mm)</th><th>Hướng</th><th>Chạm bụng</th></tr></thead><tbody>'+
- d.rows.map(r=>'<tr '+(r.id===d.warn?.id?'class="flag"':'')+'><td>'+r.id+(r.id===d.warn?.id?' *':'')+'</td><td>'+fmt(r.f1)+'</td><td>'+fmt(r.f2)+'</td><td><b>'+fmt(r.total)+'</b></td><td>'+signed(r.e)+'</td><td>'+dir(r.e)+'</td><td>'+(r.contact?'Có':'Không')+'</td></tr>').join('')+'</tbody></table></div>'+
+ d.rows.map(r=>'<tr '+(r.id===d.warn?.id?'class="flag"':'')+'><td>'+(d===SAMPLE_TN03?'<button type="button" data-review="'+r.id+'" class="rvTableLink" title="Đọc phép tính '+r.id+'">'+r.id+icon('ChevronRight')+'</button>':r.id)+(r.id===d.warn?.id?' *':'')+'</td><td>'+fmt(r.f1)+'</td><td>'+fmt(r.f2)+'</td><td><b>'+fmt(r.total)+'</b></td><td>'+signed(r.e)+'</td><td>'+dir(r.e)+'</td><td>'+(r.contact?'Có':'Không')+'</td></tr>').join('')+'</tbody></table></div>'+
  (d.warn?'<p>* Lúc nhả tay ở '+d.warn.id+', kênh phải ghi '+fmt(d.warn.v)+' N. Bảng giữ giá trị tại đỉnh để đối chiếu.</p>':'')+
  '<details><summary>Cách tính và giới hạn</summary><p>F = F₁ + F₂. Khi tấm ép gần cân bằng, eₓ = '+d.arm.toLocaleString('vi-VN')+' × (F₂ − F₁) / F. Giá trị âm chỉ bên trái, dương chỉ bên phải. Đây là vị trí hợp lực quy đổi, chưa xác định vị trí bàn tay. Dữ liệu gốc trong Bảng 6 được làm tròn từng cột nên tổng có thể chênh 0,01 N. Khi sửa lực, công cụ tính lại tổng từ hai kênh.</p></details></article>'+
  '<section class="twocol more"><article class="panel"><h3>Đối chứng Wi-Fi</h3><p>'+d.wifiDate+' · Số lần F₂ xuống dưới '+fmt(d.threshold,3)+' N trong mỗi pha '+d.duration.toLocaleString('vi-VN')+' giây khi không tải.</p>'+
@@ -364,9 +364,19 @@ document.addEventListener('click',e=>{
  searchDocs(input);
  input.focus();
 });
+const m1LocalRoutes=new Set();
+function m1SectionHash(hash,replace=false){
+ try{if(replace)history.replaceState(history.state,'',hash);else history.pushState(null,'',hash)}
+ catch(err){
+  if(location.protocol!=='file:'||err.name!=='SecurityError')throw err;
+  if(location.hash===hash)return;
+  if(replace)location.replace(hash);else location.hash=hash;
+  m1LocalRoutes.add(location.href)
+ }
+}
 function toStation(){
  if(route==='theo-doi')return;
- history.pushState(null,'','#theo-doi');render();
+ m1SectionHash('#theo-doi');render();
 }
 document.addEventListener('click',e=>{
  if(route==='tong-quan'&&e.target.closest('[data-live=usb],[data-live=show]'))toStation();
@@ -424,7 +434,7 @@ function render(reset=true){
  if(reset)window.scrollTo(0,0);
  if(index===1 && reset && new URLSearchParams(location.search).get('nom')==='1'){
    requestAnimationFrame(()=>document.getElementById('nomM1')?.scrollIntoView({block:'start'}));
-   const next=new URL(location.href);next.searchParams.delete('nom');history.replaceState(history.state,'',next);
+   const next=new URL(location.href);next.searchParams.delete('nom');if(next.protocol!=='file:')history.replaceState(history.state,'',next);
  }
  menu(false);
  if(index===1)window.M1Workbench?.arrive();
@@ -530,7 +540,7 @@ document.addEventListener('keydown',e=>{
  if(k==='g')cmds.gallery();if(k==='?')cmds.shortcuts();if(stage.classList.contains('large'))return;
  if(k==='e')cmds.import();if(/^[1-8]$/.test(k))location.hash=['tong-quan','theo-doi','cau-tao','du-lieu','nhat-ky','tien-do','tai-lieu','phong-video'][+k-1]
 });
-window.addEventListener('hashchange',()=>{if(dialog.open&&dialog.classList.contains('cinema')&&mediaM1.some(f=>f.route===location.hash))return;if(dialog.open)dialog.close();if(stage.classList.contains('large'))full();render()});
+window.addEventListener('hashchange',e=>{if(m1LocalRoutes.delete(e.newURL))return;if(dialog.open&&dialog.classList.contains('cinema')&&mediaM1.some(f=>f.route===location.hash))return;if(dialog.open)dialog.close();if(stage.classList.contains('large'))full();render()});
 window.M1Workbench?.attach(stage);
 try{viewer=initViewer()}catch(error){
   console.warn('WebGL không sẵn sàng',error);

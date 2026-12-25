@@ -154,6 +154,11 @@ dialog.muDialog{width:min(1160px,96vw);padding:18px 22px;max-height:96dvh;oversc
 
 .mu .muScene .muVoice{z-index:3}
 .mu .muScene .muVoice[hidden]{display:none}
+.mu .muScene>:is(.muFocus,.muPress,canvas,img)[hidden]{display:none!important}
+.mu .muBar input{touch-action:pan-y;min-height:28px}
+.mu :is(input,button,canvas):focus-visible{outline:3px solid #08796f;outline-offset:2px}
+.mu .muScene canvas:focus-visible{outline-offset:-4px}
+.muPhase{max-width:calc(100% - 79px);line-height:1.22;text-wrap:balance}
 .muDetails .muGauge.muCurrent{border-color:#00716c;background:#eefbf9;box-shadow:inset 3px 0 #00716c}
 
 .muBy b{line-height:1.38;text-wrap:balance}

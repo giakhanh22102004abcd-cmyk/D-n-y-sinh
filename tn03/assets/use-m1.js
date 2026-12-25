@@ -19,11 +19,12 @@
  ];
  const marks=[0,5,11,17,23,28,35,41],end=marks.at(-1);
  const stepAt=t=>marks.slice(1,-1).filter(v=>t>=v).length;
- const bpm=t=>t-(t>=17?17:11);
+ const bpm=t=>Math.round((t-(t>=17?17:11))*1e6)/1e6;
  // Use the absolute cue for both the screen and the side panel. Subtracting
  // 11 from 13.62 in floating point can miss the first frame of the peak.
- const atPeak=t=>t>=(t<17?13.62:19.62);
- const phase=t=>t>=35?'':t>=31.5?'R10 · Lệch trái':t>=28?'R03 · Lệch phải':t<2.3?'Đưa đế vào vị trí':t<5?'Cài đai giữ đế':t<7.9?'Nối cáp tín hiệu':t<9.4?'Tấm ép không tải':t<11?'Trừ bì':t>=23?'Đối chiếu hai đỉnh':bpm(t)<1.42?'Đặt tay':bpm(t)<2.25?'Ép trên nộm':bpm(t)<3.9?'Dị vật ra khỏi miệng':bpm(t)<4.65?'Nhả tay':'Đọc kết quả';
+ const peakTimes=[13.62,19.62],releaseAt=3.39;
+ const atPeak=t=>t>=peakTimes[t<17?0:1];
+ const phase=t=>t>=35?'':t>=31.5?'R10 · Lệch trái':t>=28?'R03 · Lệch phải':t<2.3?'Đưa đế vào vị trí':t<5?'Cài đai giữ đế':t<7.9?'Nối cáp tín hiệu':t<9.4?'Tấm ép không tải':t<11?'Trừ bì':t>=23?'Đối chiếu hai đỉnh':bpm(t)<1.42?'Đặt tay':bpm(t)<2.25?'Ép trên nộm':bpm(t)<releaseAt?'Dị vật ra khỏi miệng':bpm(t)<4.55?'Nhả tay':'Xem đỉnh đã lưu';
  // Elliptical lofts along the arm and the flexed joints keep a continuous
  // silhouette. The gloves are a visual cue, not a required piece of equipment.
  function gloves(T,mounted=false){
@@ -139,20 +140,20 @@
   const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;
   display.material.map=tex;display.name='Minh họa màn hình M1';
   let drawn=-2;
-  function lcd(code,pending=''){
+  function lcd(code,pending='',held=false){
    const read=models.pressReading;
    // The last interpolated frame can round to the recorded number even
    // before the peak. Include the source in the display cache key.
-   const signature=read?[read.id,read.peak,num(read.total),num(read.f1),num(read.f2)].join('/'):pending||code;
+   const signature=read?[read.id,read.peak,held,num(read.total),num(read.f1),num(read.f2)].join('/'):pending||code+'/'+held;
    if(signature===drawn)return;
    drawn=signature;
    const row=read||rows[code];
    function print(s,x,y,size,color='#fff'){
-    ctx.font='bold '+size+'px sans-serif';ctx.fillStyle=color;ctx.fillText(s,x,y)
+    ctx.font='bold '+size+'px sans-serif';ctx.fillStyle=color;ctx.fillText(s,x,y,612-x)
    }
    ctx.fillStyle='#071b33';ctx.fillRect(0,0,640,408);
    if(read||code!==-1){
-    const title=row?(read&&!read.peak?'MÔ PHỎNG ':'ĐỈNH ')+row.id:pending?pending+' · CHỜ ĐỈNH':'TRỪ BÌ';
+    const title=row?(read&&!read.peak?'MÔ PHỎNG ':held?'GIỮ ĐỈNH ':'ĐỈNH ')+row.id:pending?pending+' · CHỜ ĐỈNH':'TRỪ BÌ';
     print('M1   /   '+title,28,62,40,'#71ebda');
     print(row?peak(row):pending?'—':'Mốc 0',28,179,101);
     if(row){
@@ -230,18 +231,18 @@
    plugs[1].position.x=200-11*(1-ramp(7.55,7.76,t));
    const u=bpm(t),action=t>=11&&t<23;
    expel(u,action);
-   const contact=ramp(1.42,2.62,u)-ramp(3.39,4.55,u);
+   const contact=ramp(1.42,2.62,u)-ramp(releaseAt,4.55,u);
    // Advance the two sensing surfaces and the grip from the same displacement.
    const push=action?contact:0;
    plate.children[3].position.y=plate.children[4].position.y=-1.8*push;
    const travel=demonstrate(Math.min(t,24.5),push,plate.children[3].position.y);
    arrow.visible=action&&u>1.32&&u<4.62;
    arrow.position.set(0,56,110-22*contact);
-   arrow.rotation.x=(u>3.42?-1:1)*Math.PI/2;
-   ink.color.setHex(u>3.42?0x087f89:0xf16c19);
+   arrow.rotation.x=(u>=releaseAt?-1:1)*Math.PI/2;
+   ink.color.setHex(u>=releaseAt?0x087f89:0xf16c19);
    // During the comparison show the two recorded peaks in sequence.
    if(action&&!atPeak(t))lcd(null,t<17?'R03':'R10');
-   else lcd(t<8.65?-1:t<11?-3:t<17||t>=28&&t<31.5?0:1);
+   else lcd(t<8.65?-1:t<11?-3:t<17||t>=28&&t<31.5?0:1,'',action&&u>=releaseAt);
    const shadow=t<4.58?Math.floor(t*6):hands.visible?30+Math.floor(5*(travel+1-contact)):29;
    return {camera:camera(t),shadow}
   }
@@ -302,6 +303,10 @@
       speaking=false;labelVoice();last=performance.now()
     })
   }
+  voice.onerror=()=>{
+    if(closed)return;
+    fetching=speaking=false;labelVoice();last=performance.now()
+  };
   voice.onended=()=>{
     if(closed||!speaking||!playing)return;
     last=performance.now();update(voice.duration>end-.25?end:Math.max(at,voice.duration))
@@ -342,17 +347,26 @@
    line.style.width=Math.hypot(dx,dy)+'px';line.style.transform='rotate('+Math.atan2(dy,dx)+'rad)';
    tag.style.transform='translate('+(dx-(right?0:tw))+'px,'+(dy-th/2)+'px)'
   }
-  try{viewer3D=window.makeM1UsageViewer(cv,simulation,annotate)}catch(e){
-   console.warn('M1 · 3D',e);
-   cv.hidden=true;get('.muFocus').hidden=true;get('.muBadge').textContent='ẢNH ĐỐI CHIẾU';
-   cv.insertAdjacentHTML('afterend','<img alt="Ảnh tư liệu của bước thực hành">')
+  function fallback(){
+   cv.hidden=true;get('.muFocus').hidden=pin.hidden=true;
+   if(!get('.muScene>img'))cv.insertAdjacentHTML('afterend','<img alt="Ảnh tư liệu của bước thực hành">')
   }
+  function lost(){
+   if(closed||!viewer3D)return;
+   const old=viewer3D;viewer3D=null;old.close();
+   fallback();index=-1;update(at,true,true);play(false)
+  }
+  try{viewer3D=window.makeM1UsageViewer(cv,simulation,annotate)}catch(e){
+   console.warn('M1 · 3D',e);fallback()
+  }
+  cv.addEventListener('webglcontextlost',lost);
   // On browsers without WebGL, use the same full-view six-second render.
   let preview=null,srcIndex=-1;
+  const failed=new Set();
   function showPress(i,seek=false){
    if(viewer3D)return;
    const active=i===2||i===3;
-   if(!active){
+   if(!active||failed.has(i)){
     if(preview){preview.pause();preview.hidden=true}
     return
    }
@@ -362,6 +376,14 @@
     preview.setAttribute('aria-label','Tay ép M1 và dị vật ra khỏi miệng nộm');
     get('.muPin').before(preview);
     preview.onloadedmetadata=()=>{if(!closed)showPress(index,true)}
+    preview.onerror=()=>{
+     if(closed||preview.hidden||srcIndex!==index)return;
+     failed.add(index);preview.hidden=true;preview.pause();
+     const photo=get('.muScene>img');photo.hidden=false;
+     photo.alt='Ảnh thiết bị · '+steps[index][0];
+     get('.muBadge').textContent='ẢNH ĐỐI CHIẾU';
+     phaseHint.textContent='Ảnh đối chiếu'
+    }
    }
    if(srcIndex!==i){
     srcIndex=i;preview.src='media/ep-nom'+(i===3?'-r10':'')+'.mp4?v=mouthsync'
@@ -398,7 +420,10 @@
     cv.tabIndex=done?-1:0;
     if(!viewer3D){
      const photo=get('.muScene>img');
-     photo.hidden=done||i===2||i===3;get('.muBadge').textContent=i===2||i===3?'MINH HỌA 3D':'ẢNH ĐỐI CHIẾU';photo.src='assets/photos/'+s[3]+'.webp';
+     const clip=(i===2||i===3)&&!failed.has(i);
+     photo.hidden=done||clip;
+     get('.muBadge').textContent=clip?'MINH HỌA 3D':'ẢNH ĐỐI CHIẾU';
+     photo.alt='Ảnh thiết bị · '+s[0];photo.src='assets/photos/'+s[3]+'.webp';
     }
    }
    // Guide time drives both the internal view and the visible manikin.
@@ -411,8 +436,9 @@
      button.classList.toggle('muCurrent',n===(at<31.5?0:1));
     });
    }
-   const label=phase(at);if(phaseHint.textContent!==label)phaseHint.textContent=label;
+   const label=failed.has(i)?'Ảnh đối chiếu':phase(at);if(phaseHint.textContent!==label)phaseHint.textContent=label;
    range.value=at;get('.muClock').textContent='0:'+String(Math.floor(at)).padStart(2,'0')+' / 0:41';
+   range.setAttribute('aria-valuetext',s[0]+' · '+num(at)+' giây'+(label?' · '+label:''));
    const outro=precise?1:ramp(35,35.66,at);
    get('.muEnd').style.setProperty('--reveal',String(outro));
    get('.muEnd').style.setProperty('--lift',(1-outro)*15+'px');
@@ -443,13 +469,20 @@
   }
   function select(i){
    if(i<0||i>=steps.length)return;
+   // Re-entering the chapter also retries an unavailable offline clip.
+   if(failed.delete(i)){index=-1;srcIndex=-1}
    update(marks[i],true);play(true)
   }
   root.onclick=e=>{
    const hit=e.target.closest('button');if(!hit)return;
    const {op,lesson,peak}=hit.dataset;
    if(lesson!==undefined)select(+lesson);
-   if(peak!==undefined){update(marks[2+(+peak)]+3,true);play(false)}
+   if(peak!==undefined){
+    seek(peakTimes[+peak]);
+    // Seeking can replace the pressed result card. Keep keyboard focus
+    // on the corresponding card when the lesson switches chapters.
+    if(!hit.isConnected)get('[data-peak="'+peak+'"]')?.focus({preventScroll:true})
+   }
    if(op==='voice'){
      speaking=!speaking;labelVoice();
      if(speaking)play(true);else syncVoice()
@@ -459,23 +492,32 @@
    if(op==='reset')select(0);
    if(hit.classList.contains('muFocus'))update(at,true)
   };
+  range.onpointerdown=()=>{if(playing)play(false)};
   range.oninput=()=>seek(+range.value);
   root.onkeydown=e=>{
-   if(e.target===cv||e.target===range||e.altKey||e.ctrlKey||e.metaKey)return;
+   if(e.altKey||e.ctrlKey||e.metaKey)return;
+   if((e.target===cv||e.target===range)&&e.key===' '){
+    e.preventDefault();e.stopPropagation();if(!e.repeat)play(!playing);return
+   }
+   if(e.target===cv||e.target===range)return;
    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(index+(e.key==='ArrowRight'?1:-1))}
   };
   const seek=t=>{if(!closed&&Number.isFinite(t)){update(t,true,true);play(false)}};
+  function visibility(){if(document.hidden&&playing)play(false)}
+  document.addEventListener('visibilitychange',visibility);
   window.seekM1Usage=seek;
   const watch=new MutationObserver(()=>{if(!root.isConnected)clean()});
   function clean(){
    if(closed)return;closed=true;playing=false;cancelAnimationFrame(raf);
    if(window.seekM1Usage===seek)delete window.seekM1Usage;
-   serial++;audioAbort.abort();voice.onloadedmetadata=voice.onended=null;
-   if(preview){preview.onloadedmetadata=null;preview.pause();preview.removeAttribute("src");preview.load()}
+   cv.removeEventListener('webglcontextlost',lost);
+   document.removeEventListener('visibilitychange',visibility);
+   serial++;audioAbort.abort();voice.onloadedmetadata=voice.onended=voice.onerror=null;
+   if(preview){preview.onloadedmetadata=preview.onerror=null;preview.pause();preview.removeAttribute("src");preview.load()}
    voice.pause();voice.removeAttribute("src");voice.load();
    if(localVoice)URL.revokeObjectURL(localVoice);
    watch.disconnect();dialog.removeEventListener('close',closeIfDismissed);
-   root.onclick=root.onkeydown=range.oninput=null;viewer3D?.close();viewer3D=null
+   root.onclick=root.onkeydown=range.oninput=range.onpointerdown=null;viewer3D?.close();viewer3D=null
   }
   function closeIfDismissed(){if(!dialog.open)clean()}
   watch.observe(dialog,{childList:true});dialog.addEventListener('close',closeIfDismissed);
@@ -490,7 +532,7 @@
  function route(){
   const u=new URL(location.href);
   if(u.searchParams.get('use')!=='1')return;
-  u.searchParams.delete('use');history.replaceState(history.state,'',u);open()
+  u.searchParams.delete('use');if(u.protocol!=='file:')history.replaceState(history.state,'',u);open()
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',route,{once:true});else route()
 })();

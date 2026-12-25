@@ -2649,9 +2649,9 @@ return build
  }
  // Body times of the approved film. Its title sequence lasts seven seconds.
  const poses=[
-  {time:17,title:'Trong ổ miệng'},
-  {time:848/30,title:'Qua hầu thanh quản'},
-  {time:30.8,title:'Vào thực quản'}
+  {time:17,title:'Trong ổ miệng',note:'Viên tím nằm trên lưỡi, dưới khẩu cái cứng. Hai môi đã khép. Tiếp theo, lưỡi đẩy viên thức ăn về phía hầu.'},
+  {time:848/30,title:'Qua hầu thanh quản',note:'Nắp thanh môn đã gập. Hai dây thanh và tiền đình thanh quản cùng khép để bảo vệ đường thở. Viên tím đi bên cạnh cửa vào thanh quản.'},
+  {time:30.8,title:'Vào thực quản',note:'Viên tím đi vào thực quản, phía sau khí quản. Nắp thanh môn vẫn gập ở khung này. Phát tiếp để xem đường thở mở lại.'}
  ];
  const points=[
   ['Dị vật',[21,322,-71],'Khối tím minh họa dị vật ở cửa vào thanh quản. Nếu dị vật bít kín đường thở, không khí không qua được và người bị hóc không thể ho hiệu quả.'],
@@ -2659,7 +2659,9 @@ return build
  ];
  // Project time is in frames of the 30 fps source, excluding the 7 s title.
  const FPS=30,first=426,last=1065;
- const frameAt=i=>Math.round(poses[i].time*FPS);
+ const stops=poses.map(p=>Math.round(p.time*FPS));
+ const frameAt=i=>stops[i];
+ const timeLabel=frame=>'00:'+(frame/FPS+7).toFixed(2).replace(/0+$/,'').replace(/\.$/,'').replace('.',',');
  function open(mark,view3D=false,swallowFirst=false){
   if(dialog.open&&dialog.classList.contains('neckView'))return;
   if(typeof viewer!=='undefined')viewer?.spin?.(false);
@@ -2675,17 +2677,20 @@ return build
    '<div class="neckPin" aria-hidden="true" hidden><i></i><b></b></div>'+
    '</div><div class="neckPlayer" role="group" aria-label="Diễn tiến nuốt 3D" hidden>'+
    '<div class="neckScene"><b></b><span></span></div>'+
-   '<div class="neckTrack"><button data-neck="play"></button><button data-neck="replay" aria-label="Phát lại từ đầu" title="Phát lại từ đầu">'+icon('RotateCcw')+'</button>'+
+   '<div class="neckTrack"><button type="button" data-neck="play" aria-keyshortcuts="K"></button><button type="button" data-neck="replay" aria-label="Phát lại từ đầu" aria-keyshortcuts="R" title="Phát lại từ đầu (R)">'+icon('RotateCcw')+'</button>'+
    '<input type="range" data-neck="scrub" aria-label="Tua cảnh nuốt" min="'+first+'" max="'+last+'" step="1" value="'+first+'">'+
-   '<select data-neck="speed" aria-label="Tốc độ phát"><option value="1">1×</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select></div>'+
+   '<select data-neck="speed" aria-label="Tốc độ phát cảnh nuốt" title="Tốc độ phát cảnh nuốt"><option value="1">1×</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select></div>'+
    '</div><div class="neckTools" role="group" aria-label="Góc nhìn và độ phóng đại"><button data-neck="left" aria-label="Mặt hướng trái">'+icon('ChevronLeft')+'</button><button data-neck="reset">Đặt lại</button><button data-neck="right" aria-label="Mặt hướng phải">'+icon('ChevronRight')+'</button><button data-neck="minus" aria-label="Thu nhỏ">−</button><button data-neck="plus" aria-label="Phóng to">+</button></div>'+
    '<div class="neckSwitch"><label><input type="checkbox" checked data-neck="object">Dị vật</label><label><input type="checkbox" checked data-neck="label">Chú thích</label></div>'+
    '</section>'+
    '<aside><div class="neckChooser"><div class="neckStep"><button data-neck="prev" aria-label="Mốc trước">'+icon('ChevronLeft')+'</button><span role="status"></span><button data-neck="next" aria-label="Mốc sau">'+icon('ChevronRight')+'</button></div><select aria-label="Chọn mốc giải phẫu" class="neckList">'+points.map(([n],i)=>'<option value="'+i+'"'+(!i?' hidden':'')+'>'+(i?i+'. ':'')+n+'</option>').join('')+'</select>'+
    '<button data-neck="focus" aria-pressed="false">'+icon('Focus')+'<span>Xem gần mốc này</span></button></div>'+
-   '<div class="neckSwallow" hidden><div class="eyebrow">Ba thời điểm khi nuốt</div>'+poses.map(({title},i)=>'<button data-phase="'+i+'"><b>'+(i+1)+'</b>'+title+'</button>').join('')+
+   '<div class="neckSwallow" hidden role="group" aria-label="Ba thời điểm khi nuốt">'+
+   '<label class="neckStepMode"><input type="checkbox" data-neck="autoStop">Dừng ở từng mốc</label>'+
+   poses.map(({title},i)=>'<button type="button" data-phase="'+i+'" aria-keyshortcuts="'+(i+1)+'" title="'+title+' (phím '+(i+1)+')" aria-label="Mốc '+(i+1)+'. '+title+', '+timeLabel(stops[i])+'"><b>'+(i+1)+'</b>'+title+'<small>'+timeLabel(stops[i])+'</small></button>').join('')+
    '<button data-neck="film">'+icon('Play')+'<span>Xem trong phim</span></button>'+
-   '<p class="neckNote"></p></div>'+
+   '<p class="neckNote"></p><span class="neckStatus" role="status" aria-atomic="true"></span>'+
+   '<span class="neckKeys"><kbd>1–3</kbd> Chọn mốc <kbd>K</kbd> Phát / dừng <kbd>R</kbd> Phát lại</span></div>'+
    '<div class="neckInfo" aria-live="polite"><h3></h3><p></p></div>'+
    '<a class="btn blue" href="docs/giai-phau-m1.html?v=studio50#doi-chieu" style="color:white" target="_blank" rel="noopener">Xem chậm từng cảnh ↗</a><button class="btn" data-nom-view="gan">Gắn M1 lên nộm</button>'+
    '<p class="neckLimit">Mặt cắt minh họa vị trí các cấu trúc. M1 đo lực trên nộm, không đo mức độ tắc đường thở.</p>'+
@@ -2777,12 +2782,14 @@ return build
   const player=q('.neckPlayer'),slider=ctrl('scrub'),speed=ctrl('speed'),play=ctrl('play');
   const scenes=(mediaM1[4]?.steps||[]).filter(([s])=>s>=first/FPS+7&&s<=last/FPS+7);
   const featureButtons=swallow.querySelectorAll('[data-phase]');
+  const autoStop=ctrl('autoStop'),status=q('.neckStatus');
   // Film chapter times locate the illustration. They are not physiological durations.
   const note=swallow.querySelector('.neckNote');
   const cues=[
    [21.2,'Viên tím nằm trên lưỡi. Theo dõi lưỡi áp vào khẩu cái và đẩy thức ăn ra sau. Phim đã làm chậm động tác nuốt.'],
    [26.9,'Khẩu cái mềm nâng lên, cùng với thành hầu khép đường lên hầu mũi. Rễ lưỡi lùi về phía thành sau hầu.'],
-   [30.3,'Nhịp thở tạm dừng. Hai dây thanh khép lại và thanh quản dịch lên, ra trước. Mặt cắt không thể hiện riêng chuyển động của từng dây thanh.'],
+   [30.3,'Nhịp thở tạm dừng. Hai dây thanh khép lại. Mặt cắt không thể hiện riêng chuyển động của từng dây thanh.'],
+   [32.8,'Theo dõi sụn giáp khi thanh quản dịch lên và ra trước. Chuyển động này góp phần bảo vệ đường thở và giúp mở lối vào thực quản.'],
    [34,'Nắp thanh môn gập ra sau và xuống dưới. Hai dây thanh và tiền đình thanh quản cùng khép để bảo vệ đường thở.'],
    [35.65,'Thức ăn có thể đi qua hai bên cửa vào thanh quản. Khi nhìn nghiêng, hình viên tím có thể chồng lên bờ thanh quản.'],
    [37.54,'Cơ thắt thực quản trên giãn. Viên tím đi vào thực quản phía sau khí quản. Tìm các vòng sụn ở ống phía trước để phân biệt.'],
@@ -2791,14 +2798,23 @@ return build
   const sceneTitle=player.querySelector('b'),clock=player.querySelector('span'),filmLabel=ctrl('film').querySelector('span');
   let frame=first,playing=false,tick=0,position=0,stamp=null,seeking=false;
   const filmTime=()=>frame/FPS+7;
+  function syncStop(){
+   const selected=stops.indexOf(frame);
+   const detail=!playing&&!seeking&&selected>=0?poses[selected].note:'';
+   if(detail&&note.textContent!==detail)note.textContent=detail;
+   const message=playing||seeking?'':(selected>=0?'Mốc '+(selected+1)+'. '+poses[selected].title:frame===last?'Hết cảnh nuốt':'Đã dừng')+
+    ' · '+timeLabel(frame)+'. '+note.textContent;
+   if(status.textContent!==message)status.textContent=message
+  }
   function syncPlay(){
    const text=playing?'Tạm dừng':frame===last?'Phát lại':'Phát';
    if(play.getAttribute('aria-label')===text)return;
    play.setAttribute('aria-label',text);
+   play.title=text+' (K)';
    play.innerHTML=icon(playing?'Pause':frame===last?'RotateCcw':'Play')+'<span>'+text+'</span>'
   }
   function syncTimeline(){
-   const time=filmTime(),label='00:'+Number(time.toFixed(2)).toString().replace('.',',');
+   const time=filmTime(),label=timeLabel(frame);
    let scene='Diễn tiến nuốt';
    for(const [start,title] of scenes){if(time<start)break;scene=title}
    if(sceneTitle.textContent!==scene)sceneTitle.textContent=scene;
@@ -2813,7 +2829,7 @@ return build
     const selected=frame===frameAt(+btn.dataset.phase);
     if(btn.getAttribute('aria-pressed')!==String(selected))btn.setAttribute('aria-pressed',String(selected))
    }
-   syncPlay()
+   syncPlay();syncStop()
   }
   function update(preview=false){
    stage?.clinical(true,phase,phase<0&&ctrl('object').checked,phase>=0?frame/FPS:undefined,preview)
@@ -2823,7 +2839,7 @@ return build
   }
   function pause(){
    if(!playing&&!seeking)return;
-   stop();update()
+   stop();syncStop();update()
   }
   function paintFrame(n,preview){
    frame=Math.max(first,Math.min(last,Math.round(n)));
@@ -2835,7 +2851,10 @@ return build
    if(stamp!=null)position+=Math.max(0,Math.min(now-stamp,200))*FPS*(+speed.value)/1000;
    stamp=now;
    const n=Math.floor(position);
-   if(n>=last){stop();paintFrame(last,false);return}
+   // A slow projector can skip several frames. Stop at the first marker
+   // crossed, then rebuild that exact frame at study resolution.
+   const target=autoStop.checked?stops.find(mark=>mark>frame&&mark<=n):undefined;
+   if(target!=null||n>=last){stop();paintFrame(target??last,false);return}
    if(n!==frame)paintFrame(n,true);
    tick=requestAnimationFrame(animate)
   }
@@ -2844,7 +2863,8 @@ return build
    stop();playing=true;
    position=restart||frame===last?first:frame;
    if(frame!==position)paintFrame(position,true);
-   syncPlay();tick=requestAnimationFrame(animate)
+   else syncTimeline();
+   tick=requestAnimationFrame(animate)
   }
   function seek(commit){
    if(!stage||phase<0||chart)return;
@@ -2859,13 +2879,27 @@ return build
   slider.addEventListener('change',()=>seek(true));
   const onVisibility=()=>{if(document.hidden)pause()};
   document.addEventListener('visibilitychange',onVisibility);
-  grid.addEventListener('keydown',e=>{
-   if(phase<0||e.target!==cv&&e.target!==slider)return;
-   if(e.code==='Space'){
-    e.preventDefault();e.stopPropagation();
-    if(!e.repeat)playing?pause():run(false)
+  // Listen on the dialog so a presenter can use the remote even when
+  // focus remains on the modal close button. Keep native form keys intact.
+  function playbackKeys(e){
+   if(phase<0||!stage||chart||closed||!dialog.open||e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||
+      e.shiftKey||e.target.closest?.('select,textarea,[contenteditable=true],input:not([type=range]):not([type=checkbox])'))return;
+   const key=e.key?.toLowerCase();
+   let action;
+   if(key==='k'||((key===' '||e.code==='Space')&&(e.target===cv||e.target===slider)))action=()=>playing?pause():run(false);
+   else if(key==='r')action=()=>run(true);
+   else if(/^[123]$/.test(key))action=()=>changePhase(Number(key)-1);
+   else if((key==='pageup'||key==='pagedown')&&e.target!==slider){
+    const next=key==='pagedown';
+    const n=next?stops.find(mark=>mark>frame):[...stops].reverse().find(mark=>mark<frame);
+    if(n==null)return;
+    action=()=>changePhase(stops.indexOf(n))
    }
-  });
+   if(!action)return;
+   e.preventDefault();e.stopPropagation();
+   if(!e.repeat)action()
+  }
+  dialog.addEventListener('keydown',playbackKeys);
   function phaseUI(index,start=false){
    phase=index;
    const watching=phase>=0;
@@ -2953,7 +2987,7 @@ return build
    if(type)display(type)
   });
   grid.addEventListener('change',e=>{
-   if(e.target===slider||e.target===speed)return;
+   if(e.target===slider||e.target===speed||e.target===autoStop)return;
    if(e.target===q('.neckList')){
     choose(+e.target.value);return
    }
@@ -3012,6 +3046,7 @@ return build
    closed=true;stop();cancelAnimationFrame(job);observer.disconnect();
    document.removeEventListener('visibilitychange',onVisibility);
    dialog.removeEventListener('close',cleanup);
+   dialog.removeEventListener('keydown',playbackKeys);
    cv.removeEventListener('webglcontextlost',fallback);
    touches.clear();cam=null;
    stage?.close();stage=null;

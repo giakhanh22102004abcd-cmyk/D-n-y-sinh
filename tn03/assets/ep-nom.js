@@ -2,14 +2,16 @@
 // Only the peaks are observations from Table 6. Never feed this clock into Live.
 (()=>{
  'use strict';
- const duration=6;
+ const duration=6,peakAt=2.62,releaseAt=3.39;
  const eased=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
- const amount=t=>eased((t-1.42)/1.20);
+ const amount=t=>eased((t-1.42)/(peakAt-1.42));
  const rows=['R03','R10'].map(id=>window.SAMPLE_TN03.rows.find(r=>r.id===id));
  const format=n=>n.toFixed(2).replace('.',',');
  function reading(index,t){
-  const r=rows[index],u=amount(t);
-  return {id:r.id,total:r.total*u,f1:r.f1*u,f2:r.f2*u,e:r.e,peak:u===1}
+  // Table 6 only supplies the paired readings at the peak of the sum.
+  // Keep that sample on screen on release; do not invent unloading samples.
+  const r=rows[index],peak=t>=peakAt,u=peak?1:amount(t);
+  return {id:r.id,total:r.total*u,f1:r.f1*u,f2:r.f2*u,e:peak?r.e:null,peak,held:t>=releaseAt}
  }
  window.M1PressGuide=function M1PressGuide(T,models,selected=()=>0){
   const move=window.makeM1Lesson(T,models);
@@ -32,7 +34,7 @@
   root.className='epLab';root.setAttribute('aria-label','Ép nộm với M1');
   const tool=(id,label,image)=>'<button type="button" data-ep="'+id+'" aria-label="'+label+'" title="'+label+'">'+icon(image)+'</button>';
   root.innerHTML=`<div class="epFrame">
-   <canvas tabindex="0" aria-label="Nộm và M1. Kéo để xoay, dùng phím cộng và trừ để phóng to, thu nhỏ."></canvas>
+   <canvas tabindex="0" aria-label="Nộm và M1. Kéo để xoay, dùng phím cộng và trừ để thu phóng. Phím cách để phát hoặc dừng." aria-keyshortcuts="Space"></canvas>
    <video hidden playsinline muted preload="metadata" aria-label="Cảnh dựng trên nộm. Dị vật màu tím di chuyển theo kịch bản, độc lập với lực đo."></video>
    <div class="epTools">${tool('focus','Góc nhìn ban đầu','Focus')}${tool('zoom','Phóng to','ZoomIn')}${tool('out','Thu nhỏ','ZoomOut')}</div>
    <button class="epOrbit" data-ep="orbit" hidden>${icon('Orbit')} Xoay 3D</button>
@@ -58,27 +60,29 @@
   const other=[...stage.querySelectorAll('.modes [data-do]')];
   other.forEach(b=>b.setAttribute("aria-pressed","false"));
   const q=s=>root.querySelector(s),op=id=>q('[data-ep="'+id+'"]'),cv=q('canvas'),film=q('video'),slider=q('input'),go=op('go');
-  const airway=window.makeM1Airway(q('.epSection'));
+  const airway=window.makeM1Airway?.(q('.epSection'));
+  if(!airway)q('.epSection').textContent='Chưa tải được mặt cắt minh họa.';
   const error=q('.epError'),controls=[...root.querySelectorAll('[data-ep-row]')];
   let index=0,t=0,playing=false,raf=0,last=0,v=null,disposed=false,serial=0;
   const tell=(sel,word)=>{const e=q(sel);if(e.textContent!==word)e.textContent=word};
   const display=time=>{
-   t=Math.max(0,Math.min(duration,time));
+   t=Math.max(0,Math.min(duration,Number.isFinite(time)?time:0));
    slider.value=t;
-   airway.seek(t);
+   airway?.seek(t);
    const r=reading(index,t);
    const phase=t===0?'M1 trên nộm':t<1.42?'Đặt tay':t<2.25?'Ép tấm M1':
-    t<3.9?'Dị vật ra khỏi miệng':t<4.55?'Nhả tay':r.id+(r.e<0?' · Lệch trái':' · Lệch phải');
+    t<releaseAt?'Dị vật ra khỏi miệng':t<4.55?'Nhả tay':r.id+(r.e<0?' · Lệch trái':' · Lệch phải');
    tell('.epStatus',phase);
    // The readout latches the observed peak after the hands let go.
-   const label=r.peak?(t>=3.42?'Giữ đỉnh ':'Đỉnh ')+r.id:'Tổng mô phỏng';
+   const label=r.peak?(r.held?'Giữ đỉnh ':'Đỉnh ')+r.id:'Tổng mô phỏng';
    const spoken=phase+' · '+format(t)+' giây · '+label+' '+format(r.total)+' N';
    if(slider.getAttribute('aria-valuetext')!==spoken)slider.setAttribute('aria-valuetext',spoken);
    tell('.epTotal span',label);
    tell('.epTotal strong',format(r.total)+' N');
    for(const [s,n] of [['.epLeft',r.f1],['.epRight',r.f2]]){
     tell(s+' b',format(n)+' N');
-    q(s+' i i').style.width=100*n/rows[index].total+'%';
+    // R10's printed channels and total differ by 0.01 N after rounding.
+    q(s+' i i').style.width=100*n/(rows[index].f1+rows[index].f2)+'%';
    }
    // Only the explicit focus button restores the default camera. In particular,
    // neither a seek nor changing samples may clear the user's orbit and zoom.
@@ -99,7 +103,7 @@
   }
   function tick(now){
    if(disposed||!playing)return;
-   const next=v?t+Math.min((now-last)/1000,.12):film.currentTime;
+   const next=v?t+Math.max(0,Math.min((now-last)/1000,.12)):film.currentTime;
    if(next>=duration||(!v&&film.ended)){finish();return}
    display(next);
    last=now;raf=requestAnimationFrame(tick)
@@ -112,13 +116,14 @@
    const begin=()=>{if(valid()){last=performance.now();raf=requestAnimationFrame(tick)}};
    playing=true;error.hidden=true;button();
    if(v){begin();return}
+   if(film.error){film.load();film.currentTime=t}
    const result=film.play();
    if(result)result.then(begin).catch(()=>{if(valid()){pause();error.hidden=false}});
    else begin()
   }
   function loadFilm(){
    const src='media/ep-nom'+(index?'-r10':'')+'.mp4?v=mouthsync';
-   if(film.getAttribute('src')===src)return;
+   if(film.getAttribute('src')===src&&!film.error)return;
    error.querySelector('a').href=src;error.hidden=true;
    film.muted=true;film.src=src;
   }
@@ -144,7 +149,7 @@
   function exit(next){
    if(disposed)return;
    disposed=true;active=null;pause();v?.close();v=null;
-   film.onerror=film.onended=null;film.removeAttribute('src');film.load();
+   film.onerror=film.onended=film.onloadedmetadata=null;film.removeAttribute('src');film.load();
    root.remove();entry.setAttribute('aria-pressed','false');
    stage.classList.remove('epActive');
    document.removeEventListener('visibilitychange',pause);
@@ -167,9 +172,26 @@
   });
   cv.addEventListener('pointerdown',pause);
   cv.addEventListener('wheel',e=>{pause();e.stopPropagation()},{passive:true});
-  cv.addEventListener('keydown',pause);
-  cv.addEventListener('webglcontextlost',()=>{if(!disposed){const prev=v;v=null;prev?.close();useMovie()}});
+  cv.addEventListener('keydown',e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey)return;
+   if(e.key===' '){
+    e.preventDefault();e.stopPropagation();if(!e.repeat)run()
+   }else if(e.key.startsWith('Arrow')||e.key==='+'||e.key==='-')pause()
+  });
+  cv.addEventListener('webglcontextlost',()=>{
+   if(disposed||!v)return;
+   const prev=v;v=null;prev.close();useMovie()
+  });
+  slider.onpointerdown=pause;
+  slider.onkeydown=e=>{
+   if(e.key===' '&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+    e.preventDefault();e.stopPropagation();if(!e.repeat)run()
+   }
+  };
   slider.oninput=()=>{pause();display(+slider.value);button()};
+  film.onloadedmetadata=()=>{
+   if(!disposed&&!v&&Math.abs(film.currentTime-t)>.004)film.currentTime=t
+  };
   film.onerror=()=>{if(!disposed&&!v){error.hidden=false;pause()}};
   film.onended=()=>{if(!v&&film.ended)finish()};
   document.addEventListener('visibilitychange',pause);
@@ -202,7 +224,7 @@
  },true);
  const url=new URL(location.href);
  if(url.searchParams.get('epnom')==='1'&&['tong-quan','cau-tao'].includes(route)){
-  url.searchParams.delete('epnom');history.replaceState(history.state,'',url);
+  url.searchParams.delete('epnom');if(url.protocol!=='file:')history.replaceState(history.state,'',url);
   enter()
  }
 })();

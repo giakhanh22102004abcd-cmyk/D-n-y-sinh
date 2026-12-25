@@ -29,7 +29,7 @@ body:not(.inspecting):not(.m1Start) #stage [data-epnom]{display:none}
 .epGauges span{color:#c6d9ed;font-size:13px;font-weight:500}
 .epTotal strong{font-size:clamp(20px,1.75vw,29px);letter-spacing:-.03em;color:white}
 .epGauges b{font-size:15px;font-weight:600}
-.epGauges i{height:5px;width:100%;background:#2b4359;border-radius:6px}
+.epGauges i{display:block;height:5px;width:100%;background:#2b4359;border-radius:6px}
 .epLeft b{color:#6cf4d5}.epRight b{color:#aaccff}
 .epLeft i i{background:#59dfc3}.epRight i i{background:#90baff}
 .epTransport{display:flex;flex-direction:column;gap:6px}
@@ -81,6 +81,14 @@ body:not(.inspecting):not(.m1Start) #stage [data-epnom]{display:none}
 #stage .epFrame canvas[hidden],#stage .epFrame video[hidden]{display:none!important}
 #stage.epActive .epFrame button:focus-visible,#stage.epActive .epPanel button:focus-visible{outline:2px solid #c6fcf1;outline-offset:2px}
 #stage.epActive .epPanel input{margin:0}
+#stage.epActive :is(.epFrame canvas,.epTransport input):focus-visible{outline:2px solid #9ff8e6;outline-offset:2px}
+#stage.epActive .epFrame canvas:focus-visible{outline-color:#146980;outline-offset:-4px}
+#stage.epActive .epTransport input{touch-action:pan-y}
+@container m1press (min-width:1100px) and (min-height:610px){
+ #stage.epActive .epPanel :is(.epFine,.epGauges span,.epRows button){font-size:14px}
+ #stage.epActive .epPanel :is(.epStatus,.epGauges b){font-size:16px}
+ #stage.epActive .epTransport input{height:28px}
+}
 @media(max-width:355px){#stage .modes button,#stage.large .modes button,#stage:not(.large) .modes button{font-size:9px;padding-inline:3px}}
 
 #stage .epFrame [hidden]{display:none!important}

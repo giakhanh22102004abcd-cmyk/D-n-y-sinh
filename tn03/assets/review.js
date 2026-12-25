@@ -3,7 +3,7 @@
 (()=>{
  'use strict';
  const archive=window.SAMPLE_TN03,{rows,contactADC,arm,warn}=archive;
- const tabs={cap:'So sánh cặp',nhip:'Đọc một nhịp',saiso:'Độ nhạy',phamvi:'Giới hạn'};
+ const tabs={cap:'So sánh cặp',loat:'Cả loạt',nhip:'Một nhịp',datluc:'Đặt lực',saiso:'Độ nhạy',phamvi:'Giới hạn'};
  const amount=x=>Math.round(100*x);
  const distance=(a,b)=>Math.abs(amount(a.total)-amount(b.total));
  const get=id=>rows.find(r=>r.id===id);
@@ -12,7 +12,7 @@
   a,b,id:pairId(a,b),delta:distance(a,b),opposite:a.e*b.e<0
  }))).sort((x,y)=>x.delta-y.delta||x.id.localeCompare(y.id));
  const initial=()=>({tab:'cap',one:'R03',limit:archive.x.limit,skip:false,opp:true,
-  pair:pairId(...archive.pair),gain:5,probe:'R06'});
+  pair:pairId(...archive.pair),gain:5,probe:'R06',load:52,pos:3,split:0});
  let state=initial(),root,cycle;
  const link=(href,title)=>'<a href="'+href+'" target="_blank" rel="noopener">'+title+' '+icon('ArrowUpRight')+'</a>';
  const pdf=(n,name)=>link('docs/bao-cao.pdf#page='+n,name+' · tr. '+n);
@@ -65,7 +65,7 @@
    '<g text-anchor="middle" fill="#eaf6ff" font-size="15" font-weight="600"><text x="'+x+'" y="21">F = '+fmt(r.total)+' N</text>'+
    arrow(x,34,76,13,'#ffcf78')+'<rect x="21" y="78" width="378" height="10" rx="3" fill="#b3cde0"/>'+
    '<path d="M210 50V152" stroke="#b3cde0" stroke-width="1.4" stroke-dasharray="4 5"/><text x="210" y="174">Tâm</text>'+
-   [r.f1,r.f2].map((v,i)=>{const u=i?355:65;return arrow(u,102+.68*v,90,-13,'#61ead2')+
+   [r.f1,r.f2].map((v,i)=>{const u=i?355:65;return arrow(u,90+.91*v,90,-Math.min(10,.5*v),'#61ead2')+
     '<text x="'+u+'" y="170">'+(i?'F₂':'F₁')+' '+fmt(v)+' N</text><text fill="#c2d8e9" x="'+u+'" y="190" font-size="13">'+(i?'+':'−')+'13 mm</text>'}).join('')+'</g></svg>'
  }
  function peak(){
@@ -101,6 +101,142 @@
     '<b>'+r.id+' · F₂</b> '+fmt(r.f2)+' → '+fmt(s.f2)+' N<br>'+ (diff.length?'<b>'+diff.length+'/'+rows.length+' nhịp đổi phía</b> ('+diff.join(', ')+').':'Không có nhịp nào đổi phía trong '+rows.length+' nhịp.'),'Dữ liệu')+
    '<p>Tính từ hai cột đã làm tròn, dùng đủ chữ số tới bước cuối. Ở 0%, tổng tính lại có thể chênh 0,01 N so với tổng gốc.</p>'
  }
+ // Quasistatic idealization. The chosen force is a teaching input and never
+ // enters the archive, a USB stream, or scoring. The supports are at ±arm.
+ function bench(){
+  const {load,pos,split}=state;
+  return '<h2>Hai gối đo có xác định được vị trí tay?</h2>'+
+   '<div class="rvGrid rvBench"><div><div class="rvGraph">'+
+    '<div class="rvExperiment"><b>Thử đặt lực</b><span>Mô phỏng tĩnh</span></div>'+
+    '<svg viewBox="0 0 480 255" role="img" class="rvBalance"></svg>'+
+    '<div class="rvSummary" data-answer-load></div></div>'+
+    '<p class="rvDrag">Kéo mũi tên vàng sang trái hoặc phải. Hai mũi tên xanh chỉ phản lực của gối lên tấm.</p></div>'+
+    '<div><div class="rvButtons" role="group" aria-label="Số điểm đặt lực">'+
+    ['Một điểm','Hai điểm'].map((name,i)=>'<button data-contact="'+i+'" aria-pressed="'+(split===i)+'">'+name+'</button>').join('')+'</div>'+
+    '<div class="rvSlider"><label for="rvLoad">Tổng lực giả định <output for="rvLoad"></output></label><input type="range" id="rvLoad" min="26" max="104" step="1" value="'+load+'">'+
+    '<div class="rvScale"><span>26 N</span><span>104 N</span></div></div>'+
+    '<div class="rvSlider"><label for="rvPos">Vị trí hợp lực <output for="rvPos"></output></label><input type="range" id="rvPos" min="-10" max="10" step="0.5" value="'+pos+'">'+
+    '<div class="rvButtons rvPresets" role="group" aria-label="Đặt nhanh">'+[-10,0,10].map(x=>'<button data-place="'+x+'">'+(x===0?'Tâm':(x<0?'−':'+')+'10 mm')+'</button>').join('')+
+    '<button data-place="reset">'+icon('RotateCcw')+' Đặt lại</button></div></div>'+
+    '<div class="rvCalc"></div></div></div>'+
+    '<p class="rvNote"><b>Cùng số đọc, khác điểm chạm.</b> Thử đổi giữa một và hai điểm. Nếu giữ tổng lực và mômen như nhau, hai gối cho cùng phản lực. Chỉ từ hai số này không suy ra số điểm chạm, diện tích tiếp xúc hay vị trí bàn tay.</p>'+
+    '<p>Mô hình giả sử tấm cứng, tải vuông góc, hai gối chịu toàn bộ tải và hệ cân bằng. Các giá trị để minh họa cơ học, chưa dùng để hiệu chuẩn hoặc chọn lực ép trên người. '+pdf(6,'Nguyên lý đo')+'</p>'
+ }
+ function positionReadout(){
+  const {load,pos,split}=state;
+  const out=root.querySelector('.rvBalance');
+  const points=split?[pos-3,pos+3]:[pos];
+  const right=load*(arm+pos)/(2*arm),left=load-right;
+  const x=p=>240+p*13,unit=v=>(v>0?'+':'')+fmt(v,Number.isInteger(v)?0:1)+' mm';
+  const arrow=(cx,tail,tip,color)=>{
+   const head=Math.sign(tail-tip)*Math.min(11,Math.abs(tail-tip)*.63);
+   return '<path d="M'+cx+' '+tail+'V'+(tip+head/2)+'" stroke="'+color+'" stroke-width="5" stroke-linecap="round"/>'+
+    '<path d="M'+cx+' '+tip+'l-'+Math.min(8,Math.abs(head))+' '+head+'h'+2*Math.min(8,Math.abs(head))+'Z" fill="'+color+'"/>'
+  };
+  const gold='#ffd37d',green='#81f6d6',center=x(pos);
+  const per=load/points.length;
+  const explain=points.map(t=>fmt(per,per%1?1:0)+' N tại '+unit(t)).join(' và ');
+  out.setAttribute('aria-label',explain+'. Gối trái '+fmt(left)+' N, gối phải '+fmt(right)+' N.');
+  const ruler=Array.from({length:2*arm+1},(_,i)=>{
+   const h=i===arm||i===0||i===2*arm?13:Math.abs(i-arm)%5===0?9:5;
+   return '<path d="M'+x(i-arm)+' 108v'+h+'" stroke="#a4c7d8" stroke-width="1.4"/>'
+  }).join('');
+  out.innerHTML='<g font-size="16" text-anchor="middle" fill="#efffff" font-weight="600">'+
+   '<path d="M240 28V205" stroke="#8bb0c4" stroke-dasharray="5 6"/>'+
+   (split?'<path d="M'+center+' 32V105" stroke="'+gold+'" stroke-width="1.7" stroke-dasharray="4 4"/>':'')+
+   '<rect x="34" y="95" width="412" height="12" rx="3" fill="#e3f3fa"/>'+ruler+
+   [left,right].map((v,i)=>{
+    const cx=x(i?arm:-arm);
+    return '<path d="M'+cx+' 107l-12 18h24Z" fill="#92b9ce"/>'+
+     (v>0?arrow(cx,128+v*.72,128,green):'')+
+     '<text x="'+cx+'" y="222" fill="'+green+'" font-size="18">'+(i?'F₂':'F₁')+' '+fmt(v)+' N</text>'+
+     '<text x="'+cx+'" y="246" font-size="15">'+(i?'+':'−')+arm+' mm</text>'
+   }).join('')+'<text x="240" y="246" fill="#c4dbe6">Tâm</text>'+
+   points.map(t=>arrow(x(t),94-.66*per,94,gold)+
+    '<text x="'+x(t)+'" y="'+(84-.66*per)+'" fill="'+gold+'">'+fmt(per,per%1?1:0)+' N</text>').join('')+
+   '<path d="M'+(center-6)+' 101l6 -6 6 6 -6 6Z" fill="#945907" stroke="#fff" stroke-width="1.3"/>'+
+   '<text x="240" y="174" fill="'+gold+'" font-size="18">eₓ = '+unit(pos)+'</text>'+
+   '<text x="240" y="199" fill="#bdd4e0" font-size="15">M = '+fmt(load*pos,load*pos%1?1:0)+' N·mm</text></g>';
+  const q=s=>root.querySelector(s);
+  for(const [name,value,spoken] of [['rvPos',pos,unit(pos)],['rvLoad',load,load+' N']]){
+   const el=q('#'+name);el.value=String(value);el.setAttribute('aria-valuetext',spoken);
+   q('output[for="'+name+'"]').textContent=spoken
+  }
+  for(const b of root.querySelectorAll('[data-contact]'))b.setAttribute('aria-pressed',String(+b.dataset.contact===split));
+  for(const b of root.querySelectorAll('[data-place]:not([data-place=reset])'))b.setAttribute('aria-pressed',String(+b.dataset.place===pos));
+  q('[data-answer-load]').innerHTML='<b>'+(split?'Hai điểm':'Một điểm')+'</b> · '+explain+'.';
+  q('.rvCalc').innerHTML='<b>Cân bằng lực và mômen</b><div>F₁ + F₂ = '+fmt(load,0)+' N</div>'+
+   '<div>'+arm+' × (F₂ − F₁) = F × eₓ</div><p>Gối phải chịu <b>'+fmt(right*100/load,1)+'%</b> tổng tải. Phép tính dùng các giá trị trước khi làm tròn.</p>'
+ }
+ function mountBench(){
+  const svg=root.querySelector('.rvBalance');
+  let drag=null,offset=0;
+  const toMM=(e,box)=>((e.clientX-box.left)*480/box.width-240)/13;
+  const move=e=>{
+   if(e.pointerId!==drag)return;
+   const box=svg.getBoundingClientRect();
+   if(box.width<=0)return;
+   const val=Math.max(-10,Math.min(10,Math.round(2*(toMM(e,box)-offset))/2||0));
+   if(state.pos!==val){state.pos=val;positionReadout()}
+  };
+  svg.addEventListener('pointerdown',e=>{
+   if(e.button!==0||drag!==null)return;
+   const box=svg.getBoundingClientRect();
+   if(box.width<=0)return;
+   const p=toMM(e,box),delta=p-state.pos;
+   // Keep the point under the finger. Tapping elsewhere moves the resultant.
+   offset=state.split&&Math.abs(Math.abs(delta)-3)<1.75?delta:0;
+   drag=e.pointerId;svg.setPointerCapture(drag);move(e)
+  });
+  svg.addEventListener('pointermove',move);
+  for(const ev of ['pointercancel','pointerup','lostpointercapture'])svg.addEventListener(ev,e=>{if(drag===e.pointerId)drag=null});
+  positionReadout()
+ }
+
+ // Display each published peak separately. No interpolation or inference
+ // between observations. Each row has its own natural centre at e = 0.
+ function runView(){
+  const negative=rows.filter(r=>r.e<0).length;
+  const positive=rows.filter(r=>r.e>0).length;
+  const marks=rows.map((r,i)=>{
+   const v=Math.abs(r.e)*50/8;
+   return '<button type="button" data-run="'+r.id+'" aria-label="'+r.id+', '+fmt(r.total)+' N, '+direction(r.e)+(r.id===warn.id?', có cờ khi nhả':'')+'" style="--dist:'+v+'%;--side:'+(r.e<0?'#ecb66c':'#65ebd1')+'">'+
+    '<span>'+r.id+(r.id===warn.id?' *':'')+'</span><i class="'+(r.e<0?'rvNegative':'')+'"></i><span>'+signed(r.e)+'</span></button>'
+  }).join('');
+  return '<div class="rvLine"><h2>Hợp lực lệch về đâu trong cả loạt?</h2><div class="rvDistribution">'+negative+' trái · '+positive+' phải</div></div>'+
+   '<div class="rvGrid rvSeries"><div class="rvPlot"><div class="rvRunHead"><span>Nhịp</span><span>−8</span><span>0</span><span>+8</span><span>mm</span></div>'+
+   '<div class="rvBars" role="group" aria-label="17 đỉnh lực theo thứ tự ghi, di chuyển bằng phím lên và xuống">'+marks+'</div></div>'+
+   '<div><div class="rvDetail" aria-live="polite"></div><div class="rvActions">'+
+   '<button data-run-shift="-1" aria-label="Nhịp trước">'+icon('ChevronLeft')+'</button><button data-run-shift="1" aria-label="Nhịp sau">'+icon('ChevronRight')+'</button>'+
+   '<button class="rvPrimary" data-read>Đọc phép tính</button></div>'+
+   '<p><b>R05 đến R17 đều lệch trái.</b> Loạt đo chưa loại trừ chênh lệch độ nhạy hai kênh hoặc độ nghiêng của đế gá. Chưa thể quy nguyên nhân cho người tập.</p>'+
+   '<p class="rvNote">Mỗi thanh là một vị trí hợp lực tại đỉnh. Trục hiển thị phóng to từ −8 đến +8 mm. Hai gối thực ở ±13 mm.</p>'+
+   '<p>* R09 có cờ khi nhả. Các nhịp thuộc cùng một loạt, không đại diện cho 17 người. '+pdf(12,'Bảng 7')+'</p></div></div>'
+ }
+ function selectRun(id,focus=false){
+  const r=get(id),i=rows.indexOf(r);if(i<0)return;
+  state.one=id;
+  const q=s=>root.querySelector(s);
+  for(const b of root.querySelectorAll('[data-run]')){
+   const on=b.dataset.run===id;
+   b.tabIndex=on?0:-1;b.setAttribute('aria-pressed',String(on));
+   if(on&&focus)b.focus({preventScroll:true})
+  }
+  const plot=q('.rvPlot'),row=q('[data-run="'+id+'"]');
+  if(plot.scrollHeight>plot.clientHeight){
+   const rect=plot.getBoundingClientRect(),active=row.getBoundingClientRect();
+   const top=rect.top+q('.rvRunHead').offsetHeight;
+   if(active.top<top)plot.scrollTop+=active.top-top;
+   else if(active.bottom>rect.bottom)plot.scrollTop+=active.bottom-rect.bottom
+  }
+  q('[data-run-shift="-1"]').disabled=i===0;
+  q('[data-run-shift="1"]').disabled=i===rows.length-1;
+  q('[data-read]').dataset.read=id;
+  q('.rvDetail').innerHTML='<div class="rvLine"><h3>'+id+' · '+direction(r.e)+'</h3><b>'+fmt(r.total)+' N</b></div>'+
+   '<div class="rvSplit" aria-hidden="true"><i style="width:'+100*r.f1/(r.f1+r.f2)+'%"></i></div>'+
+   '<div class="rvLine"><span>F₁ trái <b>'+fmt(r.f1)+' N</b></span><span>F₂ phải <b>'+fmt(r.f2)+' N</b></span></div>'+
+   '<p>Hai vùng chạm bụng ghi '+contactADC[id].join(' và ')+' mã ADC tại đỉnh.</p>'+(id===warn.id?warnLine():'')
+ }
  function scope(){
   const item=(title,desc,source)=>'<article><h3>'+title+'</h3><p>'+desc+'</p>'+source+'</article>';
   return '<h2>M1 trả lời được câu hỏi nào?</h2><div class="rvScope">'+
@@ -114,18 +250,25 @@
   const section=state.tab;
   root.querySelectorAll('[data-review-tab]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.reviewTab===section)));
   const body=root.querySelector('.rvBody');
-  body.innerHTML={cap:compare,nhip:peak,saiso:sensitivity,phamvi:scope}[section]();
+  body.innerHTML={cap:compare,loat:runView,nhip:peak,datluc:bench,saiso:sensitivity,phamvi:scope}[section]();
   if(section==='saiso')trial();
+  if(section==='datluc')mountBench();
+  if(section==='loat')selectRun(state.one);
   if(focus)root.querySelector(focus)?.focus({preventScroll:true})
  }
  function changeTab(section){
   state.tab=section;
+  root.querySelector('.rvSource').textContent=section==='datluc'?
+   'Mô hình cơ học · Tải giả định · Không ghi vào số liệu thực nghiệm':
+   'Phụ lục IIIa · 21/12/2026 · 17 nhịp trên nộm người lớn · Hai kênh chờ hiệu chuẩn';
   update('[data-review-tab="'+section+'"]');
   dialog.scrollTop=0
  }
  function open(where){
   if(where!=='back')state=initial();
   if(Object.hasOwn(tabs,where))state.tab=where;
+  if(where==='loat')state.one=warn.id;
+  if(get(where)){state.tab='nhip';state.one=where}
   modal('Kiểm chứng kết quả M1','<section class="rv"><div class="rvTabs" role="group" aria-label="Chọn nội dung kiểm chứng">'+
    Object.entries(tabs).map(([k,title])=>'<button data-review-tab="'+k+'">'+title+'</button>').join('')+
    '</div><div class="rvSource">Phụ lục IIIa · 21/12/2026 · 17 nhịp trên nộm người lớn · Hai kênh chờ hiệu chuẩn</div>'+
@@ -137,6 +280,15 @@
    const b=e.target.closest('button');if(!b)return;
    const {reviewTab,limit,read,gain}=b.dataset;
    if(reviewTab)return changeTab(reviewTab);
+   const {contact,place,run,runShift}=b.dataset;
+   if(run)return selectRun(run);
+   if(runShift)return selectRun(rows[rows.indexOf(get(state.one))+(+runShift)]?.id);
+   if(contact!==undefined||place!==undefined){
+    if(contact!==undefined)state.split=+contact;
+    if(place==='reset')Object.assign(state,{split:0,load:52,pos:3});
+    else if(place!==undefined)state.pos=+place;
+    return positionReadout()
+   }
    if(limit){state.limit=+limit;update('[data-limit="'+limit+'"]')}
    if(read){state.one=read;changeTab('nhip')}
    if(gain!==undefined){state.gain=+gain;if(state.gain===5)state.probe='R06';update('[data-gain="'+gain+'"]')}
@@ -147,7 +299,21 @@
    state[rv]=e.target.type==='checkbox'?e.target.checked:e.target.value;
    update('[data-rv="'+rv+'"]')
   });
-  root.addEventListener('input',e=>{if(e.target.id==='rvGain'){state.gain=+e.target.value;trial()}})
+  root.addEventListener('input',e=>{
+   const el=e.target;
+   if(el.id==='rvGain'){state.gain=+el.value;trial()}
+   if(el.id==='rvPos'||el.id==='rvLoad'){
+    state[el.id==='rvPos'?'pos':'load']=+el.value;positionReadout()
+   }
+  });
+  root.addEventListener('keydown',e=>{
+   if(!e.target.hasAttribute('data-run')||e.ctrlKey||e.metaKey||e.altKey)return;
+   const delta={ArrowUp:-1,ArrowDown:1,Home:-rows.length,End:rows.length}[e.key];
+   if(!delta)return;
+   e.preventDefault();e.stopPropagation();
+   const i=Math.max(0,Math.min(rows.length-1,rows.indexOf(get(state.one))+delta));
+   selectRun(rows[i].id,true);
+  })
  }
  window.openM1Review=open;
  window.getM1ReviewPairs=()=>({

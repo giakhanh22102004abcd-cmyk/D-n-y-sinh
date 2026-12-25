@@ -7,7 +7,7 @@ window.M1Beats=(()=>{
   const ON=4, OFF=1.5, NEUTRAL=2, DIP=-.9;
   let state={source:'idle',session:0,active:false,mono:false,status:'idle',beats:[],count:0,
     dropped:0,rejected:0,invalid:0,gaps:0,duplicates:0,samples:0,baseline:null,note:''};
-  let rest,stroke,last,interval,lastWall,watchdog,pending;
+  let rest,stroke,last,seen,interval,lastWall,watchdog,pending;
   // Copy the list on read. Published peaks and warning arrays are immutable.
   const snapshot=()=>({...state,beats:state.beats.slice()});
   function publish(){
@@ -29,7 +29,7 @@ window.M1Beats=(()=>{
   }
   function begin(source,mono){
     clearTimeout(watchdog);watchdog=null;
-    rest=stroke=last=null;interval=0;lastWall=null;
+    rest=stroke=last=seen=null;interval=0;lastWall=null;
     const usb=source==='usb';
     state={source,active:true,session:state.session+1,mono:!!mono,beats:[],count:0,
       dropped:0,rejected:0,invalid:0,gaps:0,duplicates:0,samples:0,baseline:null,
@@ -103,18 +103,30 @@ window.M1Beats=(()=>{
   function frame(r){
     if(!listening())return;
     if(!r||!Number.isFinite(r.t)||r.t<0||r.t>Number.MAX_SAFE_INTEGER)return invalid();
-    if(r.co_mau_moi===0){state.duplicates++;return}
+    if(r.co_mau_moi===0){
+      // If a stream starts with held readings only there is still no fresh force.
+      if(watchdog===null&&lastWall===null&&state.status!=='stale'){
+        lastWall=performance.now();watchdog=setTimeout(check,STALE);
+      }
+      state.duplicates++;return
+    }
     if(r.co_mau_moi!==undefined&&r.co_mau_moi!==1)return invalid();
     const t=r.t,mono=state.mono,f1=mono?null:r.f1,f2=mono?null:r.f2;
     if(!mono&&(!Number.isFinite(f1)||!Number.isFinite(f2)))return invalid();
     const sum=mono?r.luc_N:f1+f2,total=r.luc_N??sum;
     if(!Number.isFinite(sum)||!Number.isFinite(total))return invalid();
+    // Retain the last timestamp even after a timeout. A stalled clock must
+    // not revive the signal or turn two different values into a timed pulse.
+    if(seen&&t===seen.t){
+      if(seen.f1===f1&&seen.f2===f2&&seen.total===total)state.duplicates++;
+      else if(last)gap(false);
+      return
+    }
     const now=performance.now();
     if(lastWall!==null&&now-lastWall>=STALE)gap(true);
     let sparse=false;
     if(last){
       const dt=t-last.t;
-      if(dt===0&&last.f1===f1&&last.f2===f2&&last.total===total){state.duplicates++;return}
       // Learn the spacing of fresh samples, not the serial line frequency.
       if(dt<=0||dt>Math.min(300,Math.max(120,interval*8)))gap(false);
       else{
@@ -126,10 +138,16 @@ window.M1Beats=(()=>{
     if(watchdog===null)watchdog=setTimeout(check,STALE);
     const disagrees=!mono&&Math.abs(total-sum)>.020000001;
     const point={t,total,f1,f2,sum,disagrees};
-    last=point;state.samples++;
+    last=seen=point;state.samples++;
     // A device-supplied total controls the observed peak, as in the live plot.
     // Require both representations to support an onset/release, even in D5.
-    if(state.baseline===null)return baseline(t,total,f1,f2);
+    if(state.baseline===null){
+      if(disagrees){
+        rest=null;
+        return status('baseline','Tổng lực lệch quá 0,02 N so với hai kênh. Kiểm tra đơn vị và định dạng trước khi đo nền.');
+      }
+      return baseline(t,total,f1,f2)
+    }
     const load=total-state.baseline;
     if(!stroke){
       if(load<ON||sum-state.baseline<ON)return;

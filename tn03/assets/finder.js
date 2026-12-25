@@ -50,6 +50,8 @@
    ['Tách dây và đầu nối','Mô hình 3D','Layers','mode:detach','cáp dẹt IDC đầu nối cảm biến bo mạch đọc màn hình ESP32-S3'],
    ['Soi mạch và thông số','Linh kiện','Cpu','mode:circuit','bo mạch chân cắm cáp dẹt ESP32-S3 tín hiệu'],
    ['Chi tiết 7 cụm','Linh kiện','Boxes','data-parts-index','bu lông ngàm ốc vít đế mica lắp ráp'],
+   ['Thử đặt lực trên hai gối','Mô phỏng tĩnh','Hand','data-review=datluc','mômen một điểm hai điểm tải trọng vị trí bàn tay tâm phản lực'],
+   ['Đọc cả loạt 17 nhịp','Phụ lục IIIa','ChartColumn','data-review=loat','R09 pha nhả độ lệch FSR 14 trái 3 phải dãy dữ liệu'],
    ['Kiểm chứng 17 nhịp','Bảng 6','ChartColumn','data-review=cap','phản biện hội đồng chọn cặp R03 R10 R09 5 N 136 sai lệch chênh lệch'],
    ['Tính vị trí hợp lực','Số đo gốc','Activity','data-review=nhip','F1 F2 e ADC FSR từng nhịp tín hiệu đỉnh tính mômen'],
    ['Thử thay đổi độ nhạy','Mô phỏng sai số','Activity','data-review=saiso','hiệu chuẩn sai số giới hạn độ nhạy R06'],

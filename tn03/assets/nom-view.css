@@ -50,6 +50,12 @@
 .mountedView .backRead .backInstall:hover{background:#0a5a63;color:#c9fffb}
 .nvRow input{width:clamp(95px,21vw,325px);min-width:64px;flex:1 1 auto;accent-color:#6deade;margin:0;cursor:pointer}
 .nvTime{font-size:12px;color:#ceecfe;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nv .nvRow input{min-height:26px;touch-action:pan-y}
+.nvFallback .nvLabels{display:none}
+@media (min-width:1140px) and (min-height:690px){
+ .nv .nvRow button,.nv .nvModes button,.nv .nvRow .nvStep,.nv .nvBack button{font-size:14px}
+ .nv .nvTime,.nv .nvRef p,.nv .nvRef small{font-size:13px}
+}
 .nvRow .nvMore{color:var(--nv-mint);background:#1d4156}
 .nvFooter{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:#506479;padding:10px 4px 0}
 .nvFooter a{color:#00695e;font-weight:600}

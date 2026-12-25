@@ -136,3 +136,72 @@ dialog.reviewDialog{
  .rvScale{font-size:11px}
 }
 @media(max-height:540px){.reviewDialog .modalbar{padding-block:6px}.rvTabs button{padding-block:7px}}
+/* One axis for all 17 measurements. The zero line stays fixed when navigating. */
+.rvTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.rvTableLink{gap:2px;color:#006159;font-weight:700;min-height:34px;white-space:nowrap}
+.rvTableLink .icon{width:15px;height:15px}
+.rvPlot{background:#102d43;border-radius:15px;color:#effaff;padding:12px 15px;--lead:51px;--tail:60px}
+.rvRunHead,.rvBars button{display:grid;grid-template-columns:var(--lead) 1fr var(--tail);align-items:center}
+.rvRunHead{grid-template-columns:var(--lead) repeat(3,1fr) var(--tail);font-size:12px;color:#cfe4ed;gap:0;margin-bottom:6px}
+.rvRunHead span:nth-child(3){text-align:center}
+.rvRunHead span:nth-child(n+4){text-align:right}
+.rvBars{position:relative;isolation:isolate}
+.rvBars:before{position:absolute;content:"";inset:0 var(--tail) 0 var(--lead);background:linear-gradient(to right,#c4dfec 0 1px,transparent 1px) center/1px 100% no-repeat,linear-gradient(to right,#46647a 0 1px,transparent 1px) left/25% 100%;border-right:1px solid #46647a;pointer-events:none;z-index:-1}
+.rvBars button{position:relative;width:100%;height:clamp(24px,3.25vh,32px);font-size:13px;line-height:1.3;gap:0;text-align:left;justify-content:normal;background:transparent;border-radius:6px;font-variant-numeric:tabular-nums;color:#f2faff}
+.rvBars button i{position:relative;margin-left:50%;width:var(--dist);height:6px;background:var(--side);border-radius:0 4px 4px 0;min-width:1px}
+.rvBars button .rvNegative{margin-left:calc(50% - var(--dist));border-radius:4px 0 0 4px}
+.rvBars button span:last-child{text-align:right;color:var(--side)}
+.rvBars button[aria-pressed=true],.rv .rvBars button:hover{color:white;background:#b4e5fb26;box-shadow:inset 0 0 0 1px #c3e2f88a}
+.rvBars button[aria-pressed=true] i{height:10px}
+.rvBars button[aria-pressed=true] span{font-weight:700}
+.rvDetail{border:1px solid #c7dce4;border-radius:13px;padding:14px 16px;font-size:14px}
+.rvDistribution{background:#deefef;border-radius:8px;color:#0b5a55;padding:6px 10px;font-size:14px;font-weight:600}
+.rvSplit{height:10px;background:#007e75;border-radius:6px;overflow:hidden;margin:15px 0 8px}
+.rvSplit i{display:block;height:100%;background:#c27518}
+.rvDetail h3{font-size:17px;letter-spacing:-.02em}
+.rvDistribution,.rvSeries .rvLine>b{font-size:16px}
+.rvExperiment{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#bfe1ee}
+.rvExperiment b{font-size:17px;color:white}
+.rvBalance{display:block;width:100%;height:auto;margin-top:8px;touch-action:pan-y;cursor:ew-resize;user-select:none}
+.rvBench .rvSlider+.rvSlider{border-top:0}
+.rvBench .rvSlider input{min-height:36px}
+.rvBench .rvButtons button{flex:1;font-size:14px}
+.rvBench .rvPresets{margin-top:4px}
+.rvBench .rvPresets button{font-size:13px;white-space:nowrap;gap:4px;padding:6px;min-height:35px}
+.rvBench .rvPresets svg{height:15px;width:15px}
+.rvCalc{color:#173548;line-height:1.6;font-size:15px}
+.rvCalc>b{display:block;margin-bottom:4px;font-size:16px}
+.rvCalc p{margin-top:6px}
+@media(min-width:791px) and (max-width:935px){
+ .rvTabs button{font-size:13px}
+ .rvPlot{--lead:43px;--tail:53px;padding-inline:13px}
+}
+@media(max-width:790px){
+ .rvTabs button{min-height:42px;font-size:13px}
+ .rvSeries{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px}
+ .rvPlot{--lead:40px;--tail:46px;padding:10px}
+ .rvBars button{height:28px;font-size:12px}
+ .rvDetail{padding:10px 12px}
+ .rvDetail h3{font-size:16px}
+ .rvBalance{max-width:475px;margin-inline:auto}
+ .rvBench .rvGraph{padding:14px 18px}
+}
+@media(max-width:680px){
+ .rvTabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+ .rvTabs button{min-height:39px;line-height:1.3;padding:6px 2px;border-bottom-width:2px}
+ .rvTabs button[aria-pressed=true]{background:#e5f4f1}
+ .rvSeries{grid-template-columns:1fr}
+ .rvSeries .rvPlot{max-height:285px;overflow-y:auto;scroll-padding-top:28px;scrollbar-color:#86b2c4 #102d43;scrollbar-width:thin;padding-top:0}
+ .rvRunHead{position:sticky;top:0;z-index:1;background:#102d43;min-height:30px;margin-bottom:0}
+ .rvBars button{height:32px}
+ .rvDistribution,.rvSeries .rvLine>b{font-size:14px}
+ .rvBench .rvButtons button{font-size:13px}
+ .rvBench .rvGraph{padding-inline:12px}
+ .rvBench .rvPresets button{min-width:56px;font-size:12px}
+ .rvBench .rvPresets svg{display:none}
+}
+@media(max-width:370px){
+ .rvExperiment,.rvTabs button{font-size:12px}
+ .rvExperiment b{font-size:14px}
+ .rvPlot{--lead:38px;--tail:45px}
+}
