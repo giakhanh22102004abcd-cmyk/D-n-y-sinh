@@ -144,14 +144,47 @@ function compare(){
  const [a,b]=chosen,dF=Math.abs(a.total-b.total),dE=Math.abs(a.e-b.e);
  $('#compare').innerHTML='<div class="twocol">'+[a,b].map((r,i)=>'<div class="pick"><div class="row"><select aria-label="Nhịp thứ '+(i+1)+'" data-pick="'+i+'">'+data.rows.map(v=>'<option '+(r.id===v.id?'selected ':'')+(chosen[1-i].id===v.id?'disabled':'')+'>'+v.id+'</option>').join('')+'</select><b>'+fmt(r.total)+' N</b></div><div class="track"><span style="width:'+Math.min(100,100*r.share)+'%"></span></div><div class="row"><span>Trái '+fmt(r.f1)+' N</span><span>Phải '+fmt(r.f2)+' N</span></div><p>Gối phải chịu '+pct(r.share,1)+' tải. Hợp lực '+dir(r.e)+' ('+signed(r.e)+' mm).</p></div>').join('')+'</div><p class="result">Chênh tổng lực <b>'+fmt(dF)+' N</b> · Khoảng cách giữa hai vị trí hợp lực <b>'+fmt(dE)+' mm</b>. '+(a.e*b.e<0?'Hai nhịp lệch về hai phía.':a.e*b.e>0?'Hai nhịp lệch cùng phía.':a.e===b.e?'Cả hai hợp lực ở tâm.':'Một nhịp có hợp lực ở tâm.')+'</p>';
 }
+const reportRows=[["21/12/2026", "Nhịp ép trên nộm", "17", "nhịp"], ["21/12/2026", "Cảnh báo MPU_FAULT", "17", "nhịp"], ["21/12/2026 R03", "F1", "19.48", "N"], ["21/12/2026 R03", "F2", "45.14", "N"], ["21/12/2026 R03", "Tổng lực", "64.62", "N"], ["21/12/2026 R03", "Độ lệch ngang", "5.16", "mm"], ["21/12/2026 R10", "F1", "51.62", "N"], ["21/12/2026 R10", "F2", "17.95", "N"], ["21/12/2026 R10", "Tổng lực", "69.56", "N"], ["21/12/2026 R10", "Độ lệch ngang", "-6.29", "mm"], ["R03 và R10", "Chênh lệch tổng lực", "4.94", "N"], ["R03 và R10", "Khoảng cách giữa hai vị trí hợp lực", "11.45", "mm"], ["Rà soát 19/12/2026", "Số nhịp cũ", "268", "nhịp"], ["Rà soát 19/12/2026", "Giá trị góc đứng yên", "266", "nhịp"], ["Rà soát 19/12/2026", "Vùng chạm được kiểm tra", "5", "vùng"], ["Wi-Fi 21/12/2026", "Thời gian mỗi lần thử xấp xỉ", "5", "s"], ["Wi-Fi 21/12/2026", "Ngưỡng F2", "-0.9", "N"], ["Wi-Fi 21/12/2026", "Dưới ngưỡng khi bật", "48", "mẫu"], ["Wi-Fi 21/12/2026", "Dưới ngưỡng sau khi tắt", "0", "mẫu"], ["Thiết kế M1", "Cạnh đế vuông", "140", "mm"], ["Thiết kế M1", "Cạnh tấm ép vuông", "120", "mm"], ["Thiết kế M1", "Độ dày mỗi tấm", "5", "mm"], ["Thiết kế M1", "Ngàm", "4", "cái"], ["Thiết kế M1", "Đai", "2", "cái"], ["Thiết kế M1", "Cảm biến lực", "2", "cái"], ["Thiết kế M1", "Khoảng cách hai tâm", "26", "mm"], ["Thiết kế M1", "Khoảng cách mỗi cảm biến tới tâm tấm", "13", "mm"], ["Thiết kế M1", "Tiếp xúc bụng", "2", "điểm"], ["Thiết kế M1", "Tiếp xúc lưng", "3", "điểm"], ["Tư liệu", "Ảnh thiết bị", "15", "ảnh"], ["Tư liệu", "Ảnh đơn hàng", "15", "ảnh"], ["Tư liệu", "Đơn mua hàng", "23", "đơn"], ["Tư liệu", "Tổng tiền mua hàng", "1569362", "VND"]];
 function reportFigures(){
- const rows=[["21/12/2026", "Nhịp ép trên nộm", "17", "nhịp"], ["21/12/2026", "Cảnh báo MPU_FAULT", "17", "nhịp"], ["21/12/2026 R03", "F1", "19.48", "N"], ["21/12/2026 R03", "F2", "45.14", "N"], ["21/12/2026 R03", "Tổng lực", "64.62", "N"], ["21/12/2026 R03", "Độ lệch ngang", "5.16", "mm"], ["21/12/2026 R10", "F1", "51.62", "N"], ["21/12/2026 R10", "F2", "17.95", "N"], ["21/12/2026 R10", "Tổng lực", "69.56", "N"], ["21/12/2026 R10", "Độ lệch ngang", "-6.29", "mm"], ["R03 và R10", "Chênh lệch tổng lực", "4.94", "N"], ["R03 và R10", "Khoảng cách giữa hai vị trí hợp lực", "11.45", "mm"], ["Rà soát 19/12/2026", "Số nhịp cũ", "268", "nhịp"], ["Rà soát 19/12/2026", "Giá trị góc đứng yên", "266", "nhịp"], ["Rà soát 19/12/2026", "Vùng chạm được kiểm tra", "5", "vùng"], ["Wi-Fi 21/12/2026", "Thời gian mỗi lần thử xấp xỉ", "5", "s"], ["Wi-Fi 21/12/2026", "Ngưỡng F2", "-0.9", "N"], ["Wi-Fi 21/12/2026", "Dưới ngưỡng khi bật", "48", "mẫu"], ["Wi-Fi 21/12/2026", "Dưới ngưỡng sau khi tắt", "0", "mẫu"], ["Thiết kế M1", "Cạnh đế vuông", "140", "mm"], ["Thiết kế M1", "Cạnh tấm ép vuông", "120", "mm"], ["Thiết kế M1", "Độ dày mỗi tấm", "5", "mm"], ["Thiết kế M1", "Ngàm", "4", "cái"], ["Thiết kế M1", "Đai", "2", "cái"], ["Thiết kế M1", "Cảm biến lực", "2", "cái"], ["Thiết kế M1", "Khoảng cách hai tâm", "26", "mm"], ["Thiết kế M1", "Khoảng cách mỗi cảm biến tới tâm tấm", "13", "mm"], ["Thiết kế M1", "Tiếp xúc bụng", "2", "điểm"], ["Thiết kế M1", "Tiếp xúc lưng", "3", "điểm"], ["Tư liệu", "Ảnh thiết bị", "15", "ảnh"], ["Tư liệu", "Ảnh đơn hàng", "15", "ảnh"], ["Tư liệu", "Đơn mua hàng", "23", "đơn"], ["Tư liệu", "Tổng tiền mua hàng", "1569362", "VND"]];
- return '<details class="panel explainer" id="reportFigures"><summary style="cursor:pointer;font-weight:700">Số liệu trong báo cáo · '+rows.length+' chỉ tiêu</summary>'+
- '<p>Ngày 21/12/2026, cả 17 nhịp đều có cảnh báo MPU_FAULT. Dùng số liệu lực để đối chiếu. Không dùng góc đo từ MPU để kết luận tư thế.</p>'+
- '<a class="link" download href="data/TN03_So_lieu_trong_bao_cao.csv">'+icon('Download')+' Tải CSV gốc</a>'+
- '<div class="tablewrap"><table aria-label="Số liệu trong báo cáo TN03"><thead><tr><th>Nhóm</th><th>Chỉ tiêu</th><th>Giá trị</th><th>Đơn vị</th></tr></thead><tbody>'+
- rows.map(([group,label,value,unit])=>'<tr><td>'+text(group)+'</td><td>'+text(label)+'</td><td><b>'+Number(value).toLocaleString('vi-VN')+'</b></td><td>'+text(unit)+'</td></tr>').join('')+
- '</tbody></table></div><p>R10 giữ tổng lực 69,56 N theo Bảng 6. Hai giá trị hiển thị 51,62 N và 17,95 N cộng lại là 69,57 N, chênh 0,01 N.</p></details>';
+ const groups=[...new Set(reportRows.map(r=>r[0]))];
+ return `<details class="panel explainer" id="reportFigures" open>
+ <summary>Số liệu trong báo cáo <span>${reportRows.length} chỉ tiêu</span></summary>
+ <div class="rfTools">
+ <label><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="rfSearch" aria-label="Tìm chỉ tiêu" placeholder="Tìm lực, R03, Wi-Fi…" autocomplete="off"></label>
+ <select id="rfGroup" aria-label="Lọc theo nhóm"><option value="">Tất cả nhóm</option>${groups.map(g=>'<option>'+text(g)+'</option>').join('')}</select>
+ <button type="button" id="rfReset">Xóa lọc</button></div>
+ <div class="rfMeta"><span role="status" id="rfCount"></span><button type="button" id="rfExport">${icon('Download')} Tải kết quả</button>
+ <a download href="data/TN03_So_lieu_trong_bao_cao.csv">CSV gốc</a></div>
+ <div class="rfScroll" tabindex="0" role="region" aria-label="Bảng chỉ tiêu có thể cuộn">
+ <table aria-label="Số liệu trong báo cáo TN03"><thead><tr><th>Nhóm</th><th>Chỉ tiêu</th><th>Giá trị</th><th>Đơn vị</th></tr></thead><tbody></tbody></table>
+ <div id="rfEmpty" hidden>Không tìm thấy chỉ tiêu. Thử từ khóa khác hoặc xóa lọc.</div></div>
+ <div class="rfNotes"><p><b>MPU_FAULT · 17/17 nhịp</b> Ngày 21/12/2026, cả 17 nhịp đều có cảnh báo. Không dùng góc đo từ MPU để kết luận tư thế.</p>
+ <p><b>R10 · Bảng 6</b> Tổng lực trong báo cáo là 69,56 N. Hai giá trị hiển thị 51,62 N và 17,95 N cộng lại là 69,57 N, chênh 0,01 N.</p></div>
+ </details>`;
+}
+function mountReport(){
+ const root=$('#reportFigures'),q=$('#rfSearch'),group=$('#rfGroup'),save=$('#rfExport');
+ const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[,\.](?=\d)/g,'').replace(/[^a-z0-9]/g,'');
+ const index=reportRows.map(r=>r.map(fold));
+ let visible=[];
+ function filter(){
+  const words=q.value.split(/\s+/).map(fold).filter(Boolean);
+  visible=reportRows.filter((row,i)=>(!group.value||group.value===row[0])&&words.every(w=>index[i].some(v=>v.includes(w))));
+  root.querySelector('tbody').innerHTML=visible.map(([g,k,v,u])=>
+    '<tr><td>'+text(g)+'</td><td>'+text(k)+'</td><td>'+Number(v).toLocaleString('vi-VN')+'</td><td>'+text(u)+'</td></tr>').join('');
+  root.querySelector('.rfScroll').scrollTop=0;
+  $('#rfCount').textContent=visible.length+' / '+reportRows.length+' chỉ tiêu';
+  $('#rfEmpty').hidden=visible.length>0;
+  save.disabled=!visible.length;
+  $('#rfReset').disabled=!q.value&&!group.value;
+ }
+ q.oninput=group.onchange=filter;
+ $('#rfReset').onclick=()=>{group.value=q.value='';filter();q.focus()};
+ save.onclick=()=>{
+  const csv=[['Nhóm','Chỉ tiêu','Giá trị','Đơn vị'],...visible].map(r=>r.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n');
+  download('TN03-'+visible.length+'-chi-tieu.csv','\uFEFF'+csv+'\r\n','text/csv;charset=utf-8');
+ };
+ filter();
 }
 function results(){
  let d=data,n=d.rows.length,s=d.stats;
@@ -428,7 +461,7 @@ function render(reset=true){
  }
  observed.disconnect();view.innerHTML=[project,hardware,results,historyPage,progress,docs,Live.panel,videoRoom][index]();
  if(index===1)view.insertAdjacentHTML('afterbegin',manikinPanel());
- if(index===2)compare();
+ if(index===2){compare();mountReport()}
  Live.mounted(index===6?0:1);
  if($('#plot'))observed.observe($('#plot'));
  if(reset)window.scrollTo(0,0);
