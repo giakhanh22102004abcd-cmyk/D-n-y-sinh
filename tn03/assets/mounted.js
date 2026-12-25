@@ -165,13 +165,60 @@
    const s=add(new T.PlaneGeometry(w,h),shade,x,-147.42,z,'Bóng tiếp xúc');
    s.rotation.x=-Math.PI/2;s.castShadow=s.receiveShadow=false
   }
-  return {plate,bust,straps,display,lid,scene};
+  // A08 shows separate leads disappearing beneath the shoulder strap.
+  // A06 shows the taped bundle and A04 the rear opening. The intervening
+  // bends are reconstructed, not measured. Do not infer a GPIO connection.
+  function shoulderHarness(){
+   const leads=bust.children.filter(m=>m.name.startsWith('Dây tín hiệu lưng'));
+   const parts=[];
+   function stretch(nodes,r,material,name,a,b,n){
+    const curve=new T.CatmullRomCurve3(nodes.map(p=>v(...p)));
+    const part=add(new T.TubeGeometry(curve,n,r,10,false),material,0,0,0,name,bust);
+    parts.push({part,a,b,n});return curve
+   }
+   leads.forEach((m,i)=>{
+    const start=m.geometry.parameters.path.getPointAt(1).toArray();
+    const x=86+(i-2.5)*1.95;
+    stretch([start,[start[0]-3,237,-207],[x+6,241,-204.5],[x,246,-199],
+     [86+(i-2.5)*1.14,252,-190]],1.04,m.material,'Dây qua vai',0,.19,22)
+   });
+   const sleeve=mat(0x96551e,.54,.12),tape=mat(0xe7ad33,.4,.14);
+   const path=stretch([[86,251,-192],[86,254,-184],[85,259,-164],[82,262.4,-127],
+    [81,262,-91],[80,260,-64],[78,255,-39],[77,242,-17],[77,221,5],[81,203,16],
+    [92,184,22],[101,154,28],[107,126,31],[114,94,41],[121,65,52],[130,32,84],
+    [143,5,116],[151,-25,150],[155,-57,185],at(23,-5,-41)],3.66,sleeve,'Bó dây lưng',.17,1,180);
+   for(const [a,b] of [[.008,.071],[.181,.233],[.34,.39],[.515,.56],[.75,.81],[.944,1]]){
+    const nodes=Array.from({length:10},(_,j)=>path.getPointAt(a+(b-a)*j/9).toArray());
+    stretch(nodes,4.22,tape,'Băng vàng giữ dây',.17+.83*a,.17+.83*b,12)
+   }
+   const port=part(23,-5,-41,14,10,3,1,rim,'Khe dây phía sau hộp');
+   return (u,lens=-1)=>{
+    port.visible=u>0;
+    for(const [index,{part,a,b,n}] of parts.entries()){
+     const rings=Math.floor(n*Math.min(1,Math.max(0,(u-a)/(b-a))));
+     part.visible=rings>0&&(index>=leads.length||lens<0||lens===3||Math.floor(index/2)===lens);
+     part.geometry.setDrawRange(0,rings*60)
+    }
+   }
+  }
+  if(!lesson)shoulderHarness()(1);
+  return {plate,bust,straps,display,lid,scene,shoulderHarness};
  }
  function makeMountedViewer(canvas,lesson,annotate){
   const T=window.THREE,scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,1,4000);
   const ren=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
   ren.outputColorSpace=T.SRGBColorSpace;const section=!!canvas.closest?.('.neckBox');
-  ren.setPixelRatio(section?Math.min(2,Math.max(1.7,devicePixelRatio)):Math.min(devicePixelRatio,lesson?1.45:1.7));
+  const density=section?Math.min(2,Math.max(1.7,devicePixelRatio)):Math.min(devicePixelRatio,lesson?1.45:1.7);
+  ren.setPixelRatio(density);
+  let draft=false,ratio=density;
+  // Do not rasterize a moving cutaway at print resolution. Each switch
+  // between the two budgets is made once, never inside the geometry loop.
+  function setQuality(){
+   if(!section||!canvas.clientWidth||!canvas.clientHeight)return;
+   const area=canvas.clientWidth*canvas.clientHeight;
+   const desired=Math.min(draft?Math.min(1.25,devicePixelRatio||1):density,Math.sqrt((draft?820000:2600000)/area));
+   if(desired!==ratio){ratio=desired;ren.setPixelRatio(ratio)}
+  }
   ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.shadowMap.autoUpdate=false;ren.shadowMap.needsUpdate=true;
   const pm=new T.PMREMGenerator(ren),room=new T.RoomEnvironment(),env=pm.fromScene(room,.036);
   scene.environment=env.texture;pm.dispose();room.dispose?.();
@@ -220,15 +267,37 @@
   const resize=new ResizeObserver(()=>{
    if(stopped||!canvas.clientHeight||!canvas.clientWidth)return;
    const w=canvas.clientWidth,h=canvas.clientHeight;
-   camera.aspect=w/h;size=Math.max(1,1.12/camera.aspect);camera.updateProjectionMatrix();ren.setSize(w,h,false);queue()
+   setQuality();camera.aspect=w/h;size=Math.max(1,1.12/camera.aspect);camera.updateProjectionMatrix();ren.setSize(w,h,false);queue()
   });resize.observe(canvas);
-  canvas.onpointerdown=e=>{manual=true;canvas.setPointerCapture(e.pointerId);move=null;drag=[e.clientX,e.clientY,current[0],current[1],e.pointerId]};
+  const pointers=new Map();
+  let pinch;
+  function distance(){
+   const [a,b]=pointers.values();
+   return Math.max(6,Math.hypot(a.x-b.x,a.y-b.y))
+  }
+  function startGesture(){
+   const first=pointers.values().next().value;
+   drag=pointers.size===1?[first.x,first.y,current[0],current[1],first.id]:null;
+   pinch=pointers.size===2?distance():0
+  }
+  canvas.onpointerdown=e=>{
+   if(pointers.size>=2)return;
+   manual=true;canvas.setPointerCapture(e.pointerId);move=null;
+   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,id:e.pointerId});startGesture()
+  };
   canvas.onpointermove=e=>{
+   const point=pointers.get(e.pointerId);if(!point)return;
+   point.x=e.clientX;point.y=e.clientY;
+   if(pointers.size===2){
+    const next=distance();zoom(pinch/next);pinch=next;return
+   }
    if(!drag||e.pointerId!==drag[4])return;
    current[0]=drag[2]-(e.clientX-drag[0])*.009;
    current[1]=Math.max(.05,Math.min(1.51,drag[3]+(e.clientY-drag[1])*.006));queue()
   };
-  canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+  canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{
+   if(pointers.delete(e.pointerId))startGesture()
+  };
   function zoom(factor){manual=true;move=null;current[5]=Math.max(108,Math.min(1025,current[5]*factor));queue()}
   canvas.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?.88:1.14)};
   canvas.onkeydown=e=>{
@@ -248,7 +317,10 @@
    if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){move=null;current=to}
    queue()
   }
-  return {zoom,pose,view,redraw:queue,clinical(...values){models.clinicalMode?.(...values);queue()},
+  return {zoom,pose,view,redraw:queue,clinical(...values){
+    if(section&&draft!==!!values[4]){draft=!!values[4];setQuality()}
+    models.clinicalMode?.(...values);queue()
+   },
    angle:()=>current[0],
    orbit(yaw){
     if(stopped||!Number.isFinite(yaw))return;
@@ -275,7 +347,7 @@
     '<button class="backInstall" type="button" data-nom-view="lung">'+icon('Play')+' Xem gắn ba cảm biến</button>'+
     '<a href="docs/thiet-bi.html#lung" target="_blank" rel="noopener">Ảnh A08, A06 và dữ liệu gốc ↗</a></section>'
  }
- function openMounted(initial=0){
+ function openMounted(initial=0,zone=1){
   if(typeof viewer!=='undefined')viewer?.spin?.(false);
   const tags=backNames.map((name,i)=>'<button class="backTag" data-zone="'+i+'" aria-label="Xem đỉnh lưng '+name.toLowerCase()+'" hidden>'+name+'</button>').join('');
   modal('M1 trên nộm · Bản tháng 12',
@@ -339,13 +411,13 @@
   dialog.querySelectorAll('[data-pov]').forEach(b=>b.onclick=()=>select(+b.dataset.pov));
   el.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>selectZone(+b.dataset.zone));
   el.querySelectorAll('[data-factor]').forEach(b=>b.onclick=()=>stage?.zoom(+b.dataset.factor));
-  selectZone(1);select(initial);
+  selectZone(backNames[+zone]?+zone:1);select(initial);
   const mo=new MutationObserver(()=>{if(!cv.isConnected)clean()});
   function clean(){mo.disconnect();stage?.close();stage=null;dialog.removeEventListener('close',clean)}
   mo.observe(dialog,{childList:true});dialog.addEventListener('close',clean,{once:true})
  }
  document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-mount]');if(b)openMounted(b.dataset.mount==='lung'?4:0)
+  const b=e.target.closest('[data-mount]');if(b)openMounted(b.dataset.mount==='lung'?4:0,b.dataset.backIndex)
  });
  const mode=new URLSearchParams(location.search).get('nom');
  if(mode==='3d'){

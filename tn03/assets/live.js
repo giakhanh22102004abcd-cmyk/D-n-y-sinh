@@ -9,6 +9,10 @@ window.Live=(()=>{
  const limit=240000;
  let showNext=false,recent=[];
  let frames=[],kind='idle',active=false,connected=false,dirty=false,port=null,reader=null,busy=false,finishing=false;
+ // Preserve received rows for CSV and diagnostics. Only fresh, distinctly timed
+ // force readings may move the live display, draw a curve or change the maximum.
+ let forces=[],held=0,conflicts=0,ambiguous=false,stoppedAt=null;
+ const forceOf=r=>r.luc_N??(r.f1+r.f2);
  let started='',last=0,peak=-Infinity,errors=0,reason='',gaps=0,notice='',seq=0;
  let peer={connected:false,role:null},remote=false,playback=[],cursor=0,tick=0,startT=0,paused=false,position=0;
  let beam=false,spinWasOn=false,needPlot=true,resetIndex=0,single=false;
@@ -56,7 +60,7 @@ window.Live=(()=>{
        const [t,luc_N]=fields.map((s,i)=>{
          try{return value(s)}catch(err){err.m1={invalid:[names[i]]};throw err}
        });
-       if(t<0)throw Error('Thời gian t_ms phải từ 0 trở lên.');
+       if(t<0||t>Number.MAX_SAFE_INTEGER)throw Object.assign(Error(t<0?'Thời gian t_ms phải từ 0 trở lên.':'Mốc t_ms quá lớn. Kiểm tra đơn vị thời gian.'),{m1:{invalid:['t_ms']}});
        sep=delim;return {t,luc_N};
      }
    };
@@ -85,15 +89,16 @@ window.Live=(()=>{
    '<div class="forceaxis"><div id="sharetrack"></div><span id="forcepin" hidden></span></div>'+
    '<div class="row limits"><span>−13 mm</span><span>Tâm</span><span>+13 mm</span></div>'+
    '<div class="row resultline" id="splitResult"><b id="sideNow">Độ lệch</b><b id="offsetNow">—</b></div>'+
-   '<div class="row resultline"><span>Lực đỉnh của phiên</span><b id="maxNow">—</b></div></article>'+
+   '<div class="row resultline"><span>Tổng lực lớn nhất đã ghi</span><b id="maxNow">—</b></div></article>'+
    '<div id="m1Review" hidden></div>'+
    '<div class="subsignal"><button type="button" data-fault id="usbIssue" class="small" hidden></button><span id="feednote"></span><span id="linkstate"></span></div>'+
    '<div class="sessionOpts"><div class="actions">'+action('pause','Tạm dừng','Pause')+action('end','Dừng phiên','X')+action('phone','Ghép điện thoại','phone')+action('help','Cách kết nối','CircleHelp')+'</div><a href="#du-lieu" class="link">Phân tích 17 nhịp gốc '+icon('ArrowRight')+'</a></div>'+
-   '<details class="panel telemetry"><summary>Tín hiệu bổ sung và chất lượng dữ liệu</summary><div id="optional"></div><p id="quality"></p><p id="splitInfo">Chỉ tính vị trí hợp lực khi hai kênh không âm và tổng lực từ 1 N trở lên để hạn chế nhiễu gần điểm 0. Mốc này chỉ dùng cho hiển thị.</p><p>Tần số bản tin có thể khác tốc độ chuyển đổi của cảm biến.</p><details id="recentUSB" hidden><summary>Xem 5 dòng USB gần nhất</summary><p>Chỉ để kiểm tra định dạng tại máy. Mỗi dòng xem trước tối đa 265 ký tự. Hãy ẩn thông tin riêng trước khi chia sẻ.</p><pre id="recentText"></pre></details></details></div>'+
+   '<details class="panel telemetry"><summary>Tín hiệu bổ sung và chất lượng dữ liệu</summary><div id="optional"></div><p id="quality"></p><p id="splitInfo">Chỉ tính độ lệch khi cả hai kênh không âm và tổng lực từ 1 N trở lên. Nếu tổng do máy gửi chênh quá 0,02 N so với phép cộng hai kênh, trang ẩn độ lệch để kiểm tra lại. Đây là điều kiện hiển thị trên nộm.</p><p>Tần số bản tin có thể khác tốc độ chuyển đổi của cảm biến. Các dòng có cờ mẫu mới bằng 0 hoặc trùng mốc đo vẫn được lưu trong CSV nhưng không cập nhật lực.</p><details id="recentUSB" hidden><summary>Xem 5 dòng USB gần nhất</summary><p>Chỉ để kiểm tra định dạng tại máy. Mỗi dòng xem trước tối đa 265 ký tự. Hãy ẩn thông tin riêng trước khi chia sẻ.</p><pre id="recentText"></pre></details></details></div>'+
    '<p class="scope">'+icon('Info')+'<span>Thử nghiệm trên nộm. Cần kiểm tra hiệu chuẩn theo cấu hình máy. Không dùng số đo để xác định mức lực an toàn cho người thật.</span></p>';
  }
  function newSession(source,mono=false){
     single=mono;showNext=true;recent=[];
+    forces=[];held=conflicts=0;ambiguous=false;stoppedAt=null;
     clearTimeout(tick);kind=source;active=true;frames=[];playback=[];dirty=false;peak=-Infinity;last=0;
     errors=0;reason='';notice='';gaps=0;seq=0;resetIndex=0;paused=false;position=0;cursor=0;needPlot=true;
     started=new Date().toISOString().replace(/[:.]/g,'-');
@@ -102,12 +107,30 @@ window.Live=(()=>{
  function canReplace(){return !dirty||!frames.length||confirm('Phiên trước có dữ liệu chưa tải xuống. Bạn muốn thay bằng phiên mới?')}
  function push(r,layout){
     if(!active)return;
-    if(!r||!Number.isFinite(single?r.luc_N:r.f1+r.f2)){if(kind==='usb'){beats?.invalid();health?.invalid()}return}
+    if(!r||!Number.isFinite(r.t)||r.t<0||r.t>Number.MAX_SAFE_INTEGER||
+       !Number.isFinite(single?r.luc_N:r.f1+r.f2)||!Number.isFinite(forceOf(r))||
+       (r.co_mau_moi!==undefined&&r.co_mau_moi!==0&&r.co_mau_moi!==1)){
+      if(kind==='usb'){beats?.invalid();health?.invalid()}return
+    }
     const prev=frames.at(-1);
-    if(prev&&r.t<prev.t){resetIndex=frames.length;notice='Đồng hồ máy đã khởi động lại. Đồ thị bắt đầu từ mốc mới.'}
+    if(prev&&r.t<prev.t){
+      resetIndex=frames.length;forces=[];ambiguous=false;needPlot=true;
+      notice='Mốc thời gian bị lùi. Đồ thị bắt đầu lại, CSV giữ các dòng đã nhận.'
+    }
     if(prev&&r.t-prev.t>7.5)gaps++;
-    frames.push(r);last=performance.now();needPlot=true;
-    peak=Math.max(peak,r.luc_N??(r.f1+r.f2));if(raw())dirty=true;
+    if(!prev)last=performance.now();
+    frames.push(r);if(raw())dirty=true;
+    const lastForce=forces.at(-1);
+    if(r.co_mau_moi===0)held++;
+    else if(r.t===lastForce?.t){
+      if(r.f1!==lastForce.f1||r.f2!==lastForce.f2||forceOf(r)!==forceOf(lastForce)){
+        ambiguous=true;conflicts++
+      }else held++
+    }else{
+      if(forces.length>=13000)forces=forces.slice(-6500);
+      forces.push(r);last=performance.now();needPlot=true;ambiguous=false;
+      peak=Math.max(peak,forceOf(r))
+    }
     if(kind==='usb'){beats?.frame(r);health?.frame(r,layout)}
     if(frames.length>=limit&&raw()){notice='Đủ 240.000 bản tin. Hãy lưu CSV và bắt đầu phiên mới.';end()}
  }
@@ -210,7 +233,7 @@ window.Live=(()=>{
      if(session){if(active)notice='Phiên đọc USB bị ngắt. Xem vùng cần kiểm tra trên mô hình M1.'}else notify(msg)
    }finally{
       navigator.serial.removeEventListener?.('disconnect',unplug);
-      if(session){if(active)health?.stop('lost');finishing=true;active=false;connected=false;reader=null;port=null;beats?.stop();
+      if(session){if(active)health?.stop('lost');stoppedAt??=performance.now();finishing=true;active=false;connected=false;reader=null;port=null;beats?.stop();
        if(peer.role==='host')window.M1Peer?.stop();
        window.M1FaultPanel?.tick()}
       try{stream?.releaseLock()}catch{}
@@ -219,7 +242,7 @@ window.Live=(()=>{
    }
  }
  function end(){
-   if(!active)return;if(kind==='usb')health?.stop();active=false;clearTimeout(tick);paused=false;
+   if(!active)return;if(kind==='usb')health?.stop();stoppedAt=performance.now();active=false;clearTimeout(tick);paused=false;
    beats?.stop();
    if(connected&&reader){finishing=true;reader.cancel().catch(()=>{})}
    if(kind==='viewer'&&peer.role==='viewer')window.M1Peer?.stop();
@@ -268,8 +291,8 @@ window.Live=(()=>{
    const wd=cn.clientWidth,ht=cn.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
    if(cn.width!==Math.round(wd*dpr)||cn.height!==Math.round(ht*dpr)){cn.width=Math.round(wd*dpr);cn.height=Math.round(ht*dpr)}
    const ctx=cn.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,wd,ht);
-   const sample=kind==='sample',r=frames.at(-1),maxX=sample?16:Math.max(10000,r?r.t-frames[resetIndex].t:0),minX=sample?0:maxX-10000;
-   const pts=sample?frames:frames.slice(Math.max(resetIndex,frames.length-6500)).filter(p=>p.t-frames[resetIndex].t>=minX);
+   const sample=kind==='sample',r=forces.at(-1),maxX=sample?16:Math.max(10000,r?r.t-frames[resetIndex].t:0),minX=sample?0:maxX-10000;
+   const pts=sample?forces:forces.slice(-6500).filter(p=>p.t-frames[resetIndex].t>=minX);
    const left=43,w=wd-left-14,h=ht-37;
    let max=1,min=0;
    for(const s of pts){
@@ -302,16 +325,27 @@ window.Live=(()=>{
  }
  function refresh(){
    if(!get('station'))return;
-   const r=frames.at(-1),stale=active&&raw()&&r&&performance.now()-last>2000;
+   const row=frames.at(-1),r=forces.at(-1);
+   const expired=raw()&&!!row&&(stoppedAt??performance.now())-last>=2000;
+   const stale=active&&expired;
    const sample=kind==='sample',label={idle:'Chưa kết nối',usb:'USB',sample:'Phát lại · 17 đỉnh',file:'Phát lại · CSV',viewer:'Nhận từ máy đo'}[kind];
-   const state=busy?'Chọn cổng…':finishing?'Đang ngắt…':label+(kind==='idle'?'':!active?' · Đã dừng':paused?' · Tạm dừng':!r?' · Chờ dữ liệu':stale?' · Mất tín hiệu':raw()?' · Trực tiếp':'');
-   line('signal',state);get('signal').dataset.live=stale?'stale':active&&raw()&&r?'yes':sample||kind==='file'?'recorded':'none';
-   const total=r?(r.luc_N??r.f1+r.f2):NaN;
+   const state=busy?'Chọn cổng…':finishing?'Đang ngắt…':label+(kind==='idle'?'':!active?' · Đã dừng':paused?' · Tạm dừng':stale?' · Mất tín hiệu lực':ambiguous?' · Trùng mốc đo':!r?row?' · Chờ mẫu lực mới':' · Chờ dữ liệu':raw()?' · Trực tiếp':'');
+   line('signal',state);get('signal').dataset.live=stale||active&&ambiguous?'stale':active&&raw()&&r?'yes':sample||kind==='file'?'recorded':'none';
+   const total=r?forceOf(r):NaN,sum=!single&&r?r.f1+r.f2:total;
+   const mismatch=!single&&Math.abs(total-sum)>.020000001;
+   const negative=!single&&r&&(r.f1<0||r.f2<0);
+   const issue=ambiguous?'Trùng mốc đo':mismatch?'Kiểm tra tổng lực':negative?'Có kênh âm':'';
+   const e=!single&&!expired&&!issue&&total>=1&&sum>=1?(sample?r.e:13*((r.f2-r.f1)/sum)):NaN;
+   const ready=Number.isFinite(e)&&Math.abs(e)<=13;
    const station=get('station');
-   const status=!active?(r?'stopped':'waiting'):stale?'stale':paused?'paused':r?'active':'waiting';
+   const status=!active?(row?'stopped':'waiting'):stale?'stale':paused?'paused':issue?'invalid':r?'active':'waiting';
    const source=sample?'Phát lại · '+(r?.id||'17 đỉnh'):kind==='file'?'Phát lại · CSV':kind==='viewer'?'Máy đo':kind==='usb'?'USB · Trực tiếp':'M1';
    const showNow=showNext&&status==='active';
-   if(!window.M1FaultPanel?.visible())viewer?.telemetry?.({r,mono:single,status,source},showNow);
+   // A 3D viewer can infer e from the two channels. Supply only drawable
+   // readings and use the same denominator as the live beat detector.
+   const visible=status==='active'&&(single||ready||total<1);
+   const frame=visible?(ready?{...r,e}:r):null;
+   if(!window.M1FaultPanel?.visible())viewer?.telemetry?.({r:frame,mono:single,status,source:status==='invalid'?source+' · '+issue:source},showNow);
    if(showNow)showNext=false;
    const audit=get('recentUSB');audit.hidden=kind!=='usb'||!recent.length;
    if(!audit.hidden&&audit.open)line('recentText',recent.join('\n'));
@@ -323,21 +357,19 @@ window.Live=(()=>{
      line('forceTitle',single?'Tổng lực':'Phân bố lực');
      get('wave').setAttribute('aria-label',single?'Tổng lực theo thời gian':'Diễn biến kênh trái, kênh phải và tổng lực');
    }
-   const e=!single&&r&&total>=1&&r.f1>=0&&r.f2>=0?(sample?r.e:13*(r.f2-r.f1)/total):NaN;
-   const ready=Number.isFinite(e)&&Math.abs(e)<=13.01;
    line('newtons',show(total));line('leftN',!single&&r?show(r.f1)+' N':'—');line('rightN',!single&&r?show(r.f2)+' N':'—');
-   line('offsetNow',ready?signed(e)+' mm':'—');line('maxNow',r?show(peak)+' N':'—');
-   line('sideNow',ready?(Math.abs(e)<.005?'Ở tâm':e<0?'Lệch trái':'Lệch phải'):'Độ lệch');
+   line('offsetNow',ready?signed(e)+' mm':'—');line('maxNow',Number.isFinite(peak)?show(peak)+' N':'—');
+   line('sideNow',ready?(Math.abs(e)<.005?'Ở tâm':e<0?'Lệch trái':'Lệch phải'):expired?(active?'Chờ mẫu mới':'Mất mẫu lực'):issue||(!single&&r?'Chưa đủ lực':'Độ lệch'));
    get('sharetrack').style.width=ready?100*r.f1/(r.f1+r.f2)+'%':'0%';
    get('sharetrack').parentElement.classList.toggle('hasForce',ready);
    get('forcepin').hidden=!ready;if(ready)get('forcepin').style.left=(50+50*e/13)+'%';
-   line('pointLabel',stale?'Số cuối nhận được':sample&&r?r.id:!active&&r?'Giá trị cuối':r?'Mẫu mới nhất':'Chưa có mẫu');
+   line('pointLabel',sample&&r?r.id:!r?'Chưa có mẫu':stale||ambiguous||!active?'Giá trị cuối':r!==row?'Mẫu lực gần nhất':'Mẫu mới nhất');
    line('traceTitle',sample?'Đỉnh lực từng nhịp (N)':single?'Tổng lực theo thời gian (N)':'Lực theo thời gian (N)');
    line('elapsed',sample?'21/12/2026':r?fmt((r.t-frames[resetIndex].t)/1000,1)+' s':'10 giây gần nhất');
    get('emptyScope').hidden=!!r;
-   line('emptyScope',errors?'Chưa đọc được dữ liệu. Kiểm tra định dạng và baud.':active?'Đang chờ dữ liệu từ M1…':'Kết nối USB hoặc phát lại 17 nhịp đã đo');
+   line('emptyScope',row?'Chưa có mẫu lực mới.':errors?'Chưa đọc được dữ liệu. Kiểm tra định dạng và baud.':active?'Đang chờ dữ liệu từ M1…':'Kết nối USB hoặc phát lại 17 nhịp đã đo');
    line('feedcount',sample?frames.length+' / 17 nhịp':fmt(frames.length,0)+' bản tin');
-   const past=Math.max(resetIndex,frames.length-201),delta=r?r.t-frames[past].t:0;
+   const past=Math.max(resetIndex,frames.length-201),delta=row?row.t-frames[past].t:0;
    line('feedrate',sample?'Nhịp phát lại · 1,4 s/đỉnh':delta>0&&!stale?'≈ '+fmt((frames.length-1-past)*1000/delta,1)+' dòng/s':'');
    const scan=kind==='usb'?health?.snapshot():null;
    const event=scan?.interruption?.event||scan?.alerts.find(e=>e.source!=='probe');
@@ -345,11 +377,14 @@ window.Live=(()=>{
    warning.hidden=!event;
    line('usbIssue',event?event.summary+' Xem vùng kiểm tra 3D →':'');
    const previous=event?'':scan?.lastRejected?.length&&active?'Đã nhận lại số đo. Dòng bị bỏ qua gần nhất — '+scan.lastRejected.join(' '):reason;
-   line('feednote',notice||(errors?errors+' dòng lỗi đã bỏ qua. '+previous:sample?'Dữ liệu đỉnh trong Bảng 6. Khoảng cách khi phát do phần mềm đặt.':kind==='idle'?'Chỉ dùng với mô hình nộm. Dữ liệu USB được lưu tạm trên thiết bị.':stale?'Kiểm tra cáp. Màn hình đang giữ giá trị cuối.':kind==='file'?'Phát lại theo thời gian trong tệp, không truyền sang máy khác.':'Giữ trang mở. Dừng phiên và lưu CSV trước khi thoát.'));
+   const problem=!active&&notice?notice:stale?'Đã 2 giây chưa có mẫu lực mới. Kiểm tra cáp, thời gian và cờ mẫu mới.':
+     ambiguous?'Cùng một mốc thời gian có nhiều giá trị lực. Kiểm tra cột t_ms.':
+     mismatch?'Tổng lực máy gửi chênh quá 0,02 N so với hai gối. Đã ẩn độ lệch.':'';
+   line('feednote',problem||notice||(errors?errors+' dòng lỗi đã bỏ qua. '+previous:sample?'Dữ liệu đỉnh trong Bảng 6. Khoảng cách khi phát do phần mềm đặt.':kind==='idle'?'Chỉ dùng với mô hình nộm. Dữ liệu USB được lưu tạm trên thiết bị.':kind==='file'?'Phát lại theo thời gian trong tệp, không truyền sang máy khác.':'Giữ trang mở. Dừng phiên và lưu CSV trước khi thoát.'));
    line('linkstate',peer.role?peer.status:'');
-   line('quality','Dòng lỗi '+errors+'. Khoảng cách giữa hai dòng trên 7,5 ms '+(sample?'không áp dụng':gaps)+'. '+(errors?reason:''));
+   line('quality','Dòng lỗi '+errors+'. Khoảng cách giữa hai dòng trên 7,5 ms '+(sample?'không áp dụng':gaps)+'. '+(held?'Dòng lặp hoặc chưa có lực mới '+held+'. ':'')+(conflicts?'Dòng trùng thời gian nhưng khác lực '+conflicts+'. ':'')+(errors?reason:''));
    const labels={co_mau_moi:'Cờ mẫu mới',fsr_trong:'FSR trong (ADC)',fsr_len:'FSR lên (ADC)',goc:'Góc (°)',do_lun:'Độ lún (mm)',ap_suat:'Áp suất (kPa)',ax:'ax (m/s²)',ay:'ay (m/s²)',az:'az (m/s²)',gx:'gx (°/s)',gy:'gy (°/s)',gz:'gz (°/s)',trang_thai:'Trạng thái từ máy'};
-   const opts=Object.entries(labels).filter(([k])=>r&&r[k]!==undefined).map(([k,l])=>l+' = '+String(r[k])).join('   ·   ');
+   const opts=Object.entries(labels).filter(([k])=>row&&row[k]!==undefined).map(([k,l])=>l+' = '+String(row[k])).join('   ·   ');
    line('optional',single?'Bản ghi gồm thời gian (ms) và tổng lực (N).':opts||'Chưa có kênh bổ sung từ máy.');
    for(const b of document.querySelectorAll('[data-live=usb]')){
      b.disabled=busy||finishing||(!connected&&(active||peer.role==='viewer'));
@@ -357,7 +392,7 @@ window.Live=(()=>{
    }
    for(const key of ['demo','file'])for(const b of document.querySelectorAll('[data-live='+key+']'))b.disabled=running()||peer.role==='viewer';
    const control=k=>get('station').querySelector('[data-live='+k+']');
-   control('save').disabled=!r;control('pause').hidden=!active||raw();control('end').hidden=!active;
+   control('save').disabled=!row;control('pause').hidden=!active||raw();control('end').hidden=!active;
    const pa=paused?'Tiếp tục':'Tạm dừng';if(control('pause').textContent!==pa)control('pause').innerHTML=icon(paused?'Play':'Pause')+pa;
    if(needPlot){draw();needPlot=false}
  }
@@ -402,7 +437,7 @@ window.Live=(()=>{
    onState:s=>{
       peer=s;
       if(s.role==='viewer'&&s.connected&&!remote&&!running()&&!dirty){remote=true;newSession('viewer')}
-      if(!s.role&&remote){if(kind==='viewer'){active=false;beats?.stop();notice='Đã ngắt ghép nối. Bạn có thể lưu CSV.'}remote=false}
+      if(!s.role&&remote){if(kind==='viewer'){stoppedAt??=performance.now();active=false;beats?.stop();notice='Đã ngắt ghép nối. Bạn có thể lưu CSV.'}remote=false}
    },
    onFrame:r=>{if(active&&kind==='viewer')push(r)}
  });

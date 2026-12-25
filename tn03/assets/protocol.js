@@ -78,6 +78,8 @@
       else (out.extra||(out.extra=Object.create(null)))[name]=n;
     }
     if(out.t<0)fail('Thời gian t_ms phải từ 0 trở lên.',{invalid:['t_ms']});
+    if(out.t>Number.MAX_SAFE_INTEGER)fail('Mốc t_ms quá lớn để phân biệt các mili giây. Kiểm tra đơn vị thời gian.',{invalid:['t_ms']});
+    if(!Number.isFinite(out.f1+out.f2))fail('Tổng hai kênh lực nằm ngoài phạm vi số.',{invalid:['luc1_N','luc2_N']});
     if('co_mau_moi' in out&&out.co_mau_moi!==0&&out.co_mau_moi!==1)fail('Cờ co_mau_moi chỉ nhận 0 hoặc 1.',{invalid:['co_mau_moi']});
     return out;
   }

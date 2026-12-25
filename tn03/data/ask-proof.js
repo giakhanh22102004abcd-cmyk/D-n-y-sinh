@@ -59,7 +59,7 @@ window.M1_PROOF = (() => {
     m17: item(['z07','z04'], 'TN03 dự kiến đặt cùng tải tại −10, 0 và +10 mm rồi lặp lại sau khi tháo và gá máy. ±2 mm là mục tiêu sai số.', plan, ['m2','m8','c18']),
     m18: item(['z15','z23'], 'Trong 1.000 lượt chạy cây quyết định mẫu, thời gian trung vị là 1 µs và tối đa 10 µs. Chưa đánh giá độ chính xác phân loại.', iii(10,'Bảng 5'), ['proof','m19','limits']),
     m19: item(['setup','hinh-2'], 'Kế hoạch dự kiến tuyển 52–60 sinh viên từ 18 tuổi và chia ngẫu nhiên vào hai nhóm. TN03 chưa triển khai trên người học.', iii(7,'Mục 2.4.1'), ['sample','proof','m20']),
-    m20: item(['setup','hinh-8b'], '80,12 N là trung bình lực đỉnh trên nộm. Dự án chưa xác lập ngưỡng lực an toàn hoặc hiệu quả sơ cứu trên người.', iii(3,'Mục 1.2'), ['m7','limits','m19']),
+    m20: item(['setup','hinh-8b'], 'Bảng 7 ghi giá trị trung bình của loạt ép trên nộm. M1 chưa đo áp suất đường thở hay khả năng tống dị vật.', iii(12,'Bảng 7'), ['m7','ageScope','modelEvidence']),
 
     c1: item(['setup','z02'], 'Bảng 6 ghi hai lực và hai tín hiệu tiếp xúc bụng tại đỉnh. Cả 17 nhịp đều có tín hiệu ở cả hai vùng bụng.', iii(11,'Mục 3.3'), ['m1','m14','m20']),
     c2: item(['z02','z04'], 'Hai phương án đầu chỉ đo một kênh lực. Ở bản tháng 12, hai gối nhận tải và cảm biến màng theo dõi tiếp xúc.', iii(4,'Mục 2.1'), ['c3','pt2','pt4']),

@@ -11,7 +11,7 @@ window.M1Workbench=(()=>{
   ['Hai gối đo','Nhìn xuyên tấm ép từ trên xuống để thấy hai gối đo bên trái và bên phải.'],
   ['Tách lớp','Kéo thanh trượt để quan sát thứ tự lắp các tấm, gối đo và ngàm.'],
   ['Đường dây','Chọn một bó dây để xem hai đầu nối. Nút Soi mạch mở ảnh và thông số.'],
-  ['So sánh lực','Chọn R03 và R10 trong khung hình. Mũi tên dài hơn cho biết bên chịu lực lớn hơn trên nộm.']
+  ['So sánh lực','Chọn So sánh để xem hai nhịp cạnh nhau. Mũi tên dài hơn chỉ bên chịu lực lớn hơn trên nộm.']
  ];
  let stage,lens,palette,more,bar,guide,current=-1,requestTour=false,backFocus;
  let camera={view:'free',zoom:100};
@@ -68,6 +68,7 @@ window.M1Workbench=(()=>{
      if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
      if(!palette.hidden)closePalette(true);
      else if(more?.open)closeMore(true);
+     else if(stage.classList.contains('magnifying'))viewer.toggle('loupe');
      else if(current>=0&&!stage.classList.contains('large'))stop(true);
      else return;
      e.stopImmediatePropagation();e.preventDefault()
@@ -107,9 +108,9 @@ window.M1Workbench=(()=>{
    bar=document.createElement('div');bar.className='mbBar';
    bar.innerHTML=start+tool('data-nom-view="studio"','Orbit','Nộm 3D')+
      tool('data-nom-view="lung"','ScanLine','Gắn sau lưng')+tool('data-use-m1="throat" data-neck-3d','Layers','Giải phẫu họng')+
-     tool('data-circuit="esp"','Cpu','Soi mạch')+
+     tool('data-pair-view','Activity','So sánh lực')+
      '<details class="mbOther"><summary>'+icon('Ellipsis')+'<span>Thêm</span></summary><div class="mbList">'+
-     tool('data-parts-index','Boxes','Chi tiết 7 cụm')+tool('data-bolt="open"','Focus','Chốt M5')+
+     tool('data-circuit="esp"','Cpu','Soi mạch')+tool('data-parts-index','Boxes','Chi tiết 7 cụm')+tool('data-bolt="open"','Focus','Chốt M5')+
      tool('data-fault','ScanLine','Quét lỗi 3D')+tool('data-use-m1','Play','Cách dùng trên nộm')+
      tool('data-press','Hand','Ép với M1 3D')+'</div></details>';
    more=bar.querySelector('details');
@@ -138,6 +139,7 @@ window.M1Workbench=(()=>{
    if(nov)document.querySelector('#hero [data-rev="dec"]').click();
    backFocus=bar.querySelector('[data-walk-start]');
    if(!backFocus){stage.scrollIntoView?.({block:'nearest'});return}
+   if(stage.classList.contains('magnifying'))viewer.toggle('loupe');
    if(stage.classList.contains('large'))full();
    window.closeM1Practice?.();bar.hidden=true;guide.hidden=false;
    show(0);focus(guide.querySelector('[data-step=next]'));
@@ -167,7 +169,7 @@ window.M1Workbench=(()=>{
    const u=new URL(location.href),linked=u.searchParams.get('tour')==='1';
    if(!requestTour&&!linked)return;
    requestTour=false;
-   if(linked){u.searchParams.delete('tour');history.replaceState(history.state,'',u)}
+   if(linked){u.searchParams.delete('tour');if(u.protocol!=='file:')history.replaceState(history.state,'',u)}
    start()
  }
  return {attach,choose,build,leave,arrive}

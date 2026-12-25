@@ -13,6 +13,7 @@ window.makeM1Guide = function({all,byid,orig,readRows,fmt,adc}) {
       .replace(/\b(gia thannh|gia tien)\b/g,'chi phi').replace(/\bph[âa]n tram\b/g,'ti le')
       .replace(/\b(xem|coi|ngam nhin)\b/g,'xem')
       .replace(/\b(sao vay|the nao|lam sao|nhu the nao)\b/g,'the nao')
+      .replace(/\bluc toi da\b/g,'luc cuc dai')
       .replace(/\b(nguoi ta|tui|toi|em|con cho|bua nay|thua thay co|xin phep|cho hoi|cho minh|giup minh|minh muon|a oi|anh chi|anh oi|chi oi|cac em|cho em|cho toi|vay ban)\b/g,' ')
       .replace(/\br\s+0?(\d{1,3})\b/g,'r$1').replace(/\br0(\d)\b/g,'r$1')
       .replace(/\s+/g,' ').trim();
@@ -352,11 +353,44 @@ window.makeM1Guide = function({all,byid,orig,readRows,fmt,adc}) {
     [/\b(ho so (du thi|thi|can|gom|da|phai|tn03)|da nop|du ho so|giay to|ho so$|cam ket|du dieu kien|phe duyet|so trang bao cao)\b/,'dossier'],
     [/\b(the le|quy che|quy dinh (cuoc thi|du thi|cap tinh|thi)|van ban goc|3195|5455|1562|(?:tt|thong tu) ?84|cuoc thi|thi khkt)\b/,'rules']
   ];
+  // Resolve clinical scope before interpreting a rhythm number as a data
+  // request. Folding removes “em” from “trẻ em” and merges “học” with “hóc”.
+  function airwayTopic(q,prev){
+    const choking=/\b(bi hoc|bi sac|hoc di vat|hoc thuc an|tac duong tho|nghet tho|mac di vat)\b/.test(q);
+    const signs=/\b(ho yeu|khong (the )?(tho|ho) (duoc|noi)|khong (the )?(tho|ho)$|khong (the )?ho hieu qua|tim tai|kho tho)\b/.test(q)||
+       /\bkhong (the )?noi (duoc|noi)\b/.test(q)&&!/\b(usb|wifi|cap|cong|mach|may|m1|ket noi|day|dau|esp|tft)\b/.test(q);
+    if(signs||/\b(tac duong tho nang|tac nghen nang|bi hoc phai lam sao)\b/.test(q)||
+       /\b(dau hieu|trieu chung|nhan biet|nhan ra|lam sao.*biet).*\b(tac|hoc$|hoc di vat|bi hoc|mac di vat|nghet tho)\b/.test(q)||
+       choking&&/\b(dau hieu|trieu chung|nhan biet|lam gi|the nao|xu ly|xu tri|dang|cap cuu|ho duoc|khong noi|thi sao|nguy hiem)\b/.test(q))return 'signs';
+    if(/\b(tre (nho|con|so sinh|duoi|tren \d+|bi hoc|mot tuoi|\d+)|so sinh|nhu nhi|be \d+|duoi (mot|1) tuoi|tre va nguoi lon)\b/.test(q)||
+       /^(con |voi |cho )?tre( thi sao| khong| sao)?$/.test(q)||/\b(cho|tren|voi|nom|o|dung|ap dung) tre( |$)/.test(q)&&!/\b(nhu cho tre|do tre)\b/.test(q))return 'ageScope';
+    if(/\b420 *n\b/.test(q))return 'c6';
+    const force=/\b(luc( ep)?|ep bung|ep bao nhieu|ep the nao|ep manh|niuton|newton|bao nhieu n|\d+(_\d+)? *n|r\d+)\b/.test(q);
+    if(force&&/\b(la du|thi du|co du|da du|co dat|du (luc|manh|de|khong|chua)|the nao la dung|la dung|can thiet|can bao nhieu|bao nhieu la (dat|chuan|dung|du|tot)|phai ep|an toan|nguong (ep|luc)|luc chuan|de cuu|de (day|tong|lay|giai phong))\b/.test(q)||
+       /^(can |phai )?(ep (bung )?(bao nhieu|may|manh bao nhieu)( n| niuton| newton| kg| luc)?|luc ep (bung )?bao nhieu|bao nhieu n|mot lan ep can luc bao nhieu)$/.test(q)||
+       /\b(ap suat (trong )?duong tho|luc bao nhieu (cho|de)|bao nhieu (n|niuton|newton) (cho|de))\b/.test(q)&&!/\b(cam bien|ong|mach)\b/.test(q))return 'm20';
+    if(/\b(nguoi lon|nguoi truong thanh|do tuoi phu hop|lua tuoi|phu nu co thai|mang thai)\b/.test(q)&&!choking)return 'ageScope';
+    if(/\b(ai|gpt)\b.*\b(tren web|trong web|cua web|hoi dap|chat bot|tro ly)\b/.test(q)&&!/\b(khai bao|lam web|viet web|thiet ke|ho tro)\b/.test(q))return 'webAI';
+    if(!/\b(khai bao|quy dinh|the le|phai khai|khai ai)\b/.test(q)&&(
+       /\b(ai|tri tue nhan tao)\b.*\b(cham (dung|sai|diem|dong tac|thao tac|ky thuat|ky nang|duoc|cho nguoi tap)|chan doan|phat hien (hoc|di vat|loi)|danh gia (ky nang|nguoi tap|duoc|dung sai|thao tac)|du doan|phan loai|nhan dien|huan luyen|hoc tu)\b/.test(q)||
+       /\b(canh bao (do|tu) ai|chuc nang ai|xai ai|ai co (tu )?hoc)\b/.test(q)))return 'm18';
+    if(/\b(mo phong hay that|mo phong (3d )?.*(do that|minh chung|ket qua do|do truc tiep tu nguoi)|minh hoa hay that|canh 3d co that|minh hoa va ket qua|minh hoa hay ket qua|di vat (bat|bay|vang|ra)|tong di vat|giai phong di vat)\b/.test(q)||
+       /\b(di vat|thuc an)\b/.test(q)&&/\b(day|tong ra|bat ra|thoat ra|ra duoc|mo phong|kiem chung|chung minh|bang chung|do that|that khong|hieu qua|r\d+)\b/.test(q)&&!/\b(ho (manh |co the )?day|khi ho)\b/.test(q))return 'modelEvidence';
+    if(/\b(nap thanh mon|khi nuot|nuot .*sac|nuot .*duong tho|khep day thanh|khau cai mem|nuot (thi sao|the nao|ra sao|co che|dien ra|la gi)|co che nuot|nuot$)\b/.test(q))return 'swallow';
+    if(choking||/\b(noi mac|vi tri mac|di vat (mac|nam|ket|o dau)|mac o dau|thuc an mac|di vat.*(vi tri|o dau)|(do|phat hien|nhan biet) (duoc )?hoc|vi sao (lai )?hoc$|tac (hoan toan|mot phan))\b/.test(q))return 'throat';
+
+    if(/\bluc cuc dai\b/.test(q)&&!/\b(r\d+|cam bien|goi do|chiu tai)\b/.test(q))return 'mean';
+    if(prev&&['rows','result','mean','m7','throat','modelEvidence','ageScope'].includes(prev.id)&&/^(vay |the )?(co |da )?du (luc |manh )?(khong|chua)$/.test(q))return 'm20';
+  }
   function resolve(raw){
     const q=fold(raw),prev=memory.last;
     if(!q)return null;
     const exact=index.find(i=>i.forms[0]===q)?.item;
     if(exact)return exact;
+    const topic=airwayTopic(q,prev);
+    if(topic)return byid[topic];
+    if(/\b(bo|loai|giu|khong tinh|khong lay|khong giu|tinh ca) (di |ca |nhip |luon ){0,2}r9\b|\br9.*\b(bo di|loai ra|khong tinh)\b|\b(doi|thay|giam|ha|chon|moc|loc|chenh|nguong).*\b2 *n\b/.test(q))return byid.filterCheck;
+    if(/\b(98_1 *n|do nhay hai kenh|sai so (luc|do luc|5 *$)|15 (tren |trong )?17 dinh|dai (do |kiem tra )?luc|hieu chuan (the nao|xong chua|o muc nao|den dau))\b/.test(q))return byid.calibrationCheck;
     if(/\b(an toan|tren nguoi|nguoi that|benh nhan|nguong ep|cap cuu|hoi suc|cuu nguoi|tre em|lam tren nguoi|ep bao nhieu.*(dung|du))\b/.test(q))return byid.limits;
     if(/\b(dien thoai cua|mat khau|dia chi nha|so dien thoai|sac pin|pin dung|dung luong pin|dung duoc.*tieng|khoi luong (ca|may|bo|hop|cua)|nang.*(gam|gram|kg|ky|bao nhieu)|giai (may|nhat|thuong|nhi|ba|khuyen khich)|du bao thoi tiet|du bao gia|bao hanh|mua o dau|dat mua|bao gio ban|ten nguoi tap)\b/.test(q))return null;
     for(const [rx,id] of contestTopics)if(rx.test(q))return byid[id];

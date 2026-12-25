@@ -50,6 +50,12 @@
 .mountedView .backRead .backInstall:hover{background:#0a5a63;color:#c9fffb}
 .nvRow input{width:clamp(95px,21vw,325px);min-width:64px;flex:1 1 auto;accent-color:#6deade;margin:0;cursor:pointer}
 .nvTime{font-size:12px;color:#ceecfe;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nv .nvRow input{min-height:26px;touch-action:pan-y}
+.nvFallback .nvLabels{display:none}
+@media (min-width:1140px) and (min-height:690px){
+ .nv .nvRow button,.nv .nvModes button,.nv .nvRow .nvStep,.nv .nvBack button{font-size:14px}
+ .nv .nvTime,.nv .nvRef p,.nv .nvRef small{font-size:13px}
+}
 .nvRow .nvMore{color:var(--nv-mint);background:#1d4156}
 .nvFooter{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:#506479;padding:10px 4px 0}
 .nvFooter a{color:#00695e;font-weight:600}
@@ -169,4 +175,72 @@
 @media(max-height:535px) and (orientation:landscape){
  .nvPaired .nvStage{margin-right:38px;gap:6px}
  .nvPaired:not(.nvFallback) .nvStage{margin-top:36px}
+}
+
+/* Keep the photo, the selectable points and the playhead in independent
+   spaces. The original numbered plate remains available at full size. */
+.nvBack{display:flex;align-items:center;justify-content:center;max-width:100%;gap:4px;padding:3px;border:1px solid var(--nv-line);border-radius:12px;background:var(--nv-bg)}
+.nvBack button{min-height:33px;white-space:nowrap}
+.nvBack button[aria-pressed=true]{background:#b5f3f4;color:#082e41}
+.nvBack [data-nv=compare]{border:1px solid var(--nv-line)}
+.nvBack [data-nv=compare][aria-pressed=true]{background:#153e51;color:#91fff1;border-color:#60ded886}
+.nvLabels [data-nv-point]{position:absolute;display:block;left:-14px;top:-14px;min-height:28px;height:28px;width:calc(var(--run) + var(--tag) + 14px);padding:0;pointer-events:auto;background:transparent;border-radius:10px}
+.nvLabels [data-nv-point]:not(:disabled):hover,.nvLabels [data-nv-point]:focus-visible{background:#7cebdd21}
+.nvLabels span:has([data-nv-point]:not([hidden])) b{border-color:#aef5f1}
+.nvCompare .nvStage{display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,29%,334px);grid-template-rows:minmax(0,1fr);gap:12px;margin-inline:0 calc(var(--nv-rail) + 9px)}
+.nvRef{display:grid;grid-template-rows:minmax(0,1fr) auto;align-self:center;max-height:100%;height:min(100%,480px);min-height:0;overflow:hidden;background:#0b2136f5;border:1px solid var(--nv-line);border-radius:15px}
+.nvRef>div{padding:12px 14px;text-align:left;line-height:1.45}
+.nvRef a{font-weight:680;color:#8af3e7;font-size:14px}
+.nvRef p{margin:6px 0;color:#f0f6fa;font-size:13px;line-height:1.45}
+.nvRef small{display:block;color:#b8cce1;font-size:12px}
+.nv button[data-nv=photo]{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;min-height:0;padding:0;background:#061526;border-radius:0;cursor:zoom-in}
+.nv button[data-nv=photo]:focus-visible{outline-offset:-3px}
+.nvCrop{display:block;position:absolute;inset:0;overflow:hidden}
+.nvCrop img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 29%;transform:scale(1.41);transform-origin:50% 23%}
+.nvShoulder .nvCrop img{object-position:50% 34%;transform:scale(1.95);transform-origin:50% 33%}
+.nvRef i{position:absolute;bottom:8px;right:8px;background:#0b203ed9;border:1px solid var(--nv-line);border-radius:8px;padding:5px;display:flex;color:white}
+.nv [data-nv=close-photo]{position:absolute;inset:0;z-index:5;display:grid;place-items:center;grid-template-rows:minmax(0,1fr) auto;padding:10px;width:100%;height:100%;cursor:zoom-out;background:#07192afc}
+.nv [data-nv=close-photo] img{width:100%;height:100%;object-fit:contain;min-height:0}
+.nv [data-nv=close-photo] span{display:flex;justify-content:center;align-items:center;gap:7px;color:#112534;background:#aaf3eb;padding:9px 16px;border-radius:10px}
+.nv [data-nv=close-photo]:focus-visible{outline-offset:-4px}
+@media(max-width:850px),(max-height:655px){
+ .nvRef a,.nvRef p{font-size:12px}
+ .nvRef>div{padding:7px 9px}
+ .nvRef small{font-size:11px}
+ .nvCompare .nvStage{grid-template-columns:minmax(0,1fr) minmax(185px,30%);gap:7px}
+}
+@media(max-width:670px) and (orientation:portrait){
+ .nvBack{width:100%;gap:2px}
+ .nvBack button{flex:1;min-width:0;padding-inline:2px}
+ .nvBack [data-nv=compare]{flex:0 0 34px}
+ .nvBack [data-nv=compare] span{display:none}
+ .nvCompare .nvTools{top:calc(44% - 67px)}
+ .nvCompare .nvStage{margin:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(92px,15dvh,123px)}
+ .nvCompare .nvModel{margin-right:41px}
+ .nvCompare.nvFallback .nvModel{margin-right:0}
+ .nvRef{width:100%;height:100%;grid-template-columns:34% minmax(0,1fr);grid-template-rows:minmax(0,1fr);border-radius:11px}
+ .nvRef>div{align-self:center}
+ .nvRef p{margin:2px 0 0;line-height:1.32}
+ .nvRef small{display:none}
+ .nvRef i{bottom:4px;right:4px;padding:3px}
+ .nvShoulder .nvCrop img{transform:scale(1.93);transform-origin:50% 31%}
+}
+@media(max-width:670px) and (max-height:725px) and (orientation:portrait){
+ .nvCompare{min-height:509px}
+ .nvCompare .nvTools{top:141px}
+ .nvCompare .nvTools button{min-height:31px;padding:5px}
+ .nvBack button,.nvRef p{font-size:11px}
+}
+@media(max-height:535px) and (orientation:landscape){
+ .nvCompare .nvStage{grid-template-columns:minmax(0,1fr) minmax(112px,26%);margin:33px 38px 0 0}
+ .nvRef{height:100%;grid-template-rows:minmax(0,1fr) auto;border-radius:8px}
+ .nvRef>div{padding:3px 5px}
+ .nvRef a{font-size:10px}
+ .nvRef p,.nvRef small{display:none}
+ .nvBack{padding:1px;gap:1px}
+ .nvBack button{padding:3px 7px;font-size:11px;min-height:26px}
+}
+@media(max-height:355px) and (orientation:landscape){
+ .nv:has(.nvBack:not([hidden])) .nvTools{top:35%;gap:0}
+ .nv:has(.nvBack:not([hidden])) .nvTools button{min-height:25px;padding:3px}
 }

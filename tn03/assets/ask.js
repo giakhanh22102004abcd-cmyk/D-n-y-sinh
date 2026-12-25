@@ -41,6 +41,18 @@
    answer:p.fn+' '+p.build,why:p.material+' '+p.spec+' '+p.price,refs:[pdf(4,'Thiết kế'),pdf(5,'Ảnh nguyên mẫu'),['Ảnh cận cảnh','assets/photos/'+studyParts[i].photos[0]+'.webp'],model],next:['c3','c14','method']
  }));
  const extra=[
+ {id:'filterCheck',tag:'Kiểm chứng · Bảng 6',q:'Nếu bỏ R09 hoặc giảm mốc chênh lực thì sao?',
+   keys:['bỏ nhịp R09','nếu loại R09','còn mấy cặp khi bỏ R09','giảm mốc còn 2 N','thử mốc 2 N','thay đổi tiêu chí chọn cặp'],
+   answer:'Với mốc 5 N, có 8 cặp trái dấu trong 26 cặp thỏa điều kiện. Thử bỏ R09 thì còn 7 trong 23 cặp. Giữ đủ 17 nhịp và hạ mốc xuống 2 N thì có 2 trong 9 cặp.',
+   simple:'Khi thay cách lọc, vẫn có những cặp gần bằng tổng lực nhưng lệch sang hai phía.',
+   why:'Ở R09, cảnh báo xảy ra sau đỉnh. Bảng 6 giữ nhịp này. Hai phép thử thay đổi cách chọn cặp chỉ để đối chiếu, mỗi lần chỉ đổi một điều kiện.',
+   fact:'Các cặp có thể chung một nhịp. Tỉ lệ cặp trái dấu không cho biết tỉ lệ thực hành sai.',refs:[['Thử đổi mốc và bỏ R09','index.html?kiemchung=cap'],table,stats],next:['m9','pairs','calibrationCheck']},
+ {id:'calibrationCheck',tag:'Kế hoạch hiệu chuẩn · IIIa',q:'Dải lực nào cần kiểm tra thêm?',
+   keys:['15 trong 17 đỉnh','98,1 N','đã hiệu chuẩn xong chưa','sai số 5%','độ nhạy hai kênh'],
+   answer:'Có 15 trong 17 đỉnh dưới 98,1 N. Kế hoạch đặt mục tiêu sai số tối đa 5% tại các mức tải từ 10 đến 40 kg. Chưa thể khẳng định máy đạt mức này trong dải đã đo.',
+   simple:'Chưa biết máy đo đúng đến đâu. Cần thử thêm ở vùng lực thường gặp trên nộm.',
+   why:'Tải tĩnh 10 kg có trọng lượng khoảng 98,1 N. Cần đối chiếu từng kênh với tải chuẩn, kiểm tra tải tăng và giảm, thử các vị trí đã biết và đo lại sau khi gá máy.',
+   fact:'Thay đổi độ nhạy trên web là giả định toán học. Không có dữ liệu hiệu chuẩn mới từ thao tác này.',refs:[['Thử thay đổi độ nhạy','index.html?kiemchung=saiso'],scope,table],next:['m16','m17','filterCheck']},
  {id:'photos',q:'Ảnh gốc và video của máy thật ở đâu?',keys:['hình thật','video thực tế','video máy thật','phim thật','ảnh thực tế','ảnh thật','ảnh gốc','hình ảnh','video gốc'],answer:'Phim nguyên mẫu dài 24 giây, trong đó có 17 giây quay máy thật. Từ 00:03, bạn có thể thấy hộp điều khiển, cáp dẹt và cụm ép. Lời thuyết minh tiếng Việt thay cho âm thanh hiện trường. Trong phần Đối chiếu với máy thật, chọn từng cụm để so với mô hình có thể xoay.',why:'Ảnh và phim cho phép kiểm tra hình dáng và bố trí. Kích thước lấy theo báo cáo từng phiên bản. Chi tiết ren và đường dây trên mô hình được minh họa theo ảnh.',refs:[['15 ảnh thiết bị','docs/anh-thiet-bi.pdf'],['Ảnh khi lắp ráp','docs/lap-rap.pdf#page=1'],['Phim nguyên mẫu · 00:24','#phim-that'],['Tải MP4','media/nguyen-mau.mp4?v=m1nam'],pdf(5,'Ảnh Hình 3'),model],next:['hardware','learn','c17']},
  {id:'sample',q:'17 nhịp có đủ để kết luận không?',keys:['cỡ mẫu','đủ mẫu','17 nhịp đủ không','bao nhiêu người','mẫu nhỏ','bao nhiêu học sinh','đối tượng thử nghiệm'],answer:'17 lần ép đủ để chỉ ra ví dụ hai nhịp có tổng lực gần nhau nhưng lệch về hai phía. Số lần ép chưa cho biết số người tham gia hay mức tiến bộ của người học.',why:'Các nhịp nằm trong cùng loạt thử trên nộm. Một nhịp còn có thể xuất hiện trong nhiều cặp so sánh. Để đánh giá hiệu quả huấn luyện cần thử nghiệm có người học và tiêu chí độc lập.',refs:[table,stats,scope],next:['pairs','proof','limits']},
  {id:'sensors',q:'Có bao nhiêu cảm biến trên M1?',keys:['mấy cảm biến','số cảm biến','cảm biến nào','bao nhiêu cảm biến'],answer:'Báo cáo tháng 12 mô tả 2 gối đo lực, 5 cảm biến chạm và 1 cảm biến chuyển động MPU-6050. Trong 5 vùng chạm, có 2 vùng ở bụng và 3 vùng ở lưng.',why:'Hai gối cho biết tải mỗi bên. Các màng tiếp xúc cung cấp tín hiệu chạm. Cảm biến chuyển động theo dõi cụm ép. Ba vùng ở lưng nằm ngoài cụm bụng trong mô hình 3D.',refs:[pdf(4,'Cấu tạo'),pdf(5,'Ảnh 3a–3e'),pdf(9,'Kiểm tra')],next:['pt2','pt4','c3']},
@@ -51,7 +63,7 @@
  ];
 
  // Original contact codes from data/bang-6.csv.
- const adc={"R01": [3504, 3367], "R02": [3539, 3317], "R03": [3495, 3307], "R04": [3591, 3417], "R05": [3591, 3375], "R06": [3549, 3308], "R07": [3493, 3474], "R08": [3486, 3471], "R09": [3243, 3413], "R10": [2824, 3435], "R11": [3307, 3571], "R12": [3223, 3559], "R13": [3159, 3574], "R14": [3175, 3508], "R15": [3478, 3636], "R16": [3428, 3527], "R17": [3228, 3467]};
+ const adc=SAMPLE_TN03.contactADC;
  const all=[...intro,...extra,...partsQA,...window.TN03_QA,...window.M1_EXTRA].map(item=>{
    const proof=window.M1_PROOF[item.id]||item;
    return {...item,...proof}
@@ -172,6 +184,7 @@
  for(const id of ['mean','m7'])byid[id].work=['Cộng 17 giá trị ở cột tổng lực của Bảng 6 được '+dec(sumForce)+' N.',dec(sumForce)+' / 17 ≈ '+dec(sumForce/17)+' N. Mỗi nhịp đóng góp một đỉnh lực.'];
  for(const id of ['pairs','m6'])byid[id].pairList=filteredPairs;
  byid.pairs.work=['Có 17 cách chọn nhịp đầu và 16 cách chọn nhịp còn lại. Bỏ thứ tự, ta có 17 × 16 / 2 = 136 cặp.','Giữ '+closeCount+' cặp chênh tổng lực không quá 5 N.','Trong đó có '+filteredPairs.length+' cặp mà hai độ lệch trái dấu. Chọn một cặp để đối chiếu.'];
+ byid.swallow.why='Trong cảnh nuốt, miệng khép và lưỡi đẩy viên thức ăn về phía hầu. '+byid.swallow.why;
  const guide=makeM1Guide({all,byid,orig,readRows,fmt,adc});
  byid.pair=guide.rows([3,10]);
  const example=readRows([3,10]);
@@ -199,7 +212,8 @@
   ['Bắt đầu',['start','terms','throat','c1','method','result','origin','photos','photoSet','learn','refs','units','limits']],
   ['Cấu tạo',['hardware','sensors','x1','pt0','pt1','pt2','pt3','pt4','pt5','pt6',...Array.from({length:12},(_,i)=>'c'+(i+2)),'c17']],
   ['Đọc số liệu',['pair','calc','m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11','m12','m13','m14','mean','pairs','x2','x3','x4','x5','x6','x7','x12','x13','x14']],
-  ['Kiểm chứng',['origin','sample','proof','c18','m15','m16','m17','m18','m19','m20','gen','x8','x9','x10','x11']],
+  ['Y khoa',['swallow','throat','signs','ageScope','modelEvidence','m20','limits','refs']],
+  ['Kiểm chứng',['filterCheck','calibrationCheck','origin','sample','proof','webAI','c18','m15','m16','m17','m18','m19','m20','gen','x8','x9','x10','x11']],
   ['Chi phí',['orders','c14','d14','missingCost','toolsCost','c16','c15','u14','genCost','gen']],
   ['Sử dụng',Array.from({length:14},(_,i)=>'u'+(i+1))],
   ['Thể lệ dự thi',window.M1_EXTRA.filter(item=>item.contest).map(item=>item.id)]
@@ -210,7 +224,7 @@
  const button=(id,name)=>'<button type="button" data-question="'+id+'">'+text(name||byid[id].q)+'</button>';
  const mark='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12a3 3 0 013 3v9a3 3 0 01-3 3h-8l-6 4v-4a3 3 0 01-2-3V6a3 3 0 013-3zM7 8h9M7 12h5"/></svg>';
  root.innerHTML='<div class="askHead"><img src="assets/logo.svg" alt=""><div><h2 id="askTitle">Hỏi về M1</h2><p>Hồ sơ nghiên cứu TN03</p></div><button id="resetQA" type="button">Hỏi lại từ đầu</button><button type="button" id="exitQA" aria-label="Đóng hỏi đáp">'+icon('X')+'</button></div>'+
- '<div class="askBody"><aside class="askSide"><h3>Câu hỏi theo chủ đề</h3><div class="askTabs">'+topics.map(([t],i)=>'<button type="button" data-topic="'+i+'"'+(i===topics.length-1?' style="grid-column:1 / -1"':'')+'>'+t+'</button>').join('')+'</div><div id="askChoices"></div></aside>'+
+ '<div class="askBody"><aside class="askSide"><h3>Câu hỏi theo chủ đề</h3><div class="askTabs">'+topics.map(([t],i)=>'<button type="button" data-topic="'+i+'"'+(i===topics.length-1&&topics.length%2?' style="grid-column:1 / -1"':'')+'>'+t+'</button>').join('')+'</div><div id="askChoices"></div></aside>'+
  '<section class="askChat"><div id="askLog" role="log" aria-label="Hội thoại" aria-live="polite"></div>'+
  '<div class="askFoot"><div id="askMatches" hidden></div><form id="askForm"><input name="question" autocomplete="off" maxlength="900" aria-label="Nhập câu hỏi về M1" placeholder="Hỏi về M1, ví dụ “Máy đo thế nào?”" required><button type="submit" aria-label="Gửi câu hỏi">'+icon('ArrowRight')+'</button></form><small>Tra cứu từ hồ sơ và 17 nhịp gốc. Câu hỏi ở lại thiết bị của bạn.</small></div></section></div>';
  const log=get('#askLog'),input=get('input'),matches=get('#askMatches');
@@ -239,7 +253,7 @@
  function welcome(){
    bridge?.clear();guide.reset();input.value='';matches.hidden=true;choose(0,false);
    log.innerHTML='<div class="askWelcome"><span class="askTag">BẮT ĐẦU TÌM HIỂU</span><h3>Khi bạn ép lên nộm, M1 đo được gì?</h3><p>M1 giúp người học quan sát lực khi tập sơ cứu hóc dị vật trên nộm. Bạn có thể hỏi bằng lời của mình, xem ảnh máy thật và kiểm tra từng con số trong báo cáo.</p>'+
-     photoStrip(['setup'],true)+'<div class="askStarters">'+button('start','M1 giúp gì cho người học?')+button('method','Máy đo thế nào?')+button('origin','Số liệu lấy từ đâu?')+button('pair','So sánh R03 với R10')+button('c14','Máy hết bao nhiêu tiền?')+button('proof','Ai đã kiểm chứng?')+button('rules','Thể lệ ở đâu?')+button('declaration','Khi nào cần khai báo AI?')+'</div></div>';
+     photoStrip(['setup'],true)+'<div class="askStarters">'+button('start','M1 giúp gì cho người học?')+button('m20','Lực bao nhiêu là đủ?')+button('swallow','Khi nuốt, đường thở được bảo vệ thế nào?')+button('m18','AI đã chấm được chưa?')+button('pair','So sánh R03 với R10')+button('filterCheck','Nếu bỏ R09 thì sao?')+button('proof','Ai đã kiểm chứng?')+button('rules','Thể lệ ở đâu?')+'</div></div>';
    log.scrollTop=0;
  }
  function refLink([label,url],primary=false){
