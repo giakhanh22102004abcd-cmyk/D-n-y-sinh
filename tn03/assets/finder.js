@@ -50,6 +50,9 @@
    ['Tách dây và đầu nối','Mô hình 3D','Layers','mode:detach','cáp dẹt IDC đầu nối cảm biến bo mạch đọc màn hình ESP32-S3'],
    ['Soi mạch và thông số','Linh kiện','Cpu','mode:circuit','bo mạch chân cắm cáp dẹt ESP32-S3 tín hiệu'],
    ['Chi tiết 7 cụm','Linh kiện','Boxes','data-parts-index','bu lông ngàm ốc vít đế mica lắp ráp'],
+   ['So sánh lực hai nhịp 3D','17 nhịp trên nộm','Activity','data-pair-view','R03 R10 hai gối đo chênh lực đối chiếu'],
+   ['Xem chuyển động nuốt','Giải phẫu 3D','Layers','data-swallow-direct','lưỡi nắp thanh môn thực quản phim tua chậm'],
+   ['Soi chi tiết bằng kính lúp 3×','Cấu tạo 3D','ZoomIn','mode:loupe','phóng to soi linh kiện'],
    ['Lực 3D','Mô hình','Activity','mode:loads','F1 F2 hai gối đo R03 R10'],
    ['Theo dõi trực tiếp','Trạm đo','Activity','#theo-doi','đồ thị theo dõi dữ liệu đo thời gian thực USB'],
    ['Dữ liệu thực nghiệm','Biểu đồ','ChartColumn','#du-lieu','so sánh kết quả đo 17 nhịp R03 R10 độ lệch bảng 6'],
@@ -129,7 +132,7 @@
      }else{
        el.type='button';
        if(row.target.startsWith('data-')){
-         const [name,value='']=row.target.split('=');el.setAttribute(name,value)
+         const [name,value='']=row.target.split('=');el.setAttribute(name,value);if(name==='data-swallow-direct'){el.dataset.useM1='throat';el.dataset.neckSwallow=''}
        }
      }
      el.id='mfOption'+i;el.tabIndex=-1;el.setAttribute('role','option');el.setAttribute('aria-selected','false');
@@ -155,6 +158,14 @@
      if(target==='mode:circuit'){
        document.querySelector('#hero [data-circuit="esp"]')?.click();
        return
+     }
+     if(target==='mode:loupe'){
+       const loupe=stage.querySelector('[data-do=loupe]');
+       if(loupe.hidden&&!stage.classList.contains('flatMode')){
+         window.closeM1Practice?.();viewer?.toggle('explode')
+       }
+       if(!loupe.hidden&&loupe.getAttribute('aria-pressed')!=='true')loupe.click();
+       stage.scrollIntoView({block:'nearest'});return
      }
      const button=stage.querySelector(target==='practice'?'[data-epnom]':'.modes [data-do="'+target.slice(5)+'"]');
      if(button&&button.getAttribute('aria-pressed')!=='true')button.click();

@@ -416,6 +416,7 @@ window.initViewer=function(){
    frameBox=null;zoom=1;spin(false);return true
  }
  function clearLayers(){
+   magnifying=false;
    syncPan(true);
    traceView=null;stage.classList.remove('tracing');traces.hidden=true;
    if(wireView>=0)focusCables(-1,false);
@@ -631,8 +632,105 @@ window.initViewer=function(){
  // A second, fixed view of an actual screw. Both cameras share the same
  // scene, including thread travel, occlusion and the machined witness mark.
  const macro=new T.OrthographicCamera(-1,1,1,-1,1,78);
- const loupe=document.createElement('div');
- loupe.className='fastenerView';loupe.hidden=true;axis.append(loupe);
+ const automatic=document.createElement('div');
+ automatic.className='fastenerView';automatic.hidden=true;axis.append(automatic);
+ // The renderer's viewport and scissor APIs both take CSS pixels. Three
+ // converts to drawing-buffer pixels, including fractional display scales.
+ function inset(view,left,bottom,side){
+   ren.setScissorTest(true);
+   try{
+     ren.setViewport(left,bottom,side,side);ren.setScissor(left,bottom,side,side);
+     ren.setClearColor(0x10263d,1);
+     ren.render(scene,view)
+   }finally{
+     ren.setClearColor(0,0);ren.setScissorTest(false);
+     ren.setViewport(0,0,w,h);ren.setScissor(0,0,w,h)
+   }
+ }
+ // Manual inspection shares the main scene, layers, light and cached
+ // shadow map. The tiny camera sees the same rays at 3× the pixel density.
+ const lensButton=key('loupe'),lensCamera=new T.OrthographicCamera();
+ const normalLabel=canvas.getAttribute?.('aria-label');
+ const lens=document.createElement('div');
+ lens.className='m1Loupe';lens.hidden=true;lens.setAttribute('aria-hidden','true');
+ lens.style.cssText='position:absolute;inset:0;pointer-events:none';
+ lens.innerHTML='<svg class="loupeLead" width="100%" height="100%" style="position:absolute;inset:0" fill="none" stroke="#8af7e4"><path stroke-width="1" stroke-dasharray="4 3"/><circle r="11" stroke-width="1.6"/></svg><div class="loupePanel" style="position:absolute"><span class="loupeBadge">3×</span></div>';
+ axis.append(lens);
+ const panel=lens.querySelector('.loupePanel'),line=lens.querySelector('path'),ring=lens.querySelector('circle');
+ let magnifying=false,aim=null,lensRight=true,lastTap=null;
+ function lensAvailable(){
+   return !!lensButton&&route==='cau-tao'&&!loadMode&&!boltMode&&!lost&&!stage.classList.contains('epActive')
+ }
+ function syncLens(){
+   if(!lensButton)return;
+   lensButton.hidden=!lensAvailable();
+   if(lensButton.hidden||spinning||moving||pan.on)magnifying=false;
+   lensButton.setAttribute('aria-pressed',String(magnifying));
+   stage.classList.toggle('magnifying',magnifying);
+   if(!magnifying){lens.hidden=true;aim=lastTap=null}
+   const label=magnifying?
+     'Kính lúp 3 lần. Di chuột hoặc kéo một ngón để soi. Chạm hai lần để chọn. Dùng phím mũi tên, giữ Shift để đi nhanh. Enter chọn chi tiết. Escape tắt kính.':normalLabel;
+   if(label&&canvas.getAttribute?.('aria-label')!==label)canvas.setAttribute('aria-label',label)
+ }
+ function toggleLens(){
+   if(!lensAvailable())return false;
+   magnifying=!magnifying;
+   if(magnifying){
+     moving=spinning=pan.on=false;tween=null;clock=0;
+     automatic.hidden=true;aim=null;
+     canvas.focus({preventScroll:true})
+   }
+   sync();update();return magnifying
+ }
+ function aimAt({x,y}){
+   if(!w||!h)return;
+   aim={u:clamp(x/w),v:clamp(y/h)}
+ }
+ function initialAim(){
+   // The centre of the separated model is often empty. Start on a real,
+   // visible surface near the head unit or near the selected detail.
+   const x=pan.cx*(isWhole&&isolated<0&&wireView<0&&!traceView ? .56:1);
+   const y=pan.cy,pt=new T.Vector3();
+   let best=Infinity;
+   aimAt({x,y});
+   for(const {m,g} of pieces){
+     if(!g.visible||!m.visible||m.material===dimmed||!camera.layers.test(m.layers))continue;
+     const pos=m.geometry.attributes.position;
+     for(let j=0;j<pos.count;j+=Math.ceil(pos.count/6)){
+       pt.fromBufferAttribute(pos,j).applyMatrix4(m.matrixWorld).project(camera);
+       const px=(1+pt.x)*w/2,py=(1-pt.y)*h/2;
+       if(px<8||px>w-8||py<8||py>h-8)continue;
+       const cost=(x-px)**2+(y-py)**2;
+       if(cost<best){best=cost;aimAt({x:px,y:py})}
+     }
+   }
+ }
+ function drawLens(guard){
+   const room=w-guard,pad=w<490?7:11;
+   const side=Math.floor(Math.min(258,w*.32,h*.54,(room-2*pad-40)/2));
+   lens.hidden=!!pinch||side<42;
+   if(lens.hidden)return;
+   if(aim?.world){
+     const p=aim.world.project(camera);
+     aim=Math.abs(p.x)<=1&&Math.abs(p.y)<=1?{u:(1+p.x)/2,v:(1-p.y)/2}:null
+   }
+   if(!aim)initialAim();
+   const x=aim.u*w,y=aim.v*h;
+   if(x<room*.44)lensRight=true;
+   if(x>room*.56)lensRight=false;
+   const left=lensRight?room-pad-side:pad,bottom=h-pad-side;
+   const ux=(camera.right-camera.left)/w,uy=(camera.top-camera.bottom)/h;
+   const cx=camera.left+x*ux,cy=camera.top-y*uy,r=side/6;
+   lensCamera.copy(camera,false);
+   Object.assign(lensCamera,{left:cx-r*ux,right:cx+r*ux,top:cy+r*uy,bottom:cy-r*uy});
+   lensCamera.updateProjectionMatrix();
+   inset(lensCamera,left,bottom,side);
+   Object.assign(panel.style,{left:left+'px',top:pad+'px',width:side+'px',height:side+'px'});
+   const dx=left+side/2-x,dy=pad+side/2-y;
+   const a=13/Math.hypot(dx,dy),b=1-(side/2+1)/Math.max(Math.abs(dx),Math.abs(dy));
+   line.setAttribute('d',b>a?'M'+(x+a*dx)+' '+(y+a*dy)+' L'+(x+b*dx)+' '+(y+b*dy):'');
+   ring.setAttribute('cx',x);ring.setAttribute('cy',y)
+ }
  const seats={
    lowerScrew:['Vít lục giác chìm','Vít dưới đế',6,-2.1,-.28,-.74,.59],
    readerScrew:['Đầu vít mạch đọc','Vít mạch đọc',5.4,2.8,.52,.72,.48],
@@ -641,7 +739,7 @@ window.initViewer=function(){
  };
  function showFastener(space){
    const rig=stage.dataset.phase,seat=seats[rig];
-   loupe.hidden=true;
+   automatic.hidden=true;
    if(!seat||isolated>=0||boltMode||loadMode||wireView>=0||w<710||h<228||xray||spinning)return;
    const [name,title,span,offset,dx,dy,dz]=seat;
    const part=pieces.find(p=>p.rig===rig&&p.m.name===name&&
@@ -655,13 +753,9 @@ window.initViewer=function(){
    macro.lookAt(centre);
    macro.left=macro.bottom=-span;macro.right=macro.top=span;
    macro.updateProjectionMatrix();
-   ren.setScissorTest(true);
-   ren.setViewport(left,bottom,side,side);ren.setScissor(left,bottom,side,side);
-   ren.setClearColor(0x10263d,1);
-   ren.render(scene,macro);
-   ren.setClearColor(0,0);ren.setScissorTest(false);ren.setViewport(0,0,w,h);
-   loupe.style.cssText='left:'+left+'px;bottom:'+bottom+'px;width:'+side+'px;height:'+side+'px';
-   loupe.dataset.title=title;loupe.hidden=false
+   inset(macro,left,bottom,side);
+   automatic.style.cssText='left:'+left+'px;bottom:'+bottom+'px;width:'+side+'px;height:'+side+'px';
+   automatic.dataset.title=title;automatic.hidden=false
  }
  // A wide exploded set can have large gaps. Only constrain a pan if it
  // takes every visible part outside the inset viewport. Sample real
@@ -695,6 +789,7 @@ window.initViewer=function(){
  let shadowKey,shadowModel,shadowGhost,shadowDetail,shadowSolo;
  function draw(){
    if(!w||!h||lost)return;
+   if(magnifying&&!lensAvailable())syncLens();
    notifyCamera();
    layout();
    const bearing=Math.round(yaw*180/Math.PI);const bearingText=((bearing%360+360)%360)+'°';
@@ -760,7 +855,7 @@ window.initViewer=function(){
    limitPan(boltMode?boltParts:pieces,mid,top,scale,guard,dock);
    mid-=pan.x/scale;top+=pan.y/scale;
    const screenBoxes=groups.map(()=>[Infinity,-Infinity,Infinity,-Infinity]);
-   if(!split&&wireView<0&&!boltMode&&labels&&!spinning&&!moving&&!drag?.moved&&!loadMode&&isolated<0&&zoom<=1.5){
+   if(!magnifying&&!split&&wireView<0&&!boltMode&&labels&&!spinning&&!moving&&!drag?.moved&&!loadMode&&isolated<0&&zoom<=1.5){
      for(const {i,g,m,rig,flex,branch,baseX,baseY,baseZ,corners} of pieces){
        if(!g.visible||!m.visible)continue;
        // Label the body of each group. Detached fasteners have their own
@@ -785,7 +880,8 @@ window.initViewer=function(){
    }
    if(loadMode)alignForceGlyphs();
    ren.render(scene,camera);
-   showFastener(leftSpace+pan.x);
+   if(magnifying)drawLens(guard);
+   else showFastener(leftSpace+pan.x);
    if(loadMode)projectForces();
    if(boltMode){
      const placed=[];
@@ -798,6 +894,10 @@ window.initViewer=function(){
        if(tag.hidden)continue;
        placed.push([y,west]);tag.style.top=y+'px';tag.style.left=x+(west?-len:len)+'px';tag.style.setProperty('--stem',len+'px');
      }
+   }
+   if(magnifying){
+     traces.hidden=true;callouts.clear();pins.forEach(p=>p.b.hidden=true);
+     return
    }
    if(traceView)traceLabels(guard);
    const withKeys=!traceView&&labels&&!boltMode&&!loadMode&&!spinning&&!moving&&!drag?.moved&&!tween;
@@ -852,6 +952,11 @@ window.initViewer=function(){
    if(lost)return;
    const width=el.clientWidth,height=el.clientHeight;
    if(!width||!height){w=h=0;return}
+   // For a fullscreen resize, keep inspecting the same projected feature,
+   // even if the new aspect ratio moves the centre of the drawing area.
+   if(magnifying&&aim&&w&&h&&!drag&&!pinch&&(width!==w||height!==h)){
+     aim.world=new T.Vector3(2*aim.u-1,1-2*aim.v,0).unproject(camera)
+   }
    // Extra samples help fine traces at 1×. Bound the work on high-DPI
    // displays and never reallocate the buffer just to change a selection.
    const ratio=Math.min(2,Math.max(window.devicePixelRatio||1,1.25),Math.sqrt(2600000/(width*height)));
@@ -860,13 +965,14 @@ window.initViewer=function(){
  }
  function sync(){
    syncPan();
+   syncLens();
    setStatus();
    key('loads').hidden=isNov;
    key('loads').title=route==='theo-doi'?'Hiện hoặc ẩn lực của phiên đo':'So sánh 17 đỉnh đo trên hai gối';
    key('loads').setAttribute('aria-pressed',String(loadMode));
    key('ghost').hidden=loadMode||isolated>=0;
    key('ghost').setAttribute('aria-pressed',String(xray));
-   key('labels').hidden=loadMode||boltMode;
+   key('labels').hidden=loadMode||boltMode||magnifying;
    stage.classList.toggle('rotating',spinning);
    const cut=isolated<0&&(mode||move>0||moving);
    if(!cut){note.hidden=true;rackSelect.hidden=true}
@@ -932,6 +1038,7 @@ window.initViewer=function(){
  }
  function cameraView(name){
    if(lost||!viewKeys.includes(name))return false;
+   magnifying=false;
    syncPan(true);
    const [a,b]=views[name];
    angle=viewKeys.indexOf(name);spinning=false;
@@ -941,6 +1048,7 @@ window.initViewer=function(){
    toAngle(a,b,.44+.14*Math.min(Math.PI,arc),name);sync();notifyCamera();return true
  }
  function reset(){
+   magnifying=false;
    angle=0;zoom=1;tween=null;spinning=false;yaw=isolated===6?.51:move>.1&&isolated<0?.27:.57;
    pitch=loadMode?.28:isolated===6?.43:isolated===4?.82:move>.1&&isolated<0?.30:.57;
    if(traceView){
@@ -973,6 +1081,7 @@ window.initViewer=function(){
  }
  function explode(on,quick=false){travel(Number(on),quick)}
  function change(v){
+   if(v==='loupe')return toggleLens();
    if(v==='pan'){
      if(!canPan()||lost)return false;
      pan.on=!pan.on;
@@ -1048,12 +1157,20 @@ window.initViewer=function(){
    tween=null;spinning=false;
    if(touches.size===2){
      const {x,y,d}=fingers();
-     pinch={d:d||1,z:zoom,x:x-pan.x,y:y-pan.y};drag=null
-   }else drag={id:e.pointerId,...pt,a:yaw,b:pitch,hot,moved:false,pan:canPan()&&(pan.on||e.shiftKey)};
+     pinch={d:d||1,z:zoom,x:x-pan.x,y:y-pan.y};drag=lastTap=null
+   }else{
+     drag={id:e.pointerId,...pt,a:yaw,b:pitch,hot,moved:false,pan:canPan()&&(pan.on||e.shiftKey)};
+     if(magnifying)aimAt(pt)
+   }
    canvas.focus({preventScroll:true});sync();update()
  }
  function turn(e){
-   if(!touches.has(e.pointerId))return;
+   if(!touches.has(e.pointerId)){
+     if(magnifying&&!touches.size&&!e.buttons&&e.pointerType!=='touch'&&e.target===canvas){
+       aimAt(pointer(e));update()
+     }
+     return
+   }
    const pt=pointer(e);
    touches.set(e.pointerId,pt);
    if(pinch){
@@ -1061,6 +1178,7 @@ window.initViewer=function(){
      // moving midpoint, including a two-finger slide at constant span.
      const {x,y,d}=fingers();
      setZoom(pinch.z*d/pinch.d);
+     if(magnifying)aimAt({x:x+pan.cx,y:y+pan.cy});
      if(canPan()){
        pan.x=x-pinch.x*zoom/pinch.z;
        pan.y=y-pinch.y*zoom/pinch.z;
@@ -1070,6 +1188,11 @@ window.initViewer=function(){
    if(!drag||drag.id!==e.pointerId)return;
    const dx=pt.x-drag.x,dy=pt.y-drag.y;
    if(Math.hypot(dx,dy)>4)drag.moved=true;
+   if(magnifying){
+     if(!drag.afterPinch||dx||dy)aimAt(pt);
+     update();
+     if(!drag.pan)return
+   }
    if(!drag.moved)return;
    if(drag.pan){
      if(canPan()){pan.x+=dx;pan.y+=dy}
@@ -1086,14 +1209,23 @@ window.initViewer=function(){
    if(pinch){
      pinch=null;drag=null;
      // Lifting the second finger must not trigger a tap or a sudden orbit.
-     if(touches.size===1){const [id,v]=touches.entries().next().value;drag={id,...v,pan:true,moved:true}}
+     if(touches.size===1){const [id,v]=touches.entries().next().value;drag={id,...v,pan:true,moved:true,afterPinch:true}}
      update();
      return
    }
    const ptr=drag;drag=null;update();
-   if(!ptr||ptr.moved||e.type!=='pointerup'||loadMode||boltMode)return;
+   if(!ptr||ptr.moved||e.type!=='pointerup'||loadMode||boltMode){lastTap=null;return}
    if(ptr.hot!==undefined)return isolate(+ptr.hot);
    const pt=pointer(e);
+   if(magnifying&&e.pointerType==='touch'){
+     // A tap places the lens. A second tap on the same spot picks the part.
+     const repeat=lastTap&&e.timeStamp-lastTap.time<450&&Math.hypot(pt.x-lastTap.x,pt.y-lastTap.y)<18;
+     lastTap=repeat?null:{...pt,time:e.timeStamp};
+     if(!repeat)return
+   }
+   pickAt(pt)
+ }
+ function pickAt(pt){
    if(pt.x<0||pt.x>w||pt.y<0||pt.y>h)return;
    const ray=new T.Raycaster();ray.setFromCamera({x:2*pt.x/w-1,y:1-2*pt.y/h},camera);
    ray.layers.mask=camera.layers.mask;
@@ -1128,11 +1260,22 @@ window.initViewer=function(){
  canvas.addEventListener('webglcontextrestored',()=>{
    // Restore generated GPU textures, not only the renderer's GL state.
    reflectors();shadowKey=undefined;lost=false;w=h=0;
-   stage.classList.remove('gl-lost');resize();update();
+   stage.classList.remove('gl-lost');sync();resize();update();
  });
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){clock=0;resize();update()}});
   canvas.addEventListener('keydown',e=>{
     const cmd={'ArrowLeft':[-.14,0],'ArrowRight':[.14,0],'ArrowDown':[0,-.12],'ArrowUp':[0,.12]}[e.key];
+    if(magnifying&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&(cmd||['Escape','Enter','Home'].includes(e.key))){
+      e.preventDefault();
+      if(e.key==='Escape')return toggleLens();
+      if(e.key==='Home'){aim=null;update();return}
+      if(!aim)initialAim();
+      const x=aim.u*w,y=aim.v*h;
+      if(e.key==='Enter')return pickAt({x,y});
+      const step=e.shiftKey?32:9;
+      aimAt({x:x+Math.sign(cmd[0])*step,y:y-Math.sign(cmd[1])*step});
+      update();return
+    }
     if(cmd){tween=null;spin(false);e.preventDefault();yaw+=cmd[0];pitch=Math.max(-1.569,Math.min(1.569,pitch+cmd[1]));update()}
     if(['+','=','-','0'].includes(e.key))change(e.key==='-'?'minus':e.key==='0'?'reset':'plus')
  });

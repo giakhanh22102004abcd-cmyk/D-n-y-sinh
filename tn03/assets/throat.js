@@ -84,7 +84,17 @@
   return opened
  }
  const opened=face&&fitFace(face);
- function airway(visible){
+ const head=models.bust.children.find(obj=>obj.openMouth);
+ function airway(visible,t){
+  // The neutral scan has closed lips. Use its existing jaw offsets while
+  // swallowing and reserve the separate open shell for the obstruction.
+  if(head){
+   const smooth=x=>{const u=Math.min(1,Math.max(0,x));return u*u*(3-2*u)};
+   const close=smooth((t*30-427)/51)*(1-smooth((t*30-1002)/26));
+   const swallow=visible&&t<37;
+   head.openMouth(swallow ? .81*(1-close) : 0);
+   if(swallow)visible=false
+  }
   if(!opened)return;
   face.visible=!visible;opened.visible=visible
  }
@@ -1582,9 +1592,30 @@ const Attr=new T.BoxGeometry().attributes.position.constructor;
 const V=T.Vector3, g=new T.Group(); S.add(g)
 const C=(n)=>min(1,max(0,n)), ease=n=>{const t=C(n);return t**2*(3-2*t)},lerp=(a,b,t)=>a+(b-a)*t
 const color=h=>new T.Color(h),mats={},pool=[]
-let cursor=0;
+let cursor=0,preview=false;
+const proxies=new Map();
+function restoreDetail(dispose=false){
+ for(const [mesh,bank] of proxies){
+  if(dispose){
+   (mesh.geometry===bank.full?bank.low:bank.full).dispose()
+  }else if(mesh.geometry!==bank.full){
+   mesh.geometry=mesh.children[0].geometry=bank.full;
+   mesh.visible=bank.visible
+  }
+ }
+ if(dispose)proxies.clear()
+}
 function surface(name,positions,colors,indices,rough=.48){
  let ob=pool[cursor++], geo=ob?.geometry
+ if(preview&&ob&&!proxies.has(ob)){
+  // Use a second, reusable sampling grid only during motion. Every sample
+  // evaluates the film's surface directly. No cross-fade between poses.
+  const full=geo;
+  geo=new T.BoxGeometry();geo.clearGroups();geo.deleteAttribute("normal");geo.deleteAttribute("uv");
+  geo.setAttribute('position',new Attr(positions,3));geo.setAttribute('color',new Attr(colors,3));geo.setIndex(indices);
+  proxies.set(ob,{full,low:geo,visible:ob.visible});
+  ob.geometry=ob.children[0].geometry=geo
+ }
  if(!ob||geo.attributes.position.count!==positions.length/3){
    if(ob){g.remove(ob);ob.geometry.dispose()}
    geo=new T.BoxGeometry();geo.clearGroups();geo.deleteAttribute("normal");geo.deleteAttribute("uv")
@@ -1650,9 +1681,20 @@ const staticSheets=new Set(['buccal sulcus','continuous gingiva and palatoglossa
  'attached maxillary gingiva and palatal mucoperiosteum','buccal vestibule adjoining lower lip',
  'fibrous attachment on the inner mandibular cortex','lateral continuation of the mandibular body']);
 function sheet(name,F,cols,uSteps=64,vSteps=20,r=.66){
- const prior=pool[cursor],row=vSteps+1,count=(uSteps+1)*row;
+ const prior=pool[cursor];
  if(prior?.name===name&&staticSheets.has(name)){cursor++;return prior}
- const reuse=prior?.geometry.attributes.position.count===count;
+ if(preview){
+  const bank=proxies.get(prior);
+  if(bank&&prior.geometry===bank.full){
+   bank.visible=prior.visible;
+   prior.geometry=prior.children[0].geometry=bank.low
+  }
+  const leaf=name==='epiglottis',food=name==='food bolus';
+  uSteps=leaf?76:food?32:Math.max(12,Math.ceil(uSteps/4));
+  vSteps=leaf?18:food?20:Math.max(7,Math.ceil(vSteps/4));
+ }
+ const row=vSteps+1,count=(uSteps+1)*row;
+ const reuse=prior?.geometry.attributes.position.count===count&&(!preview||proxies.has(prior));
  const p=reuse?prior.geometry.attributes.position.array:new Float32Array(count*3);
  const co=reuse?prior.geometry.attributes.color.array:new Float32Array(count*3);
  const idx=reuse?null:new Array(6*uSteps*vSteps),cs=cols.map(color);
@@ -1904,7 +1946,8 @@ span('gingiva at the lower incisors',[[192,305],[207,295],[228,300],[247,314]],[
 }
 
 const fixed=cursor
-return t=>{
+function build(t,draft=false){
+ preview=draft;
  cursor=fixed;
  const e=(a,b)=>ease((t-a)/(b-a)),pulse=(a,b,c,d)=>e(a,b)*(1-e(c,d))
  const close=pulse(427/30,478/30,1002/30,1028/30);
@@ -2490,17 +2533,20 @@ return t=>{
  const path2=t<46?[[36.78,308,221,21,17,0],[37,308,221,21,17,0],[38.3,366,226,22,18,.44],[39.28,431,270,24,21,.92],[40.4,421,342,29,24,1.1]]:
  [[46,438,339,15,12,-.28],[54.4,438,339,15,12,-.28],[54.85,432,285,16,12,-.66],[55.21,412,257,17,13,-1.25],[55.65,366,228,16,12,-2.15],[56,319,219,17,13,-3.55],[56.39,227,242,17,9.5,-3.4],[56.71,163,263,17,13,-5.1],[57.49,25,292,17,13,-6.75],[58,-58,355,17,13,-7.85]]
  let [,xx,yy,l,b,r]=value(path2,t)
- ellipse('foreign body',xx,yy,64,l,b,18,0x7826e4,r,.47,.84).visible=t>=37
+ if(preview)pool[cursor++].visible=false;
+ else ellipse('foreign body',xx,yy,64,l,b,18,0x7826e4,r,.47,.84).visible=t>=37
  while(cursor<pool.length)pool[cursor++].visible=false
 }
+build.restoreDetail=restoreDetail;
+return build
 }
 
- function buildCutaway(){
+ function buildCutaway(initial){
   const relief=new T.Group();
   relief.name='Mặt cắt dọc liên tục';
   cut.add(relief);
   const build=makeSection(T,relief);
-  build(46);
+  build(initial);
   // A depth-only pass prevents the rear structures from showing
   // through at the feathered edges, including when the head rotates.
   const depth=new T.MeshBasicMaterial({side:T.DoubleSide});
@@ -2531,12 +2577,33 @@ return t=>{
   let scratch=new Float32Array(Math.max(...moving.map(m=>m.geometry.attributes.position.array.length)));
   function release(){
    depth.removeEventListener('dispose',release);
-   samples.clear();scratch=null
+   build.restoreDetail(true);samples.clear();scratch=null
   }
   depth.addEventListener('dispose',release);
-  let current=46;
-  function setFrame(t){
+  let current=initial,draft=null;
+  function setFrame(t,preview){
+   if(preview){
+    if(draft!==t)build(t,true);
+    draft=t;return
+   }
+   if(draft!=null){build.restoreDetail();draft=null}
    if(current===t)return;
+   // Only cache the named poses. Scrubbing can stop on any of 640 frames,
+   // and each unsaved stop can reuse the same high resolution buffers.
+   if(current!==46&&!poses.some(p=>p.time===current)){
+    const bank=samples.get(t);
+    if(bank) moving.forEach((mesh,i)=>{
+     const entry=bank[i],a=mesh.geometry.attributes;
+     mesh.visible=entry[0];
+     let j=1;
+     for(const attr of [a.position,a.normal,a.color]){
+      attr.array.set(entry[j++]);attr.needsUpdate=true
+     }
+    });
+    else build(t);
+    samples.delete(t);
+    current=t;return
+   }
    const restore=samples.has(t),key=restore?t:samples.keys().next().value;
    if(restore||samples.size===cacheLimit){
     const bank=samples.get(key);
@@ -2568,12 +2635,13 @@ return t=>{
   return {particle,relief,setFrame}
  }
  cut.visible=false;
- models.clinicalMode=(active,pose,obstruction)=>{
-  if(active&&!clinicalObjects)clinicalObjects=buildCutaway();
-  airway(active);
+ models.clinicalMode=(active,pose,obstruction,time,preview=false)=>{
+  const t=poses[pose]?time??poses[pose].time:46;
+  if(active&&!clinicalObjects)clinicalObjects=buildCutaway(t);
+  airway(active,t);
   cut.visible=active;
   if(clinicalObjects){
-   clinicalObjects.setFrame(poses[pose]?.time??46);
+   clinicalObjects.setFrame(t,preview);
    clinicalObjects.particle.visible=active&&obstruction&&!poses[pose]
   }
  };
@@ -2589,7 +2657,10 @@ return t=>{
   ['Dị vật',[21,322,-71],'Khối thức ăn màu tím mắc ở cửa vào thanh quản, ngay sau nắp thanh môn. Nếu lối này bị bít, không khí khó đi xuống khí quản.'],
   ...window.M1Anatomy.terms.map(([title,desc],i)=>[title,window.M1Anatomy.xyz[i],desc])
  ];
- function open(mark,view3D=false){
+ // Project time is in frames of the 30 fps source, excluding the 7 s title.
+ const FPS=30,first=426,last=1065;
+ const frameAt=i=>Math.round(poses[i].time*FPS);
+ function open(mark,view3D=false,swallowFirst=false){
   if(dialog.open&&dialog.classList.contains('neckView'))return;
   if(typeof viewer!=='undefined')viewer?.spin?.(false);
   const transport=dialog.querySelector('video');
@@ -2602,13 +2673,19 @@ return t=>{
    '<div class="neckBox"><canvas tabindex="0" aria-label="Kéo hoặc dùng các phím mũi tên để xoay đầu nộm. Phím cộng và trừ để phóng to, thu nhỏ."></canvas>'+
    '<span class="neckBusy" role="status" hidden>Đang dựng mặt cắt…</span>'+
    '<div class="neckPin" aria-hidden="true" hidden><i></i><b></b></div>'+
+   '</div><div class="neckPlayer" role="group" aria-label="Diễn tiến nuốt 3D" hidden>'+
+   '<div class="neckScene"><b></b><span></span></div>'+
+   '<div class="neckTrack"><button data-neck="play"></button><button data-neck="replay" aria-label="Phát lại từ đầu" title="Phát lại từ đầu">'+icon('RotateCcw')+'</button>'+
+   '<input type="range" data-neck="scrub" aria-label="Tua cảnh nuốt" min="'+first+'" max="'+last+'" step="1" value="'+first+'">'+
+   '<select data-neck="speed" aria-label="Tốc độ phát"><option value="1">1×</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select></div>'+
    '</div><div class="neckTools" role="group" aria-label="Góc nhìn và độ phóng đại"><button data-neck="left" aria-label="Mặt hướng trái">'+icon('ChevronLeft')+'</button><button data-neck="reset">Đặt lại</button><button data-neck="right" aria-label="Mặt hướng phải">'+icon('ChevronRight')+'</button><button data-neck="minus" aria-label="Thu nhỏ">−</button><button data-neck="plus" aria-label="Phóng to">+</button></div>'+
    '<div class="neckSwitch"><label><input type="checkbox" checked data-neck="object">Dị vật</label><label><input type="checkbox" checked data-neck="label">Chú thích</label></div>'+
    '</section>'+
    '<aside><div class="neckChooser"><div class="neckStep"><button data-neck="prev" aria-label="Mốc trước">'+icon('ChevronLeft')+'</button><span role="status"></span><button data-neck="next" aria-label="Mốc sau">'+icon('ChevronRight')+'</button></div><select aria-label="Chọn mốc giải phẫu" class="neckList">'+points.map(([n],i)=>'<option value="'+i+'"'+(!i?' hidden':'')+'>'+(i?i+'. ':'')+n+'</option>').join('')+'</select>'+
    '<button data-neck="focus" aria-pressed="false">'+icon('Focus')+'<span>Xem gần mốc này</span></button></div>'+
    '<div class="neckSwallow" hidden><div class="eyebrow">Ba thời điểm khi nuốt</div>'+poses.map(({title},i)=>'<button data-phase="'+i+'"><b>'+(i+1)+'</b>'+title+'</button>').join('')+
-   '<button data-neck="film">'+icon('Play')+'<span>Xem trong phim</span></button></div>'+
+   '<button data-neck="film">'+icon('Play')+'<span>Xem trong phim</span></button>'+
+   '<p class="neckNote">Khối tím là viên thức ăn. Hình nhìn nghiêng chiếu đường đi ở hai bên cửa vào thanh quản lên cùng một mặt phẳng.</p></div>'+
    '<div class="neckInfo" aria-live="polite"><h3></h3><p></p></div>'+
    '<a class="btn blue" href="docs/giai-phau-m1.html#doi-chieu" style="color:white" target="_blank" rel="noopener">Xem chậm từng cảnh ↗</a><button class="btn" data-nom-view="gan">Gắn M1 lên nộm</button>'+
    '<p class="neckLimit">Bật “Dị vật” để xem vị trí có thể bị bít. M1 không đo được độ tắc đường thở.</p>'+
@@ -2655,6 +2732,7 @@ return t=>{
    b.style.transform='translate('+(dir*reach-(dir<0?b.offsetWidth:0))+'px,'+(dy-b.offsetHeight/2)+'px)'
   }
   function display(type){
+   if(type!=='three')pause();
    grid.hidden=type!=='three';study.hidden=type!=='study';plate.hidden=type!=='chart';
    if(type==='chart'){if(region>0)focus.select(region-1);focus.overview()}
    chart=type!=='three';
@@ -2669,7 +2747,9 @@ return t=>{
      cv.hidden=false;
      boot();
      chooser.inert=q('.neckModes').inert=false;
-     cv.hidden=q('.neckTools').hidden=q('.neckSwitch').hidden=!stage;
+     cv.hidden=q('.neckTools').hidden=!stage;
+     q('.neckSwitch').hidden=!stage||phase>=0;
+     player.inert=!stage;
      if(!stage||!stage.redraw)busy.hidden=true;
      grid.setAttribute('aria-busy','false')
     }))
@@ -2694,7 +2774,97 @@ return t=>{
    if(n===0&&!ctrl('object').checked){ctrl('object').checked=true;update()}
    if(cam)project(cam)
   }
-  function update(){stage?.clinical(true,phase,phase<0&&ctrl('object').checked)}
+  const player=q('.neckPlayer'),slider=ctrl('scrub'),speed=ctrl('speed'),play=ctrl('play');
+  const scenes=(mediaM1[4]?.steps||[]).filter(([s])=>s>=first/FPS+7&&s<=last/FPS+7);
+  const featureButtons=swallow.querySelectorAll('[data-phase]');
+  const sceneTitle=player.querySelector('b'),clock=player.querySelector('span'),filmLabel=ctrl('film').querySelector('span');
+  let frame=first,playing=false,tick=0,position=0,stamp=null,seeking=false;
+  const filmTime=()=>frame/FPS+7;
+  function syncPlay(){
+   const text=playing?'Tạm dừng':frame===last?'Phát lại':'Phát';
+   if(play.getAttribute('aria-label')===text)return;
+   play.setAttribute('aria-label',text);
+   play.innerHTML=icon(playing?'Pause':frame===last?'RotateCcw':'Play')+'<span>'+text+'</span>'
+  }
+  function syncTimeline(){
+   const time=filmTime(),label='00:'+Number(time.toFixed(2)).toString().replace('.',',');
+   let scene='Diễn tiến nuốt';
+   for(const [start,title] of scenes){if(time<start)break;scene=title}
+   if(sceneTitle.textContent!==scene)sceneTitle.textContent=scene;
+   slider.value=String(frame);
+   slider.setAttribute('aria-valuetext',label+' · '+scene);
+   clock.textContent='Phim '+label;
+   filmLabel.textContent='Xem phim từ '+label;
+   for(const btn of featureButtons){
+    const selected=frame===frameAt(+btn.dataset.phase);
+    if(btn.getAttribute('aria-pressed')!==String(selected))btn.setAttribute('aria-pressed',String(selected))
+   }
+   syncPlay()
+  }
+  function update(preview=false){
+   stage?.clinical(true,phase,phase<0&&ctrl('object').checked,phase>=0?frame/FPS:undefined,preview)
+  }
+  function stop(){
+   cancelAnimationFrame(tick);tick=0;stamp=null;playing=seeking=false;syncPlay()
+  }
+  function pause(){
+   if(!playing&&!seeking)return;
+   stop();update()
+  }
+  function paintFrame(n,preview){
+   frame=Math.max(first,Math.min(last,Math.round(n)));
+   syncTimeline();update(preview)
+  }
+  function animate(now=performance.now()){
+   tick=0;
+   if(!playing||!stage||chart||phase<0||closed)return;
+   if(stamp!=null)position+=Math.max(0,Math.min(now-stamp,200))*FPS*(+speed.value)/1000;
+   stamp=now;
+   const n=Math.floor(position);
+   if(n>=last){stop();paintFrame(last,false);return}
+   if(n!==frame)paintFrame(n,true);
+   tick=requestAnimationFrame(animate)
+  }
+  function run(restart){
+   if(!stage||chart||phase<0||closed||job)return;
+   stop();playing=true;
+   position=restart||frame===last?first:frame;
+   if(frame!==position)paintFrame(position,true);
+   syncPlay();tick=requestAnimationFrame(animate)
+  }
+  function seek(commit){
+   if(!stage||phase<0||chart)return;
+   if(job){cancelAnimationFrame(job);job=0;busy.hidden=true}
+   const n=+slider.value;
+   stop();
+   if(commit){paintFrame(n,false);return}
+   seeking=true;
+   tick=requestAnimationFrame(()=>{tick=0;if(seeking)paintFrame(n,true)})
+  }
+  slider.addEventListener('input',()=>seek(false));
+  slider.addEventListener('change',()=>seek(true));
+  const onVisibility=()=>{if(document.hidden)pause()};
+  document.addEventListener('visibilitychange',onVisibility);
+  grid.addEventListener('keydown',e=>{
+   if(phase<0||e.target!==cv&&e.target!==slider)return;
+   if(e.code==='Space'){
+    e.preventDefault();e.stopPropagation();
+    if(!e.repeat)playing?pause():run(false)
+   }
+  });
+  function phaseUI(index,start=false){
+   phase=index;
+   const watching=phase>=0;
+   chooser.hidden=info.hidden=q('.neckSwitch').hidden=q('.neckLimit').hidden=watching;
+   swallow.hidden=player.hidden=!watching;
+   ctrl('landmarks').setAttribute('aria-pressed',String(!watching));
+   ctrl('swallow').setAttribute('aria-pressed',String(watching));
+   if(watching){
+    tag.hidden=true;
+    frame=start?first:frameAt(index);
+    syncTimeline()
+   }
+  }
   function choose(n){
    if(!stage||phase>=0)return;
    select(n);update();stage.view(view(side()),true)
@@ -2702,21 +2872,15 @@ return t=>{
   function changePhase(index){
    if(!stage||!Number.isInteger(index)||index< -1||index>=poses.length)return;
    if(job){cancelAnimationFrame(job);busy.hidden=true;job=0}
-   if(index===phase)return;
+   stop();
+   if(index===phase&&index<0)return;
    busy.hidden=false;
    // Paint the status before the first build of each selected pose.
    job=requestAnimationFrame(()=>job=requestAnimationFrame(()=>{
     job=0;
     if(closed||chart||!stage)return;
     const switching=(phase<0)!==(index<0);
-    phase=index;
-    const watching=phase>=0;
-    chooser.hidden=info.hidden=q('.neckSwitch').hidden=q('.neckLimit').hidden=watching;
-    swallow.hidden=!watching;
-    ctrl('landmarks').setAttribute('aria-pressed',String(!watching));
-    ctrl('swallow').setAttribute('aria-pressed',String(watching));
-    for(const btn of swallow.querySelectorAll('[data-phase]'))btn.setAttribute('aria-pressed',String(+btn.dataset.phase===phase));
-    if(watching)ctrl('film').querySelector('span').textContent='Xem phim từ 00:'+Number((poses[phase].time+7).toFixed(2)).toString().replace('.',',');
+    phaseUI(index);
     if(switching)stage.view(view(side()),true);
     update();if(!stage.redraw)busy.hidden=true
    }))
@@ -2725,7 +2889,8 @@ return t=>{
    if(closed||q('.neckStill'))return;
    cv.removeEventListener('webglcontextlost',fallback);
    if(job){cancelAnimationFrame(job);job=0}
-   busy.hidden=true;phase=-1;
+   const swallowing=phase>=0;
+   stop();player.hidden=busy.hidden=true;phase=-1;
    const previous=stage;stage=null;cam=null;
    previous?.close();
    ctrl('three').textContent='Ảnh nộm 3D';
@@ -2740,7 +2905,10 @@ return t=>{
    const alt=document.createElement('div');
    alt.className='neckAlt';
    alt.innerHTML='<p>Thiết bị đang hiển thị ảnh tĩnh.</p><button data-neck="flatStudy">Xem cảnh nuốt</button>';
-   info.before(alt)
+   info.before(alt);
+   if(swallowing&&!chart){
+    display('study');study.querySelectorAll('.poses button')[1].click()
+   }
   }
   function boot(){try{
    stage=window.makeM1UsageViewer(cv,anatomyModel,project);
@@ -2754,7 +2922,11 @@ return t=>{
    if(!view3D){display('chart');focus.locate(mark-1)}
   }
   if(view3D){
-   if(region>0)ctrl('object').checked=false;
+   if(region>0||swallowFirst)ctrl('object').checked=false;
+   if(swallowFirst){
+    if(!region)select(8);
+    phaseUI(0,true);player.inert=true
+   }
    display('three')
   }
   dialog.querySelector('.neckTabs').addEventListener('click',event=>{
@@ -2767,6 +2939,7 @@ return t=>{
    if(type)display(type)
   });
   grid.addEventListener('change',e=>{
+   if(e.target===slider||e.target===speed)return;
    if(e.target===q('.neckList')){
     choose(+e.target.value);return
    }
@@ -2781,7 +2954,9 @@ return t=>{
    if(k==='flatStudy'){display('study');study.querySelectorAll('.poses button')[1].click();ctrl('study').focus({preventScroll:true})}
    if(k==='landmarks'||k==='swallow')changePhase(k==='landmarks'?-1:0);
    if(hit.hasAttribute('data-phase'))changePhase(+hit.dataset.phase);
-   if(k==='film'&&phase>=0)watchM1(4,poses[phase].time+7,true);
+   if(k==='play')playing?pause():run(false);
+   if(k==='replay')run(true);
+   if(k==='film'&&phase>=0){pause();watchM1(4,filmTime(),true)}
    if(k==='next'||k==='prev')choose(k==='next'?region%15+1:region<=1?15:region-1);
    if(k==='focus'){focusMode(!near);stage?.view(view(side()),reduced.matches)}
    if(k==='reset')focusMode(false);
@@ -2820,7 +2995,8 @@ return t=>{
   const observer=new MutationObserver(()=>{if(!grid.isConnected)cleanup()});
   function cleanup(){
    if(closed)return;
-   closed=true;cancelAnimationFrame(job);observer.disconnect();
+   closed=true;stop();cancelAnimationFrame(job);observer.disconnect();
+   document.removeEventListener('visibilitychange',onVisibility);
    dialog.removeEventListener('close',cleanup);
    cv.removeEventListener('webglcontextlost',fallback);
    touches.clear();cam=null;
@@ -2831,13 +3007,19 @@ return t=>{
  }
  document.addEventListener('click',e=>{
   const button=e.target.closest('[data-use-m1="throat"]');if(!button)return;
-  e.preventDefault();open(undefined,button.hasAttribute('data-neck-3d'))
+  const swallow=button.hasAttribute('data-neck-swallow');
+  e.preventDefault();open(undefined,swallow||button.hasAttribute('data-neck-3d'),swallow)
  });
  const url=new URL(location.href);
  if(url.searchParams.get('use')==='throat'){
   const mark=Number(url.searchParams.get('moc'));
   const view3D=url.searchParams.get('goc')==='3d';
   url.searchParams.delete('use');url.searchParams.delete('moc');if(view3D)url.searchParams.delete('goc');
-  history.replaceState(history.state,'',url);open(mark,view3D)
+  const swallow=view3D&&url.searchParams.get('nuot')==='1';
+  if(swallow)url.searchParams.delete('nuot');
+  // Some browsers prohibit rewriting a file:// query. The local page
+  // still has everything it needs to open the model.
+  try{history.replaceState(history.state,'',url)}catch(e){if(url.protocol!=='file:')throw e}
+  open(mark,view3D,swallow)
  }
 })();

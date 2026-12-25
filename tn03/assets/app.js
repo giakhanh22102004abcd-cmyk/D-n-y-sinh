@@ -147,7 +147,7 @@ function compare(){
 function results(){
  let d=data,n=d.rows.length,s=d.stats;
  return sourceTag()+title('Dữ liệu thực nghiệm','Loạt đo trên nộm ngày '+d.pressDate+' · '+n+' nhịp được ghi','<div class="actions">'+button('import','Nhập Excel','Upload')+button('csv','Xuất CSV','Download')+'</div>')+chartCards()+metrics()+
- '<article class="panel explainer"><h3>So sánh hai nhịp tại đỉnh lực</h3><div id="compare"></div><p>Với '+n+' nhịp có '+s.pairs+' cặp khác nhau. Có '+s.near+' cặp chênh tổng lực không quá '+Number(d.x.limit).toLocaleString('vi-VN')+' N, trong đó '+s.opp+' cặp lệch trái dấu. Các cặp có thể dùng chung một nhịp. Đây là thống kê mô tả với ngưỡng chọn sau đo.</p></article>'+
+ '<article class="panel explainer"><h3>So sánh hai nhịp tại đỉnh lực</h3>'+(d===SAMPLE_TN03?'<button type="button" class="pvLaunch" data-pair-view="table">'+icon('Boxes')+' Xem cặp đã chọn trong 3D</button>':'')+'<div id="compare"></div><p>Với '+n+' nhịp có '+s.pairs+' cặp khác nhau. Có '+s.near+' cặp chênh tổng lực không quá '+Number(d.x.limit).toLocaleString('vi-VN')+' N, trong đó '+s.opp+' cặp lệch trái dấu. Các cặp có thể dùng chung một nhịp. Đây là thống kê mô tả với ngưỡng chọn sau đo.</p></article>'+
  '<article class="panel explainer"><div class="row"><h3>Số đo từng nhịp</h3>'+caption()+'</div><div class="tablewrap"><table><thead><tr><th>Nhịp</th><th>F₁ trái (N)</th><th>F₂ phải (N)</th><th>Tổng (N)</th><th>eₓ (mm)</th><th>Hướng</th><th>Chạm bụng</th></tr></thead><tbody>'+
  d.rows.map(r=>'<tr '+(r.id===d.warn?.id?'class="flag"':'')+'><td>'+r.id+(r.id===d.warn?.id?' *':'')+'</td><td>'+fmt(r.f1)+'</td><td>'+fmt(r.f2)+'</td><td><b>'+fmt(r.total)+'</b></td><td>'+signed(r.e)+'</td><td>'+dir(r.e)+'</td><td>'+(r.contact?'Có':'Không')+'</td></tr>').join('')+'</tbody></table></div>'+
  (d.warn?'<p>* Lúc nhả tay ở '+d.warn.id+', kênh phải ghi '+fmt(d.warn.v)+' N. Bảng giữ giá trị tại đỉnh để đối chiếu.</p>':'')+
@@ -393,11 +393,11 @@ function render(reset=true){
      <h1>Đo lực ép bụng<br>trên nộm với <em>M1</em></h1>
      <p>Khi tập sơ cứu hóc dị vật, lực ép dồn về bên nào? Hai cảm biến dưới tấm ép đo riêng lực bên trái và bên phải.</p>
      <div class="actions"><button class="btn blue" data-film="0">${icon('Play')} Xem tổng quan <span>1:40</span></button><button class="btn" data-epnom>${icon('Hand')} Ép nộm 3D</button></div>
-     <div class="firstLinks"><button data-walk-start>${icon('Compass')} Khám phá M1</button><button data-nom-view="lung">${icon('ScanLine')} Gắn sau lưng</button><button data-use-m1="throat" data-neck-3d>${icon('Layers')} Giải phẫu họng</button><button data-fault>${icon('Focus')} Kiểm tra máy</button></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
+     <div class="firstLinks"><button data-walk-start>${icon('Compass')} Khám phá M1</button><button data-nom-view="studio">${icon('Orbit')} Nộm 3D</button><button data-fault>${icon('Focus')} Kiểm tra máy</button></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
    if(index===1){
      intro.querySelector('h1').innerHTML=nov?'Cụm ép và <em>SideDock 05</em>':'Cấu tạo mô-đun <em>M1</em>';
      intro.querySelector('.eyebrow').innerHTML=nov?'<span></span>BC-TN03 <b>/</b> MỤC 3.1':'<span></span>PHỤ LỤC IIIa <b>/</b> MỤC 2.2';
-     const f=nov?'Bản gốc dùng hai dầm chung một kênh, đế 145 mm. Màu, khoảng cách dầm và vị trí dây dùng để minh họa.':'Chọn một cụm để xem gần. Kéo để xoay, chụm hai ngón để thu phóng.';
+     const f=nov?'Bản gốc dùng hai dầm chung một kênh, đế 145 mm. Màu, khoảng cách dầm và vị trí dây dùng để minh họa.':'Kéo để xoay. Bật kính lúp 3× rồi di chuột hoặc kéo một ngón để soi chi tiết.';
      intro.querySelector('.actions').insertAdjacentHTML('beforebegin','<div class="editionPicker"><button data-rev="nov" aria-pressed="'+nov+'">Gốc · 11/2026</button><button data-rev="dec" aria-pressed="'+(!nov)+'">M1 · 12/2026</button></div><p class="revCaption">'+f+'</p>');
      const actions=intro.querySelector('.actions');
      actions.insertAdjacentHTML('afterbegin','<button data-costs class="btn">'+icon('Table2')+'Dự toán</button>');
@@ -459,7 +459,7 @@ const cmds={
  csv:()=>download('TN03-'+data.pressDate.replaceAll('/','-')+'.csv','\uFEFF'+['Nhịp;Gối trái (N);Gối phải (N);Tổng lực (N);Độ lệch (mm);Chạm bụng;Lực phải khi nhả có cảnh báo (N)',...data.rows.map(r=>[r.id,...[r.f1,r.f2,r.total,r.e].map(n=>n.toFixed(2).replace('.',',')),r.contact,r.id===data.warn?.id?String(data.warn.v).replace('.',','):''].join(';'))].join('\r\n'),'text/csv;charset=utf-8'),
  export:()=>download('TN03-nhat-ky-tien-do.json',JSON.stringify(appState,null,2),'application/json'),
  restore:()=>$('#backup').click(),
- shortcuts:()=>modal('Phím tắt','<p><b>S</b> · Mở 14 slide. Dùng <b>← →</b> để chuyển slide và <b>N</b> để đọc lời nói.</p><p><b>P</b> · Trình chiếu khi đang ở trang Theo dõi. <b>R</b> · Xoay hoặc dừng mô hình 3D.</p><p><b>Alt + H</b> · Về trang chủ. <b>8</b> · Phòng video.</p><p><b>1 – 7</b> · Dự án, theo dõi, cấu tạo, thực nghiệm, hành trình, tiến độ và tài liệu.</p><p><b>Ctrl + K</b> · Tìm trên toàn trang.</p><p><b>E</b> · Nhập Excel. <b>G</b> · Xem bộ ảnh.</p><p><b>T</b> · Lắp ráp hoặc tách lớp. <b>F</b> · Mở rộng mô hình. <b>X</b> · Nhìn xuyên tấm ép.</p><p>Chọn vùng 3D rồi dùng phím mũi tên để xoay, <b>+</b> và <b>−</b> để thu phóng, <b>0</b> để đặt lại góc nhìn.</p><p>Sau khi phóng to, giữ <b>Shift</b> và kéo hoặc dùng hai ngón để dịch mô hình.</p><p>Dùng <b>← →</b> để chuyển ảnh, <b>Esc</b> để đóng. Nhấn <b>?</b> để xem lại danh sách này.</p>')
+ shortcuts:()=>modal('Phím tắt','<p><b>S</b> · Mở 14 slide. Dùng <b>← →</b> để chuyển slide và <b>N</b> để đọc lời nói.</p><p><b>P</b> · Trình chiếu khi đang ở trang Theo dõi. <b>R</b> · Xoay hoặc dừng mô hình 3D.</p><p><b>Alt + H</b> · Về trang chủ. <b>8</b> · Phòng video.</p><p><b>1 – 7</b> · Dự án, theo dõi, cấu tạo, thực nghiệm, hành trình, tiến độ và tài liệu.</p><p><b>Ctrl + K</b> · Tìm trên toàn trang.</p><p><b>E</b> · Nhập Excel. <b>G</b> · Xem bộ ảnh.</p><p><b>T</b> · Lắp ráp hoặc tách lớp. <b>F</b> · Mở rộng mô hình. <b>X</b> · Nhìn xuyên tấm ép.</p><p>Chọn vùng 3D rồi dùng phím mũi tên để xoay, <b>+</b> và <b>−</b> để thu phóng, <b>0</b> để đặt lại góc nhìn.</p><p>Trong Cấu tạo, bật <b>Kính lúp 3×</b> rồi di chuột, kéo một ngón hoặc dùng phím mũi tên để soi. Nhấn <b>Esc</b> để tắt kính.</p><p>Sau khi phóng to, giữ <b>Shift</b> và kéo hoặc dùng hai ngón để dịch mô hình.</p><p>Dùng <b>← →</b> để chuyển ảnh, <b>Esc</b> để đóng. Nhấn <b>?</b> để xem lại danh sách này.</p>')
 };
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,a');if(!t)return;
@@ -474,7 +474,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.edit!==undefined)return editNote(+t.dataset.edit);
  const c=t.dataset.do;if(!c)return;
  if(c==='angles'&&window.M1Workbench?.choose())return;
- if(['whole','spin','closed','open','detach','reset','plus','minus','pan','motion','angles','labels','loads','ghost'].includes(c))viewer?.toggle(c);else cmds[c]?.()
+ if(['whole','spin','closed','open','detach','reset','plus','minus','pan','loupe','motion','angles','labels','loads','ghost'].includes(c))viewer?.toggle(c);else cmds[c]?.()
 });
 document.addEventListener('change',async e=>{
  const el=e.target;
