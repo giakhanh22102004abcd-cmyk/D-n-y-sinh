@@ -1,0 +1,34 @@
+#m1EvidenceLab{width:min(1030px,96vw);max-width:none;max-height:94dvh;margin:auto;padding:clamp(14px,2vw,26px);border:0;border-radius:18px;background:#f7fafc;color:#122841;overflow:auto;overscroll-behavior:contain}
+#m1EvidenceLab::backdrop{background:#071b30be;backdrop-filter:blur(4px)}
+body:has(#m1EvidenceLab[open]){overflow:hidden}
+#m1EvidenceLab .rvHead,.rvSwitch,.rvStates{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#m1EvidenceLab .rvHead{justify-content:space-between;flex-wrap:nowrap}
+#m1EvidenceLab small{color:#006b64;font-size:11px;font-weight:700;letter-spacing:.08em}
+#m1EvidenceLab h2{margin:4px 0;font-size:clamp(21px,3vw,29px);line-height:1.2;letter-spacing:-.03em}
+#m1EvidenceLab h3{font-size:20px;margin:0 0 12px}
+#m1EvidenceLab button,#m1EvidenceLab select{width:auto;background:white;border:1px solid #c3d4e2;border-radius:10px;font:600 14px Be,sans-serif;padding:9px 12px;min-height:38px;color:#143251;cursor:pointer}
+#m1EvidenceLab button[aria-pressed=true]{background:#00675f;color:white;border-color:#00675f}
+#m1EvidenceLab button:hover{border-color:#008478}
+#m1EvidenceLab [data-dismiss]{font:24px/1 sans-serif}
+.rvSwitch{margin:16px 0}
+#m1EvidenceLab .rvBody:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#m1EvidenceLab .rvBody>div{min-width:0}
+#m1EvidenceLab p,#m1EvidenceLab a,#m1EvidenceLab label,.rvMath{font-size:14px;line-height:1.65;margin:12px 0;color:#364e65}
+#m1EvidenceLab a{color:#00675f;text-decoration:underline}
+.rvPlot,.rvSlice{background:#0b2239;overflow:hidden;border-radius:14px;margin-top:12px;position:relative}
+.rvPlot svg,.rvSlice img{display:block;width:100%;height:auto}
+.rvMath{display:grid;gap:6px;padding:14px;background:#dcf3ef;border-radius:12px;font-variant-numeric:tabular-nums}
+.rvMath b{color:#00584e;font-size:15px}
+#m1EvidenceLab .rvLimit{background:#fff3d9;color:#664314;padding:14px;border-left:3px solid #d69027;border-radius:6px}
+#m1EvidenceLab .rvStates button{font-size:13px;padding:6px 9px}
+.rvSlice{width:min(100%,390px);margin:10px auto 0}
+.rvSlice i{position:absolute;transform:translate(-50%,-50%);width:12%;aspect-ratio:1;border:3px solid #ffde69;box-shadow:0 0 0 2px #173045,inset 0 0 0 1px #173045;border-radius:50%}
+.rvKey{text-align:center}
+#stage .epFine [data-review-m1]{color:#98fff0;background:none;font:inherit;text-decoration:underline;padding:0;border:0;cursor:pointer}
+@media(max-width:760px){
+ #m1EvidenceLab .rvBody:not([hidden]){grid-template-columns:1fr;gap:6px}
+ #m1EvidenceLab button{font-size:12px;padding:8px}
+ .rvStates{gap:5px}
+ #m1EvidenceLab .rvStates button{font-size:12px}
+ .rvSlice{width:min(85%,300px)}
+}

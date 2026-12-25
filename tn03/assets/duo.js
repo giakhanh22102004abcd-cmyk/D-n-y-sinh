@@ -13,7 +13,7 @@
  <div class="duoTools"><button data-home>Góc gốc</button><button data-front>Chính diện</button><button data-plate aria-pressed="false">Ẩn tấm ép</button>
  <button data-out aria-label="Thu nhỏ">−</button><button data-in aria-label="Phóng to">+</button></div>
  <div role="status" class="duoDelta"></div>
- <p class="duoNote">Kéo để xoay cả hai mô hình. Chiều dài mũi tên biểu diễn lực tại đỉnh. Độ lệch tính theo trục hai gối đo trên nộm.</p>`;
+ <div class="duoTools"><button data-review-m1="0">Xem sơ đồ lực và công thức</button></div><p class="duoNote">Kéo để xoay cả hai mô hình. Mũi tên chỉ tải truyền xuống hai gối ở đỉnh lực. Độ lệch tính theo trục hai gối đo trên nộm.</p>`;
  document.body.append(box);
  const get=s=>box.querySelector(s),canvas=get('canvas'),cards=[...box.querySelectorAll('.duoCard')];
  const picks=cards.map(c=>c.querySelector('select'));

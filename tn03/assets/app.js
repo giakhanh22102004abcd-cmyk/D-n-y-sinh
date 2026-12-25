@@ -437,7 +437,7 @@ function render(reset=true){
      <h1>Đo lực ép bụng<br>trên nộm với <em>M1</em></h1>
      <p>Khi tập sơ cứu hóc dị vật, lực ép dồn về bên nào? Hai cảm biến dưới tấm ép đo riêng lực bên trái và bên phải.</p>
      <div class="actions"><button class="btn blue" data-film="0">${icon('Play')} Xem tổng quan <span>1:40</span></button><button class="btn" data-epnom>${icon('Hand')} Ép nộm 3D</button></div>
-     <div class="firstLinks"><button data-walk-start>${icon('Compass')} Khám phá M1</button><button data-nom-view="lung">${icon('ScanLine')} Gắn sau lưng</button><button data-use-m1="throat" data-neck-3d>${icon('Layers')} Giải phẫu họng</button><button data-fault>${icon('Focus')} Kiểm tra máy</button></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
+     <div class="firstLinks"><button data-walk-start>${icon('Compass')} Khám phá M1</button><button data-review-m1="0">Cơ học và giải phẫu</button><button data-nom-view="lung">${icon('ScanLine')} Gắn sau lưng</button><button data-use-m1="throat" data-neck-3d>${icon('Layers')} Giải phẫu họng</button><button data-fault>${icon('Focus')} Kiểm tra máy</button></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
    if(index===1){
      intro.querySelector('h1').innerHTML=nov?'Cụm ép và <em>SideDock 05</em>':'Cấu tạo mô-đun <em>M1</em>';
      intro.querySelector('.eyebrow').innerHTML=nov?'<span></span>BC-TN03 <b>/</b> MỤC 3.1':'<span></span>PHỤ LỤC IIIa <b>/</b> MỤC 2.2';
@@ -447,6 +447,7 @@ function render(reset=true){
      actions.insertAdjacentHTML('afterbegin','<button data-costs class="btn">'+icon('Table2')+'Dự toán</button>');
      if(nov)actions.querySelector('a').outerHTML='<a href="docs/bc-tn03.pdf" class="btn" target="_blank" rel="noopener">'+icon('FileText')+'Bản gốc</a>';
      M1Workbench.build(intro,actions,nov,viewer);
+     if(!nov)intro.querySelector('.mbBar').insertAdjacentHTML('afterbegin','<button data-review-m1="0">'+icon('Layers')+'Cơ học và giải phẫu</button>');
      if(!nov)intro.querySelector('.mbBar').insertAdjacentHTML('afterbegin',duoButton);
    }
    if(viewer&&reset){

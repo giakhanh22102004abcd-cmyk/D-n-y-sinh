@@ -4,7 +4,7 @@
  'use strict';
  const duration=6;
  const eased=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
- const amount=t=>eased((t-1.42)/1.20);
+ const amount=t=>eased((t-1.42)/1.20)-eased((t-3.39)/1.16);
  const rows=['R03','R10'].map(id=>window.SAMPLE_TN03.rows.find(r=>r.id===id));
  const format=n=>n.toFixed(2).replace('.',',');
  function reading(index,t){
@@ -49,7 +49,7 @@
    </div>
    <div class="epTransport"><button type="button" data-ep="go"></button><input type="range" min="0" max="${duration}" step=".01" value="0" aria-label="Tua cảnh ép nộm và minh họa dị vật ra khỏi miệng"></div>
    <div class="epCaption"><div class="epStatus" role="status"></div>
-    <p class="epFine">M1 đo lực và vùng chạm. Số chạy và dị vật là minh họa. Đỉnh từ <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>. <a href="docs/giai-phau-m1.html#atlas15" target="_blank" rel="noopener">15 mốc giải phẫu</a></p>
+    <p class="epFine">Chỉ số đỉnh lấy từ báo cáo. Diễn biến lực và dị vật là mô phỏng. Đỉnh từ <a href="docs/bao-cao.pdf#page=11" target="_blank" rel="noopener">Bảng 6</a>. <a href="docs/giai-phau-m1.html#atlas15" target="_blank" rel="noopener">15 mốc</a> · <button data-review-m1="1">Giải thích giải phẫu</button></p>
    </div>
   </div>`;
   stage.classList.add('epActive');
@@ -67,12 +67,11 @@
    slider.value=t;
    airway.seek(t);
    const r=reading(index,t);
-   const phase=t===0?'M1 trên nộm':t<1.42?'Đặt tay':t<2.25?'Ép tấm M1':
-    t<3.9?'Dị vật ra khỏi miệng':t<4.55?'Nhả tay':r.id+(r.e<0?' · Lệch trái':' · Lệch phải');
-   tell('.epStatus',phase);
+   const phase=t===0?'M1 trên nộm':t<1.42?'Đặt tay':t<2.62?'Ép tấm M1':t<3.39?'Giữ đỉnh':t<4.55?'Nhả tay':'Đã nhả tay';
+   tell('.epStatus',phase);q('[data-review-m1]').dataset.peak=r.id;
    const spoken=r.id+' · '+phase+' · '+format(t)+' giây';
    if(slider.getAttribute('aria-valuetext')!==spoken)slider.setAttribute('aria-valuetext',spoken);
-   tell('.epTotal span',r.peak?'Đỉnh '+r.id:'Tổng lực');
+   tell('.epTotal span',r.peak?'Đỉnh '+r.id:'Lực mô phỏng');
    tell('.epTotal strong',format(r.total)+' N');
    for(const [s,n] of [['.epLeft',r.f1],['.epRight',r.f2]]){
     tell(s+' b',format(n)+' N');
@@ -153,6 +152,7 @@
   root.addEventListener('click',e=>{
    const b=e.target.closest('button');if(!b)return;
    if(b.dataset.epRow!==undefined){choose(+b.dataset.epRow);return}
+   if(b.hasAttribute('data-review-m1')){pause();return}
    switch(b.dataset.ep){
     case 'go':run();break;
     case 'reset':choose(index);break;
