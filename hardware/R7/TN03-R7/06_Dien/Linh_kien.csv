@@ -1,0 +1,19 @@
+﻿Vật tư,SL,Thông số dự kiến,Ghi chú
+Mạch ESP32-S3 + TFT + bộ ép bụng M1,1 bộ,Hiện có,Giữ nguyên chức năng cũ
+FSR lưng,3,Hiện có,Đọc thêm điện áp bằng đệm trở kháng cao
+A301-100,6,Tekscan FlexiForce,Hai màng mỗi hàng
+Cặp dây mềm và đầu nối,6 bộ,Đầu 2 chân bước 2.54 mm,Đo đầu nối thật và diện tích luồn dây
+ADS131M08,2,Đầu vào đồng thời 8 kênh,IC trên cùng bo hoặc module có thể chia sẻ CLKIN và SYNC
+TLV9064,4,Quad RRIO nguồn 3.3 V,"6 TIA + 6 đệm FSR + 1 đệm Vb, dư 3"
+REF3425,1,2.5 V,Cấp chia áp Vb
+Chia Vb,1 bộ,40k và 10k 0.1%,Vb 0.5 V sau đệm
+Điện trở đường màng,6,220 ohm 1%,Giới hạn dòng A301 khi thử bình thường
+R hồi tiếp,6 vị trí,"1k, 4.7k, 10k, 47k 0.1% để thử",Mỗi kênh lắp đúng 1 giá trị đã chọn
+C hồi tiếp,6,1 nF C0G thử đầu,Kiểm tra dao động với dây thật
+Chia áp FSR,3 bộ,24.9k và 10k 0.1%,Sau đệm đầu tiên
+Lọc ADC,9 bộ,2 × 330 ohm + 220 nF vi sai,Đo đáp ứng và chọn lại khi cần
+Dao động LVCMOS,1,8.192 MHz 3.3 V,Chung cho cả 2 ADC
+Đồng bộ xung,1 bộ,74LVC74 và cổng đảo LVC,Đồng bộ tín hiệu SYNC vào ADC
+Điện trở kéo,3,10k,CS A + CS B + yêu cầu SYNC
+Tụ và nguồn,1 bộ,Xem README,Tính công suất và dòng dự phòng
+Bo mạch phụ + cáp + vỏ rời,1 bộ,Chưa có PCB hoặc vỏ chốt kích thước,Đặt gần M1 ngoài vùng thao tác

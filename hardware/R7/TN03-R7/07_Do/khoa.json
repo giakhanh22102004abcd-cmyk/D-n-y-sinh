@@ -1,0 +1,207 @@
+{
+  "vi_tri": {
+    "da_kiem_dinh": false,
+    "ma_lap": "",
+    "ho_so": "",
+    "hz": 4000,
+    "ngay": "",
+    "han_den": "",
+    "loai": "vung_cham",
+    "kenh": {
+      "FT": {
+        "bien_adc": [
+          -6490000,
+          6490000
+        ],
+        "zero": null,
+        "nghi": null,
+        "cuc": 1,
+        "nguong": null,
+        "so_mau": null
+      },
+      "FM": {
+        "bien_adc": [
+          -6490000,
+          6490000
+        ],
+        "zero": null,
+        "nghi": null,
+        "cuc": 1,
+        "nguong": null,
+        "so_mau": null
+      },
+      "FB": {
+        "bien_adc": [
+          -6490000,
+          6490000
+        ],
+        "zero": null,
+        "nghi": null,
+        "cuc": 1,
+        "nguong": null,
+        "so_mau": null
+      }
+    },
+    "moc": null
+  },
+  "luc": {
+    "da_kiem_dinh": false,
+    "ma_lap": "",
+    "ho_so": "",
+    "hz": 4000,
+    "ngay": "",
+    "han_den": "",
+    "loai": "luc_dong",
+    "kenh": {
+      "TL": {
+        "bien_adc": [
+          -7549747,
+          7549747
+        ],
+        "zero": null,
+        "nghi": null,
+        "cuc": 1,
+        "delta_N": [
+          [
+            0,
+            0
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "TR": {
+        "bien_adc": [
+          -7549747,
+          7549747
+        ],
+        "zero": null,
+        "nghi": null,
+        "cuc": 1,
+        "delta_N": [
+          [
+            0,
+            0
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "ML": {
+        "bien_adc": [
+          -7549747,
+          7549747
+        ],
+        "zero": null,
+        "nghi": null,
+        "cuc": 1,
+        "delta_N": [
+          [
+            0,
+            0
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "MR": {
+        "bien_adc": [
+          -7549747,
+          7549747
+        ],
+        "zero": null,
+        "nghi": null,
+        "cuc": 1,
+        "delta_N": [
+          [
+            0,
+            0
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "BL": {
+        "bien_adc": [
+          -7549747,
+          7549747
+        ],
+        "zero": null,
+        "nghi": null,
+        "cuc": 1,
+        "delta_N": [
+          [
+            0,
+            0
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      },
+      "BR": {
+        "bien_adc": [
+          -7549747,
+          7549747
+        ],
+        "zero": null,
+        "nghi": null,
+        "cuc": 1,
+        "delta_N": [
+          [
+            0,
+            0
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ]
+      }
+    },
+    "xac_nhan_toan_cum": false,
+    "dinh_N": [
+      null,
+      null
+    ],
+    "phat_hien_N": null,
+    "rong_nua_dinh_ms": [
+      null,
+      null
+    ],
+    "sai_so_lon_nhat_da_thu_N": null
+  }
+}

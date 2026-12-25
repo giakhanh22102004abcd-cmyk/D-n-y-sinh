@@ -1,0 +1,22 @@
+﻿Cụm,Điểm xuất phát,Đường nối,Điểm đến,Đối chiếu
+TL,A301 trên trái,"TIA1 → lọc",A CH0,Nhìn vào lưng nộm
+TR,A301 trên phải,"TIA2 → lọc",A CH1,Nhìn vào lưng nộm
+ML,A301 giữa trái,"TIA3 → lọc",A CH2,Nhìn vào lưng nộm
+MR,A301 giữa phải,"TIA4 → lọc",A CH3,Nhìn vào lưng nộm
+BL,A301 dưới trái,"TIA5 → lọc",A CH4,Nhìn vào lưng nộm
+BR,A301 dưới phải,"TIA6 → lọc",A CH5,Nhìn vào lưng nộm
+FT,Nút ADC M1 của FSR trên,Đệm vào → chia áp → đệm ra → lọc,B CH0,Giữ điện trở phân cực cũ
+FM,Nút ADC M1 của FSR giữa,Đệm vào → chia áp → đệm ra → lọc,B CH1,Đo trở kháng và điện áp thật
+FB,Nút ADC M1 của FSR dưới,Đệm vào → chia áp → đệm ra → lọc,B CH2,Đo lại khi bật TFT
+Dự phòng,AGND,Ngắn tại bo,A CH6…7 và B CH3…7,Cả P và N của từng kênh bỏ trống nối AGND
+CLKIN,"Dao động LVCMOS 8.192 MHz",Cùng nguồn cho A và B,XTAL1/CLKIN của A và B,XTAL2 để hở
+SYNC,Ngõ ra SYNC (chưa chọn chân),Đồng bộ cạnh xuống CLKIN,/SYNC/RESET của A và B,Đo cạnh thật trên cả 2 IC
+SPI,SCLK của M1,SPI mode 1,SCLK của A và B,Bộ SPI riêng cho ADC
+SPI,MOSI của M1,MSB trước,DIN của A và B,DIN bằng 0 khi ghi mẫu
+SPI,DOUT của A và B,Ba trạng thái chung dây,MISO của M1,Chỉ một CS ở mức thấp
+CS A,Ngõ ra CS_A (chưa chọn chân),Kéo lên 10k,/CS của A,Tách riêng
+CS B,Ngõ ra CS_B (chưa chọn chân),Kéo lên 10k,/CS của B,Tách riêng
+DRDY A,/DRDY của A,Chốt thời gian cạnh xuống,Ngõ vào DRDY_A (chưa chọn chân),Tách riêng
+DRDY B,/DRDY của B,Chốt thời gian cạnh xuống,Ngõ vào DRDY_B (chưa chọn chân),Tách riêng
+GND,GND M1 và GND nguồn cấp bo,Mặt phẳng mass chung,AGND DGND hai ADC và AFE,Tránh vòng mass
+Nguồn,Nguồn thấp áp đã kiểm tra dòng,LDO riêng cho bo thu,3V3_A và 3V3_D,Không đấu song song hai đầu ra ổn áp

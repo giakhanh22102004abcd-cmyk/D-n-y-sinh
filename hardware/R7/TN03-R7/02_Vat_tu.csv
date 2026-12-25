@@ -1,0 +1,26 @@
+﻿Ký hiệu,Tên,SL tổng,Vật liệu,"Cỡ theo thiết kế, mm",Ghi chú
+L0,Lót áp áo,1,Mút mềm,102 × 144 × 2,"Lỗ chốt Ø10 chỉ khoét mặt trên 1,4 mm, không cắt xuyên. Có thể ghép lớp nếu giữ đúng tổng chiều dày."
+L1,Đế,1,PETG đen thử,"98 × 140 × 2,4","Xử lý phẳng và nhẵn trước khi đặt màng, thử độ võng."
+L2,Tấm truyền lực,1,PETG trắng thử,"78 × 132 × 2,4","Tấm nổi. Nếu cong, đổi tấm cứng gia công theo STEP và hiệu chuẩn lại."
+L3,Viền đỡ quanh FSR,3,Mút mềm,"70 × 34 × 1,5","Khe đuôi hướng trái, Ø20. Kiểm tra theo FSR thật."
+L4,Đệm ngoài,3,EVA đen,70 × 34 × 4,"Bo cạnh ngoài, in mực trắng 1, 2, 3 chấm. Giữ bằng túi vải chùng."
+L5,Nút mềm,3,Elastomer,Ø8 × 1 tạm,Chọn lại kích thước và độ cứng theo vùng nhạy và tải cho phép của màng thật.
+FT/M/B,FSR sau lưng,3,Giữ M1,"Bao minh họa Ø18 × 0,5","Không bóc ép khi đã dán cứng, không cắt chân."
+TL/R ML/R BL/R,Màng lực,6,Tekscan A301-100,"25,4 × 14 × 0,203 chưa kể chân",Một đầu nối 2 chân/màng. Kích thước và tâm theo mẫu thực. Tránh lực ngang.
+P1,Đĩa tỳ,6,POM gia công nhẵn,"Ø8,3 × 2,2","Cùng chiều cao. Lớp dán đỉnh 0,1 mm, chọn keo phù hợp POM. Không đặt keo lên vùng nhạy."
+Q,Chốt vai hai đầu tháo được,4,Chi tiết đặt gia công,"Vai Ø4 dài 7,7. Hai đầu Ø8 × 1,2","Giữ tấm nổi. Khóa đầu chốt, không siết vào tấm. Chỉ gá thử."
+V,Túi áo và neo dây,1,Vải mềm và đai vải,Khe neo L1 rộng 3 dài 14,"Hai lối cáp theo vai, che giắc và viền. Đo theo áo, chừa chùng. Không quấn quanh cổ."
+J1,Dưỡng tâm,1,PETG,"78 × 132 × 1,6",Không lắp vào sản phẩm.
+J2,Thử lỗ,1,PETG,"34 × 14 × 2,4","Ø4,2 / 4,4 / 8,55. Không lắp vào sản phẩm."
+D,Bo đọc phụ ngoài,1,Thiết kế nguyên lý,Hai ADS131M08 và mạch đọc,Xem BOM điện riêng. Không tính trùng sáu A301 ở bảng này.
+T1,Thử ngàm,1,PETG,"Khe 9,7",Thử ống ren và bề dày cạnh đế M1 thật
+T2,Thử vách,1,PETG,Dày 4,Thử vít ngang trên vách
+B1,Khung mở,1,PETG đen,"160 × 160 × 48,4",Chỉ dùng nếu phù hợp đế 140 × 140 × 5
+B2,Kẹp cạnh,4,PETG đen,"Khe 9,7","Kẹp hai bên. Chèn mềm theo khe thật, kiểm tra trụ bo"
+B3,Vải mặt ép bụng,1,Giữ đệm M1,Dấu in trên khung vải 92 × 82,"Mực trắng mềm, căn theo đệm gốc. Không thêm tấm nhựa lên đệm"
+B4,Lót sát áo,1,Mút mềm,160 × 160 × 2,Tỉa theo dây đai thật. Giữ trên phần cố định
+B5,Lót căn giữa,1,Mút mềm,"118 × 118 × 3,7 giả định","Chọn theo khe sau đế, không chèn nếu cấn dây hoặc tạo tải trước"
+B,Ống ren đồng M3,8,Đồng,"Dài 4, lỗ thử Ø4,05",Mua thêm để thử trên T1. 2 ống mỗi kẹp
+B,Vít M3 đầu thấp,8,Thép,"Dài 8, đầu Ø5,5 cao 1,8 tham khảo","Đo thực tế, thử ăn ren và chiều sâu. Không siết cong đế"
+B,Cụm M1 và hai dây đai,1 bộ,Dùng lại,"Mica đế 140, tấm ép 120","Giữ gối, cảm biến bụng, ngàm, giới hạn, đệm gốc và đường tín hiệu"
+C,"Hộp điều khiển, ESP32-S3, màn hình, USB",1 bộ,Dùng lại,Theo máy thật,Giữ bên ngoài vùng ôm. Không cần in thêm vỏ

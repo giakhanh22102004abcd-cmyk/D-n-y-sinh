@@ -1,0 +1,322 @@
+[
+  {
+    "file": "kit/01_STL/B1_Khung_ho_den_x1.stl",
+    "triangles": 7012,
+    "vertices": 3490,
+    "edges": 10518,
+    "size_mm": [
+      160.0,
+      160.0,
+      48.400002
+    ],
+    "min_mm": [
+      -80.0,
+      -80.0,
+      -0.0
+    ],
+    "max_mm": [
+      80.0,
+      80.0,
+      48.400002
+    ],
+    "floor_z_mm": -1.6515090534144133e-15,
+    "floor_contact_mm2": 4671.123194,
+    "area_mm2": 46241.778415,
+    "signed_volume_mm3": 74517.471015,
+    "component_volumes_mm3": [
+      74517.471015
+    ],
+    "components": 1,
+    "degenerate_faces": 0,
+    "duplicate_faces": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edge_winding": 0,
+    "disconnected_vertex_fans": 0,
+    "euler_characteristic": -16,
+    "closed_manifold": true,
+    "outward_winding": true,
+    "pass_check": true,
+    "failures": []
+  },
+  {
+    "file": "kit/01_STL/B2_Kep_den_x4.stl",
+    "triangles": 1908,
+    "vertices": 956,
+    "edges": 2862,
+    "size_mm": [
+      14.8,
+      16.700001,
+      16.0
+    ],
+    "min_mm": [
+      -7.4,
+      -8.35,
+      0.0
+    ],
+    "max_mm": [
+      7.4,
+      8.35,
+      16.0
+    ],
+    "floor_z_mm": 0.0,
+    "floor_contact_mm2": 138.056138,
+    "area_mm2": 1717.262395,
+    "signed_volume_mm3": 2361.107138,
+    "component_volumes_mm3": [
+      2361.107138
+    ],
+    "components": 1,
+    "degenerate_faces": 0,
+    "duplicate_faces": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edge_winding": 0,
+    "disconnected_vertex_fans": 0,
+    "euler_characteristic": 2,
+    "closed_manifold": true,
+    "outward_winding": true,
+    "pass_check": true,
+    "failures": []
+  },
+  {
+    "file": "kit/01_STL/J1_Duong_can_tam_x1.stl",
+    "triangles": 8940,
+    "vertices": 4442,
+    "edges": 13410,
+    "size_mm": [
+      78.0,
+      132.0,
+      1.6
+    ],
+    "min_mm": [
+      -39.0,
+      -66.0,
+      0.0
+    ],
+    "max_mm": [
+      39.0,
+      66.0,
+      1.6
+    ],
+    "floor_z_mm": 0.0,
+    "floor_contact_mm2": 8244.585839,
+    "area_mm2": 17992.354546,
+    "signed_volume_mm3": 13191.337538,
+    "component_volumes_mm3": [
+      13191.337538
+    ],
+    "components": 1,
+    "degenerate_faces": 0,
+    "duplicate_faces": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edge_winding": 0,
+    "disconnected_vertex_fans": 0,
+    "euler_characteristic": -28,
+    "closed_manifold": true,
+    "outward_winding": true,
+    "pass_check": true,
+    "failures": []
+  },
+  {
+    "file": "kit/01_STL/J2_Mau_lo_x1.stl",
+    "triangles": 2164,
+    "vertices": 1078,
+    "edges": 3246,
+    "size_mm": [
+      34.0,
+      14.0,
+      2.4
+    ],
+    "min_mm": [
+      -17.0,
+      -7.0,
+      0.0
+    ],
+    "max_mm": [
+      17.0,
+      7.0,
+      2.4
+    ],
+    "floor_z_mm": 0.0,
+    "floor_contact_mm2": 381.82214,
+    "area_mm2": 1110.975134,
+    "signed_volume_mm3": 916.373171,
+    "component_volumes_mm3": [
+      916.373171
+    ],
+    "components": 1,
+    "degenerate_faces": 0,
+    "duplicate_faces": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edge_winding": 0,
+    "disconnected_vertex_fans": 0,
+    "euler_characteristic": -4,
+    "closed_manifold": true,
+    "outward_winding": true,
+    "pass_check": true,
+    "failures": []
+  },
+  {
+    "file": "kit/01_STL/L1_De_ngoai_x1.stl",
+    "triangles": 6684,
+    "vertices": 3328,
+    "edges": 10026,
+    "size_mm": [
+      98.0,
+      140.0,
+      2.4
+    ],
+    "min_mm": [
+      -49.0,
+      -70.0,
+      0.0
+    ],
+    "max_mm": [
+      49.0,
+      70.0,
+      2.4
+    ],
+    "floor_z_mm": 0.0,
+    "floor_contact_mm2": 12697.678951,
+    "area_mm2": 27057.275457,
+    "signed_volume_mm3": 30474.430694,
+    "component_volumes_mm3": [
+      30474.430694
+    ],
+    "components": 1,
+    "degenerate_faces": 0,
+    "duplicate_faces": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edge_winding": 0,
+    "disconnected_vertex_fans": 0,
+    "euler_characteristic": -14,
+    "closed_manifold": true,
+    "outward_winding": true,
+    "pass_check": true,
+    "failures": []
+  },
+  {
+    "file": "kit/01_STL/L2_Tam_thu_x1.stl",
+    "triangles": 2700,
+    "vertices": 1344,
+    "edges": 4050,
+    "size_mm": [
+      78.0,
+      132.0,
+      2.4
+    ],
+    "min_mm": [
+      -39.0,
+      -66.0,
+      0.0
+    ],
+    "max_mm": [
+      39.0,
+      66.0,
+      2.4
+    ],
+    "floor_z_mm": 0.0,
+    "floor_contact_mm2": 10111.429798,
+    "area_mm2": 21314.087814,
+    "signed_volume_mm3": 24267.432481,
+    "component_volumes_mm3": [
+      24267.432481
+    ],
+    "components": 1,
+    "degenerate_faces": 0,
+    "duplicate_faces": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edge_winding": 0,
+    "disconnected_vertex_fans": 0,
+    "euler_characteristic": -6,
+    "closed_manifold": true,
+    "outward_winding": true,
+    "pass_check": true,
+    "failures": []
+  },
+  {
+    "file": "kit/01_STL/T1_Thu_kep.stl",
+    "triangles": 968,
+    "vertices": 486,
+    "edges": 1452,
+    "size_mm": [
+      14.8,
+      16.700001,
+      8.0
+    ],
+    "min_mm": [
+      -7.4,
+      -8.35,
+      0.0
+    ],
+    "max_mm": [
+      7.4,
+      8.35,
+      8.0
+    ],
+    "floor_z_mm": 0.0,
+    "floor_contact_mm2": 155.010012,
+    "area_mm2": 1013.641212,
+    "signed_volume_mm3": 1180.553568,
+    "component_volumes_mm3": [
+      1180.553568
+    ],
+    "components": 1,
+    "degenerate_faces": 0,
+    "duplicate_faces": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edge_winding": 0,
+    "disconnected_vertex_fans": 0,
+    "euler_characteristic": 2,
+    "closed_manifold": true,
+    "outward_winding": true,
+    "pass_check": true,
+    "failures": []
+  },
+  {
+    "file": "kit/01_STL/T2_Thu_vach.stl",
+    "triangles": 1088,
+    "vertices": 542,
+    "edges": 1632,
+    "size_mm": [
+      4.0,
+      16.0,
+      18.4
+    ],
+    "min_mm": [
+      -2.0,
+      -8.0,
+      0.0
+    ],
+    "max_mm": [
+      2.0,
+      8.0,
+      18.4
+    ],
+    "floor_z_mm": 0.0,
+    "floor_contact_mm2": 64.0,
+    "area_mm2": 903.11362,
+    "signed_volume_mm3": 1092.659583,
+    "component_volumes_mm3": [
+      1092.659583
+    ],
+    "components": 1,
+    "degenerate_faces": 0,
+    "duplicate_faces": 0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "inconsistent_edge_winding": 0,
+    "disconnected_vertex_fans": 0,
+    "euler_characteristic": -2,
+    "closed_manifold": true,
+    "outward_winding": true,
+    "pass_check": true,
+    "failures": []
+  }
+]
