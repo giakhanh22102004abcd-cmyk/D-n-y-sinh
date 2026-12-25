@@ -1577,21 +1577,27 @@ void main(){
 }
 // mm-scale registered head projection: 3 units per model mm. Positive depth faces viewer.
 function makeSection(T,S){
+const {max,min,pow:power,exp,abs,sqrt,floor}=Math;
 const Attr=new T.BoxGeometry().attributes.position.constructor;
 const V=T.Vector3, g=new T.Group(); S.add(g)
-const C=(n)=>Math.min(1,Math.max(0,n)), ease=n=>C(n)**2*(3-2*C(n)),lerp=(a,b,t)=>a+(b-a)*t
+const C=(n)=>min(1,max(0,n)), ease=n=>{const t=C(n);return t**2*(3-2*t)},lerp=(a,b,t)=>a+(b-a)*t
 const color=h=>new T.Color(h),mats={},pool=[]
 let cursor=0;
 function surface(name,positions,colors,indices,rough=.48){
- let ob=pool[cursor++], geo=ob?.geometry||new T.BoxGeometry()
+ let ob=pool[cursor++], geo=ob?.geometry
  if(!ob||geo.attributes.position.count!==positions.length/3){
-   if(ob)g.remove(ob);
+   if(ob){g.remove(ob);ob.geometry.dispose()}
    geo=new T.BoxGeometry();geo.clearGroups();geo.deleteAttribute("normal");geo.deleteAttribute("uv")
-   geo.setAttribute('position',new Attr(positions,3));geo.setAttribute('color',new Attr(colors,3));geo.setIndex(Array.from(indices))
+   geo.setAttribute('position',new Attr(positions,3));geo.setAttribute('color',new Attr(colors,3));geo.setIndex(Array.isArray(indices)?indices:Array.from(indices))
    const m=mats[rough]??=sectionMaterial(rough)
    ob=new T.Mesh(geo,m); ob.name=name; ob.castShadow=false;ob.receiveShadow=false;
    pool[cursor-1]=ob;g.add(ob)
- } else {geo.attributes.position.array.set(positions);geo.attributes.position.needsUpdate=true;geo.attributes.color.array.set(colors);geo.attributes.color.needsUpdate=true}
+ } else {
+   const a=geo.attributes;
+   if(a.position.array!==positions)a.position.array.set(positions);
+   if(a.color.array!==colors)a.color.array.set(colors);
+   a.position.needsUpdate=a.color.needsUpdate=true
+ }
  geo.computeVertexNormals();ob.frustumCulled=false;ob.visible=true;return ob
 }
 function point(x,y,z=0){return new V(z/3,435-y/3,75-x/3)}
@@ -1604,7 +1610,7 @@ function sculpt(name,rows,hues,d=0,n=54,k=18,rough=.51){
     const a=i*(k+1)+j,t=j/k,u=i/n
     const {x,y,z}=q[j]
     p.push(...point(x,y,d+z).toArray())
-    const mix=t*(spans.length-1),i0=Math.min(spans.length-2,Math.floor(mix))
+    const mix=t*(spans.length-1),i0=min(spans.length-2,floor(mix))
     let c=spans[i0].clone().lerp(spans[i0+1],mix-i0)
     c.multiplyScalar(.88+.12*Math.sin(Math.PI*u)+.017*Math.cos(1.47*x+.53*y)*Math.sin(y/3))
     co.push(...c.toArray())
@@ -1625,7 +1631,7 @@ function rail(name,points,r,c,d=0,n=36,k=9,rough=.42){
 }
 function ellipse(name,x,y,z,rx,ry,rz,c,angle=0,rough=.4,shape=1){
  let p=[],co=[],idx=[],a0=Math.cos(angle),a1=Math.sin(angle),col=color(c)
- const n=36,k=32;const pow=v=>Math.sign(v)*Math.pow(Math.abs(v),shape);
+ const n=36,k=32;const pow=v=>Math.sign(v)*power(abs(v),shape);
  for(let i=0;i<=n;i++){let a=(i/n-.5)*Math.PI
   for(let j=0;j<=k;j++){
     let t=j/k*Math.PI*2,l=pow(Math.cos(a)*Math.cos(t))*rx,b=pow(Math.sin(a))*ry
@@ -1637,29 +1643,76 @@ function ellipse(name,x,y,z,rx,ry,rz,c,angle=0,rough=.4,shape=1){
 }
 // Parametric mucosa. All layers use a common projected contour, plus
 // an inward return for a soft tissue edge in depth.
+// These surfaces have identical positions, normals and colour in all four poses.
+const staticSheets=new Set(['buccal sulcus','continuous gingiva and palatoglossal pillar',
+ 'maxillary crown','reflected gingiva at the oral vestibule','gingival margin of opposite dental arcade',
+ 'maxilla: anterior alveolar process and palatal vault','maxilla: return of the far bony cortex',
+ 'attached maxillary gingiva and palatal mucoperiosteum','buccal vestibule adjoining lower lip',
+ 'fibrous attachment on the inner mandibular cortex','lateral continuation of the mandibular body']);
 function sheet(name,F,cols,uSteps=64,vSteps=20,r=.66){
- let p=[],co=[],idx=[],cs=cols.map(color)
- for(let i=0;i<=uSteps;i++)for(let j=0;j<=vSteps;j++){
-   let u=i/uSteps,v=j/vSteps,[x,y,z,lum=1]=F(u,v)
-   const id=p.length/3,a=v*(cols.length-1),s=Math.min(cols.length-2,Math.floor(a))
-   p.push(...point(x,y,z).toArray());co.push(...cs[s].clone().lerp(cs[s+1],a-s).multiplyScalar(lum).toArray())
-   if(i&&j)idx.push(id-vSteps-2,id-vSteps-1,id,id-vSteps-2,id,id-1)
+ const prior=pool[cursor],row=vSteps+1,count=(uSteps+1)*row;
+ if(prior?.name===name&&staticSheets.has(name)){cursor++;return prior}
+ const reuse=prior?.geometry.attributes.position.count===count;
+ const p=reuse?prior.geometry.attributes.position.array:new Float32Array(count*3);
+ const co=reuse?prior.geometry.attributes.color.array:new Float32Array(count*3);
+ const idx=reuse?null:new Array(6*uSteps*vSteps),cs=cols.map(color);
+ // Column weights and triangle topology do not change along a row.
+ const palette=Array.from({length:row},(_,j)=>{
+  const v=j/vSteps,a=v*(cols.length-1),s=min(cols.length-2,floor(a));
+  const rgb=cs[s].clone().lerp(cs[s+1],a-s);
+  return [v,rgb.r,rgb.g,rgb.b]
+ });
+ let offset=0,n=0;
+ for(let i=0;i<=uSteps;i++){
+  const u=i/uSteps;
+  for(let j=0;j<row;j++){
+   const col=palette[j],pt=F(u,col[0]),lum=pt[3]??1;
+   p[offset]=pt[2]/3;co[offset++]=col[1]*lum;
+   p[offset]=435-pt[1]/3;co[offset++]=col[2]*lum;
+   p[offset]=75-pt[0]/3;co[offset++]=col[3]*lum;
+   if(idx&&i&&j){
+    const id=i*row+j;
+    idx[n++]=id-row-1;idx[n++]=id-row;idx[n++]=id;
+    idx[n++]=id-row-1;idx[n++]=id;idx[n++]=id-1
+   }
+  }
  }
- return surface(name,p,co,idx,r)
+ const mesh=surface(name,p,co,idx,r);
+ if(staticSheets.has(name))mesh.userData.fixedSection=true;
+ return mesh
 }
-const PI=Math.PI, sin=Math.sin,cos=Math.cos,gauss=(t,c,w)=>Math.exp(-(((t-c)/w)**2))
+const PI=Math.PI, sin=Math.sin,cos=Math.cos,gauss=(t,c,w)=>exp(-(((t-c)/w)**2))
 function curve(points){
  const p=points.map(([x,y,z=0])=>new V(x,y,z))
  const c=new T.CatmullRomCurve3(p)
- return u=>c.getPoint(C(u))
+ // Many adjacent vertices share a curve parameter. Callers mutate their
+ // returned vectors so the cached point must stay private.
+ let last=-1;
+ const pt=new V();
+ return u=>{u=C(u);if(last!==u){c.getPoint(u,pt);last=u}return pt.clone()}
 }
 function span(name,A,B,cs,d,h=4,n=65,k=22,rough=.66){
  const l=curve(A),r=curve(B)
  return sheet(name,(u,v)=>{
   let a=l(u),b=r(u)
   let P=a.lerp(b,v)
-  return [P.x,P.y,P.z+d+h*Math.pow(sin(PI*v),.7),.90+.1*sin(PI*u)]
+  return [P.x,P.y,P.z+d+h*power(sin(PI*v),.7),.90+.1*sin(PI*u)]
  },cs,n,k,rough)
+}
+// Evaluate a one-dimensional boundary without allocating a vector for each sample.
+function boundary(points){
+ let last=NaN,result;
+ return t=>{
+  if(last===t)return result;
+  let j=0;while(j<points.length-2&&points[j+1][0]<t)j++;
+  const b=points[j],c=points[j+1],a=points[j-1]||b,d=points[j+2]||c,dx=c[0]-b[0],s=C((t-b[0])/dx);
+  const delta=c[1]-b[1];
+  let m=(c[1]-a[1])*dx/(c[0]-a[0]),n=(d[1]-b[1])*dx/(d[0]-b[0]);
+  if((b[1]-a[1])*delta<=0)m=0;
+  if((d[1]-c[1])*delta<=0)n=0;
+  last=t;result=b[1]+delta*ease(s)+s*(1-s)*((1-s)*m-s*n);
+  return result
+ }
 }
 function value(points,t){
  let j=0;while(j<points.length-2&&points[j+1][0]<t)j++
@@ -1687,12 +1740,12 @@ span('mandible',[[197,304],[220,328],[241,363],[292,375],[319,374]],[[198,333],[
 // Parametric median section of the craniovertebral junction, cervical column and nape.
 // Coordinates are referenced to the same posterior pharyngeal wall as the moving soft tissue.
 {
- const rim=y=>value([[15,340],[51,430],[79,470],[118,491],[146,500],[175,503],[218,503],[317,519],[374,527],[454,532],[508,538],[602,549],[757,573]],y)[1]
+ const rim=boundary([[15,340],[51,430],[79,470],[118,491],[146,500],[175,503],[218,503],[317,519],[374,527],[454,532],[508,538],[602,549],[757,573]])
  const column=(name,a,b,h,inks,r,d=-45)=>{
    sheet(name,(u,v)=>{
     const y=14+u*(tail-14),x=rim(y),l=a(y),q=b(y)
     return [x+lerp(l,q,v),y,d+h*sin(v*PI),.9+.1*sin(v*PI)]
-   },inks,102,Math.max(10,inks.length*3),r)
+   },inks,102,max(10,inks.length*3),r)
  }
  const bend=y=>85*gauss(y,39,66)+25*gauss(y,112,51)
  const space=y=>39+.010*(y-220)+bend(y)*.48
@@ -1710,15 +1763,15 @@ span('mandible',[[197,304],[220,328],[241,363],[292,375],[319,374]],[[198,333],[
 
  // Ligamenta flava bridge the laminae, with interspinous connective tissue posteriorly.
  const napeRoot=y=>rim(y)+arch(y)
- const skinLine=y=>649+36*gauss(y,114,96)+10*ease((y-218)/181)+.21*Math.max(0,y-325)+.00123*Math.max(0,y-367)**2
- const skyline=y=>Math.max(skinLine(y),napeRoot(y)+34)
+ const skinLine=y=>649+36*gauss(y,114,96)+10*ease((y-218)/181)+.21*max(0,y-325)+.00123*max(0,y-367)**2
+ const skyline=y=>max(skinLine(y),napeRoot(y)+34)
  const fascia=y=>skyline(y)-16-4*gauss(y,215,80)-12*ease((y-322)/210)
  const lam=y=>napeRoot(y)+10.5+5.5*ease((y-216)/130)+27*ease((y-302)/209)
    +5.7*gauss(y,218,16)+5.8*gauss(y,267,16)+6.2*gauss(y,321,16)+6.2*gauss(y,377,18)+7.2*gauss(y,435,17)+9.2*gauss(y,496,21)
  function nape(name,A,B,d,h,palette,material,n=155,k=30){
   sheet(name,(u,v)=>{
    const y=17+(tail-17)*u;
-   let x=lerp(A(y),B(y),v),curve=Math.pow(sin(v*PI),.59)
+   let x=lerp(A(y),B(y),v),curve=power(sin(v*PI),.59)
    return [x,y,d+h*curve, .84+.16*curve+.019*sin(y*.06+v*6)]
   },palette,n,k,material)
  }
@@ -1751,18 +1804,18 @@ span('mandible',[[197,304],[220,328],[241,363],[292,375],[319,374]],[[198,333],[
   // Rounded section contours, separate from their neighbours across the interlaminar intervals.
   const tip=[0,19,25,25.6,28,33,37,46,51,54,55,56][k]||31
   const down=drop*.91
-  const h0=k===1?19.5:(k===2?23.4:23+Math.min(2,(k-3)*.6))
+  const h0=k===1?19.5:(k===2?23.4:23+min(2,(k-3)*.6))
   const thick=k===1?8.5:7.5+.34*ease((k-3)/4)
   sheet('lamina and spinous base '+k,(u,v)=>{
     const t=2*u-1;
-    const w=tip+3.7*Math.sqrt(Math.max(0,1-t*t));
-    let bulge=1.9*Math.pow(Math.abs(t),5)
+    const w=tip+3.7*sqrt(max(0,1-t*t));
+    let bulge=1.9*power(abs(t),5)
     const left=-3.2+bulge+.3*sin(4*t)
     const half=lerp(h0,thick,ease((v-.09)/.79))+1.8*gauss(v,.84,.1)
     const yy=y+t*half+down*ease((v-.17)/.83)
     const xx=napeRoot(yy)+lerp(left,w,v)+.48*sin(v*PI)*sin(t*PI)
-    const q=sin(PI*v)**.55*Math.max(0,1-t*t)**.46
-    return [xx,yy,-28+2.5*q,.88+.16*q+.11*gauss(Math.abs(t),.79,.105)]
+    const q=sin(PI*v)**.55*max(0,1-t*t)**.46
+    return [xx,yy,-28+2.5*q,.88+.16*q+.11*gauss(abs(t),.79,.105)]
   },[0xe4aa93,0xf8cdb1,0xf6ceb8,0xffdcc2,0xffdeca,0xffdfc7,0xffd6bd,0xf2c9b2,0xecbd9d],34,32,.842)
  }
  spin(157,25,1,1)
@@ -1772,7 +1825,7 @@ span('mandible',[[197,304],[220,328],[241,363],[292,375],[319,374]],[[198,333],[
   let w=space((A+B)*.5),tilt=.11+.054*cos(j*.6)
   function block(name,start,end,d,r,inks,depth){
    sheet(name,(u,v)=>{
-    let endp=Math.abs(2*u-1),side=Math.abs(2*v-1)
+    let endp=abs(2*u-1),side=abs(2*v-1)
     let x=lerp(.5,w-1,v)+(.5-v)*(d+4.7*endp**7+2.2*cos(endp*3.14))
     let y=lerp(start,end,u)-(2*u-1)*(2.5*side**8)-tilt*x+.85*sin(v*PI)
     let shell=1-.14*endp**10-.06*side**6+.102*gauss(endp,.77,.091)+.095*gauss(side,.82,.068)
@@ -1800,7 +1853,7 @@ span('gingiva at the lower incisors',[[192,305],[207,295],[228,300],[247,314]],[
   const A=curve(contour(top)),B=curve(contour(under));
   sheet(name,(u,v)=>{
     let pt=A(u).lerp(B(u),v);
-    const roll=Math.pow(sin(PI*v),.61)*Math.pow(sin(PI*u),.38);
+    const roll=power(sin(PI*v),.61)*power(sin(PI*u),.38);
     const ridge=gauss(v,.73,.105)*gauss(u,.54,.38);
     const striae=(sin(87*v+4*sin(u*9.4))+.3*cos(161*v+.28*pt.x))*.016*tex;
     return [pt.x,pt.y,d+pt.z+h*roll+.53*ridge+striae,
@@ -1861,9 +1914,9 @@ return t=>{
  const X=-18*lift,Y=-32*lift,move=a=>a.map(([x,y,z=0])=>[x+X,y+Y,z])
  const timePath=[[14,309,225,32,16.4,-.09],[17.72,309,225,32,16.4,-.09],[18.95,342,226,34,15,.06],[20.28,369,226,31,14,.34],[21.85,393,231,30,16,.62],[23.4,415,237,31,16,.86],[25.2,440,252,32,16,1],[26.75,450,271,30,18,1.1],[28.24,454,311,27,19,1.32],[29.43,466,360,30,18,1.43],[30.5,474,450,37,14,1.47],[31.55,484,513,41,12,1.46],[32.46,495,602,45,11,1.42],[33.45,518,757,49,9,1.4]]
  const [,fx,fy,rx,ry,ang]=value(timePath,t)
- const postBase=y=>value([[80,387],[103,449],[123,464],[158,468],[230,471],[317,487],[374,495],[454,500],[508,506],[602,517],[757,541]],y)[1]
- const base=(y)=>value([[343,452],[397,469],[454,487],[508,495],[602,506],[757,529]],y)[1]
- const passage=y=>Math.max(ues*gauss(y,447,69),gauss(fy,y,76)*pulse(28.8,30.27,33.42,34.35))
+ const postBase=boundary([[80,387],[103,449],[123,464],[158,468],[230,471],[317,487],[374,495],[454,500],[508,506],[602,517],[757,541]])
+ const base=boundary([[343,452],[397,469],[454,487],[508,495],[602,506],[757,529]])
+ const passage=y=>max(ues*gauss(y,447,69),gauss(fy,y,76)*pulse(28.8,30.27,33.42,34.35))
  const wave=y=>gauss(y,fy-54,55)*pulse(20.1,23.99,30.26,31.5)
  const squeeze=y=>wave(y)*(16+22*gauss(y,251,77))
  const posterior=y=>{
@@ -1875,7 +1928,7 @@ return t=>{
  
  sheet('oropharynx to cervical oesophagus',(u,v)=>{
    let y=150+u*(tail-150),r=posterior(y),l=lerp(157,434+X*.52+.14*(y-430),ease((y-303)/116))
-   let x=lerp(l,r,v),dist=Math.min(x-l,r-x),lift=Math.tanh(dist/18)
+   let x=lerp(l,r,v),dist=min(x-l,r-x),lift=Math.tanh(dist/18)
    return [x,y,-33+9*lift+2*sin((x+y*.25)*.076)*sin(u*PI),(.58+.42*lift)*(1+.08*cos(x*.17-y*.07))]
  },[0x59201e,0x7b311d,0x8c3720,0xab4d24,0x8a3220,0xcb5732,0x9e4328,0x521a11],128,64)
  sheet('posterior constrictors',(u,v)=>{
@@ -1902,7 +1955,7 @@ return t=>{
  sheet('continuous gingiva and palatoglossal pillar',(u,v)=>{
    let p=gumTop(u).lerp(gumBottom(u),v);
    const x=p.x,y=p.y;
-   const arch=219-.19*(x-306)+.0038*Math.max(0,x-305)**2+11*ease((x-355)/39);
+   const arch=219-.19*(x-306)+.0038*max(0,x-305)**2+11*ease((x-355)/39);
    const dist=y-arch;
    const val=gauss(dist,0,8.5),relief=gauss(dist+8,4,16);
    const back=ease((x-348)/52);
@@ -1915,17 +1968,17 @@ return t=>{
  const upper=[[207.4,251.5,6.4,17.3],[221.7,244.4,6.9,20.12],[237.2,236.58,7.3,25],[255.25,226.3,7.47,27],[272,216.9,8.42,28],[290.4,211.75,8.68,28],[308.1,207.3,8.46,26]];
  const underside=[[203.5,265.2,4.84,7.4],[211.2,257.8,5.51,8.5],[222.52,251.11,6.28,8.9],[235.3,244.66,6.48,8.2],[248.1,239.31,6.68,7.75],[261.8,234.82,6.98,8],[275.32,231.71,6.6,8],[288.81,228.56,6.88,9],[303.2,226.77,9.,9.5]];
  // Rotate the lower arch about the condyle. Keep a small occlusal clearance.
- const mandibleRise=x=>close*(8.9+Math.min(4.4,Math.max(0,x-240)*.063));
+ const mandibleRise=x=>close*(8.9+min(4.4,max(0,x-240)*.063));
  function crown(x,y,w,H,i,up){
   const fang=i===2, rear=i>2;
   sheet(up?'maxillary crown':'mandibular crown',(u,v)=>{
-   const z=sin((u-.5)*PI),r=Math.abs(z),rim=ease((v-.813)/.187),D=1-r**2.75;
+   const z=sin((u-.5)*PI),r=abs(z),rim=ease((v-.813)/.187),D=1-r**2.75;
    const tilt=up? .238+.012*i:.1;
    const cusp=fang?2.81*(gauss(z,-.065,.52)-.31):rear? .775*cos(PI*(2*z+.91))+.1*z:.35*cos(PI*(1.87*z+.15));
-   const end=w*(i<3?.31:.451)*Math.pow(r,i<3?4.1:3.7);
+   const end=w*(i<3?.31:.451)*power(r,i<3?4.1:3.7);
    const yy=(up?1:-1)*((v-1)*H+(cusp-end)*ease(v)+(1.7-3.1*r*r)*(1-ease(v/.47)));
    const xx=w*z*(.943+.047*sin(v*PI)-.15*(1-ease(v/.47))-(i<4?.092:.046)*rim);
-   const depth=(up?10.43:12.21)+(1.23+1.19*sin(PI*v)+.3*v)*Math.pow(D,.65)-.25*rim+.052*cos(z*10+.44)*D;
+   const depth=(up?10.43:12.21)+(1.23+1.19*sin(PI*v)+.3*v)*power(D,.65)-.25*rim+.052*cos(z*10+.44)*D;
    const face=.61+.22*D+.13*gauss(z,-.34,.17)+.035*cos(z*9+.67*v)-.011*i;
    const lum=face*(.39+.68*ease((v-.08)/.71)-.072*rim);
    return [x+xx+tilt*yy,y+yy-(up?.364:.284)*xx-.31*sin(PI*v)*z,depth,lum*(up?1.13:.95)];
@@ -1944,7 +1997,7 @@ return t=>{
  underside.forEach(([x,y,w,h],i)=>{
   sheet('mandibular occlusal surface',(u,v)=>{
     let s=(u-.5)*2,t=(v-.5)*2;
-    let d=Math.pow(Math.max(0,1-Math.abs(s)**2.67),.605), slope=.251+.392*(1-ease(i/4.63));
+    let d=power(max(0,1-abs(s)**2.67),.605), slope=.251+.392*(1-ease(i/4.63));
     const valley=gauss(t,.08+.21*s+.093*cos(s*8),.19)*gauss(s,0,.71);
     const cusps=gauss(s,-.43,.33)+gauss(s,.434,.264);
     const groove=gauss(s,.06+.12*t,.12)*gauss(t,-.11,.75);
@@ -1956,8 +2009,8 @@ return t=>{
   // Short papillae meet the root margins, following the curvature of the alveolus.
  sheet('gingival margin of opposite dental arcade',(u,v)=>{
   let x=183+147*u;
-  let y0=181.6+.00545*Math.pow(Math.max(0,303-x),2);
-  let y=lerp(169+.00074*Math.pow(Math.max(0,274-x),2),y0+1.05*cos(2*PI*(x-279)/17.4)+1.7,v);
+  let y0=181.6+.00545*power(max(0,303-x),2);
+  let y=lerp(169+.00074*power(max(0,274-x),2),y0+1.05*cos(2*PI*(x-279)/17.4)+1.7,v);
   return [x,y,11.52+1.2*sin(v*PI),.81+.14*sin(v*PI)];
  },[0x72311c,0x793d2d,0x763c2b,0x471b15,0x29100b,0x321412],98,14,.427)
   const open=pulse(50.76,54.45,57.62,59.21);
@@ -2023,7 +2076,7 @@ return t=>{
  const alveoli=curve([[174,190],[179,214],[192,226],[210,228],[228,213],[248,199.4],[267,188.6],[293,182.3],[318,180.6],[333,180.7],[344,179.2],[350,175.4],[361,168.4]]);
  const bony=(u,v,external)=>{
     let p=vault(u).lerp(alveoli(u),v);
-    const axis=p.x, rim=Math.pow(Math.max(0,sin(PI*v)*sin(PI*u)),.47);
+    const axis=p.x, rim=power(max(0,sin(PI*v)*sin(PI*u)),.47);
     const body=gauss(axis,227,48),fossa=gauss(axis,228,15)*gauss(v,.45,.28);
     const dent=gauss(v,.81,.20)*gauss(axis,247,35);
     const root=gauss(axis,225,4.4)+gauss(axis,239,4.5)+gauss(axis,254,5)+gauss(axis,271,6);
@@ -2043,7 +2096,7 @@ return t=>{
  },[0x885244,0xefaf93,0xd08066,0x8a4133,0x5c2720,0x341410],167,19,.738)
  }
  sheet('velar muscle',(u,v)=>{
-   let s=.328+.647*u, taper=Math.pow(sin(PI*u),.34);
+   let s=.328+.647*u, taper=power(sin(PI*u),.34);
    let p=upperP(s).lerp(lowerP(s),.512+(.63*v-.315)*taper);
    return [p.x,p.y,15.99+.43*sin(v*PI)-2.8*(1-ease(u/.09)),.89+.22*sin(u*PI)+.04*cos(61*v+u*4)];
  },[0xffdbbe,0xfda779,0xf38254,0xd86339,0xe26c3e,0xf3895b,0xf4b488],101,32,.716)
@@ -2091,8 +2144,8 @@ return t=>{
  const row=(u,v)=>{
    const a=A(u),b=ventral(u),c=crease(u);
    // A semielliptical sagittal cap continues the upper and lower surfaces.
-   const tip=1-ease(u/.265),curveTip=Math.min(1,v/.44),apex=266.4-38.3*m;
-   const run=Math.min(1,u/.265);
+   const tip=1-ease(u/.265),curveTip=min(1,v/.44),apex=266.4-38.3*m;
+   const run=min(1,u/.265);
    const xLead=218+close*(5+8.6*m)+39*run-(9.4+1.1*m)*sin(PI*curveTip)*(1-ease(u/.179));
    a.x=lerp(a.x,xLead,tip);b.x=lerp(b.x,xLead,tip);
    const tipY=apex-8.65*cos(PI*curveTip);
@@ -2137,7 +2190,7 @@ return t=>{
     t.x-=20*h*ease((u-.578)/.422)*(1-v);
     t.y+=6*h*ease((u-.56)/.44)*(1-v);
     t.y-=2.15*ease((u-.52)/.34)*(1-v);
-    t.x+=(5.6+5*h)*outer*sin(PI*Math.pow(v,.76));
+    t.x+=(5.6+5*h)*outer*sin(PI*power(v,.76));
     const median=gauss(t.x,332+3*q+.16*d,7.+.16*d)*k;
     const crest=gauss(d,4.1+1.25*median,2.9+2.1*median);
     const bridge=gauss(v,.39,.32);
@@ -2162,7 +2215,7 @@ return t=>{
  sheet('genioglossus from superior genial spine to intrinsic tongue',(u,v)=>{
   const head=inner(u),foot=lower(u);
   const pt=head.lerp(foot,v),x=pt.x,y=pt.y;
-  const length=Math.max(1,Math.hypot(x-234,y-339)),a=Math.atan2(y-339,Math.max(2,x-234));
+  const length=max(1,Math.hypot(x-234,y-339)),a=Math.atan2(y-339,max(2,x-234));
   const phi=a*107+.085*length+.86*sin(11*a+.06*length)+.11*cos(a*75);
   const union=ease((length-19)/32)*gauss(v,.31,.212)*gauss(u,.54,.238);
   const fibres=union*(.29*cos(phi)+.11*cos(2*phi-.51)+.058*sin(3.05*phi+.17));
@@ -2232,7 +2285,7 @@ return t=>{
  const distalMandible=curve([[198,286],[205,367],[224,374],[240,364],[250,347],[259,335],[268,319],[285,308],[296,304]]);
  sheet('lateral continuation of the mandibular body',(u,v)=>{
     let q=basalMandible(u).lerp(distalMandible(u),v);
-    let roll=Math.pow(sin(PI*v)*sin(PI*u),.55);
+    let roll=power(sin(PI*v)*sin(PI*u),.55);
     let pore=.022*cos(q.x*1.13+q.y*.72)*cos(.39*q.x-.81*q.y);
     return [q.x,q.y,37.5+4.5*roll+.4*cos(v*2.4),.98+roll*.025+pore]
  },[0xa95c49,0xe6a695,0xf7d8ca,0xfddac6,0xf7d7c8,0xefc2ad,0xe09b82,0xad6e5a],129,65,.756)
@@ -2246,8 +2299,8 @@ return t=>{
    const k=.018+.96*u,p=row(k,.008+.034*v);
    return [p.x,p.y,26+1.0*sin(PI*v),.58+.51*gauss(u,.57,.31)+.045*sin(66*u)];
  },[0x88422f,0xc18051,0xd5956a,0xb46248],140,6,.43);
- const trX=y=>value([[358+Y,390+X],[393+Y,392+X],[417+Y,395+X],[460+Y,402+X],[490+Y,406+X],[551,411],[616,421],[tail,440]],y)[1]
- const trR=y=>value([[350+Y,440+X],[389+Y,448+X],[431+Y,452+X],[464+Y,458+X],[502,461],[552,467],[617,478],[tail,498]],y)[1]
+ const trX=boundary([[358+Y,390+X],[393+Y,392+X],[417+Y,395+X],[460+Y,402+X],[490+Y,406+X],[551,411],[616,421],[tail,440]])
+ const trR=boundary([[350+Y,440+X],[389+Y,448+X],[431+Y,452+X],[464+Y,458+X],[502,461],[552,467],[617,478],[tail,498]])
  const cervical=curve([[244,344],[268,367],[280,390],[282,400],[287,408],[290,430],[295,458],[309,501],[341,556],[361,610],[374,678],[383,tail]]);
  const behind=curve([[366,324],[382,345],[381,367],[382,389],[382,398],[386,427],[389,458],[403,502],[412,554],[421,615],[430,692],[438,tail]]);
  sheet('continuous anterior soft tissue envelope',(u,v)=>{
@@ -2255,7 +2308,7 @@ return t=>{
    const bMix=1-ease((u-.23)/.55);
    const pt=a.lerp(b,v);
    const hY=pt.y+Y*v*bMix;
-   const hX=Math.min(pt.x+X*v*bMix,trX(hY)-14-7*gauss(hY-Y,391,29));
+   const hX=min(pt.x+X*v*bMix,trX(hY)-14-7*gauss(hY-Y,391,29));
    return [hX,hY,20.1+v*1.9+2.4*sin(PI*v)+.07*cos(u*27+v*6)-6*ease((v-.951)/.049)+2.84*ease((u-.24)/.26),
     .9+.11*sin(v*PI)+.045*cos(u*19+v*4)];
  },[0xb88350,0xc4905d,0xd9a36d,0xe5ab72,0xe4a068,0xe29961,0xdb8f64,0xc27c54,0xae6841,0x914424],115,54,.675)
@@ -2322,7 +2375,7 @@ return t=>{
  },[0xf29f75,0xf29b73,0xf29b73,0xf29a76,0xf19b78,0xf19478,0xdb7355,0xcf765e,0xcd795f],204,22,.852)
  sheet('thyroid, cricothyroid tissue, cricoid arch and tracheal sleeve',(u,v)=>{
     const q=369+u*(tail-369),w=shellWidth(q),x=outerX(q)
-    const top=(1-ease((q-369)/24))*(13.9*(1-Math.pow(sin(v*PI),.5))+5.8*v)
+    const top=(1-ease((q-369)/24))*(13.9*(1-power(sin(v*PI),.5))+5.8*v)
     const y=layerY(q)+top,round=sin(PI*v)**.5;
     const side=gauss(v,.067,.032)+.95*gauss(v,.963,.04)
     const cRing=gauss(q,461,8.2),end=gauss(q+v*2,443,1.6)+gauss(q+v*1.9,450,1.8)+gauss(q+1.8*v,473,1.9)
@@ -2331,15 +2384,15 @@ return t=>{
  for(let j=0;j<10;j++){
   const q0=487+j*22
   sheet('tracheal cartilage',(u,v)=>{
-   let xx=u*2-1,yy=v*2-1,dd=1-Math.pow(Math.abs(xx),2.8);
+   let xx=u*2-1,yy=v*2-1,dd=1-power(abs(xx),2.8);
    let q=q0+yy*5.72*dd**.45-.42*xx,y=layerY(q)
-   let h=dd**.52*Math.pow(1-yy*yy,.48)
+   let h=dd**.52*power(1-yy*yy,.48)
    return [outerX(q)+shellWidth(q)*(.48+.27*xx),y,31.05+2.24*h,.83+.14*h-.36*gauss(xx,-.84,.21)-.19*yy]
   },[0x964542,0xcb796e,0xf8c2b4,0xffc5b6,0xf7b7ad,0xeca29a,0xe6a299],24,15,.854)
  }
  sheet('posterior tracheal wall and oesophageal muscle',(u,v)=>{
    let y=361+Y+u*(tail-361-Y),x=trR(y)
-   return [lerp(x,Math.max(x+5,frontOes(y)),v),y,-15+26*ease((y-348-Y)/15)+6*sin(PI*v),.89+.11*sin(PI*v)+.036*sin(29*v-y*.04)]
+   return [lerp(x,max(x+5,frontOes(y)),v),y,-15+26*ease((y-348-Y)/15)+6*sin(PI*v),.89+.11*sin(PI*v)+.036*sin(29*v-y*.04)]
  },[0x6e2d24,0xb36650,0xeeb798,0xd67c61,0xad462f,0xe18271,0x7a271d],189,47,.747)
  span('aryepiglottic fold',move([[449,334],[444,341],[442,370],[437,387],[446,412],[457,431]]),move([[449,334],[454,341],[457,365],[462,382],[465,404],[467,431]]),[0x653023,0x985336,0xd7855c,0xf1b798,0xf1b394,0xcd7851,0x7e3122],16,3,56,22,.743)
  span('arytenoid cartilage',move([[449,335],[445,339],[443,363],[440,374],[438,387],[447,395],[460,390]]),move([[449,335],[452,339],[453,356],[454,370],[455,378],[459,385],[460,390]]),[0xa55042,0xd78b74,0xffcaaf,0xeba487,0xac5941],20,3,48,26,.744)
@@ -2365,7 +2418,7 @@ return t=>{
  const segments=152,bladeLength=59,closed=ease((f-.08)/.91);
  const centerline=[{x:375+X+9*f+13.9*closed,y:367+Y-1.9*closed,z:0}];
  const direction=s=>{
-   const rest=-1.079-.873*Math.pow(s,1.65);
+   const rest=-1.079-.873*power(s,1.65);
    const inverted=.065+.093*ease(s/.27)-.737*ease((s-.18)/.78);
    return lerp(rest,inverted,f);
  };
@@ -2377,7 +2430,7 @@ return t=>{
  }
  const alongLeaf=(s,v)=>{
    const p=centerline[Math.round(s*segments)],th=direction(s);
-   const cap=Math.sqrt(Math.max(0,1-Math.pow(2*s-1,8)));
+   const cap=sqrt(max(0,1-power(2*s-1,8)));
    const narrow=3.24+2.87*gauss(s,.56,.36)+1.29*gauss(s,.956,.26);
    const wide=4.45+3.74*gauss(s,.62,.46)+1.93*gauss(s,.998,.205);
    const radius=Math.hypot(narrow*cos(closed*1.27),wide*sin(closed*1.27))*cap;
@@ -2424,7 +2477,7 @@ return t=>{
    return [lerp(359+X+18*v,a[0]-.64+5.41*v,u),lerp(378+Y+.32*v,a[1],u),29.51+1.29*sin(PI*v)+.33*u,.86+.12*sin(PI*u)];
  },[0x754538,0xad6855,0xd89585,0xb0695b,0x704038],33,17,.66)
  // One soft bolus deforms with the hypopharynx and oesophageal wall.
- const size=Math.max(.001,pulse(14.12,14.82,33.27,33.43))
+ const size=max(.001,pulse(14.12,14.82,33.27,33.43))
  sheet('food bolus',(u,v)=>{
   const alpha=(u-.5)*PI,beta=2*PI*v
   const a=sin(alpha)*rx*size,b=cos(alpha)*cos(beta)*ry*size
@@ -2467,22 +2520,76 @@ return t=>{
    const mask=new T.Mesh(obj.geometry,depth);mask.layers.set(1);mask.frustumCulled=false;
    mask.name='Chiều sâu · '+obj.name;obj.add(mask);
   }
-  return {particle,relief}
+  // Reuse the same meshes, indices and depth masks. Save only the moving
+  // surfaces after their first visit, so stepping back needs no remeshing.
+  const moving=surfaces.slice(surfaces.findIndex(m=>m.name==='oropharynx to cervical oesophagus'))
+   .filter(m=>!m.userData.fixedSection);
+  const samples=new Map();
+  const cacheLimit=navigator.deviceMemory<=4?1:3;
+  // Scratch space lets a cached pose exchange data with live buffer attributes
+  // without swapping GPU resources or allocating megabytes on every click.
+  let scratch=new Float32Array(Math.max(...moving.map(m=>m.geometry.attributes.position.array.length)));
+  function release(){
+   depth.removeEventListener('dispose',release);
+   samples.clear();scratch=null
+  }
+  depth.addEventListener('dispose',release);
+  let current=46;
+  function setFrame(t){
+   if(current===t)return;
+   const restore=samples.has(t),key=restore?t:samples.keys().next().value;
+   if(restore||samples.size===cacheLimit){
+    const bank=samples.get(key);
+    samples.delete(key);
+    moving.forEach((mesh,i)=>{
+     const entry=bank[i],a=mesh.geometry.attributes,visible=mesh.visible;
+     if(restore)mesh.visible=entry[0];
+     entry[0]=visible;
+     let j=1;
+     for(const attr of [a.position,a.normal,a.color]){
+      const dst=attr.array,src=entry[j++];
+      if(restore)scratch.set(src);
+      src.set(dst);
+      if(restore){
+       dst.set(scratch.subarray(0,dst.length));attr.needsUpdate=true
+      }
+     }
+    });
+    samples.set(current,bank)
+   }else{
+    samples.set(current,moving.map(m=>{
+     const a=m.geometry.attributes;
+     return [m.visible,a.position.array.slice(),a.normal.array.slice(),a.color.array.slice()]
+    }))
+   }
+   if(!restore)build(t);
+   current=t
+  }
+  return {particle,relief,setFrame}
  }
  cut.visible=false;
- models.clinicalMode=(active,_unused,obstruction)=>{
+ models.clinicalMode=(active,pose,obstruction)=>{
   if(active&&!clinicalObjects)clinicalObjects=buildCutaway();
   airway(active);
   cut.visible=active;
-  if(clinicalObjects)clinicalObjects.particle.visible=active&&obstruction;
+  if(clinicalObjects){
+   clinicalObjects.setFrame(poses[pose]?.time??46);
+   clinicalObjects.particle.visible=active&&obstruction&&!poses[pose]
+  }
  };
  return ()=>({camera:[1.55,.008,0,306,-70,215],shadow:1})
  }
+ // Body times of the approved film. Its title sequence lasts seven seconds.
+ const poses=[
+  {time:17,title:'Trong ổ miệng'},
+  {time:848/30,title:'Qua hầu thanh quản'},
+  {time:30.8,title:'Vào thực quản'}
+ ];
  const points=[
   ['Dị vật',[21,322,-71],'Khối thức ăn màu tím mắc ở cửa vào thanh quản, ngay sau nắp thanh môn. Nếu lối này bị bít, không khí khó đi xuống khí quản.'],
   ...window.M1Anatomy.terms.map(([title,desc],i)=>[title,window.M1Anatomy.xyz[i],desc])
  ];
- function open(mark){
+ function open(mark,view3D=false){
   if(dialog.open&&dialog.classList.contains('neckView'))return;
   if(typeof viewer!=='undefined')viewer?.spin?.(false);
   const transport=dialog.querySelector('video');
@@ -2491,12 +2598,17 @@ return t=>{
   if(mediaM1.some(f=>f.route===location.hash))history.replaceState(history.state,'','#tong-quan');
   modal('Giải phẫu vùng họng',
    '<div class="neckTabs" role="group" aria-label="Kiểu hình"><button data-neck="chart">15 cấu trúc</button><button data-neck="study">Theo phim</button><button data-neck="three">Nộm 3D</button></div><div id="regionAtlas"></div><div id="neckStudy"></div><div class="neckGrid" hidden><section>'+
+   '<div class="neckModes" role="group" aria-label="Chế độ quan sát"><button data-neck="landmarks" aria-pressed="true">15 mốc</button><button data-neck="swallow" aria-pressed="false">Khi nuốt</button></div>'+
    '<div class="neckBox"><canvas tabindex="0" aria-label="Kéo hoặc dùng các phím mũi tên để xoay đầu nộm. Phím cộng và trừ để phóng to, thu nhỏ."></canvas>'+
-   '<div class="neckPin" hidden><i></i><b></b></div>'+
-   '<div class="neckTools"><button data-neck="left" aria-label="Mặt hướng trái">'+icon('ChevronLeft')+'</button><button data-neck="reset">Đặt lại</button><button data-neck="right" aria-label="Mặt hướng phải">'+icon('ChevronRight')+'</button><button data-neck="minus" aria-label="Thu nhỏ">−</button><button data-neck="plus" aria-label="Phóng to">+</button></div></div>'+
+   '<span class="neckBusy" role="status" hidden>Đang dựng mặt cắt…</span>'+
+   '<div class="neckPin" aria-hidden="true" hidden><i></i><b></b></div>'+
+   '</div><div class="neckTools" role="group" aria-label="Góc nhìn và độ phóng đại"><button data-neck="left" aria-label="Mặt hướng trái">'+icon('ChevronLeft')+'</button><button data-neck="reset">Đặt lại</button><button data-neck="right" aria-label="Mặt hướng phải">'+icon('ChevronRight')+'</button><button data-neck="minus" aria-label="Thu nhỏ">−</button><button data-neck="plus" aria-label="Phóng to">+</button></div>'+
    '<div class="neckSwitch"><label><input type="checkbox" checked data-neck="object">Dị vật</label><label><input type="checkbox" checked data-neck="label">Chú thích</label></div>'+
    '</section>'+
-   '<aside><div class="eyebrow">MỐC GIẢI PHẪU</div><select aria-label="Chọn mốc giải phẫu" class="neckList">'+points.map(([n],i)=>'<option value="'+i+'"'+(!i?' hidden':'')+'>'+(i?i+'. ':'')+n+'</option>').join('')+'</select>'+
+   '<aside><div class="neckChooser"><div class="neckStep"><button data-neck="prev" aria-label="Mốc trước">'+icon('ChevronLeft')+'</button><span role="status"></span><button data-neck="next" aria-label="Mốc sau">'+icon('ChevronRight')+'</button></div><select aria-label="Chọn mốc giải phẫu" class="neckList">'+points.map(([n],i)=>'<option value="'+i+'"'+(!i?' hidden':'')+'>'+(i?i+'. ':'')+n+'</option>').join('')+'</select>'+
+   '<button data-neck="focus" aria-pressed="false">'+icon('Focus')+'<span>Xem gần mốc này</span></button></div>'+
+   '<div class="neckSwallow" hidden><div class="eyebrow">Ba thời điểm khi nuốt</div>'+poses.map(({title},i)=>'<button data-phase="'+i+'"><b>'+(i+1)+'</b>'+title+'</button>').join('')+
+   '<button data-neck="film">'+icon('Play')+'<span>Xem trong phim</span></button></div>'+
    '<div class="neckInfo" aria-live="polite"><h3></h3><p></p></div>'+
    '<a class="btn blue" href="docs/giai-phau-m1.html#doi-chieu" style="color:white" target="_blank" rel="noopener">Xem chậm từng cảnh ↗</a><button class="btn" data-nom-view="gan">Gắn M1 lên nộm</button>'+
    '<p class="neckLimit">Bật “Dị vật” để xem vị trí có thể bị bít. M1 không đo được độ tắc đường thở.</p>'+
@@ -2506,19 +2618,37 @@ return t=>{
   const focus=window.M1Anatomy.mount(plate);
   window.M1Atlas.mount(study,{media:'media/',at,onTime:t=>watchM1(4,t,true)});
   const ctrl=s=>dialog.querySelector('[data-neck="'+s+'"]');
-  let stage,region=0,chart=false,cam=null,closed=false;
-  const view=side=>[side*1.57079633,0,0,region>=12?278:region&&region<=7?342:316,region===6?-41:-58,region===6?147:region>=12?205:218];
+  let stage,region=0,chart=false,cam=null,closed=false,phase=-1,near=false,job=0;
+  const labelToggle=ctrl('label'),toggle=ctrl('object');
+  const projected=window.THREE?new window.THREE.Vector3():null;
+  const chooser=q('.neckChooser'),swallow=q('.neckSwallow'),info=q('.neckInfo'),busy=q('.neckBusy');
+  const step=q('.neckStep span'),caption=q('.neckPin b'),line=q('.neckPin i');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const side=()=>stage&&Math.sin(stage.angle())<0?-1:1;
+  function focusMode(value){
+   near=value;
+   ctrl('focus').setAttribute('aria-pressed',String(value));
+   const title=value?'Toàn cảnh':'Xem gần mốc này';
+   ctrl('focus').querySelector('span').textContent=title;
+   ctrl('focus').setAttribute('aria-label',title);
+   ctrl('focus').title=title
+  }
+  const view=side=>phase>=0?[side*Math.PI/2,0,0,317,-54,208]:
+   near?[side*Math.PI/2,0,0,points[region][1][1],points[region][1][2],112]:
+   [side*1.57079633,0,0,region>=12?278:region&&region<=7?342:316,region===6?-41:-58,region===6?147:region>=12?205:218];
   function project(c){
-   cam=c;tag.hidden=true;
-   if(chart||!ctrl('label').checked||!region&&!ctrl('object').checked)return;
-   const w=cv.clientWidth,h=cv.clientHeight,p=new window.THREE.Vector3(...points[region][1]);p.x*=Math.sign(c.position.x);p.project(c);
+   cam=c;
+   if(!job)busy.hidden=true;
+   if(chart||phase>=0||!labelToggle.checked||!region&&!toggle.checked){tag.hidden=true;return}
+   const w=cv.clientWidth,h=cv.clientHeight,p=projected.set(...points[region][1]);p.x*=Math.sign(c.position.x);p.project(c);
    const x=w*(1+p.x)/2,y=h*(1-p.y)/2,dir=x<=w/2?1:-1;
-   if(Math.abs(c.position.x)<35||Math.abs(p.x)>.94||Math.abs(p.y)>.85||Math.abs(p.z)>1||y>h-65||w<225)return;
-   tag.hidden=false;
-   const b=q('.neckPin b'),line=q('.neckPin i');
+   if(Math.abs(c.position.x)<35||Math.abs(p.x)>.94||Math.abs(p.y)>.85||Math.abs(p.z)>1||w<200){tag.hidden=true;return}
+   if(tag.hidden)tag.hidden=false;
+   const b=caption;
    const reach=Math.min(.24*w,(dir>0?w-x:x)-b.offsetWidth-10);
    if(reach<15){tag.hidden=true;return}
-   const dy=region===6?Math.min(84,h-y-86):y>h-138?-36:Math.min(32,h-y-76);
+   const offset=b.offsetHeight/2+8;
+   const dy=Math.min(h-y-offset,Math.max(offset-y,region===6?Math.min(78,h*.18):y>h*.58?-34:34));
    tag.style.transform='translate('+x+'px,'+y+'px)';
    line.style.width=Math.hypot(reach,dy)+'px';
    line.style.transform='rotate('+Math.atan2(dy,dir*reach)+'rad)';
@@ -2528,16 +2658,35 @@ return t=>{
    grid.hidden=type!=='three';study.hidden=type!=='study';plate.hidden=type!=='chart';
    if(type==='chart'){if(region>0)focus.select(region-1);focus.overview()}
    chart=type!=='three';
-   if(!chart&&!stage&&!q('.neckStill'))boot();
+   if(!chart&&!stage&&!q('.neckStill')&&!job){
+    busy.hidden=false;
+    grid.setAttribute('aria-busy','true');
+    chooser.inert=q('.neckModes').inert=true;
+    // Give the browser a paint before creating the WebGL context and section.
+    job=requestAnimationFrame(()=>job=requestAnimationFrame(()=>{
+     job=0;
+     if(closed||chart||!grid.isConnected)return;
+     cv.hidden=false;
+     boot();
+     chooser.inert=q('.neckModes').inert=false;
+     cv.hidden=q('.neckTools').hidden=q('.neckSwitch').hidden=!stage;
+     if(!stage||!stage.redraw)busy.hidden=true;
+     grid.setAttribute('aria-busy','false')
+    }))
+   }
 
    cv.hidden=chart||!stage;tag.hidden=true;
-   q('.neckSwitch').hidden=q('.neckTools').hidden=chart||!stage;
+   q('.neckSwitch').hidden=chart||!stage||phase>=0;
+   q('.neckTools').hidden=chart||!stage;
+   if(chart&&job){cancelAnimationFrame(job);job=0;busy.hidden=true;grid.setAttribute('aria-busy','false')}
+   dialog.scrollTop=0;
 
    for(const key of ['study','three','chart'])ctrl(key).setAttribute('aria-pressed',String(type===key));
    if(!chart&&cam)project(cam)
   }
   function select(n){
    region=n;
+   step.textContent=n?'Mốc '+n+' / 15':'Dị vật';
    q('.neckList').value=String(n);
    q('.neckInfo h3').textContent=q('.neckPin b').textContent=(n?n+'. ':'')+points[n][0];
    q('.neckPin').style.setProperty('--mc',n?M1Anatomy.shade(n-1):'#7826e4');
@@ -2545,61 +2694,150 @@ return t=>{
    if(n===0&&!ctrl('object').checked){ctrl('object').checked=true;update()}
    if(cam)project(cam)
   }
-  function update(){stage?.clinical(true,false,ctrl('object').checked);if(cam)project(cam)}
+  function update(){stage?.clinical(true,phase,phase<0&&ctrl('object').checked)}
+  function choose(n){
+   if(!stage||phase>=0)return;
+   select(n);update();stage.view(view(side()),true)
+  }
+  function changePhase(index){
+   if(!stage||!Number.isInteger(index)||index< -1||index>=poses.length)return;
+   if(job){cancelAnimationFrame(job);busy.hidden=true;job=0}
+   if(index===phase)return;
+   busy.hidden=false;
+   // Paint the status before the first build of each selected pose.
+   job=requestAnimationFrame(()=>job=requestAnimationFrame(()=>{
+    job=0;
+    if(closed||chart||!stage)return;
+    const switching=(phase<0)!==(index<0);
+    phase=index;
+    const watching=phase>=0;
+    chooser.hidden=info.hidden=q('.neckSwitch').hidden=q('.neckLimit').hidden=watching;
+    swallow.hidden=!watching;
+    ctrl('landmarks').setAttribute('aria-pressed',String(!watching));
+    ctrl('swallow').setAttribute('aria-pressed',String(watching));
+    for(const btn of swallow.querySelectorAll('[data-phase]'))btn.setAttribute('aria-pressed',String(+btn.dataset.phase===phase));
+    if(watching)ctrl('film').querySelector('span').textContent='Xem phim từ 00:'+Number((poses[phase].time+7).toFixed(2)).toString().replace('.',',');
+    if(switching)stage.view(view(side()),true);
+    update();if(!stage.redraw)busy.hidden=true
+   }))
+  }
+  function fallback(){
+   if(closed||q('.neckStill'))return;
+   cv.removeEventListener('webglcontextlost',fallback);
+   if(job){cancelAnimationFrame(job);job=0}
+   busy.hidden=true;phase=-1;
+   const previous=stage;stage=null;cam=null;
+   previous?.close();
+   ctrl('three').textContent='Ảnh nộm 3D';
+   cv.hidden=tag.hidden=chooser.hidden=swallow.hidden=q('.neckModes').hidden=true;
+   q('.neckSwitch').hidden=q('.neckTools').hidden=q('.neckLimit').hidden=true;
+   info.hidden=false;
+   const still=document.createElement('img');
+   still.className='neckStill';still.src='media/3d/m1-giai-phau.webp?v=nap45';
+   still.alt='Mặt cắt dọc có khối thức ăn màu tím ở cửa vào thanh quản.';
+   cv.after(still);
+   q('.neckInfo h3').textContent=points[0][0];q('.neckInfo p').textContent=points[0][2];
+   const alt=document.createElement('div');
+   alt.className='neckAlt';
+   alt.innerHTML='<p>Thiết bị đang hiển thị ảnh tĩnh.</p><button data-neck="flatStudy">Xem cảnh nuốt</button>';
+   info.before(alt)
+  }
   function boot(){try{
    stage=window.makeM1UsageViewer(cv,anatomyModel,project);
    update();stage.pose(0,true);stage.view(view(1),true);
 
-  }catch(e){
-   stage?.close();stage=null;console.warn('WebGL',e);
-   ctrl('three').textContent='Ảnh nộm 3D';cv.hidden=true;
-   const still=document.createElement('img');still.className='neckStill';still.src='media/3d/m1-giai-phau.webp?v=nap45';still.alt='Hình 3D tĩnh khi thiết bị chưa hỗ trợ WebGL';
-   cv.after(still);q('.neckList').hidden=true;select(0);q('.neckInfo p').textContent+=' Trình duyệt đang dùng ảnh tĩnh. Chọn “15 cấu trúc” để xem từng vị trí.'
-  }}
+  }catch(e){fallback()}}
+  focusMode(false);
   select(0);display(transport?.src.includes('/giai-phau-m1.mp4')?'study':'chart');
   if(Number.isInteger(mark)&&mark>0&&mark<points.length){
-   select(mark);display('chart');focus.locate(mark-1);
+   select(mark);
+   if(!view3D){display('chart');focus.locate(mark-1)}
+  }
+  if(view3D){
+   if(region>0)ctrl('object').checked=false;
+   display('three')
   }
   dialog.querySelector('.neckTabs').addEventListener('click',event=>{
    const type=event.target.closest('button')?.dataset.neck;
    if(type==='three'&&!plate.hidden){
+    if(phase>=0)changePhase(-1);
     if(!q('.neckStill')){ctrl('object').checked=false;select(focus.selected()+1);update()}
-    if(stage)stage.view(view(1),true);
+    if(stage&&phase<0)stage.view(view(side()),true);
    }
    if(type)display(type)
   });
   grid.addEventListener('change',e=>{
    if(e.target===q('.neckList')){
-    select(+e.target.value);
-    stage?.view(view(Math.sin(stage.angle())>=0?1:-1),true)
+    choose(+e.target.value);return
    }
    if(e.target===ctrl('object')){
-    select(ctrl('object').checked?0:11);
-    stage?.view(view(Math.sin(stage.angle())>=0?1:-1),true)
+    choose(ctrl('object').checked?0:11);return
    }
    update()
   });
   grid.addEventListener('click',e=>{
    const hit=e.target.closest('button');if(!hit)return;
    const k=hit.dataset.neck;
-   if(k==='left'||k==='right'||k==='reset')stage?.view(view(k==='right'?-1:1),k==='reset');
+   if(k==='flatStudy'){display('study');study.querySelectorAll('.poses button')[1].click();ctrl('study').focus({preventScroll:true})}
+   if(k==='landmarks'||k==='swallow')changePhase(k==='landmarks'?-1:0);
+   if(hit.hasAttribute('data-phase'))changePhase(+hit.dataset.phase);
+   if(k==='film'&&phase>=0)watchM1(4,poses[phase].time+7,true);
+   if(k==='next'||k==='prev')choose(k==='next'?region%15+1:region<=1?15:region-1);
+   if(k==='focus'){focusMode(!near);stage?.view(view(side()),reduced.matches)}
+   if(k==='reset')focusMode(false);
+   if(k==='left'||k==='right'||k==='reset')stage?.view(view(k==='right'?-1:1),k==='reset'||reduced.matches);
    if(k==='plus'||k==='minus')stage?.zoom(k==='plus'?.8:1.25)
   });
+  // The shared viewer handles one-pointer rotation. Intercept a second
+  // touch at capture time so a pinch never rotates the head as well.
+  const touches=new Map();
+  let pinching=false;
+  const distance=()=>{const [a,b]=touches.values();return Math.hypot(a.x-b.x,a.y-b.y)};
+  cv.addEventListener('pointerdown',e=>{
+   if(e.pointerType!=='touch'||!stage)return;
+   touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(touches.size>1){
+    pinching=true;
+    e.stopImmediatePropagation();
+    cv.setPointerCapture(e.pointerId)
+   }
+  },true);
+  cv.addEventListener('pointermove',e=>{
+   if(!touches.has(e.pointerId))return;
+   const old=touches.size===2?distance():0;
+   touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(!pinching)return;
+   e.stopImmediatePropagation();
+   if(old>8&&distance()>8)stage?.zoom(old/distance())
+  },true);
+  for(const type of ['pointerup','pointercancel','lostpointercapture']){
+   cv.addEventListener(type,e=>{
+    touches.delete(e.pointerId);
+    if(!touches.size)pinching=false
+   },true)
+  }
+  cv.addEventListener('webglcontextlost',fallback);
   const observer=new MutationObserver(()=>{if(!grid.isConnected)cleanup()});
   function cleanup(){
    if(closed)return;
-   closed=true;observer.disconnect();dialog.removeEventListener('close',cleanup);stage?.close();stage=null
+   closed=true;cancelAnimationFrame(job);observer.disconnect();
+   dialog.removeEventListener('close',cleanup);
+   cv.removeEventListener('webglcontextlost',fallback);
+   touches.clear();cam=null;
+   stage?.close();stage=null;
+   cv.width=cv.height=1
   }
   observer.observe(dialog,{childList:true});dialog.addEventListener('close',cleanup)
  }
  document.addEventListener('click',e=>{
   const button=e.target.closest('[data-use-m1="throat"]');if(!button)return;
-  e.preventDefault();open()
+  e.preventDefault();open(undefined,button.hasAttribute('data-neck-3d'))
  });
  const url=new URL(location.href);
  if(url.searchParams.get('use')==='throat'){
   const mark=Number(url.searchParams.get('moc'));
-  url.searchParams.delete('use');url.searchParams.delete('moc');
-  history.replaceState(history.state,'',url);open(mark)
+  const view3D=url.searchParams.get('goc')==='3d';
+  url.searchParams.delete('use');url.searchParams.delete('moc');if(view3D)url.searchParams.delete('goc');
+  history.replaceState(history.state,'',url);open(mark,view3D)
  }
 })();

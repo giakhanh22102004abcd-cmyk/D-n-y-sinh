@@ -248,7 +248,7 @@
    if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){move=null;current=to}
    queue()
   }
-  return {zoom,pose,view,clinical(...values){models.clinicalMode?.(...values);queue()},
+  return {zoom,pose,view,redraw:queue,clinical(...values){models.clinicalMode?.(...values);queue()},
    angle:()=>current[0],
    orbit(yaw){
     if(stopped||!Number.isFinite(yaw))return;
@@ -272,7 +272,8 @@
   return '<section class="backRead" hidden><div class="backTabs" role="group" aria-label="Xem số đọc khi từng vùng đạt đỉnh">'+
     backNames.map((n,i)=>'<button type="button" data-zone="'+i+'">'+n+'</button>').join('')+'</div>'+
     '<div class="backPlot" aria-live="polite" aria-atomic="true"></div>'+
-    '<a href="docs/thiet-bi.html#lung" target="_blank" rel="noopener">Cách lắp, chân GPIO và giới hạn ↗</a></section>'
+    '<button class="backInstall" type="button" data-nom-view="lung">'+icon('Play')+' Xem gắn ba cảm biến</button>'+
+    '<a href="docs/thiet-bi.html#lung" target="_blank" rel="noopener">Ảnh A08, A06 và dữ liệu gốc ↗</a></section>'
  }
  function openMounted(initial=0){
   if(typeof viewer!=='undefined')viewer?.spin?.(false);
@@ -347,8 +348,8 @@
   const b=e.target.closest('[data-mount]');if(b)openMounted(b.dataset.mount==='lung'?4:0)
  });
  const mode=new URLSearchParams(location.search).get('nom');
- if(['3d','lung'].includes(mode)){
+ if(mode==='3d'){
   const next=new URL(location.href);next.searchParams.delete('nom');history.replaceState(history.state,'',next);
-  openMounted(mode==='lung'?4:0)
+  openMounted(0)
  }
 })();

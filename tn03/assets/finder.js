@@ -42,6 +42,8 @@
    ['Giải phẫu vùng họng','15 mốc 3D','Layers','data-use-m1=throat','mô phỏng mặt cắt thở nuốt ho dị vật hóc đường thở hầu miệng thanh môn khẩu cái lưỡi thanh quản khí quản thực quản cơ cằm dây chằng'],
    ['Xoay nộm 3D','Mô hình','Orbit','data-nom-view=studio','góc nhìn mô hình gắn máy'],
    ['Gắn M1 lên nộm','Mô hình 3D','Box','data-nom-view=gan','gá máy đeo đai dây'],
+   ['Gắn ba cảm biến sau lưng','Mô hình 3D','ScanLine','data-nom-view=lung','gắn sau lưng nộm dây vai cảm biến FSR A08'],
+   ['Khám phá M1 từng bước','Cấu tạo 3D','Compass','data-walk-start','hướng dẫn góc nhìn tách lớp hai gối đo'],
    ['Ba điểm chạm sau lưng','Mô hình 3D','Focus','data-mount=lung','FSR cảm biến ảnh A08'],
    ['Ảnh thực tế của M1','Thư viện','Images','data-do=gallery','album nguyên mẫu hình ảnh thiết bị'],
    ['Tách lớp linh kiện','Mô hình 3D','Layers','mode:open','tháo rời lắp ráp 7 cụm ốc vít bu lông M5'],

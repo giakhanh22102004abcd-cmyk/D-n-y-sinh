@@ -1,18 +1,84 @@
-/* Explore the same mounted M1 and the same poses as the narrated lesson.
-   Times are seconds in makeM1Lesson, not readings from a connected device. */
+/* The studio pauses the lesson after fastening the belts, adds the rear
+   close-up and resumes at the same instant. USB and the narrated film have
+   their own clocks and do not receive any data from this illustration. */
 (() => {
  'use strict';
  // R03 occupies [11, 17) in the guided lesson. Hold its last pose at the end.
  const pressStart=11,pressEnd=pressStart+6;
+ const fastened=4.6,turn=1.4,rearDuration=5.2,extra=2*turn+rearDuration;
+ const zones=['trên','giữa','dưới'];
+ const clamp=u=>Math.max(0,Math.min(1,u));
+ function ease(u){u=clamp(u);return u*u*(3-2*u)}
+ // The A08 patches and the six conductors already form part of the fabric
+ // model in torso.js. Slide these exact curved parts into place. Reveal the
+ // leads from each terminal one ring at a time, never from the shoulder.
+ function rearAssembly(bust){
+  const groups=zones.map(zone=>bust.children.filter(m=>m.name.endsWith('lưng '+zone)).map(m=>{
+   const wire=m.name.startsWith('Dây tín hiệu');
+   return {m,wire,rest:m.position.clone()}
+  }));
+  const marks=groups.map(group=>group.find(({m})=>m.name.startsWith('Mặt chạm'))?.m);
+  for(const m of marks)if(m)m.geometry.computeBoundingBox();
+  let previous;
+  return {marks,place(u){
+   if(u===previous)return;
+   previous=u;
+   groups.forEach((group,i)=>{
+    const local=u-i*.146,fit=ease((local-.05)/.27),lift=1-fit;
+    const lead=ease((local-.32)/.21);
+    for(const {m,wire,rest} of group){
+     m.visible=wire?lead>0:fit>0;
+     if(wire){
+      const g=m.geometry,n=g.parameters.tubularSegments;
+      g.setDrawRange(0,Math.floor(lead*n)*g.index.count/n)
+     }else{
+      m.position.copy(rest);
+      m.position.y+=10*lift;m.position.z-=55*lift
+     }
+    }
+   })
+  }}
+ }
+ function rearCamera(u){
+  const a=ease(u/.85);
+  return [-Math.PI+.39*(1-a),.115-.066*a,10+6*a,88+49*a,-201-15*a,488-188*a]
+ }
+ function studioGuide(T,models,selected,reduced){
+  const lesson=window.makeM1Lesson(T,models),rear=rearAssembly(models.bust);
+  models.rearPads=rear.marks;
+  return t=>{
+   const id=selected();
+   const mount=id==='gan',solo=id==='lung',offset=t-fastened;
+   const elapsed=solo?t:offset-turn;
+   const u=mount||solo?clamp(elapsed/rearDuration):1;
+   const source=solo?fastened:mount?t-Math.max(0,Math.min(offset,extra)):t;
+   const state=lesson(source);
+   rear.place(u);
+   if(solo||mount&&offset>=0&&offset<extra){
+    const progress=Math.min(offset,extra-offset)/turn;
+    const mix=solo?1:reduced?Number(progress>=.5):ease(progress);
+    const target=rearCamera(u);
+    state.camera=state.camera.map((v,i)=>v+(target[i]-v)*mix);
+    state.camera[5]+=190*Math.sin(Math.PI*mix);
+    state.shadow=120+Math.round(36*u)
+   }
+   return state
+  }
+ }
+ const rearSteps=[[0,'Gắn miếng trên'],[.196,'Gắn miếng giữa'],[.342,'Gắn miếng dưới'],
+  [.61,'Dẫn dây lên vai'],[.84,'Ba điểm chạm']].map(([u,text])=>[u*rearDuration,text]);
+ const mountSteps=[[0,'Đặt đế lên bụng'],[2.3,'Luồn đai vai'],[3.3,'Cài đai bụng'],[fastened,'Xoay ra sau'],
+  ...rearSteps.map(([s,text])=>[fastened+turn+s,text]),
+  [fastened+turn+rearDuration,'Về mặt trước'],[fastened+extra,'Nối cáp'],[extra+8,'Trừ bì']];
  const modes = [
   {id:'all',title:'Toàn cảnh',icon:'Boxes',at:8.25,view:[-.51,.22,53,119,-5,967],
    photo:'media/3d/m1-tren-nom.webp',hint:'Kéo để xoay nộm'},
-  {id:'gan',title:'Gắn M1',icon:'Layers',at:0,start:0,end:9.4,
+  {id:'gan',title:'Gắn M1',icon:'Layers',at:0,start:0,end:9.4+extra,steps:mountSteps,
    photo:'assets/photos/a05.jpeg',movie:'media/gan-m1.mp4?v=lung46'},
   {id:'press',title:'Ép bụng',icon:'Hand',at:pressStart,start:pressStart,end:pressEnd,
    photo:'media/3d/mo-phong-r03.webp?v=mouthsync'},
-  {id:'lung',title:'Sau lưng',icon:'ScanLine',at:8.25,view:[Math.PI,.03,19,135,-215,285],
-   photo:'media/3d/m1-lung.webp',hint:'Ba cảm biến chạm'},
+  {id:'lung',title:'Sau lưng',icon:'ScanLine',at:rearDuration,start:0,end:rearDuration,steps:rearSteps,
+   photo:'media/3d/m1-lung.webp',movie:'media/gan-sau-lung.mp4?v=lung46'},
   {id:'lcd',title:'Hộp hiển thị',icon:'Monitor',at:16.9,view:[.33,.79,132,-93,247,186],
    photo:'assets/photos/a03.jpeg',hint:'Đỉnh lực R03 · Bảng 6'}
  ];
@@ -35,7 +101,8 @@
    '<div class="nvTools">'+action('home','RotateCcw','Khôi phục góc nhìn')+action('in','ZoomIn','Phóng to')+action('out','ZoomOut','Thu nhỏ')+action('full','Expand','Toàn màn hình')+'</div>'+
    '<div class="nvControls">'+
    '<div class="nvRow">'+action('play','Play','Phát thao tác','Phát thao tác')+
-   '<span class="nvPhase"></span><input type="range" aria-label="Tua thao tác" min="0" max="1000" step="1" value="0"><span class="nvTime"></span>'+
+   '<span class="nvPhase"></span><select class="nvStep" aria-label="Chọn bước lắp M1" title="Chọn bước lắp M1" hidden></select>'+
+   '<input type="range" aria-label="Tua thao tác" min="0" max="1000" step="1" value="0"><span class="nvTime"></span>'+
    action('replay','RotateCcw','Phát lại từ đầu')+
    '<button type="button" class="nvMore" '+backLink+'>Xem số đo '+icon('ArrowUpRight')+'</button>'+
    '<button type="button" class="nvMore" '+throatLink+'>Giải phẫu họng '+icon('ArrowUpRight')+'</button></div>'+
@@ -50,6 +117,7 @@
   const root=dialog.querySelector('.nv'),get=s=>root.querySelector(s);
   const key=k=>get('[data-nv="'+k+'"]'),cv=get('canvas'),range=get('input');
   const phase=get('.nvPhase'),time=get('.nvTime'),choices=get('.nvChoices');
+  const step=get('.nvStep'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const still=get('.nvStill'),film=get('.nvFilm'),layers=get('.nvLabels');
   const pressFilm=get('.nvPress'),error=get('.nvClipError');
   const cut=get('.nvCut'),airway=window.makeM1Airway?.(cut);
@@ -82,7 +150,7 @@
    b.innerHTML=icon(glyph)+(b.querySelector('span')?'<span>'+name+'</span>':'')
   }
   function refresh(){
-   const mount=mode.id==='gan',press=mode.id==='press';
+   const mount=mode.id==='gan',press=mode.id==='press',rear=mode.id==='lung';
    const timed=mode.end&&(!!model||press);
    const span=timed?mode.end-mode.start:1,elapsed=timed?at-mode.start:0;
    range.hidden=time.hidden=key('replay').hidden=!timed;
@@ -97,16 +165,19 @@
    const end=timed&&at>=mode.end;
    const label=playing?'Tạm dừng':end?'Phát lại':started?'Tiếp tục':!model&&mode.movie?'Xem video':'Phát thao tác';
    rename(key('play'),label,playing?'Pause':end?'RotateCcw':'Play');
-   key('play').hidden=mode.id==='lung'||mode.id==='lcd'||(!model&&!film.hidden);
-   get('[data-mount]').hidden=mode.id!=='lung';
+   key('play').hidden=mode.id==='lcd'||(!model&&!film.hidden);
+   get('[data-mount]').hidden=!rear;
    get('[data-use-m1]').hidden=mode.id!=='all';
-   const note=mount?(at<2.3?'Đặt đế lên bụng':at<3.3?'Luồn đai vai':at<5?'Cài đai bụng':at<8?'Nối cáp':'Trừ bì'):
-    press?(elapsed<1.42?'Đặt tay':elapsed<2.25?'Ép trên nộm':elapsed<3.9?'Dị vật ra khỏi miệng':elapsed<4.55?'Nhả tay':'R03 · Lệch phải'):mode.hint;
-   phase.textContent=!model&&!press&&(!mount||!film.hidden)?(film.hidden?'Ảnh đối chiếu':'Video minh họa'):note;
+   if(mode.steps&&model){
+    const next=mode.steps.findIndex(([s])=>s>at);
+    step.selectedIndex=next<0?mode.steps.length-1:next-1
+   }
+   const note=press?(elapsed<1.42?'Đặt tay':elapsed<2.25?'Ép trên nộm':elapsed<3.9?'Dị vật ra khỏi miệng':elapsed<4.55?'Nhả tay':'R03 · Lệch phải'):mode.hint;
+   phase.textContent=!model&&!press?(film.hidden?'Ảnh đối chiếu':'Video minh họa'):note||'';
    if(!model&&mount&&film.hidden){
     const name=at<3.3?'a05.jpeg':at<5?'a07.jpeg':at<8?'z14.webp':'a01.jpeg';
     if(!still.src.endsWith(name))still.src='assets/photos/'+name;
-    still.alt=note
+    still.alt='M1 gắn trên nộm thực hành'
    }
   }
   function project(cam,models){
@@ -117,17 +188,21 @@
    const w=cv.clientWidth,h=cv.clientHeight,points=[],T=window.THREE;
    const add=(text,x,y,z,side=1)=>points.push([text,new T.Vector3(x,y,z),side]);
    const back=cam.position.z<-257&&Math.abs(cam.position.x)<(-cam.position.z-215)*1.22;
-   if(back&&(mode.id==='lung'||mode.id==='all')){
-    [190,146,102].forEach((y,i)=>{
-     const q=window.bustPoint(y,Math.PI);add('Lưng '+['trên','giữa','dưới'][i],q[0],q[1],q[2]-4.5)
+   if(back&&(mode.steps||mode.id==='all')){
+    models.rearPads.forEach((pad,i)=>{
+     if(!pad?.visible||pad.position.z<-3)return;
+     const p=pad.geometry.boundingBox.getCenter(new T.Vector3());
+     p.z-=.4;pad.localToWorld(p);
+     const name=zones[i];
+     points.push([name[0].toUpperCase()+name.slice(1),p,1])
     })
    }else if(mode.id==='lcd'){
     if(cam.position.z>215)add('Màn hình',168,-74,261)
-   }else if(mode.id==='gan'&&at>=5){
-    if(at<6.17)add('Mạch đọc',53,-2,25);
-    else if(at<8.15)add('Cáp dẹt',53,-142,100,-1);
+   }else if(mode.id==='gan'&&at>=extra+5&&cam.position.z>40){
+    if(at<extra+6.17)add('Mạch đọc',53,-2,25);
+    else if(at<extra+8.15)add('Cáp dẹt',53,-142,100,-1);
     else add('Hộp hiển thị',168,-74,261)
-   }else if(cam.position.z>40&&mode.id!=='lung'){
+   }else if(cam.position.z>40&&mode.id!=='lung'&&(!mode.steps||at<fastened||at>=fastened+extra)){
     const z=models.plate.position.z;
     add(mode.id==='press'?'Tấm ép':'Cụm ép',-54,models.plate.position.y+34,z+32,-1);
     if(mode.id==='all'||(mode.id==='gan'&&at>=2.3))add('Đai vai',71,141,14);
@@ -135,7 +210,7 @@
    }
    // Keep labels in the canvas, away from its toolbar, and never stack
    // labels on each other when the projected anchors move together.
-   const taken=[];
+   const taken=[],gap=w<670?29:35;
    for(let i=0;i<labels.length;i++){
     const item=labels[i],entry=points[i];
     if(!entry){item.hidden=true;continue}
@@ -149,8 +224,9 @@
     const max=dir===1?w-x:x;
     const line=Math.min(114,w*.135,max-width-8);
     const left=dir===1?x:x-line-width,right=dir===1?x+line+width:x;
-    item.hidden=Math.abs(p.z)>1||x<8||x>w-8||y<20||y>h-20||line<20||
-     taken.some(r=>Math.abs(y-r.y)<35&&left<r.right+8&&right>r.left-8);
+    const top=w<880&&h<260?48:20;
+    item.hidden=Math.abs(p.z)>1||x<8||x>w-8||y<top||y>h-20||line<15||
+     taken.some(r=>Math.abs(y-r.y)<gap&&left<r.right+8&&right>r.left-8);
     if(item.hidden)continue;
     taken.push({left,right,y});
     item.style.left=x+'px';item.style.top=y+'px';
@@ -194,6 +270,8 @@
   function select(id){
    pause();
    mode=modes.find(m=>m.id===id)||modes[0];
+   step.hidden=!(mode.steps&&model);phase.hidden=!step.hidden;
+   step.innerHTML=step.hidden?'':mode.steps.map(([value,name])=>'<option value="'+value+'">'+name+'</option>').join('');
    film.pause();film.hidden=true;
    playing=started=false;at=mode.at;
    root.querySelectorAll('[data-nv-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nvMode===mode.id)));
@@ -208,7 +286,8 @@
     error.href=pressFilm.src;
     syncPressFilm()
    }
-   restore();refresh()
+   restore();refresh();
+   if(mode.id==='lung'&&model&&!reduced)play(true)
   }
   function play(restart=false){
    if(!mode.end)select('press');
@@ -218,7 +297,10 @@
     refresh();return
    }
    if(playing&&!restart){pause();refresh();return}
-   if(restart||at>=mode.end)at=mode.start;
+   if(restart||at>=mode.end){
+    at=mode.start;
+    if(mode.steps)custom=false;
+   }
    if(mode.id==='press'||custom)pose();else restore();
    started=playing=true;syncPressFilm();refresh();animate()
   }
@@ -249,7 +331,7 @@
    model?.close();model=null
   }
   try{
-   model=window.makeM1UsageViewer(cv,window.makeM1Lesson,project)
+   model=window.makeM1UsageViewer(cv,(T,models)=>studioGuide(T,models,()=>mode?.id,reduced),project)
   }catch(err){
    root.classList.add('nvFallback');cv.hidden=true;
    dialog.querySelector('.nvFooter span').textContent='3D không khả dụng. Xem ảnh và video thay thế.'
@@ -270,7 +352,7 @@
     labelsOn=!labelsOn;layers.hidden=!labelsOn;
     key('labels').setAttribute('aria-pressed',String(labelsOn));
     rename(b,labelsOn?'Ẩn chú thích':'Hiện chú thích','Eye');
-    if(labelsOn&&model&&!spin&&!playing)model.orbit(model.angle())
+    if(labelsOn&&model&&!spin&&!playing)model.redraw()
    }
    if(op==='spin'){custom=true;spinMode(!spin)}
    if(op==='left'||op==='right'){manual();model.orbit(model.angle()+(op==='left'?-1:1)*Math.PI/12)}
@@ -281,6 +363,15 @@
    syncPressFilm();
    if(mode.id==='press'||custom)pose();else restore();
    refresh()
+  });
+  on(step,'pointerdown',()=>{pause();refresh()});
+  on(step,'change',()=>{
+   pause();started=true;at=Number(step.value);restore();refresh();
+   if(!reduced)play()
+  });
+  on(film,'error',()=>{
+   if(film.hidden||!mode.movie)return;
+   error.href=mode.movie;error.hidden=false
   });
   on(pressFilm,'error',()=>{
    if(!pressFilm.hidden)clipError()
@@ -295,7 +386,7 @@
    else if(e.key.startsWith('Arrow')||e.key==='+'||e.key==='-')manual()
   });
   on(document,'fullscreenchange',fullLabel);
-  on(document,'visibilitychange',()=>{if(document.hidden){pause();spinMode(false);refresh()}});
+  on(document,'visibilitychange',()=>{if(document.hidden){pause();film.pause();spinMode(false);refresh()}});
   on(dialog,'close',()=>{if(!dialog.open)dispose()});watch.observe(dialog,{childList:true});
   key('labels').setAttribute('aria-pressed','true');menu(false);
   select(initial)
@@ -306,7 +397,7 @@
  });
  function route(){
   const url=new URL(location.href),id=url.searchParams.get('nom');
-  if(!['studio','gan'].includes(id))return;
+  if(!['studio','gan','lung'].includes(id))return;
   url.searchParams.delete('nom');history.replaceState(history.state,'',url);
   openStudio(id)
  }

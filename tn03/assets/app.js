@@ -375,6 +375,7 @@ function pickVersion(value){
  nov=value;parts=nov?novemberParts:decemberParts;viewer?.revise?.(nov);
 }
 function render(reset=true){
+ window.M1Workbench?.leave();
  window.closeM1Practice?.();
  window.M1FaultPanel?.close(false);
  const index=Math.max(0,sections.indexOf(location.hash.slice(1)));route=sections[index];
@@ -392,15 +393,16 @@ function render(reset=true){
      <h1>Đo lực ép bụng<br>trên nộm với <em>M1</em></h1>
      <p>Khi tập sơ cứu hóc dị vật, lực ép dồn về bên nào? Hai cảm biến dưới tấm ép đo riêng lực bên trái và bên phải.</p>
      <div class="actions"><button class="btn blue" data-film="0">${icon('Play')} Xem tổng quan <span>1:40</span></button><button class="btn" data-epnom>${icon('Hand')} Ép nộm 3D</button></div>
-     <div class="firstLinks"><button data-use-m1="throat">${icon('Layers')} Giải phẫu họng</button><button data-fault>${icon('Focus')} Kiểm tra máy</button></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
+     <div class="firstLinks"><button data-walk-start>${icon('Compass')} Khám phá M1</button><button data-nom-view="lung">${icon('ScanLine')} Gắn sau lưng</button><button data-use-m1="throat" data-neck-3d>${icon('Layers')} Giải phẫu họng</button><button data-fault>${icon('Focus')} Kiểm tra máy</button></div>`:index===6?intro.dataset.home:'<div class="eyebrow"><span></span> PHỤ LỤC IIIa <b>/</b> MỤC 2.2</div><h1>Cấu tạo cụm ép <em>M1</em></h1><p>Chọn tên cụm trên mô hình để xoay riêng từng bộ phận và đối chiếu với ảnh thật. Kéo thanh trượt để dừng ở bất kỳ bước nào.</p><div class="actions">'+button('gallery','Ảnh trên nộm','Images','btn blue')+'<a class="btn" href="assets/M1.glb?v=m1nam" download>'+icon('Download')+'Tải GLB</a></div>';
    if(index===1){
      intro.querySelector('h1').innerHTML=nov?'Cụm ép và <em>SideDock 05</em>':'Cấu tạo mô-đun <em>M1</em>';
      intro.querySelector('.eyebrow').innerHTML=nov?'<span></span>BC-TN03 <b>/</b> MỤC 3.1':'<span></span>PHỤ LỤC IIIa <b>/</b> MỤC 2.2';
-     const f=nov?'Bản gốc dùng hai dầm chung một kênh, đế 145 mm. Màu, khoảng cách dầm và vị trí dây dùng để minh họa.':'Chọn một trong ba nhóm để phóng to. Mở Soi mạch để xem hai đầu dây, ảnh thật và thông số.';
+     const f=nov?'Bản gốc dùng hai dầm chung một kênh, đế 145 mm. Màu, khoảng cách dầm và vị trí dây dùng để minh họa.':'Chọn một cụm để xem gần. Kéo để xoay, chụm hai ngón để thu phóng.';
      intro.querySelector('.actions').insertAdjacentHTML('beforebegin','<div class="editionPicker"><button data-rev="nov" aria-pressed="'+nov+'">Gốc · 11/2026</button><button data-rev="dec" aria-pressed="'+(!nov)+'">M1 · 12/2026</button></div><p class="revCaption">'+f+'</p>');
-     intro.insertAdjacentHTML('beforeend','<div class="extras"><button data-nom-view="studio">'+icon('Orbit')+'Nộm 3D</button><button data-circuit="esp">'+icon('Focus')+'Soi mạch</button><button data-fault>'+icon('Focus')+'Quét lỗi 3D</button><button data-parts-index>'+icon('Layers')+'Chi tiết 7 cụm</button><button data-bolt="open">'+icon('Focus')+'Chốt M5</button><button data-use-m1>'+icon('Play')+'Cách dùng trên nộm</button><button data-press>'+icon('Orbit')+'Ép với M1 3D</button></div>');
-     intro.querySelector('.actions').insertAdjacentHTML('afterbegin','<button data-costs class="btn">'+icon('Table2')+'Dự toán</button>');
-     if(nov)intro.querySelector('.actions a').outerHTML='<a href="docs/bc-tn03.pdf" class="btn" target="_blank" rel="noopener">'+icon('FileText')+'Bản gốc</a>'
+     const actions=intro.querySelector('.actions');
+     actions.insertAdjacentHTML('afterbegin','<button data-costs class="btn">'+icon('Table2')+'Dự toán</button>');
+     if(nov)actions.querySelector('a').outerHTML='<a href="docs/bc-tn03.pdf" class="btn" target="_blank" rel="noopener">'+icon('FileText')+'Bản gốc</a>';
+     M1Workbench.build(intro,actions,nov,viewer);
    }
    if(viewer&&reset){
      const args=new URLSearchParams(location.search);
@@ -425,6 +427,7 @@ function render(reset=true){
    const next=new URL(location.href);next.searchParams.delete('nom');history.replaceState(history.state,'',next);
  }
  menu(false);
+ if(index===1)window.M1Workbench?.arrive();
 }
 function menu(open){$('#nav').classList.toggle('visible',open);$('.mobile').setAttribute('aria-expanded',String(open))}
 function download(filename,body,type){
@@ -456,7 +459,7 @@ const cmds={
  csv:()=>download('TN03-'+data.pressDate.replaceAll('/','-')+'.csv','\uFEFF'+['Nhịp;Gối trái (N);Gối phải (N);Tổng lực (N);Độ lệch (mm);Chạm bụng;Lực phải khi nhả có cảnh báo (N)',...data.rows.map(r=>[r.id,...[r.f1,r.f2,r.total,r.e].map(n=>n.toFixed(2).replace('.',',')),r.contact,r.id===data.warn?.id?String(data.warn.v).replace('.',','):''].join(';'))].join('\r\n'),'text/csv;charset=utf-8'),
  export:()=>download('TN03-nhat-ky-tien-do.json',JSON.stringify(appState,null,2),'application/json'),
  restore:()=>$('#backup').click(),
- shortcuts:()=>modal('Phím tắt','<p><b>S</b> · Mở 14 slide. Dùng <b>← →</b> để chuyển slide và <b>N</b> để đọc lời nói.</p><p><b>P</b> · Trình chiếu khi đang ở trang Theo dõi. <b>R</b> · Xoay hoặc dừng mô hình 3D.</p><p><b>Alt + H</b> · Về trang chủ. <b>8</b> · Phòng video.</p><p><b>1 – 7</b> · Dự án, theo dõi, cấu tạo, thực nghiệm, hành trình, tiến độ và tài liệu.</p><p><b>Ctrl + K</b> · Tìm trên toàn trang.</p><p><b>E</b> · Nhập Excel. <b>G</b> · Xem bộ ảnh.</p><p><b>T</b> · Lắp ráp hoặc tách lớp. <b>F</b> · Mở rộng mô hình. <b>X</b> · Nhìn xuyên tấm ép.</p><p>Chọn vùng 3D rồi dùng phím mũi tên để xoay, <b>+</b> và <b>−</b> để thu phóng, <b>0</b> để đặt lại góc nhìn.</p><p>Dùng <b>← →</b> để chuyển ảnh, <b>Esc</b> để đóng. Nhấn <b>?</b> để xem lại danh sách này.</p>')
+ shortcuts:()=>modal('Phím tắt','<p><b>S</b> · Mở 14 slide. Dùng <b>← →</b> để chuyển slide và <b>N</b> để đọc lời nói.</p><p><b>P</b> · Trình chiếu khi đang ở trang Theo dõi. <b>R</b> · Xoay hoặc dừng mô hình 3D.</p><p><b>Alt + H</b> · Về trang chủ. <b>8</b> · Phòng video.</p><p><b>1 – 7</b> · Dự án, theo dõi, cấu tạo, thực nghiệm, hành trình, tiến độ và tài liệu.</p><p><b>Ctrl + K</b> · Tìm trên toàn trang.</p><p><b>E</b> · Nhập Excel. <b>G</b> · Xem bộ ảnh.</p><p><b>T</b> · Lắp ráp hoặc tách lớp. <b>F</b> · Mở rộng mô hình. <b>X</b> · Nhìn xuyên tấm ép.</p><p>Chọn vùng 3D rồi dùng phím mũi tên để xoay, <b>+</b> và <b>−</b> để thu phóng, <b>0</b> để đặt lại góc nhìn.</p><p>Sau khi phóng to, giữ <b>Shift</b> và kéo hoặc dùng hai ngón để dịch mô hình.</p><p>Dùng <b>← →</b> để chuyển ảnh, <b>Esc</b> để đóng. Nhấn <b>?</b> để xem lại danh sách này.</p>')
 };
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,a');if(!t)return;
@@ -470,7 +473,8 @@ document.addEventListener('click',e=>{
  if(t.dataset.photo!==undefined)return gallery(+t.dataset.photo,t.dataset.back===undefined?null:+t.dataset.back);
  if(t.dataset.edit!==undefined)return editNote(+t.dataset.edit);
  const c=t.dataset.do;if(!c)return;
- if(['whole','spin','closed','open','detach','reset','plus','minus','motion','angles','labels','loads','ghost'].includes(c))viewer?.toggle(c);else cmds[c]?.()
+ if(c==='angles'&&window.M1Workbench?.choose())return;
+ if(['whole','spin','closed','open','detach','reset','plus','minus','pan','motion','angles','labels','loads','ghost'].includes(c))viewer?.toggle(c);else cmds[c]?.()
 });
 document.addEventListener('change',async e=>{
  const el=e.target;
@@ -527,9 +531,10 @@ document.addEventListener('keydown',e=>{
  if(k==='e')cmds.import();if(/^[1-8]$/.test(k))location.hash=['tong-quan','theo-doi','cau-tao','du-lieu','nhat-ky','tien-do','tai-lieu','phong-video'][+k-1]
 });
 window.addEventListener('hashchange',()=>{if(dialog.open&&dialog.classList.contains('cinema')&&mediaM1.some(f=>f.route===location.hash))return;if(dialog.open)dialog.close();if(stage.classList.contains('large'))full();render()});
+window.M1Workbench?.attach(stage);
 try{viewer=initViewer()}catch(error){
   console.warn('WebGL không sẵn sàng',error);
-  $('#webgl').hidden=true;$('#rendered').hidden=false;$('.tools').hidden=true;$('.hint').hidden=true;$('#markers').hidden=true;$('.sceneBar').hidden=true;
+  stage.classList.add('flatMode');$('#webgl').hidden=true;$('#rendered').hidden=false;$('.tools').hidden=true;$('.hint').hidden=true;$('#markers').hidden=true;$('.sceneBar').hidden=true;
   document.querySelector('[data-do=whole]').hidden=true;$('#rendered').src='assets/m1-0.webp';
   viewer={toggle(v){if(v==='open'||v==='closed'){
     $('#rendered').src='assets/m1-'+Number(v==='open')+'.webp';
