@@ -1,0 +1,34 @@
+﻿Nhóm,Chỉ tiêu,Giá trị,Đơn vị
+21/12/2026,Nhịp ép trên nộm,17,nhịp
+21/12/2026,Cảnh báo MPU_FAULT,17,nhịp
+21/12/2026 R03,F1,19.48,N
+21/12/2026 R03,F2,45.14,N
+21/12/2026 R03,Tổng lực,64.62,N
+21/12/2026 R03,Độ lệch ngang,5.16,mm
+21/12/2026 R10,F1,51.62,N
+21/12/2026 R10,F2,17.95,N
+21/12/2026 R10,Tổng lực,69.56,N
+21/12/2026 R10,Độ lệch ngang,-6.29,mm
+R03 và R10,Chênh lệch tổng lực,4.94,N
+R03 và R10,Khoảng cách giữa hai vị trí hợp lực,11.45,mm
+Rà soát 19/12/2026,Số nhịp cũ,268,nhịp
+Rà soát 19/12/2026,Giá trị góc đứng yên,266,nhịp
+Rà soát 19/12/2026,Vùng chạm được kiểm tra,5,vùng
+Wi-Fi 21/12/2026,Thời gian mỗi lần thử xấp xỉ,5,s
+Wi-Fi 21/12/2026,Ngưỡng F2,-0.9,N
+Wi-Fi 21/12/2026,Dưới ngưỡng khi bật,48,mẫu
+Wi-Fi 21/12/2026,Dưới ngưỡng sau khi tắt,0,mẫu
+Thiết kế M1,Cạnh đế vuông,140,mm
+Thiết kế M1,Cạnh tấm ép vuông,120,mm
+Thiết kế M1,Độ dày mỗi tấm,5,mm
+Thiết kế M1,Ngàm,4,cái
+Thiết kế M1,Đai,2,cái
+Thiết kế M1,Cảm biến lực,2,cái
+Thiết kế M1,Khoảng cách hai tâm,26,mm
+Thiết kế M1,Khoảng cách mỗi cảm biến tới tâm tấm,13,mm
+Thiết kế M1,Tiếp xúc bụng,2,điểm
+Thiết kế M1,Tiếp xúc lưng,3,điểm
+Tư liệu,Ảnh thiết bị,15,ảnh
+Tư liệu,Ảnh đơn hàng,15,ảnh
+Tư liệu,Đơn mua hàng,23,đơn
+Tư liệu,Tổng tiền mua hàng,1569362,VND
