@@ -372,11 +372,11 @@ window.makeM1Guide = function({all,byid,orig,readRows,fmt,adc}) {
     if(/\b(nguoi lon|nguoi truong thanh|do tuoi phu hop|lua tuoi|phu nu co thai|mang thai)\b/.test(q)&&!choking)return 'ageScope';
     if(/\b(ai|gpt)\b.*\b(tren web|trong web|cua web|hoi dap|chat bot|tro ly)\b/.test(q)&&!/\b(khai bao|lam web|viet web|thiet ke|ho tro)\b/.test(q))return 'webAI';
     if(!/\b(khai bao|quy dinh|the le|phai khai|khai ai)\b/.test(q)&&(
-       /\b(ai|tri tue nhan tao)\b.*\b(cham (dung|sai|diem|dong tac)|chan doan|phat hien (hoc|di vat|loi)|danh gia (ky nang|nguoi tap|duoc|dung sai|thao tac)|du doan|phan loai|nhan dien|huan luyen|hoc tu)\b/.test(q)||
+       /\b(ai|tri tue nhan tao)\b.*\b(cham (dung|sai|diem|dong tac|thao tac|ky thuat|ky nang|duoc|cho nguoi tap)|chan doan|phat hien (hoc|di vat|loi)|danh gia (ky nang|nguoi tap|duoc|dung sai|thao tac)|du doan|phan loai|nhan dien|huan luyen|hoc tu)\b/.test(q)||
        /\b(canh bao (do|tu) ai|chuc nang ai|xai ai|ai co (tu )?hoc)\b/.test(q)))return 'm18';
     if(/\b(mo phong hay that|mo phong (3d )?.*(do that|minh chung|ket qua do|do truc tiep tu nguoi)|minh hoa hay that|canh 3d co that|minh hoa va ket qua|minh hoa hay ket qua|di vat (bat|bay|vang|ra)|tong di vat|giai phong di vat)\b/.test(q)||
        /\b(di vat|thuc an)\b/.test(q)&&/\b(day|tong ra|bat ra|thoat ra|ra duoc|mo phong|kiem chung|chung minh|bang chung|do that|that khong|hieu qua|r\d+)\b/.test(q)&&!/\b(ho (manh |co the )?day|khi ho)\b/.test(q))return 'modelEvidence';
-    if(/\b(nap thanh mon|khi nuot|nuot .*sac|nuot .*duong tho|khep day thanh|khau cai mem|nuot the nao)\b/.test(q))return 'swallow';
+    if(/\b(nap thanh mon|khi nuot|nuot .*sac|nuot .*duong tho|khep day thanh|khau cai mem|nuot (thi sao|the nao|ra sao|co che|dien ra|la gi)|co che nuot|nuot$)\b/.test(q))return 'swallow';
     if(choking||/\b(noi mac|vi tri mac|di vat (mac|nam|ket|o dau)|mac o dau|thuc an mac|di vat.*(vi tri|o dau)|(do|phat hien|nhan biet) (duoc )?hoc|vi sao (lai )?hoc$|tac (hoan toan|mot phan))\b/.test(q))return 'throat';
 
     if(/\bluc cuc dai\b/.test(q)&&!/\b(r\d+|cam bien|goi do|chiu tai)\b/.test(q))return 'mean';
@@ -389,6 +389,8 @@ window.makeM1Guide = function({all,byid,orig,readRows,fmt,adc}) {
     if(exact)return exact;
     const topic=airwayTopic(q,prev);
     if(topic)return byid[topic];
+    if(/\b(bo|loai|giu|khong tinh|khong lay|khong giu|tinh ca) (di |ca |nhip |luon ){0,2}r9\b|\br9.*\b(bo di|loai ra|khong tinh)\b|\b(doi|thay|giam|ha|chon|moc|loc|chenh|nguong).*\b2 *n\b/.test(q))return byid.filterCheck;
+    if(/\b(98_1 *n|do nhay hai kenh|sai so (luc|do luc|5 *$)|15 (tren |trong )?17 dinh|dai (do |kiem tra )?luc|hieu chuan (the nao|xong chua|o muc nao|den dau))\b/.test(q))return byid.calibrationCheck;
     if(/\b(an toan|tren nguoi|nguoi that|benh nhan|nguong ep|cap cuu|hoi suc|cuu nguoi|tre em|lam tren nguoi|ep bao nhieu.*(dung|du))\b/.test(q))return byid.limits;
     if(/\b(dien thoai cua|mat khau|dia chi nha|so dien thoai|sac pin|pin dung|dung luong pin|dung duoc.*tieng|khoi luong (ca|may|bo|hop|cua)|nang.*(gam|gram|kg|ky|bao nhieu)|giai (may|nhat|thuong|nhi|ba|khuyen khich)|du bao thoi tiet|du bao gia|bao hanh|mua o dau|dat mua|bao gio ban|ten nguoi tap)\b/.test(q))return null;
     for(const [rx,id] of contestTopics)if(rx.test(q))return byid[id];
