@@ -1,12 +1,6 @@
 ﻿TN03 R7  /  KIỂM TRA KỸ THUẬT TRÊN MÁY TÍNH
 
 ĐÃ KIỂM TRA
-• 8 STL kín, một khối mỗi tệp, mặt đáy tại Z = 0. Quét lại tam giác và cạnh
-  của 4 bàn 3MF. Đọc lại 15 tệp STEP, kiểm hình học CAD danh nghĩa. 46 nhóm
-  chi tiết trong cụm lưng không giao thể tích. Dựng lại 4 STL lưng từ mã CAD
-  trong gói và đối chiếu từng byte.
-• Trình xem 3D hoạt động trong thử nghiệm phần mềm tại kích thước màn hình
-  máy tính và di động. Đọc lại GLB trên nộm gồm 129 đối tượng.
 • Kiểm thử C++ trên mô phỏng 1.200 cặp mẫu và 15 nhánh lỗi. Thử giải mã
   dữ liệu tổng hợp tới CSV và so sánh nội dung. Khi đổi một bit trong khung
   thử, bộ đọc phát hiện và hủy lượt. 27 phép thử Python đạt. Cấu hình khóa

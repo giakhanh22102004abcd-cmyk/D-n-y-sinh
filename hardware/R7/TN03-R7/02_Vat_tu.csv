@@ -1,7 +1,7 @@
 ﻿Ký hiệu,Tên,SL tổng,Vật liệu,"Cỡ theo thiết kế, mm",Ghi chú
 L0,Lót áp áo,1,Mút mềm,102 × 144 × 2,"Lỗ chốt Ø10 chỉ khoét mặt trên 1,4 mm, không cắt xuyên. Có thể ghép lớp nếu giữ đúng tổng chiều dày."
 L1,Đế,1,PETG đen thử,"98 × 140 × 2,4","Xử lý phẳng và nhẵn trước khi đặt màng, thử độ võng."
-L2,Tấm truyền lực,1,PETG trắng thử,"78 × 132 × 2,4","Tấm nổi. Nếu cong, đổi tấm cứng gia công theo STEP và hiệu chuẩn lại."
+L2,Tấm truyền lực,1,PETG trắng thử,"78 × 132 × 2,4","Tấm nổi. Nếu cong, đổi tấm cứng gia công theo kích thước đã kiểm tra và hiệu chuẩn lại."
 L3,Viền đỡ quanh FSR,3,Mút mềm,"70 × 34 × 1,5","Khe đuôi hướng trái, Ø20. Kiểm tra theo FSR thật."
 L4,Đệm ngoài,3,EVA đen,70 × 34 × 4,"Bo cạnh ngoài, in mực trắng 1, 2, 3 chấm. Giữ bằng túi vải chùng."
 L5,Nút mềm,3,Elastomer,Ø8 × 1 tạm,Chọn lại kích thước và độ cứng theo vùng nhạy và tải cho phép của màng thật.

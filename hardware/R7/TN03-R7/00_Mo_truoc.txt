@@ -1,32 +1,13 @@
-﻿TN03  •  R7    /    HỒ SƠ MẪU THỬ TRÊN NỘM
+﻿TN03 R7  /  HỒ SƠ ĐO THỬ TRÊN NỘM M1
 
-Đọc 01_Huong_dan.pdf trước khi mua vật tư. 01_Duong_A4.pdf trích trang 3 và
-4, in 100%. Kiểm thước 100 mm. Đo lại khoảng cách ba FSR trên áo M1, khả
-năng đặt lại màng lên tấm nổi, chân cắm và đế. Hình học tạm theo nộm lớn.
-Ba FSR chỉ để nhận biết hàng chạm. Sáu A301-100 là phần mua mới. Cần một
-bo đọc riêng dùng 2 ADC đồng bộ đặt gần M1, ngoài vùng ôm.
+Đọc 01_Huong_dan_do.pdf trước khi thử. Bộ tài liệu gồm hướng dẫn, ảnh,
+danh sách vật tư, phiếu thử, mẫu dấu mực trên vải và chương trình mô phỏng.
+Tệp chế tạo vỏ và các dưỡng in nhựa được giữ riêng.
 
-ĐẶT IN THỬ
-1. Thử tấm bìa và mút dày khoảng 15 mm. Chừa chỗ giắc và túi mềm ở hai bên.
-2. Chọn 02_3MF hoặc 01_STL. PETG. In riêng bàn 00, kiểm chốt, khe và đĩa.
-3. Nếu phù hợp, in 01 đen và 02 trắng mỗi bàn một lần. Bàn 03 chỉ cần khi
-   chưa có khung bụng phù hợp. Nếu chỉ làm lưng, dùng J1, J2, L1 và L2 mỗi
-   loại một cái, bỏ T1, T2, B1 và B2. Chỉ L1, L2 ở lại trong cụm lưng.
-4. 04_Mem là mẫu cắt mềm và in mực. Không cắt xuyên bốn hốc nông L0. Hình
-   dấu mực màu trắng trên nền trong suốt. Xem 02_Vat_tu.csv. Gia công đĩa
-   và chốt riêng. Thử lắp khô, tháo dưỡng, che hết cạnh, chốt và đầu cắm.
-5. Không dùng bản in để thử vỗ trực tiếp khi chưa kiểm tải trên đồ gá. Độ
-   dày danh nghĩa 14,803 mm chưa bao gồm túi, cáp và mực. Đo lại sau khi may.
-
-XEM THIẾT KẾ
-Giải nén rồi mở R7-3D.html bằng trình duyệt. Chọn Cụm lưng, Tách lớp 3D,
-Trọn bộ, Trên nộm hoặc Mặt sau. Chế độ Soi bên trong ẩn đệm, tấm và đĩa.
-Màng màu hổ phách ở giữa là FSR cũ, hai bên là phần tử lực mới. Tệp GLB là
-cảnh trên nộm, đơn vị mét. Hộp màn hình M1 có trong HTML và ảnh trọn bộ.
-Chưa thể hiện bo phụ, túi, chỗ luồn dây chi tiết hoặc lớp bọc bảo vệ.
-03_STEP gồm chi tiết và bản lắp. Muốn thay đổi tham số lưng, chép Dung_lung_R7.py
-sang thư mục trống rồi chạy với CadQuery 2.7.0. Cập nhật riêng 3MF, SVG,
-tài liệu, dưỡng và trình xem nếu thay kích thước. Không in GLB hoặc cả cụm STEP.
+Giữ cụm bụng M1, màn hình và ba FSR. FSR chỉ báo hàng tiếp xúc.
+Sáu màng A301-100 bổ sung cần bo đọc đồng bộ đặt ngoài vùng ôm.
+Không tác động trực tiếp lên mẫu chưa kiểm tra độ bền trên đồ gá.
+Không thử trên người. Số N và chấm vùng vẫn khóa khi chưa có đối chứng.
 
 CHUẨN BỊ THỬ NGHIỆM
 • 06_Dien có danh mục bo và mạch nguyên lý. Đếm sáu A301 một lần cho cả bộ.
