@@ -186,9 +186,10 @@ function mountReport(){
  };
  filter();
 }
+const duoButton='<button type="button" class="btn" data-duo aria-haspopup="dialog">'+icon('Activity')+'So sánh lực 3D</button>';
 function results(){
  let d=data,n=d.rows.length,s=d.stats;
- return sourceTag()+title('Dữ liệu thực nghiệm','Loạt đo trên nộm ngày '+d.pressDate+' · '+n+' nhịp được ghi','<div class="actions">'+button('import','Nhập Excel','Upload')+button('csv','Xuất CSV','Download')+'</div>')+reportFigures()+chartCards()+metrics()+
+ return sourceTag()+title('Dữ liệu thực nghiệm','Loạt đo trên nộm ngày '+d.pressDate+' · '+n+' nhịp được ghi','<div class="actions">'+duoButton+button('import','Nhập Excel','Upload')+button('csv','Xuất CSV','Download')+'</div>')+reportFigures()+chartCards()+metrics()+
  '<article class="panel explainer"><h3>So sánh hai nhịp tại đỉnh lực</h3><div id="compare"></div><p>Với '+n+' nhịp có '+s.pairs+' cặp khác nhau. Có '+s.near+' cặp chênh tổng lực không quá '+Number(d.x.limit).toLocaleString('vi-VN')+' N, trong đó '+s.opp+' cặp lệch trái dấu. Các cặp có thể dùng chung một nhịp. Đây là thống kê mô tả với ngưỡng chọn sau đo.</p></article>'+
  '<article class="panel explainer"><div class="row"><h3>Số đo từng nhịp</h3>'+caption()+'</div><div class="tablewrap"><table><thead><tr><th>Nhịp</th><th>F₁ trái (N)</th><th>F₂ phải (N)</th><th>Tổng (N)</th><th>eₓ (mm)</th><th>Hướng</th><th>Chạm bụng</th></tr></thead><tbody>'+
  d.rows.map(r=>'<tr '+(r.id===d.warn?.id?'class="flag"':'')+'><td>'+r.id+(r.id===d.warn?.id?' *':'')+'</td><td>'+fmt(r.f1)+'</td><td>'+fmt(r.f2)+'</td><td><b>'+fmt(r.total)+'</b></td><td>'+signed(r.e)+'</td><td>'+dir(r.e)+'</td><td>'+(r.contact?'Có':'Không')+'</td></tr>').join('')+'</tbody></table></div>'+
@@ -446,6 +447,7 @@ function render(reset=true){
      actions.insertAdjacentHTML('afterbegin','<button data-costs class="btn">'+icon('Table2')+'Dự toán</button>');
      if(nov)actions.querySelector('a').outerHTML='<a href="docs/bc-tn03.pdf" class="btn" target="_blank" rel="noopener">'+icon('FileText')+'Bản gốc</a>';
      M1Workbench.build(intro,actions,nov,viewer);
+     if(!nov)intro.querySelector('.mbBar').insertAdjacentHTML('afterbegin',duoButton);
    }
    if(viewer&&reset){
      const args=new URLSearchParams(location.search);

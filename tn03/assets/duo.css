@@ -1,0 +1,38 @@
+#duoM1{width:min(1060px,96vw);max-width:none;max-height:96dvh;padding:clamp(12px,2vw,24px);border:0;border-radius:20px;background:#f6f9fc;color:#10253c;margin:auto;overflow:auto;overscroll-behavior:contain}
+#duoM1::backdrop{background:#051629ba;backdrop-filter:blur(5px)}
+body:has(#duoM1[open]){overflow:hidden}
+.duoHeader,.duoCard>div:first-child,.duoScale,.duoTools{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.duoHeader small{font-weight:700;letter-spacing:.1em;color:#006960;font-size:11px}
+#duoM1 h2{font-size:clamp(21px,3vw,30px);margin:3px 0 0;letter-spacing:-.04em}
+#duoM1 button{min-height:39px;min-width:39px;padding:6px 13px;background:white;color:#16324e;border:1px solid #cddce8;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}
+#duoM1 button:is(:hover,[aria-pressed=true]){background:#006e64;color:white}
+#duoM1 [data-close]{font-size:24px;line-height:1}
+.duoViews{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.duoCard{background:radial-gradient(ellipse at 50% 45%,#27485e,#091b30 84%);padding:16px 20px;border-radius:16px;color:#f9fcff;font-variant-numeric:tabular-nums}
+.duoCard>div:first-child{position:relative;z-index:2}
+.duoCard select{width:auto;padding:6px 14px;font:inherit;font-weight:700;background:#14344e;color:white;border:1px solid #618399;border-radius:8px}
+.duoCard strong{font-size:21px}
+.duoStage{height:clamp(190px,36vh,370px)}
+.duoViews canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:none;cursor:grab}
+.duoViews canvas:active{cursor:grabbing}
+.duoScale{color:#ffc36b;font-weight:600;font-size:15px}
+.duoScale span+span{color:#52f0d5}
+.duoBar{background:#37ebcf;border-radius:4px;height:6px;overflow:hidden;margin:8px 0}
+.duoBar i{display:block;height:100%;background:#ffb447;border-right:2px solid #132b42}
+.duoCard>b{display:block;text-align:center;font-size:14px}
+.duoTools{justify-content:center;flex-wrap:wrap}
+.duoDelta{text-align:center;background:#daf4ef;color:#005950;padding:13px;border-radius:12px;margin-top:14px;font-weight:700}
+#duoM1 .duoNote{text-align:center;font-size:13px;color:#476079;line-height:1.5;margin:12px 0 0}
+.duoFlat .duoStage{height:18px}
+@media(max-width:680px){
+ .duoViews{grid-template-columns:1fr;gap:8px;margin:9px 0}
+ .duoCard{padding:9px 14px}
+ .duoStage{height:clamp(135px,21dvh,235px)}
+ .duoCard select{padding:4px 9px}
+ .duoCard strong{font-size:17px}
+ .duoBar{margin:5px 0}
+ .duoScale,.duoCard>b,.duoDelta{font-size:13px}
+ .duoTools{gap:4px}
+ #duoM1 .duoTools button{font-size:12px;padding:5px 7px;min-width:32px}
+ .duoDelta{padding:8px;margin-top:8px}
+}
